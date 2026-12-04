@@ -73,3 +73,12 @@ new discrepancy.
 
 Same result as the previous run: 57 cited entries match exactly, and the same
 10 known, resolved flags appear (identical details). No new discrepancy.
+
+## Re-run 2026-12-04
+
+All 67 cited entries were checked again against their official records. 58
+match exactly; Wallat2025Correctness now matches including the "de Rijke"
+particle. The 9 flags are the known, resolved cases (name particles Van Aken
+and Baldini Soares; team authors Qwen and DeepSeek-AI; Herodotou's ACM
+article-number pages; the ICLR papers Wang 2023, Kuhn 2023, Chen 2020 and
+Quach 2024 whose accepted record the API search misses). No new discrepancy.

@@ -42,6 +42,6 @@ blind second annotator (not an author) agrees with kappa 0.92
 (second-annotator-labels.csv). No
 LLM-superiority, deployment-efficacy or production-safety result is claimed.
 
-Current PDF: 18 pages (body fills pages 1-8; Limitations and Ethics Statement
-on page 9; references on pages 10-13; appendix from page 13). Abstract: 200
-words (ACL limit).
+Current PDF: 26 pages (body fills pages 1-8; Limitations starts on page 8 and
+the Ethics Statement on page 10; references on pages 10-14; appendix from page
+14). Abstract: 200 words (ACL limit).
