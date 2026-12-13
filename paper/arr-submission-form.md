@@ -59,7 +59,7 @@ English
 
 ## Paper type
 
-Long paper (8 pages + unlimited references, Limitations, Ethics Statement and
+Long paper (8 pages + unlimited references, Limitations, Ethical considerations and
 appendix).
 
 ## Previous submission

@@ -83,3 +83,75 @@ Checks after the edits: body still ends on page 8 (Limitations starts on page
 
 No result, label or citation was added without data behind it; every number
 in the edits above comes from the existing records.
+
+## 2026-12-13: check against the ARR CFP and the "common submission problems" list
+
+Read on 2026-12-13 from https://aclrollingreview.org/cfp,
+https://aclrollingreview.org/authors, https://aclrollingreview.org/authorchecklist
+and https://acl-org.github.io/ACLPUB/formatting.html. The rules below are
+quoted from those pages; check them again against the live pages on the day of
+submission, since they change between cycles.
+
+### Done in this pass
+
+1. The unnumbered ethics section is now titled "Ethical considerations" (was
+   "Ethics Statement"). ARR recommends exactly this title and says it uses it to
+   assess paper length, because that section does not count towards the limit.
+2. Limitations no longer reports a statistic that appears only in an appendix
+   (Fleiss' kappa, still in Appendix C). The rule is that Limitations and the
+   ethics section "may not contain any additional experiments, figures or
+   analysis". The Cohen's kappa values it keeps are stated in section 4. Every
+   other number in Limitations also occurs in the body.
+3. Stale section pointers in `responsible-nlp-checklist.md` (it still pointed to
+   a "section 5.5 gate") were updated to the current structure.
+
+### Checked and fine
+
+- Length: the last sentence of the Conclusion is on page 8; Limitations starts
+  on page 8; ethics starts on page 10; references follow; appendices come after
+  the references in two columns, with no full-page single-column sections.
+  Total 26 pages. ARR: up to 8 pages of content plus unlimited limitations,
+  ethics and references; appendices are allowed after the references.
+- Format: A4, `[review]` mode, page numbers centred, abstract 197 words (limit
+  200), template unmodified, no hidden or white text, no leftover meta-text,
+  no Acknowledgements section (ARR: omit unless disclosing generative-AI use).
+- Anonymity: no identifying text in the PDF or its metadata; the anonymous
+  release excludes the internal files (this file, `author-verification.md`,
+  `reference-check.md`, `rebuttal-prep.md`, `arr-submission-form.md`,
+  `annotation-round3/`).
+- Widths and font sizes: nothing beyond the text block. Table text is 8 to 9 pt,
+  the appendix decision-path diagram 7 pt, superscripts 5.5 to 6 pt. ACL asks
+  for the document text size "whenever possible" and warns against abusing font
+  size or spacing; the tables are scaled only by `max width=\columnwidth`.
+  Measured: Tables 1 and 5 are 9 pt, Tables 2 and 3 are 8 pt. If the page budget
+  allows it, enlarging Tables 2 and 3 would be a further small safety margin.
+- References: all 67 cited entries exist and match their official records
+  (see `reference-check.md`).
+
+### Added to the author P0 list (cannot be done by the assistant)
+
+- **Designated service contributor and lottery (new from the October 2026
+  cycle).** ARR guarantees review only for submissions that nominate a
+  qualified service contributor; submissions without one enter a lottery and
+  "submissions not selected for review via lottery will be desk rejected". The
+  contributor must complete a registration form within 48 hours after the
+  submission deadline. Decide who it will be and check the qualification
+  criteria at https://aclrollingreview.org (ARR service qualifications).
+- **OpenReview profiles.** Every author must have a complete profile (ORCID,
+  affiliation history, career status, email, DBLP and ACL Anthology links where
+  they exist). "Violations will lead to desk rejection." Verification can take
+  days, so do this well before the deadline.
+- **Preprint status field.** The "we do not intend to release" option is
+  binding. If unsure, choose "considering".
+- **Appendix content.** ARR warns that putting material needed to assess the
+  novelty or claims into appendices "could be viewed as an attempt to circumvent
+  the content page count, and result in desk rejection". Assessment: every
+  claim in the abstract is supported by numbers in the body (sections 5.1 to
+  5.5, Tables 2 to 5). The appendices hold protocol details, per-model tables
+  and robustness reruns, which ARR names as acceptable appendix content. The
+  related work on risk control sits in Appendix A only because the gate is an
+  appendix topic now. The author should confirm this judgment.
+- **Responsible NLP checklist**: complete it early; it asks about IRB approval
+  and about AI-assistant use. The answers are drafted in
+  `responsible-nlp-checklist.md`.
+

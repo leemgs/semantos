@@ -82,3 +82,16 @@ particle. The 9 flags are the known, resolved cases (name particles Van Aken
 and Baldini Soares; team authors Qwen and DeepSeek-AI; Herodotou's ACM
 article-number pages; the ICLR papers Wang 2023, Kuhn 2023, Chen 2020 and
 Quach 2024 whose accepted record the API search misses). No new discrepancy.
+
+## Re-run 2026-12-13
+
+All 68 bib entries (67 cited; LinuxVM is not cited) were checked again against
+the ACL Anthology, Crossref, arXiv, OpenReview and publisher pages with
+`scripts/check_references.py`. 58 match exactly (including the uncited one) and
+the 10 flagged entries are the known, resolved cases: name particles (Van Aken,
+Baldini Soares, de Rijke), team authors (Qwen, DeepSeek-AI), ACM article-number
+pages (Herodotou), and ICLR papers whose accepted record the OpenReview API
+search misses (Wang 2023, Kuhn 2023, Chen 2020, Quach 2024). No new discrepancy.
+ARR lists fabricated citations as a desk-reject reason, so this check is kept
+in the pre-submission routine.
+

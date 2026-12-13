@@ -5,10 +5,13 @@ Decisions, Citations and Claims in Evidence-Grounded LLM Advice*.
 Section numbers refer to the current `paper/main.pdf`:
 §1 Introduction, §2 Related Work, §3 Testbed, §4 Audit Protocol,
 §5 Results (§5.1 decisions, §5.2 citations, §5.3 explanations, §5.4 reliance,
-§5.5 gate), §6 Discussion, §7 Conclusion, Limitations, Ethics Statement,
-Appendix A (testbed details), B (additional measurements), C (prompt and schema,
-claim-label checks, attribution judges, compute budget), D (scale and family),
-E (prompt, order, cap and decoding robustness).
+§5.5 generality: further evidence instances and the SQLite domain), §6 Discussion,
+§7 Conclusion, Limitations, Ethical considerations,
+Appendix A (testbed details, rank gate and its evaluation under shift),
+B (additional measurements), C (prompt and schema, claim-label checks,
+attribution judges, compute budget), D (scale and family), E (prompt, order,
+cap and decoding robustness), F (mitigations), G (reasoning), H (precision),
+I (redesigned reliance test), J (further evidence instances), K (SQLite domain).
 
 Answers are written in English so they can be pasted into the ARR form.
 All items are answered; no open decisions remain.
@@ -27,7 +30,7 @@ serving, citation cap confounding the position effect), reliance measurement,
 measurement scope and system/safety scope.
 
 **A2. Did you discuss any potential risks of your work?**
-Yes. Ethics Statement and Limitations. The main risks are (i) over-trust in
+Yes. Ethical considerations and Limitations. The main risks are (i) over-trust in
 LLM rationales that cite valid evidence but misstate it, which the paper
 measures and warns about (§5.3, §6); and (ii) harm from acting on
 configuration advice. The REST runtime is a dry run, the actuator changes only
@@ -54,7 +57,7 @@ llama.cpp and OpenRouter are cited with footnote URLs at their first mention
 **B2. Did you discuss the license or terms for use and/or distribution of any
 artifacts?**
 Yes, in the release README (licenses of every model and tool) and the
-Ethics Statement. All open-weight licenses below were checked against the Hugging Face
+Ethical considerations. All open-weight licenses below were checked against the Hugging Face
 model cards on 2026-10-01.
 - Qwen2.5-7B-Instruct, Qwen2.5-14B-Instruct: Apache 2.0.
 - Qwen3-235B-A22B-Instruct-2507: Apache 2.0.
@@ -98,7 +101,7 @@ their intended use?**
 Yes. All models are used for research inference only, through
 their published weights or official/aggregator APIs, without fine-tuning or
 redistribution of weights. The released data contain model outputs, not
-weights. The Ethics Statement says so explicitly ("All models were used for research
+weights. The Ethical considerations says so explicitly ("All models were used for research
 inference under their licenses").
 
 **B4. Did you discuss the steps taken to check whether the data that was
@@ -106,7 +109,7 @@ collected/used contains any information that names or uniquely identifies
 individual people or offensive content?**
 Yes / not applicable. The data are kernel timing measurements, synthetic
 configuration labels and model responses to a fixed technical prompt; they
-contain no personal data (Ethics Statement). The audited explanations are short technical texts about latency
+contain no personal data (Ethical considerations). The audited explanations are short technical texts about latency
 measurements (listed in `paper/claim-review-explanations.md`).
 
 **B5. Did you provide documentation of the artifacts, e.g., coverage of
@@ -227,7 +230,7 @@ factual checks of numbers against a table.
 Yes.
 
 **E1. Did you include information about your use of AI assistants?**
-Yes. The Ethics Statement states that the research idea, problem formulation
+Yes. The Ethical considerations states that the research idea, problem formulation
 and study design are the authors'; that AI assistants were used for code, for
 drafting and restructuring prose, for locating references and for drafting the
 explanation-claim labels; that every reference was checked against its
@@ -255,7 +258,7 @@ check.
 
 - Official ACL style files, unmodified (`acl.sty`, `acl_natbib.bst` identical
   to acl-org/acl-style-files); review mode with line numbers; A4.
-- Body ends on page 8; unnumbered Limitations (required) and Ethics Statement
+- Body ends on page 8; unnumbered Limitations (required) and Ethical considerations
   on page 9; references and appendix follow.
 - Abstract 200 words (ACL limit: no more than 200).
 - No undefined references or citations, no overfull boxes; all fonts
