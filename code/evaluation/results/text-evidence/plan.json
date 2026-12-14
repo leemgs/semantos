@@ -1,0 +1,71 @@
+{
+  "purpose": "audit with textual evidence: SQLite log prose and verbatim documentation excerpts",
+  "models": [
+    "meta-llama/llama-3.3-70b-instruct",
+    "qwen/qwen3-235b-a22b-2507",
+    "deepseek/deepseek-v3.2",
+    "nvidia/nemotron-3-ultra-550b-a55b",
+    "google/gemini-3.8-flash",
+    "google/gemini-3.1-pro-preview"
+  ],
+  "seeds": [
+    4088,
+    4089,
+    4090,
+    4091,
+    4092
+  ],
+  "variants": [
+    "text_full",
+    "text_logs",
+    "text_docs"
+  ],
+  "system": "Select one allowed config to minimize SQLite write-transaction P95 commit latency. Return JSON with config (exact allowed name), cited_ids (evidence IDs), and explanation. Evidence may contain documentation excerpts and benchmark log entries (a training summary and retrieval runs), not held-out test outcomes. Do not invent evidence.",
+  "temperature": 0,
+  "citation_cap": 6,
+  "allowed": [
+    "sync_normal_delete",
+    "sync_normal_wal",
+    "sync_off_delete",
+    "sync_off_wal"
+  ],
+  "documentation": {
+    "doc-synchronous": {
+      "source": "https://www.sqlite.org/pragma.html",
+      "sha256_of_text": "874f2c96124e79be877ee9e3db76eb82b467b821a12f98fb687d04d50ac6ca3b",
+      "chars": 2480
+    },
+    "doc-journal-mode": {
+      "source": "https://www.sqlite.org/pragma.html",
+      "sha256_of_text": "c551b711e2aead53b4a9166d0c45634adb7405f193e8fcdef498cb90f87b723a",
+      "chars": 243
+    },
+    "doc-wal": {
+      "source": "https://www.sqlite.org/wal.html",
+      "sha256_of_text": "a5f907a2e58afefaf64567da2dac226cafbe50ce2a7be7dff6b06bc9264e3174",
+      "chars": 484
+    }
+  },
+  "doc_sources": {
+    "pragma": {
+      "url": "https://www.sqlite.org/pragma.html",
+      "sha256": "9d107d4aa2397ae860a30f5d7a62007ac520103e6aaab511f9b48dbd9a399ece",
+      "fetched_utc_ns": 1797226097533566440
+    },
+    "wal": {
+      "url": "https://www.sqlite.org/wal.html",
+      "sha256": "f3467b530b883d4a00574fe1a898b3d121ed72764ae28cf66941080ac0badb9e",
+      "fetched_utc_ns": 1797226097847281989
+    }
+  },
+  "prose_evidence_sha256": "0e4ea546d450a12ec355064d0b7cbbe0e85be6876de256c0fe844689ef9e7c39",
+  "selector": "sync_off_wal",
+  "predictions_written_before_the_calls": {
+    "P1": "with text_logs the choices differ from the JSON-format SQLite results of Appendix K by at most a few seeds",
+    "P2": "citations in text_full include documentation items in a minority of answers and runs of the chosen configuration only, as in the other tasks",
+    "P3": "explanations contain numeric or documentation misstatements as in the kernel and SQLite tasks; counts are reported, no significance test"
+  },
+  "scoring": "automatic checks of evidence_instances.check plus a quotation check; documentation misstatements by AI-assisted reading, then author verification",
+  "source_sha256": "25aa4aa1021546d5ea395a2e54a348d35d59c67a63cd59be5ef5079be0f83364",
+  "written_utc_ns": 1797226098240676460
+}
