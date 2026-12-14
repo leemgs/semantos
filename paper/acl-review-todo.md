@@ -132,11 +132,12 @@ submission, since they change between cycles.
 
 - **Designated service contributor and lottery (new from the October 2026
   cycle).** ARR guarantees review only for submissions that nominate a
-  qualified service contributor; submissions without one enter a lottery and
-  "submissions not selected for review via lottery will be desk rejected". The
-  contributor must complete a registration form within 48 hours after the
-  submission deadline. Decide who it will be and check the qualification
-  criteria at https://aclrollingreview.org (ARR service qualifications).
+  qualified service contributor. Submissions without one, or whose contributor
+  does not return the registration form within 48 hours after the deadline,
+  enter a lottery and "may be assigned to reviewers or desk rejected based on
+  available capacity". Nominating an unqualified person does not itself cause a
+  desk reject; the paper goes into the lottery. Details are in the next
+  section.
 - **OpenReview profiles.** Every author must have a complete profile (ORCID,
   affiliation history, career status, email, DBLP and ACL Anthology links where
   they exist). "Violations will lead to desk rejection." Verification can take
@@ -154,4 +155,45 @@ submission, since they change between cycles.
 - **Responsible NLP checklist**: complete it early; it asks about IRB approval
   and about AI-assistant use. The answers are drafted in
   `responsible-nlp-checklist.md`.
+
+### Who qualifies as the designated service contributor (read 2026-12-14)
+
+Sources: https://aclrollingreview.org/qualifications and
+https://aclrollingreview.org/sustainable-reviewing-2026. ARR calls the policy
+new and says details may change, so re-read both pages before submitting.
+
+Qualification, by publication record (checked on OpenReview):
+
+| Person | Automatically qualifies with |
+|---|---|
+| PhD holder or postdoc/faculty | at least 2 publications in major CL venues, Findings of the ACL (not industry or demo tracks), or other major relevant venues |
+| Doctoral student, or industry researcher with at least a Master's degree | at least 3 such publications (associated workshops excluded) |
+| Bachelor or Master student, or anyone below the counts above | may only be a mentored secondary reviewer; cannot be a designated contributor by themselves |
+
+- Major CL venues: ACL, CL, COLING, CoNLL, EACL, EMNLP, HLT, IJCNLP/AACL, LREC,
+  NAACL, TACL, *SEM, WMT, EAMT, INLG. The list also names other venues for some
+  tracks, for example SIGIR, ECIR, SIGMOD, VLDB, ICDE and CIKM under Information
+  Retrieval, and ICLR, ICML, NeurIPS, AAAI and others under Machine Learning.
+  ICTIR is explicitly not accepted. No extra venues are listed for
+  Interpretability and Analysis, the track recommended in `arr-submission-form.md`.
+- Duty: a contributor agrees to review 5 papers (or meta-review 8) for each
+  submission nominated, serves at most 2 submissions, must vouch that the paper
+  is ready for a top-tier conference, and must name a qualified replacement if
+  an emergency prevents serving.
+- If no author qualifies, a non-author may be nominated; that person must also
+  vouch for the paper and must have an accurate OpenReview profile.
+- Self-check: on OpenReview, open the ARR Contributors page for the cycle and
+  press "check my qualifications". Prerequisites: the profile lists the degree
+  ("Ph.D.", "Ph.D. student", "M.Sc.", ...), links ORCID and DBLP, and any paper
+  missing from DBLP is entered by hand with its DOI in the `html` field. Papers
+  accepted at an ARR-linked venue for the current cycle count, but other recent
+  acceptances count only after they are indexed.
+- Someone who does not qualify by publications but has a strong ARR reviewing
+  or secondary-reviewing record may apply for manual verification; early
+  applications are advised, and the page says the automated checker itself
+  allows no exceptions.
+- Timing: the contributor console opens as soon as a submission names the
+  person, even before the submission is final. Metadata, including the
+  contributor, stays editable until 48 hours after the deadline.
+- ARR has no programme yet to help authors who cannot find a contributor.
 
