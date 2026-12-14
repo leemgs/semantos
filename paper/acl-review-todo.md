@@ -202,3 +202,8 @@ Qualification, by publication record (checked on OpenReview):
 - Pre-registered prediction P1 failed: with prose logs 10/30 (not ~21/27) answers leave the selector's choice; with documentation added 0/28. The JSON-format claim is now stated as format-specific (abstract, §5.5, Appendix L, Limitations).
 - Readings of the 88 new explanations are AI-assisted and UNVERIFIED (author-verification.md, new section). Author must verify before the paper may call them verified.
 - Remaining reviewer risks unchanged: single host/workload, hosted models not reproducible bit for bit, small annotator pool, no human study run, service contributor and OpenReview profiles (author-only).
+
+## 2026-12-14 control runs for the documentation effect (Appendix L)
+- Pre-registered Q1-Q3: Q1 and Q2 failed, Q3 held. N/W counts 4/28 (unrelated excerpts), 5/28 (synchronous only), 7/30 (WAL only) against 10/30 (logs only) and 0/28 (full documentation).
+- Reading: no single excerpt or added length reproduces 0/28; DeepSeek-V3.2 changes with any added text, Llama-3.3-70B only with the full documentation. 4 invalid cells. Explanations of the controls were not read (no AI or author reading); only automatic checks.
+- Needs more experiments (author decision): more seeds or models to make the model-level pattern testable; a real second domain of textual evidence.

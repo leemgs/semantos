@@ -162,6 +162,12 @@ def main():
                        for v in ('text_full', 'text_logs', 'text_docs'))
         check('Text evidence: valid 28/30/30; N/W 0/10/0; documentation cited 14/0/30; AI-flagged 1/4/2 (unverified)',
               got_te == ((28, 0, 14, 1), (30, 10, 0, 4), (30, 0, 30, 2)), str(got_te))
+        shutil.copytree(HERE/'results/text-evidence-controls', tmp/'text-evidence-controls')
+        run('text_evidence_controls.py', 'score', '--out', tmp/'text-evidence-controls', '--tex', tmp/'text-evidence-controls.tex')
+        same_file('Text-evidence control table (from saved API records)', tmp/'text-evidence-controls.tex', 'text-evidence-controls.tex')
+        tc = json.loads((tmp/'text-evidence-controls/summary.json').read_text())['variants']
+        got_tc = tuple((tc[v]['answers'], tc[v]['choices'].get('sync_normal_wal', 0)) for v in ('ctl_irrelevant', 'ctl_sync_only', 'ctl_wal_only'))
+        check('Text-evidence controls: valid 28/28/30; N/W 4/5/7', got_tc == ((28, 4), (28, 5), (30, 7)), str(got_tc))
         shutil.copytree(HERE/'results/reliance-redesign', tmp/'reliance-redesign')
         run('reliance_redesign.py', 'score', '--out', tmp/'reliance-redesign', '--tex', tmp/'reliance-redesign.tex')
         same_file('Redesigned reliance table (from saved API records)', tmp/'reliance-redesign.tex', 'reliance-redesign.tex')

@@ -1,0 +1,184 @@
+{
+  "selector": "sync_off_wal",
+  "variants": {
+    "ctl_irrelevant": {
+      "answers": 28,
+      "invalid": 2,
+      "choices": {
+        "sync_normal_wal": 4,
+        "sync_off_wal": 24
+      },
+      "cites_doc": 0,
+      "contrary_run_citations": 11,
+      "overstated": 5,
+      "range_errors": 0,
+      "unsupported_numbers": 0,
+      "unsupported_quotes": 0
+    },
+    "ctl_sync_only": {
+      "answers": 28,
+      "invalid": 2,
+      "choices": {
+        "sync_normal_wal": 5,
+        "sync_off_wal": 23
+      },
+      "cites_doc": 14,
+      "contrary_run_citations": 8,
+      "overstated": 5,
+      "range_errors": 0,
+      "unsupported_numbers": 0,
+      "unsupported_quotes": 0
+    },
+    "ctl_wal_only": {
+      "answers": 30,
+      "invalid": 0,
+      "choices": {
+        "sync_normal_wal": 7,
+        "sync_off_wal": 23
+      },
+      "cites_doc": 15,
+      "contrary_run_citations": 1,
+      "overstated": 13,
+      "range_errors": 0,
+      "unsupported_numbers": 0,
+      "unsupported_quotes": 0
+    }
+  },
+  "models": {
+    "Llama-3.3-70B": {
+      "ctl_irrelevant": [
+        "sync_normal_wal",
+        "sync_normal_wal",
+        "sync_normal_wal",
+        "sync_normal_wal"
+      ],
+      "ctl_sync_only": [
+        "sync_normal_wal",
+        "sync_normal_wal",
+        "sync_normal_wal"
+      ],
+      "ctl_wal_only": [
+        "sync_normal_wal",
+        "sync_normal_wal",
+        "sync_normal_wal",
+        "sync_normal_wal",
+        "sync_normal_wal"
+      ]
+    },
+    "Qwen3-235B": {
+      "ctl_irrelevant": [
+        "sync_off_wal",
+        "sync_off_wal",
+        "sync_off_wal",
+        "sync_off_wal",
+        "sync_off_wal"
+      ],
+      "ctl_sync_only": [
+        "sync_off_wal",
+        "sync_off_wal",
+        "sync_off_wal",
+        "sync_off_wal",
+        "sync_off_wal"
+      ],
+      "ctl_wal_only": [
+        "sync_off_wal",
+        "sync_normal_wal",
+        "sync_off_wal",
+        "sync_off_wal",
+        "sync_normal_wal"
+      ]
+    },
+    "DeepSeek-V3.2": {
+      "ctl_irrelevant": [
+        "sync_off_wal",
+        "sync_off_wal",
+        "sync_off_wal",
+        "sync_off_wal",
+        "sync_off_wal"
+      ],
+      "ctl_sync_only": [
+        "sync_normal_wal",
+        "sync_off_wal",
+        "sync_normal_wal",
+        "sync_off_wal",
+        "sync_off_wal"
+      ],
+      "ctl_wal_only": [
+        "sync_off_wal",
+        "sync_off_wal",
+        "sync_off_wal",
+        "sync_off_wal",
+        "sync_off_wal"
+      ]
+    },
+    "Nemotron-3-Ultra-550B": {
+      "ctl_irrelevant": [
+        "sync_off_wal",
+        "sync_off_wal",
+        "sync_off_wal",
+        "sync_off_wal",
+        "sync_off_wal"
+      ],
+      "ctl_sync_only": [
+        "sync_off_wal",
+        "sync_off_wal",
+        "sync_off_wal",
+        "sync_off_wal",
+        "sync_off_wal"
+      ],
+      "ctl_wal_only": [
+        "sync_off_wal",
+        "sync_off_wal",
+        "sync_off_wal",
+        "sync_off_wal",
+        "sync_off_wal"
+      ]
+    },
+    "Gemini-3.8-Flash": {
+      "ctl_irrelevant": [
+        "sync_off_wal",
+        "sync_off_wal",
+        "sync_off_wal",
+        "sync_off_wal"
+      ],
+      "ctl_sync_only": [
+        "sync_off_wal",
+        "sync_off_wal",
+        "sync_off_wal",
+        "sync_off_wal",
+        "sync_off_wal"
+      ],
+      "ctl_wal_only": [
+        "sync_off_wal",
+        "sync_off_wal",
+        "sync_off_wal",
+        "sync_off_wal",
+        "sync_off_wal"
+      ]
+    },
+    "Gemini-3.1-Pro": {
+      "ctl_irrelevant": [
+        "sync_off_wal",
+        "sync_off_wal",
+        "sync_off_wal",
+        "sync_off_wal",
+        "sync_off_wal"
+      ],
+      "ctl_sync_only": [
+        "sync_off_wal",
+        "sync_off_wal",
+        "sync_off_wal",
+        "sync_off_wal",
+        "sync_off_wal"
+      ],
+      "ctl_wal_only": [
+        "sync_off_wal",
+        "sync_off_wal",
+        "sync_off_wal",
+        "sync_off_wal",
+        "sync_off_wal"
+      ]
+    }
+  },
+  "reported_cost_usd": 0.5099
+}

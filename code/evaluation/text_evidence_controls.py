@@ -168,6 +168,18 @@ def score(args):
         w = csv.DictWriter(fh, fieldnames=list(rows[0]))
         w.writeheader()
         w.writerows(rows)
+    if args.tex:
+        nm = {'ctl_irrelevant': 'Logs + unrelated excerpts', 'ctl_sync_only': 'Logs + synchronous excerpt',
+              'ctl_wal_only': 'Logs + journal/WAL excerpts'}
+        ref = [('Logs only', 30, 20, 10, 0), ('Documentation + logs', 28, 28, 0, 14)]
+        L = [r'\begin{tabular}{@{}lrrrr@{}}', r'\toprule', r'Evidence & Valid & O/W & N/W & Doc.\ cited \\', r'\midrule']
+        L += [' & '.join(map(str, [a, b, c, d, e])) + r' \\' for a, b, c, d, e in ref]
+        L.append(r'\midrule')
+        for v in VARIANTS:
+            a = out['variants'][v]
+            L.append(f"{nm[v]} & {a['answers']} & {a['choices'].get('sync_off_wal', 0)} & {a['choices'].get('sync_normal_wal', 0)} & {a['cites_doc']} \\\\")
+        L += [r'\bottomrule', r'\end{tabular}']
+        args.tex.write_text('\n'.join(L) + '\n')
     print(json.dumps(out['variants'], indent=1), out['reported_cost_usd'])
 
 
@@ -175,7 +187,10 @@ def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest='cmd', required=True)
     for c in ('plan', 'run', 'score'):
-        sub.add_parser(c).add_argument('--out', type=Path, required=True)
+        sp = sub.add_parser(c)
+        sp.add_argument('--out', type=Path, required=True)
+        if c == 'score':
+            sp.add_argument('--tex', type=Path)
     a = ap.parse_args()
     {'plan': plan, 'run': run, 'score': score}[a.cmd](a)
 
