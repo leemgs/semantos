@@ -197,3 +197,8 @@ Qualification, by publication record (checked on OpenReview):
   contributor, stays editable until 48 hours after the deadline.
 - ARR has no programme yet to help authors who cannot find a contributor.
 
+
+## 2026-12-14 text-evidence rerun (Appendix L)
+- Pre-registered prediction P1 failed: with prose logs 10/30 (not ~21/27) answers leave the selector's choice; with documentation added 0/28. The JSON-format claim is now stated as format-specific (abstract, §5.5, Appendix L, Limitations).
+- Readings of the 88 new explanations are AI-assisted and UNVERIFIED (author-verification.md, new section). Author must verify before the paper may call them verified.
+- Remaining reviewer risks unchanged: single host/workload, hosted models not reproducible bit for bit, small annotator pool, no human study run, service contributor and OpenReview profiles (author-only).

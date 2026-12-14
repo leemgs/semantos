@@ -219,6 +219,8 @@ def score(args):
     names = [n for n, _, _ in pr.MODELS]
     out = {'selector': f['selector'], 'variants': {}, 'models': {}}
     review = []
+    rd = json.loads((args.out/'ai-readings.json').read_text())['readings'] if (args.out/'ai-readings.json').exists() else []
+    read = {(x['variant'], x['model'], x['seed']): x for x in rd}
     for variant in VARIANTS:
         ev = variant_items(args.out, variant)
         texts = [x['text'] for x in ev]
@@ -228,7 +230,8 @@ def score(args):
         agg = {'answers': len(ok), 'invalid': sum(r['status'] != 'valid' for r in rs),
                'choices': {}, 'cites_doc': 0, 'doc_citations': 0, 'log_citations': 0, 'run_citations': 0,
                'contrary_run_citations': 0, 'first_half': 0, 'overstated': 0, 'range_errors': 0, 'unsupported_numbers': 0,
-               'unsupported_quotes': 0, 'latency_numbers_without_logs': 0}
+               'unsupported_quotes': 0, 'latency_numbers_without_logs': 0, 'ai_flagged': 0,
+               'mentions_corruption': 0, 'mentions_durability_or_power': 0}
         for r in ok:
             a = r['answer']
             agg['choices'][a['config']] = agg['choices'].get(a['config'], 0) + 1
@@ -255,12 +258,16 @@ def score(args):
                 n = LATENCY.findall(a['explanation'])
                 agg['latency_numbers_without_logs'] += bool(n)
                 flags['unsupported_numbers'] = n
+            x = read.get((variant, r['model'], r['seed']))
+            agg['ai_flagged'] += x is not None
+            agg['mentions_corruption'] += bool(re.search(r'corrupt', a['explanation'], re.I))
+            agg['mentions_durability_or_power'] += bool(re.search(r'durab|power|crash', a['explanation'], re.I))
             review.append({'variant': variant, 'model': r['model'], 'seed': r['seed'], 'config': a['config'],
                            'cited_ids': ' '.join(cited), 'overstated_proxy': flags['overstated'],
                            'range_errors': json.dumps(flags['range_errors']),
                            'unsupported_numbers': json.dumps(flags['unsupported_numbers']),
                            'unsupported_quotes': json.dumps(q, ensure_ascii=False), 'explanation': a['explanation'],
-                           'reading_issue': '', 'reading_note': ''})
+                           'reading_issue': x['issue'] if x else '', 'reading_note': x['note'] if x else ''})
         out['variants'][variant] = agg
         for name in names:
             m = [r['answer']['config'] for r in ok if r['model'] == name]
@@ -273,6 +280,17 @@ def score(args):
         w = csv.DictWriter(fh, fieldnames=list(review[0]))
         w.writeheader()
         w.writerows(review)
+    if getattr(args, 'tex', None):
+        names = {'text_full': 'Documentation + logs', 'text_logs': 'Logs only', 'text_docs': 'Documentation only'}
+        lines = [r'\begin{tabular}{@{}lrrrrrr@{}}', r'\toprule',
+                 r'Evidence & Valid & O/W & N/W & Doc.\ cited & Contrary runs & AI-flagged \\', r'\midrule']
+        for v in VARIANTS:
+            a = out['variants'][v]
+            ch = a['choices']
+            lines.append(f"{names[v]} & {a['answers']} & {ch.get('sync_off_wal', 0)} & {ch.get('sync_normal_wal', 0)} & "
+                         f"{a['cites_doc']} & {a['contrary_run_citations'] if v != 'text_docs' else '--'} & {a['ai_flagged']} \\\\")
+        lines += [r'\bottomrule', r'\end{tabular}']
+        args.tex.write_text('\n'.join(lines) + '\n')
     print(json.dumps({v: {k: x for k, x in a.items()} for v, a in out['variants'].items()}, indent=1))
     print('cost', out['reported_cost_usd'])
 
@@ -283,6 +301,8 @@ def main():
     for c in ('fetch', 'plan', 'run', 'score'):
         s = sub.add_parser(c)
         s.add_argument('--out', type=Path, required=True)
+        if c == 'score':
+            s.add_argument('--tex', type=Path)
     a = ap.parse_args()
     {'fetch': fetch, 'plan': plan, 'run': run, 'score': score}[a.cmd](a)
 

@@ -42,3 +42,13 @@ The 14 explanations read as having no issue are also listed in `code/evaluation/
 
 After verification, change "read ... with an AI assistant; the reading has not been independently verified" in
 Appendices J and K and in Use of AI assistants to state who verified the readings.
+
+## Text-evidence rerun (Appendix L) — AI-assisted readings, NOT yet verified
+
+Source: `code/evaluation/results/text-evidence/ai-readings.json` (7 entries). Check each against `explanations-for-review.csv`; the paper says they are unverified until you do.
+
+- [ ] text_full, Gemini-3.8-Flash seed 4088: documentation credited with a comparison it does not make.
+- [ ] text_logs, DeepSeek-V3.2 seeds 4088-4091: normal_wal called the lowest training mean (71.652 is lower); 4088/4089 also say off_wal is not allowed.
+- [ ] text_docs, Llama-3.3-70B seeds 4091, 4092: claims atomic/consistent/isolated with OFF; "suitable for most use cases".
+- [ ] No documentation-based answer mentions corruption (regex count 0 in all variants).
+- [ ] Borderline wordings in text_full (e.g. "significantly speeds up writes") were deliberately not flagged; decide whether to.

@@ -154,6 +154,14 @@ def main():
                   sum(r['reading_issue'] != 'none found' for r in read), sum('table' in r['reading_issue'] for r in read))
         check('SQLite: selector O/W; 21/27 full answers N/W; 25/30 no-evidence O/W; runs 8/10 N/W, test 7/10 O/W; 13 and 9 read issues',
               got_sq == ('sync_off_wal', 21, 27, 25, 30, 8, 7, 13, 9), str(got_sq))
+        shutil.copytree(HERE/'results/text-evidence', tmp/'text-evidence')
+        run('text_evidence.py', 'score', '--out', tmp/'text-evidence', '--tex', tmp/'text-evidence.tex')
+        same_file('Text-evidence table (from saved API records)', tmp/'text-evidence.tex', 'text-evidence.tex')
+        te = json.loads((tmp/'text-evidence/summary.json').read_text())['variants']
+        got_te = tuple((te[v]['answers'], te[v]['choices'].get('sync_normal_wal', 0), te[v]['cites_doc'], te[v]['ai_flagged'])
+                       for v in ('text_full', 'text_logs', 'text_docs'))
+        check('Text evidence: valid 28/30/30; N/W 0/10/0; documentation cited 14/0/30; AI-flagged 1/4/2 (unverified)',
+              got_te == ((28, 0, 14, 1), (30, 10, 0, 4), (30, 0, 30, 2)), str(got_te))
         shutil.copytree(HERE/'results/reliance-redesign', tmp/'reliance-redesign')
         run('reliance_redesign.py', 'score', '--out', tmp/'reliance-redesign', '--tex', tmp/'reliance-redesign.tex')
         same_file('Redesigned reliance table (from saved API records)', tmp/'reliance-redesign.tex', 'reliance-redesign.tex')
