@@ -11,7 +11,11 @@ advice (decision value vs. an equally informed selector, explanation-claim
 verification, deletion-based reliance); SemantOS is the testbed. Section files:
 010 introduction, 015 related work, 030 testbed, 040 audit protocol,
 050 results, 060 discussion, 100 conclusion, 090 limitations, 085 ethics,
-110 appendix (testbed details, extra measurements, prompt and schema).
+110 appendix (testbed details and the rank gate, extra measurements, prompt and
+schema with the claim-label checks and the attribution judges, scale and family,
+prompt/order/cap/decoding robustness, mitigations, reasoning toggles, weight
+precision, the redesigned reliance test, further evidence instances, the SQLite
+domain, and textual evidence with its controls).
 
 Measured evidence used by the paper (paths under ../code/evaluation/results/):
 - local-2026-09-26/: 3,000 baseline operations (local-measurements.tex).
@@ -37,11 +41,11 @@ which re-runs the hash/lineage checks and asserts its counts match analysis.json
 
 The follow-up covers one workload family on one host. Selector comparisons are
 paired offline replay. Claim labels were drafted with an AI assistant
-and verified by one author, who changed none (claim-label-review.csv); a
-blind second annotator (not an author) agrees with kappa 0.92
-(second-annotator-labels.csv). No
+and verified by one author, who changed none (claim-label-review.csv); two
+blind annotators (not authors) agree with kappa 0.92 and 0.86
+(second-annotator-labels.csv, third-annotator-labels.csv). No
 LLM-superiority, deployment-efficacy or production-safety result is claimed.
 
-Current PDF: 26 pages (body fills pages 1-8; Limitations starts on page 8 and
-the Ethical considerations on page 10; references on pages 10-14; appendix from page
-14). Abstract: 197 words (ACL limit: 200).
+Current PDF: 27 pages (body fills pages 1-8; Limitations starts on page 8 and
+the Ethical considerations on page 10; references on pages 11-14, with the
+appendix starting on page 14). Abstract: 197 words (ACL limit: 200).
