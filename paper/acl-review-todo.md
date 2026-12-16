@@ -265,6 +265,10 @@ Edits made in this pass (no new result, label or citation):
 6. `paper/responsible-nlp-checklist.md`: Appendix L in the section map, its
    calls and validity counts in B6, the hosted-call total (about 1,038) in C1,
    and a refreshed final format check.
+7. `010-introduction.tex`: contribution (iii) now names the evidence-format
+   result of Appendix L (21 of 27 answers away from the selector as JSON, 10 of
+   30 as prose logs, 0 of 28 with documentation excerpts), which the abstract
+   and §5.5 already reported but the contribution list did not.
 
 Still author-only: designated service contributor and OpenReview profiles, the
 ARR form and checklist submission, the pre-registered human study, verified
