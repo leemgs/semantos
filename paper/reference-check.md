@@ -95,3 +95,8 @@ search misses (Wang 2023, Kuhn 2023, Chen 2020, Quach 2024). No new discrepancy.
 ARR lists fabricated citations as a desk-reject reason, so this check is kept
 in the pre-submission routine.
 
+
+## Re-run 2026-12-16 (commit cc089f8)
+`scripts/check_references.py paper/reference-data.bib`: 68 entries, 56 OK, 12 flagged. No missing or wrong record.
+- Benign, as before: name particles (Van Aken, Baldini Soares, de Rijke in Wallat2025), team authors (Qwen2024Qwen25, DeepSeek2025V32), ACM page format (Herodotou2020Survey: 43:1-43:37 vs 1-37), four ICLR papers that the OpenReview search does not return (Wang2023SelfConsistency, Kuhn2023SemanticUncertainty, Chen2020TabFact, and Quach2024ConformalLM, whose OpenReview venue is listed as CoRR 2023).
+- Crossref returned 429 (rate limit) for Barber2023Beyond, Bifet2007ADWIN and VanAken2017OtterTune in this run. Looked up by DOI directly afterwards: title, authors, pages, venue and year all match the bib entries.
