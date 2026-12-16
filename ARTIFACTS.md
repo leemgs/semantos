@@ -14,7 +14,7 @@ python3 code/evaluation/reproduce_paper.py
 The script copies `code/evaluation/results/` to a temporary directory, reruns
 every analysis on the raw logs, and compares the regenerated LaTeX tables
 byte for byte with the files the paper includes. It also recomputes the
-numbers quoted in the text. Expected output: `33 of 33 checks passed`
+numbers quoted in the text. Expected output: `37 of 37 checks passed`
 (about 20 seconds on a laptop CPU; no GPU, no API key, no network).
 
 ## 2. Where each claim in the paper comes from
@@ -38,6 +38,7 @@ numbers quoted in the text. Expected output: `33 of 33 checks passed`
 | §5.4, Limitations; Appendix I (Table 16): redesigned reliance test (split table; kind- and configuration-matched controls) | `results/reliance-redesign/` | `reliance_redesign.py score` (`run` needs `OPENROUTER_API_KEY`, 0.64 USD) |
 | §5.1, §5.5, Limitations; Appendix J (Table 17): further evidence instances (4 ms runs, permuted labels, second session) | `results/evidence-instances/` (`plan.json`, `records.jsonl`, `explanations-for-review.csv`) | `evidence_instances.py score` (`run` needs `OPENROUTER_API_KEY`, 0.45 USD) |
 | §5.5 (Table 5), Limitations; Appendix K: second domain, SQLite synchronous × journal mode | `results/domain-sqlite/` (`plan.json`, `runs.jsonl`, `SHA256SUMS.json`, `records.jsonl`, `explanations-read.csv`) | `domain_sqlite.py score` (`measure` reruns the 120 SQLite runs; `run` needs `OPENROUTER_API_KEY`, 0.28 USD) |
+| §5.5, Limitations; Appendix L (Tables 18 and 19): the same database task with textual evidence (prose logs, documentation, both) and controls for the documentation effect | `results/text-evidence/`, `results/text-evidence-controls/` (`plan.json`, `records.jsonl`, `ai-readings.json`, `explanations-for-review.csv`) | `text_evidence.py score`, `text_evidence_controls.py score` (`run` needs `OPENROUTER_API_KEY`, 0.45 and 0.51 USD) |
 | Not in the paper: human-impact study materials (protocol, consent template, stimuli, static instrument and claude.ai online collection page; not yet run, no human data) | `paper/human-study/` | `human_study.py build`, `power`, `analyze` |
 | Appendix B local and temporal-holdout measurements | `results/local-2026-09-26/`, `results/kernel-local-2026-09-26/` | `analyze.py`, `analyze_kernel_local.py` |
 
@@ -51,10 +52,12 @@ hashes before computing anything.
 from 200 runs of four per-thread Linux configurations, split by wake-up period
 into training, retrieval, calibration and test roles, plus 9,600 temporal-
 holdout events and 3,000 local baseline operations. (b) LLM audit records:
-250 calls to ten LLMs (four local 4-bit GGUF models with recorded SHA-256
-hashes, six hosted models via OpenRouter), each with the exact prompt and its
-hash, the raw response, the parsed answer and, for hosted models, the routed
-provider. (c) Claim annotations: 97 quantitative or comparative claims from
+250 calls for the main audit of ten LLMs (four local 4-bit GGUF models with
+recorded SHA-256 hashes, six hosted models via OpenRouter), each with the exact
+prompt and its hash, the raw response, the parsed answer and, for hosted
+models, the routed provider; the robustness, mitigation, reasoning, precision,
+reliance, instance, database and text-evidence reruns are recorded the same
+way in their own result directories (§2). (c) Claim annotations: 97 quantitative or comparative claims from
 the explanations, each with a label and a one-line check against the evidence.
 
 **How the claim labels were made.** Labels were drafted with an AI assistant

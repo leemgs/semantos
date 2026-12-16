@@ -11,7 +11,9 @@ Appendix A (testbed details, rank gate and its evaluation under shift),
 B (additional measurements), C (prompt and schema, claim-label checks,
 attribution judges, compute budget), D (scale and family), E (prompt, order,
 cap and decoding robustness), F (mitigations), G (reasoning), H (precision),
-I (redesigned reliance test), J (further evidence instances), K (SQLite domain).
+I (redesigned reliance test), J (further evidence instances), K (SQLite domain),
+L (the database task with textual evidence, and controls for the documentation
+effect).
 
 Answers are written in English so they can be pasted into the ARR form.
 All items are answered; no open decisions remain.
@@ -124,11 +126,13 @@ measured in one container. No demographic information is involved.
 of train/test/dev splits, etc.?**
 Yes. §4: 200 runs and 8,000 events split by wake-up period into training
 (2 ms), retrieval (3 ms), calibration (4 ms) and test (5 and 8 ms), ten blocks
-per period, 40 events per run; 250 LLM calls (249 valid; Table 1 caption); 97 audited claims
+per period, 40 events per run; 250 LLM calls (249 valid; Table 2 caption); 97 audited claims
 (28 local, 69 hosted); 50 full-context answers with 285 citations (§5.2).
 Appendix J: 90 calls on three further evidence instances. Appendix K: 120
 SQLite runs (training, retrieval and test, ten blocks each, 200 transactions
-per run) and 65 calls (60 plus five retries; 57 valid).
+per run) and 65 calls (60 plus five retries; 57 valid). Appendix L: 93
+calls (88 valid) with 90 control calls (86 valid); the AI-assisted readings of
+the 88 explanations are not yet verified by an author.
 
 ---
 
@@ -160,7 +164,9 @@ Yes. Parameter scale is given by the model names (7B–550B); Appendix C
 - Redesigned reliance test (Appendix I): about 200 calls, 0.64 USD.
 - Further evidence instances (Appendix J): 90 calls, 0.45 USD.
 - SQLite domain (Appendix K): 120 measured runs on the CPU container (about
-  a minute) and 65 calls, 0.28 USD. Total: about 855 hosted calls.
+  a minute) and 65 calls, 0.28 USD.
+- Text-evidence rerun (Appendix L): 93 calls, 0.45 USD; its documentation
+  controls: 90 calls, 0.51 USD. Total: about 1,038 hosted calls.
 
 **C2. Did you discuss the experimental setup, including hyperparameter search
 and best-found hyperparameter values?**
@@ -181,7 +187,7 @@ bars around results, summary statistics from sets of experiments), and is it
 transparent whether you are reporting the max, mean, etc. or just a single
 run?**
 Yes. Held-out outcomes are means of ten block-level P95 values with 95%
-Student-t half-widths (Table 2, §5.1); every claim, citation and decision
+Student-t half-widths (§5.1 and Table 6); every claim, citation and decision
 count is reported with its denominator. The paper states that greedy local
 runs were byte-identical across seeds, so seeds are not independent
 replicates (§4, Limitations). Results by model scale and family, with
@@ -254,21 +260,29 @@ check.
    the remaining, small risk that reviewers find it through other wording.
 4. Fill in the ARR form from `paper/arr-submission-form.md`.
 
-## Final format check (2026-10-14)
+## Final format check (2026-12-16, rebuilt with TeX Live 2026)
 
 - Official ACL style files, unmodified (`acl.sty`, `acl_natbib.bst` identical
-  to acl-org/acl-style-files); review mode with line numbers; A4.
-- Body ends on page 8; unnumbered Limitations (required) and Ethical considerations
-  on page 9; references and appendix follow.
-- Abstract 200 words (ACL limit: no more than 200).
-- No undefined references or citations, no overfull boxes; all fonts
-  embedded, no Type 3 fonts; PDF metadata carries no author.
+  byte for byte to acl-org/acl-style-files); review mode with line numbers; A4
+  (595.3 x 841.9 pt).
+- Body ends on page 8; the unnumbered Limitations (required) starts on page 8
+  and Ethical considerations on page 10; references on pages 11-14; appendix
+  from page 14; 27 pages in total.
+- Abstract 197 words (ACL limit: no more than 200).
+- No undefined references or citations, no overfull boxes; cross-references
+  stable after four pdflatex passes; all fonts embedded (Type 1), no Type 3
+  fonts; PDF metadata carries no author (only Creator, Producer, CreationDate).
 - Anonymity: no author name, e-mail, earlier venue, old project name, self-
   citation or acknowledgments in the PDF text; system named GroundKern.
-- aclpubcheck (final-mode build): "All Clear!".
+  `scripts/make_anonymous_release.py` builds the 277-file release with no
+  identifying match.
+- aclpubcheck (final-mode build of the same sources): "All Clear!".
 - Widths: no table, figure or text extends beyond the text block or a column
-  on any page (checked on the rendered PDF). Tables 10 and 11 are full-width
+  on any page (checked on the rendered PDF). Tables 11 and 12 are full-width
   appendix tables at natural size; no float is shrunk below about 7 pt;
   Figure 3 is drawn at the column width with 7-8 pt labels.
-- No changed margins, line spacing, caption spacing or negative vertical space.
+- No changed margins, line spacing, caption spacing or negative vertical space;
+  every size reduction is inside a float (`\footnotesize`/`\small` tables).
+- Bibliographic check re-run 2026-12-16: 68 entries (67 cited), no missing,
+  duplicate or wrong record (see `reference-check.md`).
 

@@ -100,3 +100,20 @@ in the pre-submission routine.
 `scripts/check_references.py paper/reference-data.bib`: 68 entries, 56 OK, 12 flagged. No missing or wrong record.
 - Benign, as before: name particles (Van Aken, Baldini Soares, de Rijke in Wallat2025), team authors (Qwen2024Qwen25, DeepSeek2025V32), ACM page format (Herodotou2020Survey: 43:1-43:37 vs 1-37), four ICLR papers that the OpenReview search does not return (Wang2023SelfConsistency, Kuhn2023SemanticUncertainty, Chen2020TabFact, and Quach2024ConformalLM, whose OpenReview venue is listed as CoRR 2023).
 - Crossref returned 429 (rate limit) for Barber2023Beyond, Bifet2007ADWIN and VanAken2017OtterTune in this run. Looked up by DOI directly afterwards: title, authors, pages, venue and year all match the bib entries.
+
+## Final check 2026-12-16 (before merging to main)
+
+Independent pass over `reference-data.bib` at commit d9e1e3b, complementary to the
+run recorded above:
+
+- Structure: 68 entries, 67 cited (`LinuxVM` is not cited), no duplicate keys, no
+  duplicate titles, required fields present for every entry type, and every entry
+  carries a URL in `note={\refurl{...}}`.
+- Cross-references: `pdflatex` + `bibtex` resolve all 67 cited keys with no
+  undefined citation or reference.
+- Links: of the 68 URLs, 59 answered HTTP 200 to a direct request. The other 9 are
+  `doi.org` links whose publishers reject automated HEAD requests (403), so each
+  DOI was resolved through `api.crossref.org` instead: all 12 DOI references in the
+  bib resolve, with titles and years matching the entries (including
+  Herodotou2020Survey = 2021 and Wallat2025Correctness = 2025). No dead or invented
+  reference was found.

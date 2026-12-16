@@ -207,3 +207,66 @@ Qualification, by publication record (checked on OpenReview):
 - Pre-registered Q1-Q3: Q1 and Q2 failed, Q3 held. N/W counts 4/28 (unrelated excerpts), 5/28 (synchronous only), 7/30 (WAL only) against 10/30 (logs only) and 0/28 (full documentation).
 - Reading: no single excerpt or added length reproduces 0/28; DeepSeek-V3.2 changes with any added text, Llama-3.3-70B only with the full documentation. 4 invalid cells. Explanations of the controls were not read (no AI or author reading); only automatic checks.
 - Needs more experiments (author decision): more seeds or models to make the model-level pattern testable; a real second domain of textual evidence.
+
+## 2026-12-16 final check before merging to main
+
+Venue and rules re-read on the day: https://aclrollingreview.org/cfp (long paper:
+8 pages of content, unlimited space after the conclusion for Limitations (required)
+and the optional ethical considerations, unlimited references; desk reject for
+length or a missing Limitations section; two-way anonymized review, so the PDF and
+any supplementary links must be anonymous).
+
+Verified on the merged working tree:
+
+- **Build.** `pdflatex` + `bibtex` with TeX Live 2026 (pdfTeX 3.141592653-2.6-1.40.29),
+  four passes until `main.aux` stops changing; 27 pages, no overfull box, no
+  undefined citation or reference, no multiply-defined label, all fonts Type 1
+  (no Type 3), A4 595.3 x 841.9 pt. `paper/Makefile` now loops until the
+  cross-references are stable and fails if they are not; three fixed passes were
+  one short and left page references from the previous pass in the PDF.
+- **Layout.** Body (Conclusion) ends on page 8; Limitations starts on page 8;
+  Ethical considerations on page 10; references on pages 11-14; appendix from
+  page 14. Abstract 197 words.
+- **ACL pubcheck.** Final-mode build of the same sources (`[final]` instead of
+  `[review]`): "All Clear!".
+- **Format.** `acl.sty` and `acl_natbib.bst` are byte-identical to
+  github.com/acl-org/acl-style-files; no `\vspace`, `\linespread` or margin
+  change anywhere; every smaller type size is inside a float; the only URLs in
+  the paper point at llama.cpp, llama-cpp-python and OpenRouter, never at our
+  repository.
+- **Anonymity.** No author name, affiliation, e-mail, handle or personal URL in
+  the `.tex`, `.bib`, tables or the PDF (metadata: Creator, Producer,
+  CreationDate only). `scripts/make_anonymous_release.py` writes a 277-file
+  release with no match against its forbidden-pattern list; `paper/README.txt`
+  and `ARTIFACTS.md` in that release are renamed to GroundKern.
+- **Reproduction.** `python3 code/evaluation/reproduce_paper.py`: 37 of 37 checks
+  pass. `pytest` in `code/tests`: 39 passed; `code/reproduce`: 5 passed.
+- **Bibliography.** See the final section of `reference-check.md`.
+- **Spot checks of prose numbers against the records** (not covered by the
+  script): "35 of the 41 misstated claims accompany a choice of the control" is
+  exact (the other six are Llama-3.1-8B and one Phi-4 deletion-variant answer
+  whose choice is not the control); "13 of the 19 overstatements ... the other
+  six claim significant differences" is exact; every audited model misstates at
+  least two claims (Table 3).
+
+Edits made in this pass (no new result, label or citation):
+
+1. `050-results.tex` §5.5: "4 to 7 of 28 to 30" replaced by the exact control
+   counts (4 of 28 unrelated excerpts, 5 of 28 synchronous, 7 of 30
+   journal/WAL), which is what Appendix L reports.
+2. `110-appendix.tex`, compute budget: missing comma before "the 93
+   text-evidence calls".
+3. `paper/Makefile`: stable cross-reference loop and a `check` target.
+4. `ARTIFACTS.md`: expected reproduction output 33 -> 37; a row for Appendix L
+   (text-evidence and its controls) with its data and scripts; the data
+   statement now says which reruns are recorded where.
+5. `paper/README.txt`: 27 pages, reference and appendix page ranges, two blind
+   annotators, the full appendix contents.
+6. `paper/responsible-nlp-checklist.md`: Appendix L in the section map, its
+   calls and validity counts in B6, the hosted-call total (about 1,038) in C1,
+   and a refreshed final format check.
+
+Still author-only: designated service contributor and OpenReview profiles, the
+ARR form and checklist submission, the pre-registered human study, verified
+labels for the 90 mitigation, 150 robustness and 88 text-evidence explanations,
+and the decision on repository visibility during review.
