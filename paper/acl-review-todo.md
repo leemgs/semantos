@@ -376,3 +376,6 @@ the same sources passes aclpubcheck ("All Clear!"); the anonymous release builds
 Still author-only, unchanged: verified labels for the 88 text-evidence and 30 no-preference explanations,
 annotation round 3, the ARR form and checklist, designated service contributor and OpenReview profiles, the
 pre-registered human study, and the decision on repository visibility during review.
+
+## 2026-12-16 final desk-reject re-check at 743ac21 (this session)
+Pages 28 (body ends on page 8; Limitations from page 9; ethics and references after); A4 review mode, template and bib unchanged; no table, figure or drawing beyond the text block; final-mode aclpubcheck All Clear; 0 overfull/undefined; reproduce_paper.py 41/41; anonymous zip free of internal documents. References: 68 entries checked the same day, no missing or wrong record (see reference-check.md).
