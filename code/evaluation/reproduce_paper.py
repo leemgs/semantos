@@ -162,6 +162,13 @@ def main():
                        for v in ('text_full', 'text_logs', 'text_docs'))
         check('Text evidence: valid 28/30/30; N/W 0/10/0; documentation cited 14/0/30; AI-flagged 1/4/2 (unverified)',
               got_te == ((28, 0, 14, 1), (30, 10, 0, 4), (30, 0, 30, 2)), str(got_te))
+        # the same comparison at the level of models, which is the unit that varies (seeds repeat at temperature 0)
+        def nfollow(models, var):
+            return sum(1 for m in models.values() if m.get(var) and 'sync_normal_wal' in m[var])
+        te_models = json.loads((tmp/'text-evidence/summary.json').read_text())['models']
+        got_mf = (nfollow(sq['models'], 'full'), nfollow(te_models, 'text_logs'), nfollow(te_models, 'text_full'))
+        check('Model level: 5, 2 and 0 of six models follow the runs (JSON, prose logs, documentation added)',
+              got_mf == (5, 2, 0), str(got_mf))
         shutil.copytree(HERE/'results/text-evidence-controls', tmp/'text-evidence-controls')
         run('text_evidence_controls.py', 'score', '--out', tmp/'text-evidence-controls', '--tex', tmp/'text-evidence-controls.tex')
         same_file('Text-evidence control table (from saved API records)', tmp/'text-evidence-controls.tex', 'text-evidence-controls.tex')

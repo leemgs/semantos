@@ -274,3 +274,49 @@ Still author-only: designated service contributor and OpenReview profiles, the
 ARR form and checklist submission, the pre-registered human study, verified
 labels for the 90 mitigation, 150 robustness and 88 text-evidence explanations,
 and the decision on repository visibility during review.
+
+## 2026-12-16 evening: second strict reviewer/AC pass on the format result
+
+Read as a reviewer who has decided the main audit is sound and is looking for
+the weakest remaining claim. Ranked by how much each could move a score; the
+first three are the ones this pass could still act on.
+
+| # | Objection | Risk | State after this pass | What would close it |
+|---|---|---|---|---|
+| 1 | "21/27 -> 10/30 -> 0/28" is a proportion over five seeds of six models at temperature 0; seeds are not independent, so the comparison is pseudo-replicated and the missing test looks evasive | Medium-high -> Low-medium | §5.5 and Appendix L now report the effect at the level of models: five of six follow the runs as JSON (four in every valid answer), two as logs (Llama-3.3-70B, DeepSeek-V3.2, every seed), none with documentation. Appendix L states why no test over seeds is run | Nothing more needed for the claim as now worded |
+| 2 | The documentation variant may simply be the documents' own advice ("commits can be much faster with synchronous OFF", "WAL is significantly faster"), not a format effect | Medium | New Appendix L paragraph quotes what the excerpts say, notes that no answer mentions corruption (keyword count 0 of 88) while eight documentation-only answers mention durability or power loss, and says the variant reads as a documentary claim displacing the conflicting measurements; it also records that the table's choice and the excerpts' speed reading coincide here, so neither reading can be separated from a return to the table | Author experiment: a control excerpt that states no preference for any setting, or filler carrying the same argument without the recommendation (about 30 calls, ~0.15 USD at the observed per-call rate) |
+| 3 | Claim labels are AI-drafted and confirmed by one author; the extraction of claims is not independently validated | High (unchanged) | Disclosed in §4, Limitations, Ethics; two blind annotators (kappa 0.918, 0.856), majority = verified for 97/97, rule check on 56 claims | Annotation round 3 (`paper/annotation-round3/`, `blind_round3.py`); author only |
+| 4 | One task, one host, four labels, default best: "no added value" is a property of the design | High (unchanged) | Stated in §1 and Limitations; the SQLite domain supplies conflict and descriptive labels, and in it models do leave the selector | A task in which the default is not best or priors help; author only |
+| 5 | Reliance is negative and non-estimable for half the models; the redesign flips one model | Medium (unchanged) | Reported as a self-consistency test, framed modestly (Appendix I, Limitations) | None required; keep the claim as worded |
+| 6 | No evidence that readers are misled | Medium (unchanged) | Stated in Limitations; the between-subjects protocol and materials ship with the supplement | Run the study (IRB/consent); author only |
+| 7 | §3 and Appendix A describe a runtime the audit never evaluates | Low-medium | Kept to one body section and an appendix; §3 says the audit concerns proposals only | Consider shortening Appendix A if space is needed at camera-ready |
+
+Fixed in this pass (no new result, label or call; every number from the saved
+logs, and `reproduce_paper.py` now checks the model counts):
+
+1. `050-results.tex` §5.5: the format result is stated at the model level, and
+   the text-evidence readings are marked unverified in the body, not only in
+   Limitations and Appendix L.
+2. `110-appendix.tex` Appendix L: new "Model level" paragraph with the
+   per-model counts and the reason no test is run over seeds; new "What the
+   documentation says" paragraph (excerpt quotes, corruption keyword count, the
+   coinciding table reading, the experiment that would separate them).
+3. `code/evaluation/reproduce_paper.py`: one new check ("Model level: 5, 2 and
+   0 of six models follow the runs"), so 38 of 38 checks.
+4. `ARTIFACTS.md`: expected reproduction output 37 -> 38.
+5. §5.3/§5.5 wording tightened elsewhere so the body still ends on page 8 with
+   the additions (Conclusion ends p8, Limitations starts p8, 7 lines of slack).
+
+Verified after the edits: 27 pages, 0 overfull boxes, no undefined reference or
+citation, no `??` in the text, PDF metadata Creator/Producer/CreationDate only
+and the creation date in UTC; `[final]` build of the same sources passes
+aclpubcheck ("All Clear!"); anonymous release still 277 files with no forbidden
+match; `reproduce_paper.py` 38/38, `pytest code/tests` 39 passed,
+`pytest code/reproduce` 5 passed.
+
+Still author-only, unchanged and now in priority order: annotation round 3,
+sign-off on the wording above (`paper/author-verification.md`), verified labels
+for the 88 text-evidence readings (the paper calls them unverified), the
+no-preference excerpt control, designated service contributor and OpenReview
+profiles, the ARR form and checklist, the human study, and the decision on
+repository visibility during review.
