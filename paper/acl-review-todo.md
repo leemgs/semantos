@@ -320,3 +320,59 @@ for the 88 text-evidence readings (the paper calls them unverified), the
 no-preference excerpt control, designated service contributor and OpenReview
 profiles, the ARR form and checklist, the human study, and the decision on
 repository visibility during review.
+
+## 2026-12-16 night: the no-preference control (closes objection 2 of the evening pass)
+
+The evening pass named the missing experiment: a control excerpt that states no preference for any setting
+(about 30 calls, ~0.15 USD). It has now been run.
+
+**Design** (`code/evaluation/text_evidence_nopref.py`, plan committed before the calls). The same two SQLite
+pages, the same format and the same 41 prose log items as `text_evidence.py`; every sentence that ranks a
+setting, states a speed, performance, durability or corruption difference, or advises a use was removed by a
+fixed pattern, and the removed sentences are stored in `plan.json` with the kept text's hash. The synchronous
+item keeps 9 of its 28 sentences (1,075 characters against 2,480), the journal-mode excerpt states no
+preference and is unchanged, and the WAL item keeps the "How WAL Works" and checkpointing mechanics (12 of 13
+sentences) in place of the advantages list, which evaluates in every sentence. The set is 2,708 characters
+against 3,207 (16% shorter); 20 sentences were removed in total.
+
+**Result** (30 calls, 0.22 USD; all 30 valid; temporary key with a 0.45 USD limit, deleted after the run with
+`deleted: true`):
+
+| Evidence | Valid | O/W | N/W | Models on N/W | Doc. cited |
+|---|---|---|---|---|---|
+| Logs only (Table 18) | 30 | 20 | 10 | 2 | 0 |
+| Documentation + logs (Table 18) | 28 | 28 | 0 | 0 | 14 |
+| Logs + no-preference excerpts (Table 20) | 30 | 15 | 15 | 3 | 15 |
+
+Three of the six models follow the runs in every seed: Llama-3.3-70B and DeepSeek-V3.2 as with the logs, and
+Qwen3-235B, which chose O/W in all five logs-only answers. Gemini 3.8 Flash and 3.1 Pro keep O/W in all ten
+answers and are the only answers that cite the excerpts on that side, reading the mechanics as speed; Qwen3-235B
+cites all three excerpts for N/W and still misreports the training table (99.496 us "significantly lower" than
+71.652 us). Automatic checks: no unsupported number, range or quotation; 15 answers flagged by the
+quantifier-overstatement proxy; one contrary run cited. All three pre-registered predictions held (at least 5
+N/W, at least 15 answers citing an excerpt, no unsupported number/range/quotation), where two of the three
+earlier controls' predictions failed.
+
+**Reading.** The 0 of 28 in Table 18 needs what the excerpts recommend, not the documentary form or the added
+length: with the recommendation removed, the model count returns to 3 of 6 instead of 0 of 6. The neutral text
+is not inert — one more model joins the runs, and the answers that keep the selector's choice use the same
+mechanics on the other side — so selective citation survives the removal of the recommendation, but the
+collapse does not. The control cannot separate an effect of the topic (these pragmas) from an effect of the
+pages; that residual is stated in Limitations.
+
+**Files.** `code/evaluation/text_evidence_nopref.py`; `code/evaluation/results/text-evidence-nopref/`
+(`plan.json`, `records.jsonl`, `summary.json`, `explanations-for-review.csv`); `paper/text-evidence-nopref.tex`
+(Table 20); `110-appendix.tex` (Appendix L: the new paragraphs, Table 20, the cost line); `050-results.tex`
+(§5.5, two lines); `090-limitations.tex` (the residual); `reproduce_paper.py` (two new checks, 41 of 41);
+`ARTIFACTS.md`; `responsible-nlp-checklist.md` (1,068 hosted calls; page map); `paper/README.txt` (28 pages);
+`paper/author-verification.md` (five items to tick).
+
+**Verified after the edits.** 41 of 41 reproduction checks, `pytest code/tests` 39 passed, `pytest
+code/reproduce` 5 passed; 28 pages with the Conclusion ending on page 8 (Limitations now starts on page 9,
+previously page 8, so the body has no slack left), 0 overfull boxes, no undefined reference or citation, no
+`??` in the text, PDF metadata Creator/Producer/CreationDate only with a UTC creation date; `[final]` build of
+the same sources passes aclpubcheck ("All Clear!"); the anonymous release builds with no forbidden match.
+
+Still author-only, unchanged: verified labels for the 88 text-evidence and 30 no-preference explanations,
+annotation round 3, the ARR form and checklist, designated service contributor and OpenReview profiles, the
+pre-registered human study, and the decision on repository visibility during review.

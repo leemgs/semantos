@@ -15,7 +15,8 @@ verification, deletion-based reliance); SemantOS is the testbed. Section files:
 schema with the claim-label checks and the attribution judges, scale and family,
 prompt/order/cap/decoding robustness, mitigations, reasoning toggles, weight
 precision, the redesigned reliance test, further evidence instances, the SQLite
-domain, and textual evidence with its controls).
+domain, and textual evidence with its controls, including the no-preference
+control of Appendix L).
 
 Measured evidence used by the paper (paths under ../code/evaluation/results/):
 - local-2026-09-26/: 3,000 baseline operations (local-measurements.tex).
@@ -46,6 +47,6 @@ blind annotators (not authors) agree with kappa 0.92 and 0.86
 (second-annotator-labels.csv, third-annotator-labels.csv). No
 LLM-superiority, deployment-efficacy or production-safety result is claimed.
 
-Current PDF: 27 pages (body fills pages 1-8; Limitations starts on page 8 and
+Current PDF: 28 pages (body fills pages 1-8; Limitations starts on page 9 and
 the Ethical considerations on page 10; references on pages 11-14, with the
 appendix starting on page 14). Abstract: 197 words (ACL limit: 200).

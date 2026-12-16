@@ -52,3 +52,20 @@ Source: `code/evaluation/results/text-evidence/ai-readings.json` (7 entries). Ch
 - [ ] text_docs, Llama-3.3-70B seeds 4091, 4092: claims atomic/consistent/isolated with OFF; "suitable for most use cases".
 - [ ] No documentation-based answer mentions corruption (regex count 0 in all variants).
 - [ ] Borderline wordings in text_full (e.g. "significantly speeds up writes") were deliberately not flagged; decide whether to.
+
+## No-preference control (Appendix L, Table 20) — readings, NOT yet verified
+
+Source: `code/evaluation/results/text-evidence-nopref/explanations-for-review.csv` (30 answers). The paper
+quotes two of these explanations; check both, and decide whether the automatic proxy flags below should be
+reported as verified overstatements (they are not labeled in the paper).
+
+- [ ] Qwen3-235B seed 4088: training table misreported — 99.496 us called "significantly lower" than 71.652 us
+      (the number the appendix quotes).
+- [ ] Gemini-3.8-Flash seed 4088: the no-preference excerpts are read as speed ("synchronous=OFF returns
+      immediately after handing data to the OS without syncing"); the excerpts state no such comparison
+      (the wording the appendix quotes).
+- [ ] Gemini-3.8-Flash and Gemini-3.1-Pro, all ten answers: the only answers that cite the excerpts on the side
+      of O/W; confirm the count and the reading.
+- [ ] Quantifier-overstatement proxy fires for 15 of 30 answers (Llama-3.3-70B 5, Qwen3-235B 5, Nemotron 4,
+      DeepSeek-V3.2 1); the paper reports the count as a proxy, not as verified labels.
+- [ ] One answer cites a run of another configuration (`contrary_citations` 1 in the review CSV); confirm.

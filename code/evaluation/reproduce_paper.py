@@ -175,6 +175,20 @@ def main():
         tc = json.loads((tmp/'text-evidence-controls/summary.json').read_text())['variants']
         got_tc = tuple((tc[v]['answers'], tc[v]['choices'].get('sync_normal_wal', 0)) for v in ('ctl_irrelevant', 'ctl_sync_only', 'ctl_wal_only'))
         check('Text-evidence controls: valid 28/28/30; N/W 4/5/7', got_tc == ((28, 4), (28, 5), (30, 7)), str(got_tc))
+        shutil.copytree(HERE/'results/text-evidence-nopref', tmp/'text-evidence-nopref')
+        run('text_evidence_nopref.py', 'score', '--out', tmp/'text-evidence-nopref', '--tex', tmp/'text-evidence-nopref.tex')
+        same_file('No-preference control table (from saved API records)', tmp/'text-evidence-nopref.tex', 'text-evidence-nopref.tex')
+        np_ = json.loads((tmp/'text-evidence-nopref/summary.json').read_text())
+        nv = np_['variants']['nopref']
+        got_np = (nv['answers'], nv['choices'].get('sync_normal_wal', 0), nv['cites_doc'],
+                  sum(1 for m in np_['models'].values() if 'sync_normal_wal' in m), nv['unsupported_quotes'])
+        check('No-preference excerpts: 30 valid; N/W 15; 15 cite an excerpt; 3 of six models on N/W; no unsupported quotation',
+              got_np == (30, 15, 15, 3, 0), str(got_np))
+        np_plan = json.loads((HERE/'results/text-evidence-nopref/plan.json').read_text())
+        got_npx = (np_plan['total_chars']['no_preference'], np_plan['total_chars']['real'],
+                   sum(x['count'] for x in np_plan['no_preference_sentences_removed'].values()))
+        check('No-preference excerpts: 2,708 characters against 3,207, 20 evaluative sentences removed before the calls',
+              got_npx == (2708, 3207, 20), str(got_npx))
         shutil.copytree(HERE/'results/reliance-redesign', tmp/'reliance-redesign')
         run('reliance_redesign.py', 'score', '--out', tmp/'reliance-redesign', '--tex', tmp/'reliance-redesign.tex')
         same_file('Redesigned reliance table (from saved API records)', tmp/'reliance-redesign.tex', 'reliance-redesign.tex')

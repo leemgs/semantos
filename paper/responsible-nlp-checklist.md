@@ -166,7 +166,8 @@ Yes. Parameter scale is given by the model names (7B–550B); Appendix C
 - SQLite domain (Appendix K): 120 measured runs on the CPU container (about
   a minute) and 65 calls, 0.28 USD.
 - Text-evidence rerun (Appendix L): 93 calls, 0.45 USD; its documentation
-  controls: 90 calls, 0.51 USD. Total: about 1,038 hosted calls.
+  controls: 90 calls, 0.51 USD; its no-preference control: 30 calls, 0.22 USD.
+  Total: about 1,068 hosted calls.
 
 **C2. Did you discuss the experimental setup, including hyperparameter search
 and best-found hyperparameter values?**
@@ -265,9 +266,9 @@ check.
 - Official ACL style files, unmodified (`acl.sty`, `acl_natbib.bst` identical
   byte for byte to acl-org/acl-style-files); review mode with line numbers; A4
   (595.3 x 841.9 pt).
-- Body ends on page 8; the unnumbered Limitations (required) starts on page 8
+- Body ends on page 8; the unnumbered Limitations (required) starts on page 9
   and Ethical considerations on page 10; references on pages 11-14; appendix
-  from page 14; 27 pages in total.
+  from page 14; 28 pages in total.
 - Abstract 197 words (ACL limit: no more than 200).
 - No undefined references or citations, no overfull boxes; cross-references
   stable after four pdflatex passes; all fonts embedded (Type 1), no Type 3
