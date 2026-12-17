@@ -3,15 +3,22 @@ SemantOS paper sources
 Target venue: ACL 2027 (ACL Rolling Review), long paper, anonymous review mode.
 `make` builds main.pdf from main.tex with the official ACL style files
 (acl.sty, acl_natbib.bst from github.com/acl-org/acl-style-files). Reference
-URLs are clickable. The unnumbered Limitations section (required) and Ethics
-Statement follow the Conclusion and do not count toward the 8-page limit.
+URLs are clickable. The unnumbered Limitations section (required) and Ethical
+considerations follow the Conclusion and do not count toward the 8-page limit.
+`make check` fails on an overfull box, an undefined reference or a PDF that
+identifies the authors (scripts/check_pdf_anonymity.py: text, metadata, links);
+`make pubcheck` runs the official aclpubcheck on a `[final]` build of the same
+sources. The build is stamped in UTC from SOURCE_DATE_EPOCH, so no time-zone
+offset reaches the metadata and a rebuild is byte-identical; the tracked
+main.pdf was built with SOURCE_DATE_EPOCH=1797514114.
 
 Framing: the paper is an NLP audit of evidence-grounded LLM configuration
 advice (decision value vs. an equally informed selector, explanation-claim
 verification, deletion-based reliance); SemantOS is the testbed. Section files:
 010 introduction, 015 related work, 030 testbed, 040 audit protocol,
 050 results, 060 discussion, 100 conclusion, 090 limitations, 085 ethics,
-110 appendix (testbed details and the rank gate, extra measurements, prompt and
+110 appendix (testbed details and the rank gate, extra measurements including the metric
+sensitivity of the held-out grid, prompt and
 schema with the claim-label checks and the attribution judges, scale and family,
 prompt/order/cap/decoding robustness, mitigations, reasoning toggles, weight
 precision, the redesigned reliance test, further evidence instances, the SQLite
@@ -47,6 +54,6 @@ blind annotators (not authors) agree with kappa 0.92 and 0.86
 (second-annotator-labels.csv, third-annotator-labels.csv). No
 LLM-superiority, deployment-efficacy or production-safety result is claimed.
 
-Current PDF: 28 pages (body fills pages 1-8; Limitations starts on page 9 and
+Current PDF: 29 pages (body fills pages 1-8; Limitations starts on page 9 and
 the Ethical considerations on page 10; references on pages 11-14, with the
-appendix starting on page 14). Abstract: 197 words (ACL limit: 200).
+appendix starting on page 14). Abstract: 198 words (ACL limit: 200).

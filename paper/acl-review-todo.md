@@ -379,3 +379,40 @@ pre-registered human study, and the decision on repository visibility during rev
 
 ## 2026-12-16 final desk-reject re-check at 743ac21 (this session)
 Pages 28 (body ends on page 8; Limitations from page 9; ethics and references after); A4 review mode, template and bib unchanged; no table, figure or drawing beyond the text block; final-mode aclpubcheck All Clear; 0 overfull/undefined; reproduce_paper.py 41/41; anonymous zip free of internal documents. References: 68 entries checked the same day, no missing or wrong record (see reference-check.md).
+
+## 2026-12-17 compliance and reviewer pass (metric sensitivity, metadata, counts)
+
+Same-day third read, after the ARR rules were re-read on the submission day (8-page body,
+required Limitations, unlimited Limitations/ethics/references, two-way anonymised review,
+`aclpubcheck` on a final-mode build). The reviewer-risk list lives in
+`REVIEWER_ACCEPT_TODO.md` at the repository root.
+
+1. **Metric sensitivity (Appendix B, Table 7; one clause in 5.1).** `metric_sensitivity.py`
+   re-scores the saved held-out grid with mean lateness, median lateness and 200 us misses
+   and asserts its P95 column against `analysis.json` before writing the table. Control is
+   best on all three at both periods (92.1 vs 124.6 us mean; 77.3 vs 79.0 us median; 13/400
+   vs 41/400 misses at 5 ms), best in 9/9/9 and 8/8/10 blocks; at 8 ms `s50000_aone` wins
+   2 of 10 blocks on P95 but none on misses. Closes the "one metric decides the loss" objection.
+2. **PDF metadata leaked the time zone.** The build stamped `+09'00'`; `paper/Makefile` now
+   builds with `TZ=UTC`, `FORCE_SOURCE_DATE=1` and `SOURCE_DATE_EPOCH`, the PDF carries a UTC
+   date, and two builds are byte-identical. `scripts/check_pdf_anonymity.py` (new, run by
+   `make check`) fails on author identifiers in text, info dictionary or links, and on a
+   non-UTC date; `make pubcheck` wraps the official aclpubcheck. Both scripts are excluded
+   from the anonymous release, which now also excludes this file's sibling
+   `REVIEWER_ACCEPT_TODO.md`.
+3. **Number audit.** Ethics compute said "about 1,038 hosted calls" while omitting the 30
+   no-preference calls; the itemised list sums to 1,065, which Ethics, Appendix B and
+   `responsible-nlp-checklist.md` now all state. The abstract was documented as 197 words in
+   three places; it measures 198.
+4. **Renumbering.** The new table is Table 7, so appendix table numbers from 7 on shift by
+   one; `ARTIFACTS.md`, `responsible-nlp-checklist.md` and `rebuttal-prep.md` were updated, and
+   `ARTIFACTS.md` now expects `43 of 43 checks passed`.
+5. **Verified after the edits.** 29 pages with the Conclusion ending on page 8 (Limitations
+   p9, ethics p10, references pp11-14, appendix from p14); 0 overfull; no undefined reference
+   or citation; final-mode aclpubcheck All Clear; reproduce_paper.py 43/43; pytest code/tests
+   39 passed, code/reproduce 5 passed; anonymous release 283 files, no forbidden match; PDF
+   anonymity clean (70 links, all public). Citations independently recounted from the records:
+   285 = 25 table + 260 retrieval over 50 full-context answers, 0 graph, as 5.2 states.
+6. **Author-only, unchanged:** annotation round 3, sign-off, blind labels for the 358
+   proxy-scored explanations, service contributor and OpenReview profiles, the ARR form and
+   checklist, the human study, and repository visibility during review.

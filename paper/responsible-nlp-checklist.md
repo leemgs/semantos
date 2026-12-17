@@ -167,7 +167,7 @@ Yes. Parameter scale is given by the model names (7B–550B); Appendix C
   a minute) and 65 calls, 0.28 USD.
 - Text-evidence rerun (Appendix L): 93 calls, 0.45 USD; its documentation
   controls: 90 calls, 0.51 USD; its no-preference control: 30 calls, 0.22 USD.
-  Total: about 1,068 hosted calls.
+  Total: about 1,065 hosted calls.
 
 **C2. Did you discuss the experimental setup, including hyperparameter search
 and best-found hyperparameter values?**
@@ -261,25 +261,29 @@ check.
    the remaining, small risk that reviewers find it through other wording.
 4. Fill in the ARR form from `paper/arr-submission-form.md`.
 
-## Final format check (2026-12-16, rebuilt with TeX Live 2026)
+## Final format check (2026-12-17, rebuilt with TeX Live 2026)
 
 - Official ACL style files, unmodified (`acl.sty`, `acl_natbib.bst` identical
   byte for byte to acl-org/acl-style-files); review mode with line numbers; A4
   (595.3 x 841.9 pt).
 - Body ends on page 8; the unnumbered Limitations (required) starts on page 9
   and Ethical considerations on page 10; references on pages 11-14; appendix
-  from page 14; 28 pages in total.
-- Abstract 197 words (ACL limit: no more than 200).
+  from page 14; 29 pages in total (the metric-sensitivity table of
+  Appendix B adds one appendix page; the body still ends on page 8).
+- Abstract 198 words (ACL limit: no more than 200).
 - No undefined references or citations, no overfull boxes; cross-references
   stable after four pdflatex passes; all fonts embedded (Type 1), no Type 3
-  fonts; PDF metadata carries no author (only Creator, Producer, CreationDate).
+  fonts; PDF metadata carries no author (only Creator, Producer, CreationDate,
+  the date stamped in UTC from SOURCE_DATE_EPOCH so no time-zone offset leaks),
+  and the build is byte-identical when SOURCE_DATE_EPOCH is fixed; checked by
+  `scripts/check_pdf_anonymity.py` (text, metadata and links) in `make check`.
 - Anonymity: no author name, e-mail, earlier venue, old project name, self-
   citation or acknowledgments in the PDF text; system named GroundKern.
   `scripts/make_anonymous_release.py` builds the 283-file release with no
   identifying match.
 - aclpubcheck (final-mode build of the same sources): "All Clear!".
 - Widths: no table, figure or text extends beyond the text block or a column
-  on any page (checked on the rendered PDF). Tables 11 and 12 are full-width
+  on any page (checked on the rendered PDF). Tables 12 and 13 are full-width
   appendix tables at natural size; no float is shrunk below about 7 pt;
   Figure 3 is drawn at the column width with 7-8 pt labels.
 - No changed margins, line spacing, caption spacing or negative vertical space;

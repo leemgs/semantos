@@ -62,6 +62,15 @@ def main():
         same_file('Temporal-holdout kernel table', res/'kernel-local-2026-09-26/table.tex', 'kernel-measurements.tex')
         run('analyze_controlled.py', res/'controlled-2026-09-26')
         same_file('Selector replay table', res/'controlled-2026-09-26/table.tex', 'controlled-measurements.tex')
+        run('metric_sensitivity.py', res/'controlled-2026-09-26', '--tex', tmp/'metric-sensitivity.tex',
+            '--json', tmp/'metric-sensitivity.json')
+        same_file('Metric-sensitivity table', tmp/'metric-sensitivity.tex', 'metric-sensitivity.tex')
+        ms = json.loads((tmp/'metric-sensitivity.json').read_text())['periods']
+        got = (ms['5']['cells']['s50000_aall']['misses'], ms['5']['cells']['s50000_aone']['misses'],
+               ms['5']['block_wins']['p95_us']['s50000_aall'], ms['8']['block_wins']['misses']['s50000_aall'],
+               ms['8']['block_wins']['p95_us']['s50000_aone'])
+        check('Metric sensitivity: control 13/400 misses vs 41/400 at 5 ms; best in 9 and 10 blocks; aone best in 2',
+              got == (13, 41, 9, 10, 2), str(got))
         run('optimizer_baselines.py', res/'controlled-2026-09-26', '--out', tmp/'opt', '--tex', tmp/'optimizer-baselines.tex')
         same_file('Matched-budget optimizer table', tmp/'optimizer-baselines.tex', 'optimizer-baselines.tex')
         run('summarize_model_audit.py', *[res/f'model-audit-{m}' for m in MODELS], '--out', tmp/'audit',

@@ -1,0 +1,16 @@
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Period & Config & P95 & Mean & Median & Misses & Best blocks \\
+ & & ($\mu$s) & ($\mu$s) & ($\mu$s) & $>200\,\mu$s & P95/mean/miss \\
+\midrule
+5\,ms & control & 179.7 & 92.1 & 77.3 & 13/400 & 9/9/9 \\
+ & 50\,$\mu$s/one CPU & 344.2 & 124.6 & 79.0 & 41/400 & 1/1/1 \\
+ & 1\,ms/all & 973.9 & 571.4 & 575.3 & 315/400 & 0/0/0 \\
+ & 1\,ms/one CPU & 1023.3 & 678.0 & 712.7 & 358/400 & 0/0/0 \\
+\midrule
+8\,ms & control & 155.7 & 93.3 & 81.1 & 13/400 & 8/8/10 \\
+ & 50\,$\mu$s/one CPU & 390.5 & 128.2 & 81.8 & 39/400 & 2/2/0 \\
+ & 1\,ms/all & 961.9 & 630.9 & 790.2 & 338/400 & 0/0/0 \\
+ & 1\,ms/one CPU & 1041.6 & 729.0 & 796.3 & 381/400 & 0/0/0 \\
+\bottomrule
+\end{tabular}

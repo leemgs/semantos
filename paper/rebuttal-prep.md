@@ -106,7 +106,7 @@ Limitations and offer concrete additions for the camera-ready version.
 
 ## 11. "Would an entailment-based attribution judge catch these errors?"
 
-- Done (Appendix C, Table 9; §6). Eight judges (three NLI cross-encoders,
+- Done (Appendix C, Table 10; §6). Eight judges (three NLI cross-encoders,
   Flan-T5-large, AlignScore-large and three MiniCheck models), given the cited
   items as premise, reach balanced accuracy 0.47–0.68 against the verified
   labels; with all 42 evidence items as premise, MiniCheck stays at 0.49-0.52. Lenient judges
