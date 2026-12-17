@@ -272,8 +272,10 @@ check.
   Appendix B adds one appendix page; the body still ends on page 8).
 - Abstract 198 words (ACL limit: no more than 200).
 - No undefined references or citations, no overfull boxes; cross-references
-  stable after four pdflatex passes; all fonts embedded (Type 1), no Type 3
-  fonts; PDF metadata carries no author (only Creator, Producer, CreationDate,
+  stable after two pdflatex passes; all fonts embedded and no Type 3: the text
+  fonts are Type 1 (Nimbus Roman/Sans, Inconsolata, Computer Modern), and the
+  matplotlib figure contributes embedded TrueType (DejaVu Serif) and STIX;
+  PDF metadata carries no author (only Creator, Producer, CreationDate,
   the date stamped in UTC from SOURCE_DATE_EPOCH so no time-zone offset leaks),
   and the build is byte-identical when SOURCE_DATE_EPOCH is fixed; checked by
   `scripts/check_pdf_anonymity.py` (text, metadata and links) in `make check`.
