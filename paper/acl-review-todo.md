@@ -468,3 +468,6 @@ with a UTC creation date; anonymous release 288 files, no forbidden match.
 
 ## 2026-12-18 best-paper traits pass
 See `paper/best-paper-analysis.md` (sources: the official ACL 2023-2025 award pages, titles only; traits are our interpretation). Added Appendix N (reporting checklist, no new data) and one pointer in the Discussion. Body still ends on page 8 (Limitations from page 9; 30 pages with the appendix); final-mode aclpubcheck All Clear; reproduce_paper.py 46/46. Remaining gaps need data or the authors: a second task family with non-templated textual evidence, a causal test of one-sided citation, blind label validation, the reader study.
+
+## 2026-12-18 mechanism test (Appendix O)
+`assigned_choice.py` fixes the decision (best, worse, worse with disagreement invited): 89/89 valid answers keep the assigned decision, 93% of cited runs belong to the assigned worse configuration, and disclosure of a better option needs an invitation (28/30 against 9/29). Of four predictions registered first, three held and one (proxy flags higher under worse) failed. AI-assisted readings are unverified (`author-verification.md`). Body still ends on page 8 (31 pages in all); reproduce_paper.py 48/48.

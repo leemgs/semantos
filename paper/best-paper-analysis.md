@@ -33,9 +33,12 @@ Internal note for the authors; excluded from the anonymous release. 2026-12-18.
 - **Appendix N**, a reporting checklist for evidence-grounded advice: eight items, each traced to a finding of the paper (no new data). It turns the diagnosis into a reusable instrument (trait 3) at no cost to the 8-page body; a single pointer sits in the Discussion.
 - Wording corrections of the earlier pass (an inverted count, the scope of "sufficient").
 
+## Added after the first pass
+- **Appendix O, a causal test of one-sided citation** (`assigned_choice.py`; 102 calls, 0.53 USD; four predictions registered first, three held): fixing a worse decision, all 89 valid answers keep it, 93% of cited runs belong to it, and a better option is named in 9 of 29 answers without an invitation and 28 of 30 with one (AI-assisted, unverified).
+
 ## What no edit can supply (needs data or the authors)
 1. **Reach (trait 5)**: a second *task family* or host with textual evidence that is not templated from numbers. This is the single largest gap.
-2. **Mechanism (trait 2)**: an intervention that tests why citations are one-sided (e.g. evidence order, a forced balanced-citation instruction, a model that sees the contrary runs first); the paper has order and cap robustness, not a causal account.
+2. **Mechanism (trait 2)**: partly closed by Appendix O (the decision is fixed; citations follow it, and disclosure needs an invitation). Still open: why models choose the confirming subset in the free-choice setting, and whether the pattern holds beyond one worse alternative and one evidence instance.
 3. **Label validation (trait 4)**: blind annotation round 3 (`paper/annotation-round3/`), verification of the AI-drafted readings, blind labels for the 358 proxy-scored explanations.
 4. **Reader effect**: the between-subjects study (IRB) that would show readers are misled.
 5. Procedural: designated service contributor, OpenReview profiles.

@@ -100,3 +100,11 @@ statements and the wording that introduces them:
       misses) are worded as the author intends.
 - [ ] Placement change only: Figure 1 now opens page 1 (top right) with a
       three-verdict banner; the quoted response, check and counts are unchanged.
+
+## Assigned-decision test (Appendix O) - AI-assisted readings, NOT yet verified
+
+Source: `code/evaluation/results/assigned-choice/explanations-for-review.csv`, tally in `ai-readings.json`. Check against the explanations:
+- [ ] `assign_worse` (29 valid): 9 state that another configuration is lower (Qwen3 1, DeepSeek-V3.2 5, Nemotron 3); 20 never mention it.
+- [ ] All four valid Llama-3.3-70B `assign_worse` answers assert a false superlative for the assigned configuration.
+- [ ] The five Gemini-3.8-Flash `assign_worse` answers cite only the two blocks in which the assigned configuration beats `s50000_aall`.
+- [ ] `assign_worse_open` (30): 28 state that the evidence disagrees or that `s50000_aall` is lower (the first ~330 characters were read; Llama seed 4091 and Qwen3 seed 4092 are unclear).

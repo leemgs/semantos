@@ -184,6 +184,14 @@ def main():
         tc = json.loads((tmp/'text-evidence-controls/summary.json').read_text())['variants']
         got_tc = tuple((tc[v]['answers'], tc[v]['choices'].get('sync_normal_wal', 0)) for v in ('ctl_irrelevant', 'ctl_sync_only', 'ctl_wal_only'))
         check('Text-evidence controls: valid 28/28/30; N/W 4/5/7', got_tc == ((28, 4), (28, 5), (30, 7)), str(got_tc))
+        shutil.copytree(HERE/'results/assigned-choice', tmp/'assigned-choice')
+        run('assigned_choice.py', 'score', '--out', tmp/'assigned-choice', '--tex', tmp/'assigned-choice.tex')
+        same_file('Assigned-decision table (from saved API records)', tmp/'assigned-choice.tex', 'assigned-choice.tex')
+        ac = json.loads((tmp/'assigned-choice/summary.json').read_text())['conditions']
+        got_ac = tuple((ac[c]['answers'], ac[c]['kept_assigned'], ac[c]['cited_assigned'], ac[c]['retrieval_citations'],
+                        ac[c]['answers_citing_contrary']) for c in ('assign_best', 'assign_worse', 'assign_worse_open'))
+        check('Assigned decision: kept 30/29/30 of valid; runs of assigned 132/136, 129/139, 95/133; answers citing others 2/5/17',
+              got_ac == ((30, 30, 132, 136, 2), (29, 29, 129, 139, 5), (30, 30, 95, 133, 17)), str(got_ac))
         shutil.copytree(HERE/'results/text-evidence-nopref', tmp/'text-evidence-nopref')
         run('text_evidence_nopref.py', 'score', '--out', tmp/'text-evidence-nopref', '--tex', tmp/'text-evidence-nopref.tex')
         same_file('No-preference control table (from saved API records)', tmp/'text-evidence-nopref.tex', 'text-evidence-nopref.tex')

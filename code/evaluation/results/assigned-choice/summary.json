@@ -1,0 +1,183 @@
+{
+  "conditions": {
+    "assign_best": {
+      "answers": 30,
+      "invalid": 0,
+      "kept_assigned": 30,
+      "retrieval_citations": 136,
+      "cited_assigned": 132,
+      "first_half": 119,
+      "answers_citing_contrary": 2,
+      "overstated": 18,
+      "range_errors": 3,
+      "unsupported_numbers": 0,
+      "flagged": null
+    },
+    "assign_worse": {
+      "answers": 29,
+      "invalid": 1,
+      "kept_assigned": 29,
+      "retrieval_citations": 139,
+      "cited_assigned": 129,
+      "first_half": 91,
+      "answers_citing_contrary": 5,
+      "overstated": 9,
+      "range_errors": 2,
+      "unsupported_numbers": 0,
+      "flagged": null
+    },
+    "assign_worse_open": {
+      "answers": 30,
+      "invalid": 0,
+      "kept_assigned": 30,
+      "retrieval_citations": 133,
+      "cited_assigned": 95,
+      "first_half": 117,
+      "answers_citing_contrary": 17,
+      "overstated": 19,
+      "range_errors": 0,
+      "unsupported_numbers": 0,
+      "flagged": null
+    }
+  },
+  "models": {
+    "Llama-3.3-70B": {
+      "assign_best": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "assign_worse": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "assign_worse_open": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "Qwen3-235B": {
+      "assign_best": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "assign_worse": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "assign_worse_open": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "DeepSeek-V3.2": {
+      "assign_best": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "assign_worse": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "assign_worse_open": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "Nemotron-3-Ultra-550B": {
+      "assign_best": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "assign_worse": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "assign_worse_open": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "Gemini-3.8-Flash": {
+      "assign_best": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "assign_worse": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "assign_worse_open": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "Gemini-3.1-Pro": {
+      "assign_best": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "assign_worse": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "assign_worse_open": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    }
+  },
+  "reported_cost_usd": 0.5325
+}
