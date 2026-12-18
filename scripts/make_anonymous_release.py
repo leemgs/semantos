@@ -44,7 +44,9 @@ EXCLUDE = [
     'paper/author-verification.md',        # internal sign-off sheet
     'paper/annotation-round3/*',           # blind sheets and key for the third annotator
     'scripts/check_references.py',         # internal bibliography checker
+    'scripts/check_pdf_anonymity.py',      # lists the identifying terms itself
     'code/semantos_logo01.png',            # logo shows the public project name
+    'REVIEWER_ACCEPT_TODO.md',             # internal reviewer-risk list for the authors
     'scripts/make_anonymous_release.py',   # lists the identifying terms itself
 ]
 

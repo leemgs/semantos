@@ -69,3 +69,34 @@ reported as verified overstatements (they are not labeled in the paper).
 - [ ] Quantifier-overstatement proxy fires for 15 of 30 answers (Llama-3.3-70B 5, Qwen3-235B 5, Nemotron 4,
       DeepSeek-V3.2 1); the paper reports the count as a proxy, not as verified labels.
 - [ ] One answer cites a run of another configuration (`contrary_citations` 1 in the review CSV); confirm.
+
+## Best-paper pass (2026-12-18) — new wording to sign off
+
+No label, count or citation was added without a source in the saved records; the
+new counts are produced by `code/evaluation/promise_audit.py` (reproduced by
+`reproduce_paper.py`, 46 of 46). The author should confirm the following
+statements and the wording that introduces them:
+
+- [ ] "45 of 50 full-context answers choose the optimum; 41 of those 45 cite
+      only runs of the chosen configuration; 50/50 cite only valid IDs"
+      (`promise-audit.json`: answers.optimal_choice 45, one_sided_and_optimal 41,
+      valid_citation_ids 50, full_valid 50).
+- [ ] "32 of 77 full-context claims are misstated; every one of the ten models
+      misstates at least one, including the nine whose answers always choose the
+      optimum" (`claims_full_context`: 77/32/models_with_misstatement 10; 9 models
+      have 5/5 optimal full answers).
+- [ ] "Removing 40 of 42 evidence items leaves all 50 choices unchanged, while
+      those 40 retrieval runs supply 260 of 285 citations" (`ablation`: 50/50 for
+      no_retrieval and no_graph; citations.json).
+- [ ] "Exact binomial p = 9.0e-139 (one-sided vs 25%) and 7.0e-24 (first half vs
+      50%); block sign tests p = 0.021 (5 ms) and 0.109 (8 ms)"
+      (`promise-audit.json` binomial, block_sign_test).
+- [ ] "Selective grounding" as the name for valid-but-one-sided citation that
+      overstates what the cited subset shows (used in §5.2, §6, Conclusion).
+- [ ] Formal view and Proposition 2 ("Sufficiency bound") in §4 with definitions,
+      proof and the held-out-optimal note in Appendix M: check that the statement
+      ("if the evidence determines the loss, no rule using only E can add decision
+      value") and the four loss summaries cited there (P95, mean, median, 200 us
+      misses) are worded as the author intends.
+- [ ] Placement change only: Figure 1 now opens page 1 (top right) with a
+      three-verdict banner; the quoted response, check and counts are unchanged.
