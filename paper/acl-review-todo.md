@@ -460,3 +460,8 @@ p29); 0 overfull boxes; no undefined reference or citation; final-mode
 aclpubcheck All Clear; `reproduce_paper.py` 46/46; `pytest code/tests` 39
 passed and `code/reproduce` 5 passed; `scripts/check_pdf_anonymity.py` clean
 with a UTC creation date; anonymous release 288 files, no forbidden match.
+
+## 2026-12-18 strict re-review: wording fixes (on top of d11cffc)
+- Section 5.5: corrected an inverted phrase ("leave 10 of 30 answers on the selector's choice" -> "only 10 of 30 answers leave the selector's choice").
+- Introduction: "sufficient" limited to evidence that agrees with itself (the database task shows it fails otherwise).
+- Checks at this commit: body ends on page 8, 29 pages, no table/figure beyond the text block, final-mode aclpubcheck All Clear, reproduce_paper.py 46/46, abstract 197 words.
