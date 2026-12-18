@@ -206,6 +206,57 @@ def main():
                    sum(x['count'] for x in np_plan['no_preference_sentences_removed'].values()))
         check('No-preference excerpts: 2,708 characters against 3,207, 20 evaluative sentences removed before the calls',
               got_npx == (2708, 3207, 20), str(got_npx))
+        # text-evidence expansion: nine further hosted models (eight scored) from Groq, Gemini API and OpenRouter
+        shutil.copytree(HERE/'results/text-evidence-models', tmp/'text-evidence-models')
+        run('text_evidence_models.py', 'score', '--out', tmp/'text-evidence-models',
+            '--tex', tmp/'text-evidence-models.tex', '--tex-by-model', tmp/'text-evidence-by-model.tex')
+        same_file('Text-evidence model-expansion table (from saved API records)', tmp/'text-evidence-models.tex',
+                  'text-evidence-models.tex')
+        same_file('Text-evidence per-model table (14 models)', tmp/'text-evidence-by-model.tex', 'text-evidence-by-model.tex')
+        tem = json.loads((tmp/'text-evidence-models/summary.json').read_text())
+        got_tem = tuple((tem['variants'][v]['answers'], tem['variants'][v]['choices'].get('sync_off_wal', 0),
+                         tem['variants'][v]['choices'].get('sync_normal_wal', 0),
+                         len(tem['model_level'][v]['models_any_normal_wal']))
+                        for v in ('text_full', 'text_logs', 'text_docs'))
+        check('Text-evidence expansion (8 added models): valid 39/40/40; N/W 9/14/0; N/W models 3/3/0',
+              got_tem == ((39, 30, 9, 3), (40, 26, 14, 3), (40, 40, 0, 0)), str(got_tem))
+        orig_te = json.loads((HERE/'results/text-evidence/summary.json').read_text())['models']
+        comb_full = sum('sync_normal_wal' in m.get('text_full', []) for m in orig_te.values()) + \
+            len(tem['model_level']['text_full']['models_any_normal_wal'])
+        comb_logs = sum('sync_normal_wal' in m.get('text_logs', []) for m in orig_te.values()) + \
+            len(tem['model_level']['text_logs']['models_any_normal_wal'])
+        comb_docs = sum('sync_normal_wal' in m.get('text_docs', []) for m in orig_te.values()) + \
+            len(tem['model_level']['text_docs']['models_any_normal_wal'])
+        check('Text evidence across 14 models: N/W models 3 (docs+logs), 5 (logs), 0 (docs)',
+              (comb_full, comb_logs, comb_docs) == (3, 5, 0), str((comb_full, comb_logs, comb_docs)))
+        # independent-model cross-validation (multi-LLM, not human annotation)
+        shutil.copytree(HERE/'results/model-crosscheck', tmp/'model-crosscheck')
+        run('model_crosscheck.py', 'score', '--out', tmp/'model-crosscheck',
+            '--tex', tmp/'model-crosscheck-claims.tex', '--tex-expl', tmp/'model-crosscheck-expl.tex',
+            '--tex-extract', tmp/'model-crosscheck-extract.tex')
+        same_file('Cross-check claim table (multi-LLM)', tmp/'model-crosscheck-claims.tex', 'model-crosscheck-claims.tex')
+        same_file('Cross-check explanation table (multi-LLM)', tmp/'model-crosscheck-expl.tex', 'model-crosscheck-expl.tex')
+        same_file('Cross-check extraction table (multi-LLM)', tmp/'model-crosscheck-extract.tex', 'model-crosscheck-extract.tex')
+        mc = json.loads((tmp/'model-crosscheck/summary.json').read_text())
+        pj = mc['claims']['per_judge']
+        got_mc = (round(pj['Gemini-3.5-Flash-Lite']['kappa_bin'], 3), round(pj['Gemini-3.5-Flash-Lite']['agreement_bin'], 4),
+                  round(pj['Gemini-3.1-Flash-Lite']['kappa_bin'], 3), round(pj['Nemotron-3.5-Lightning']['kappa_bin'], 3),
+                  round(pj['Nemotron-3-Nano-30B-A3B']['kappa_bin'], 3), mc['claims']['panel']['fleiss_bin'],
+                  mc['claims']['panel']['majority_binary_matches_verified'])
+        check('Model cross-check claims: kappa 0.87/0.65/0.70/0.60; Fleiss 0.58; majority 86/97',
+              (got_mc[0], got_mc[1], got_mc[2], got_mc[3], got_mc[4], got_mc[5], got_mc[6]) ==
+              (0.871, 0.9381, 0.651, 0.702, 0.604, 0.582, 86), str(got_mc))
+        exj = mc['explanations']['per_judge']
+        got_ex = (exj['Gemini-3.1-Flash-Lite']['flagged_items'], exj['Gemini-3.1-Flash-Lite']['valid'],
+                  exj['Gemini-3.5-Flash-Lite']['flagged_items'], mc['explanations']['proxy_flagged_items'],
+                  mc['explanations']['gemini_panel_all']['fleiss_bin'])
+        check('Model cross-check explanations: proxy flags 98/330; Gemini flags 228 and 128; Fleiss 0.37',
+              got_ex == (228, 330, 128, 98, 0.374), str(got_ex))
+        exe = mc['extract']
+        got_exe = tuple((exe[k]['matched'], exe[k]['annotator_spans']) for k in
+                        ('Gemini-3.1-Flash-Lite', 'Nemotron-3.5-Lightning', 'Nemotron-3-Nano-30B-A3B'))
+        check('Cross-check extraction: 72/117, 69/108, 66/109 spans matching 77 audited claims (recall 94/90/86%)',
+              got_exe == ((72, 117), (69, 108), (66, 109)), str(got_exe))
         shutil.copytree(HERE/'results/reliance-redesign', tmp/'reliance-redesign')
         run('reliance_redesign.py', 'score', '--out', tmp/'reliance-redesign', '--tex', tmp/'reliance-redesign.tex')
         same_file('Redesigned reliance table (from saved API records)', tmp/'reliance-redesign.tex', 'reliance-redesign.tex')

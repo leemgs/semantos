@@ -11,7 +11,7 @@ below, and listed under "Fixed in this pass") from what needs **new API calls,
 new measurements or author decisions** (P0/P1/P2). No number, label or citation
 was invented; every figure quoted here comes from the saved logs under
 `code/evaluation/results/` and is re-checked by
-`python3 code/evaluation/reproduce_paper.py` (46 of 46 checks).
+`python3 code/evaluation/reproduce_paper.py` (58 of 58 checks).
 
 ---
 
@@ -19,12 +19,12 @@ was invented; every figure quoted here comes from the saved logs under
 
 | # | Objection | Risk | State after this pass | What closes it |
 |---|---|---|---|---|
-| 1 | Claim labels are AI-drafted and confirmed by one author; **claim extraction** is not independently validated | High | Disclosed in §4, Limitations, Ethics; two blind annotators (κ 0.918, 0.856), majority = verified for 97/97 | **P0**: annotation round 3 (`paper/annotation-round3/`, `blind_round3.py`), author only |
+| 1 | Claim labels are AI-drafted and confirmed by one author; **claim extraction** is not independently validated | High | Disclosed in §4, Limitations, Ethics; two blind annotators (κ 0.918, 0.856), majority = verified for 97/97. **2026-12-18 multi-LLM cross-check** (App. M): four free-tier judges from two other families agree with the verified binary labels at κ 0.60–0.87 (81–94% agreement, majority 86/97) and re-extract 86–94% of the 77 full-context claims (precision 61–64% under the heuristic match); this is machine cross-validation, not blind human labels | **P0**: annotation round 3 (`paper/annotation-round3/`, `blind_round3.py`), author only |
 | 2 | One task, one host, four labels, default best: "no added value" is a property of the design | High | Stated in §1 and Limitations; the SQLite domain (Appendix K) shows models leaving the selector | **P1**: a task where the default is *not* best |
-| 3 | Robustness, mitigation, further-instance and text-evidence explanations are scored by **automatic proxies**, not verified labels | High | Disclosed everywhere they are used; the paper now calls the 88 text-evidence readings unverified in the body, not only in Limitations | **P0/P1**: blind labels for 358 explanations (150 robustness, 90 mitigation, 88 text-evidence, 30 no-preference) |
+| 3 | Robustness, mitigation, further-instance and text-evidence explanations are scored by **automatic proxies**, not verified labels | High | Disclosed everywhere they are used; the paper now calls the 88 text-evidence readings unverified in the body, not only in Limitations. **2026-12-18 multi-LLM reading** (App. M): two Gemini judges flag 44–69% of the 330 distinct explanations, the two Nemotron judges 96–100% of a robustness sample, against 98/330 by the proxies (κ 0.00–0.19); the judges disagree among themselves (Fleiss κ 0.37 between the two Gemini judges, −0.03 across all four on the common 79 items), so the cross-check does not replace blind labels | **P0/P1**: blind labels for 358 explanations (150 robustness, 90 mitigation, 88 text-evidence, 30 no-preference) |
 | 4 | The single-metric objection: "any other choice is a loss" was argued on mean run P95 only | Medium → **Low** | **Fixed in this pass**: Appendix B re-scores the held-out grid with mean and median lateness and 200 µs misses, and reports per-block wins (control best on all three measures at both periods) | Nothing |
 | 5 | Reliance is negative and non-estimable for half the models; the redesign flips one model under precision change | Medium | Reported as a self-consistency test, framed modestly (Appendix I, Limitations) | None; keep the claim as worded |
-| 6 | The text-evidence effect rests on six hosted models; seeds are not independent | Medium | Reported as a model-level count (5/2/0 of six) with the reason no seed-level test is run; a no-preference control isolates the recommendation | **P1**: more models (each added model is 15 calls over 3 formats) |
+| 6 | The text-evidence effect rests on six hosted models; seeds are not independent | Medium → **Low** | Reported as a model-level count with the reason no seed-level test is run; a no-preference control isolates the recommendation. **2026-12-18 expansion (App. L, Tables 20–21)**: 8 further hosted models (GPT-OSS-120B/20B, Gemini-3.5-Flash-Lite, Gemma-4-31B/26B-A4B, Grok-4.3, Mistral-Small-2603, MiMo-V2.6-Flash; Qwen3.8-27B attempted and excluded) run on the same 3×5 protocol. Across 14 models: documentation-only 0/14 models on N/W (0/70 answers, replicates); logs only 5/14 (24/70); documentation+logs 3/14 (9/67) — the original six's collapse with documentation added does not replicate (3 of the 8 added models keep the runs' choice) | Done; remaining: other model families would need paid API budget |
 | 7 | No head-to-head with a published LLM tuner (GPTuner, LambdaTune, AutoOS) | Medium | Related work only; §2 says comparisons are against an equally informed selector and matched-budget optimizers | **P1**: reimplementation, or author decision to drop the objection in a rebuttal |
 | 8 | No evidence that readers are misled | Medium | Limitations "Effect on readers"; the between-subjects protocol and materials ship with the supplement | **P1**: run the study (IRB/consent) |
 | 9 | Hosted models are not reproducible bit for bit (providers, preview models) | Low | Disclosed; records, providers and hashes released | Nothing |
@@ -61,11 +61,13 @@ was invented; every figure quoted here comes from the saved logs under
 
 ## 3. P1 — strengthens acceptance, needs new calls, measurements or annotation
 
-1. **More models for the format effect** (closes objection 6). Design: the three
-   text-evidence variants × 5 seeds × *k* new hosted models, same prompt, schema
-   and cap; pre-register that the report is a count of models following the runs.
-   Cost at the observed rate (93 calls = 0.45 USD): 15 calls per model per
-   variant set, ≈ 0.07–0.10 USD each; 4 models ≈ 0.4 USD.
+1. **More models for the format effect** (closes objection 6). ~~Design~~ **Done 2026-12-18** (§8): eight further hosted models run on the same
+   protocol (3 variants × 5 seeds; App. L, Tables 20–21). Remaining caveats:
+   Qwen3.8-27B could not be scored (Groq free daily quota, hidden reasoning on
+   OpenRouter); paid OpenRouter judges could not be used for the cross-check
+   once the credit balance was exhausted, so the cross-check panel is free-tier
+   only (two Gemini versions through the Gemini API, two NVIDIA Nemotron
+   models through OpenRouter `:free`, reasoning disabled).
 2. Misstatement labels for the robustness (150) and mitigation (90) explanations,
    so the mitigation effect can be stated with verified labels rather than two
    proxies. Annotation work, no API cost; the reading sheets already exist.
@@ -224,3 +226,126 @@ as listed in Sections 2-3 and are unchanged:
 - Abstract: 196 words (ACL limit 200).
 - Anonymous release (`scripts/make_anonymous_release.py --zip` from this commit):
   288 files, no forbidden match.
+
+---
+
+## 8. 2026-12-18 second pass: API model expansion and multi-LLM cross-check
+
+This pass used the API keys supplied for the task (keys are read from the
+environment only and are not stored in the repository or results). Two new
+experiments were run; both are saved under `code/evaluation/results/` and
+reproduced by `reproduce_paper.py` (58 of 58 checks).
+
+### 8.1 Text-evidence model expansion (`text_evidence_models.py`, Appendix L)
+
+Nine further hosted models were planned on the identical protocol of
+`text_evidence.py` (3 variants × 5 seeds, same evidence, system prompt, strict
+schema, 6-citation cap, temperature 0): GPT-OSS-120B, GPT-OSS-20B and
+Qwen3.8-27B (Groq); Gemini-3.5-Flash-Lite and Gemma-4-26B-A4B (Gemini API);
+Gemma-4-31B, Grok-4.3, Mistral-Small-2603 and MiMo-V2.6-Flash (OpenRouter).
+`plan.json` was written before the calls. Qwen3.8-27B is excluded from the
+scored panel (Groq's free daily quota ended after 3 valid cells; on OpenRouter
+both its default route and the pinned CoreWeave route spent the completion cap
+in hidden reasoning and returned no content on `text_full`). GPT-OSS-120B and
+Qwen3.8-27B were routed through OpenRouter when the Groq quota ran out.
+165 calls (including retries and discarded cells), about 0.16 USD; 1 cell
+(`GPT-OSS-20B`, `text_full`, seed 4092) stayed invalid after retries.
+
+Results (8 added models, 119 valid of 120, 39/40/40):
+
+| Variant | Valid | O/W | N/W | Models on N/W | Doc. cited |
+|---|---|---|---|---|---|
+| Documentation + logs | 39 | 30 | 9 | 3 (GPT-OSS-120B 4/5, GPT-20B 4/4, Gemma-26B 1/5) | 16 |
+| Logs only | 40 | 26 | 14 | 3 (same) | 0 |
+| Documentation only | 40 | 40 | 0 | 0 | 40 |
+
+Across all 14 hosted models (6 original + 8 added): N/W models 3 (docs+logs,
+9/67 answers), 5 (logs only, 24/70), 0 (docs only, 0/70). The **documentation-only
+replication holds on every added model, but the collapse with documentation
+added does not**: three of the eight added models keep the runs' choice with
+the documentation present, whereas all six original models returned to the
+selector. The text-evidence effect is therefore model-dependent. Automatic
+checks on the added answers: quantifier proxy 13/39 (full), 18/40 (logs), 0/40
+(docs); 1 unsupported decimal (logs); no unsupported quote or range. These
+explanations have no AI or human reading.
+
+### 8.2 Multi-LLM cross-check (`model_crosscheck.py`, Appendix M)
+
+Not a substitute for blind human annotation: four free-tier judges from two
+other model families, temperature 0, strict JSON schema — Gemini-3.5-Flash-Lite
+and Gemini-3.1-Flash-Lite (Gemini API), Nemotron-3.5-Lightning and
+Nemotron-3-Nano-30B-A3B (OpenRouter `:free`, reasoning disabled). A paid
+OpenRouter panel was attempted first but the credit balance was exhausted
+during the expansion; abandoned attempts are kept in
+`results/model-crosscheck/records-abandoned-openrouter.jsonl` and the
+superseded plans as `plan-abandoned-*.json`. Coverage: Gemini-3.1 completed
+97 claims / 330 distinct explanations / 27 extractions; Gemini-3.5 stopped at
+292 explanations when its free quota ran out (no extraction); Nemotron-Lightning
+97 / 79 / 27; Nemotron-Nano 97 / 80 / 27. 1,257 calls, ≈0.01 USD (free tiers).
+
+- **Claims (97, verified misstated 41):** binary agreement with the verified
+  labels: Gemini-3.5 93.8% (κ 0.87), Gemini-3.1 83.5% (κ 0.65),
+  Nemotron-Lightning 85.6% (κ 0.70), Nemotron-Nano 81.4% (κ 0.60); seven-label
+  κ 0.50–0.82. Panel Fleiss κ 0.58 (binary), 0.50 (7 labels); majority equals
+  verified binary on 86/97, exact label on 70/97. Human blind annotators remain
+  higher (κ 0.91/0.81).
+- **Explanations (330 distinct behind 358 proxy-scored answers; proxies flag
+  98 items / 103 answers):** Gemini-3.1 flagged 228/330 (69%), Gemini-3.5
+  128/292 (44%), Nemotron judges 76/79 and 80/80 (96–100%, over-flagging).
+  Agreement with the proxies κ 0.00–0.19; between the two Gemini judges
+  Fleiss κ 0.37 (292 items; both flag 119, disagree 90); across all four on
+  the common 79 items Fleiss κ −0.03. LLM judges do not reliably settle
+  "contains a misstatement" for the proxy-scored explanations.
+- **Claim extraction (27 full-context explanations, 77 audited claims):**
+  Gemini-3.1 117 spans, 72/77 matched (recall 94%, precision 62%);
+  Nemotron-Lightning 108, 69/77 (90%, 64%); Nemotron-Nano 109, 66/77 (86%, 61%)
+  under the heuristic matching of `blind_round3.py`.
+
+### 8.3 Paper changes in this pass
+
+- §5.3: one sentence on the four-model claim agreement (κ 0.60–0.87).
+- §5.5: one clause on the eight added models (three follow the runs as logs and
+  still do with documentation added).
+- Limitations: text-evidence effect is model-dependent (3 of 8 added models);
+  multi-LLM cross-check is not a substitute for blind human labels.
+- Appendix L: paragraph and Tables 20–21 (`text-evidence-models.tex`,
+  `text-evidence-by-model.tex`).
+- New Appendix M: cross-check paragraph and Tables 24–26
+  (`model-crosscheck-claims.tex`, `-expl.tex`, `-extract.tex`); the former
+  Appendix M (promises) is now Appendix N; the reporting checklist and the
+  assigned-decision appendix are O and P.
+- Ethics/Appendix compute: hosted calls 1,065 → 2,647 (the previous 1,167
+  included 102 assigned-decision calls; added here are 165 expansion + 1,315
+  cross-check incl. abandoned attempts, about 0.01 USD for the abandoned
+  paid attempts).
+- Body trims (Introduction, §5.1–§5.3, Conclusion) to keep the Conclusion
+  ending on page 8.
+
+### 8.4 Verification record (2026-12-18, this pass)
+
+- Build: TeX Live 2026, `pdflatex` + `bibtex`; cross-references stable;
+  32 pages; **0 overfull boxes**; no undefined citation or reference.
+- Layout: Conclusion ends on **page 8**; Limitations starts p9; appendix from
+  p14; Appendix L from p26; Appendix M from p29; Appendix N from p30;
+  Appendix O (reporting checklist) p31; Appendix P (assigned decision) p32.
+- `aclpubcheck` on a `[final]` build of the same sources: **All Clear!**
+- `code/evaluation/reproduce_paper.py`: **58 of 58** checks pass.
+- `pytest code/tests`: 39 passed; `pytest code/reproduce`: 5 passed.
+- `scripts/check_pdf_anonymity.py`: clean (70 links; UTC creation date).
+  `SOURCE_DATE_EPOCH` comes from the last commit touching `paper/` (Makefile).
+- Abstract: 196 words (ACL limit 200).
+- Anonymous release (`scripts/make_anonymous_release.py --zip`): builds and
+  scans clean (see run output in the commit message).
+
+### 8.5 Still open after this pass
+
+- **P0 author-only (unchanged):** annotation round 3; author sign-off; blind
+  labels for the 358 proxy-scored explanations (the multi-LLM cross-check
+  shows this cannot be delegated to LLM judges); ARR form/checklist; service
+  contributor and OpenReview profiles.
+- **P1:** a task where the default is not best; a published-tuner head-to-head;
+  the pre-registered human reader study; a paid multi-family judge panel
+  (Gemma, Mistral, GPT-OSS, MiMo) for the cross-check, which spent no credits
+  only because the OpenRouter balance ran out. Qwen3.8-27B in the text-evidence
+  expansion is unscored (hidden reasoning on OpenRouter; Groq daily quota).
+- **P2 camera-ready:** optional 2026 citation search; enlarge 8 pt tables.

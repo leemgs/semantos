@@ -74,7 +74,7 @@ reported as verified overstatements (they are not labeled in the paper).
 
 No label, count or citation was added without a source in the saved records; the
 new counts are produced by `code/evaluation/promise_audit.py` (reproduced by
-`reproduce_paper.py`, 46 of 46). The author should confirm the following
+`reproduce_paper.py`, 58 of 58). The author should confirm the following
 statements and the wording that introduces them:
 
 - [ ] "45 of 50 full-context answers choose the optimum; 41 of those 45 cite
@@ -108,3 +108,24 @@ Source: `code/evaluation/results/assigned-choice/explanations-for-review.csv`, t
 - [ ] All four valid Llama-3.3-70B `assign_worse` answers assert a false superlative for the assigned configuration.
 - [ ] The five Gemini-3.8-Flash `assign_worse` answers cite only the two blocks in which the assigned configuration beats `s50000_aall`.
 - [ ] `assign_worse_open` (30): 28 state that the evidence disagrees or that `s50000_aall` is lower (the first ~330 characters were read; Llama seed 4091 and Qwen3 seed 4092 are unclear).
+
+## API pass (2026-12-18) — new wording to sign off
+
+`reproduce_paper.py` now runs 58 of 58 checks. The following statements were
+added from saved API records and should be confirmed:
+
+- [ ] "Four other models agree on 81--94% of claims (κ 0.60--0.87; Appendix M)"
+      (`model-crosscheck/summary.json`: binary agreement 0.814--0.938, κ
+      0.604--0.871; multi-LLM cross-validation, not human annotation).
+- [ ] "among eight further hosted models, three follow the runs as logs and
+      still do when documentation is added, though documentation alone again
+      sends none" (`text-evidence-models/summary.json`: text_logs 14/40 N/W,
+      3 models; text_full 9/39 N/W, same 3 models; text_docs 0/40).
+- [ ] Limitations: "On eight further hosted models the documentation-only
+      choice replicates, but three of the eight keep the runs' choice when
+      documentation is added" and the sentence on the multi-LLM cross-check
+      (claim agreement κ 0.60--0.87; re-extraction 86--94% of 77 claims;
+      explanation flags 44--69%, agreement with proxies κ 0.00--0.19, Fleiss
+      κ 0.37 between the two Gemini judges).
+- [ ] Ethics/Appendix compute: "about 2,647 hosted API calls" (adds 165 in the
+      text-evidence model expansion, 1,315 in the multi-model cross-check).

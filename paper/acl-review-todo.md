@@ -471,3 +471,18 @@ See `paper/best-paper-analysis.md` (sources: the official ACL 2023-2025 award pa
 
 ## 2026-12-18 mechanism test (Appendix O)
 `assigned_choice.py` fixes the decision (best, worse, worse with disagreement invited): 89/89 valid answers keep the assigned decision, 93% of cited runs belong to the assigned worse configuration, and disclosure of a better option needs an invitation (28/30 against 9/29). Of four predictions registered first, three held and one (proxy flags higher under worse) failed. AI-assisted readings are unverified (`author-verification.md`). Body still ends on page 8 (31 pages in all); reproduce_paper.py 48/48.
+
+---
+
+## Update 2026-12-18: API pass (model expansion + multi-LLM cross-check)
+
+A second pass used API keys supplied for the task: `text_evidence_models.py`
+(eight further hosted models in the text-evidence task, Appendix L,
+Tables 20–21) and `model_crosscheck.py` (multi-LLM cross-check of the 97 claim
+labels, 330 distinct proxy-scored explanations and claim extraction, new
+Appendix M, Tables 24–26). The former Appendix M is now Appendix N (promises), and the reporting
+checklist and assigned-decision appendix that were N and O are now O and P;
+`reproduce_paper.py` runs 58 of 58 checks, hosted calls total about 2,647,
+the PDF is 32 pages with the Conclusion ending on page 8, 0 overfull boxes,
+final-mode aclpubcheck All Clear, anonymity clean. Details, numbers and
+remaining limits: `REVIEWER_ACCEPT_TODO.md` §8.

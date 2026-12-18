@@ -246,7 +246,7 @@ To test whether citation-support judges catch these errors, \texttt{entailment\_
 \end{table}
 
 \paragraph{Compute budget.}
-Local models ran as 4-bit GGUF files (Q4\_K\_M; Phi-4 Q4\_K) with llama-cpp-python 0.3.35 (\url{https://github.com/abetlen/llama-cpp-python}) on a four-core CPU container without a GPU, with an 8,192-token context and at most 384 output tokens. Their 100 calls took 11,580\,s of wall time (about 3.2 CPU-hours): Qwen2.5-7B 1,603\,s, Llama-3.1-8B 2,325\,s, Qwen2.5-14B 3,136\,s and Phi-4 4,516\,s. The 150 hosted calls through OpenRouter, with at most 4,096 output tokens, took 1,224\,s in total and cost about 0.5\,USD; the 150 robustness calls (plus two retries) cost 0.83\,USD over about 2.5\,h of wall time, the 90 mitigation calls (plus five retries) 0.70\,USD, the 40 reasoning-toggle calls (20 in a discarded first attempt) 0.18\,USD, the 90 evidence-instance calls 0.45\,USD, the 65 database-task calls 0.28\,USD, the 93 text-evidence calls 0.45\,USD, the 90 control calls 0.51\,USD the 30 no-preference calls 0.22\,USD and the 102 assigned-decision calls 0.53\,USD. The eight attribution judges ran on the same CPU container. Kernel measurements ran on the Intel Core i5-3570 host described in Appendix~\ref{app:measurements}; acquiring the training, retrieval and calibration roles took 6.54, 8.29 and 10.15\,s. Optimizer replays over 1,000 seeds take seconds on one CPU.
+Local models ran as 4-bit GGUF files (Q4\_K\_M; Phi-4 Q4\_K) with llama-cpp-python 0.3.35 (\url{https://github.com/abetlen/llama-cpp-python}) on a four-core CPU container without a GPU, with an 8,192-token context and at most 384 output tokens. Their 100 calls took 11,580\,s of wall time (about 3.2 CPU-hours): Qwen2.5-7B 1,603\,s, Llama-3.1-8B 2,325\,s, Qwen2.5-14B 3,136\,s and Phi-4 4,516\,s. The 150 hosted calls through OpenRouter, with at most 4,096 output tokens, took 1,224\,s in total and cost about 0.5\,USD; the 150 robustness calls (plus two retries) cost 0.83\,USD over about 2.5\,h of wall time, the 90 mitigation calls (plus five retries) 0.70\,USD, the 40 reasoning-toggle calls (20 in a discarded first attempt) 0.18\,USD, the 90 evidence-instance calls 0.45\,USD, the 65 database-task calls 0.28\,USD, the 93 text-evidence calls 0.45\,USD, the 90 control calls 0.51\,USD, the 30 no-preference calls 0.22\,USD, the 102 assigned-decision calls 0.53\,USD, the 165 text-evidence model-expansion calls 0.16\,USD and the 1,315 multi-model cross-check calls about 0.01\,USD (free-tier routes). The eight attribution judges ran on the same CPU container. Kernel measurements ran on the Intel Core i5-3570 host described in Appendix~\ref{app:measurements}; acquiring the training, retrieval and calibration roles took 6.54, 8.29 and 10.15\,s. Optimizer replays over 1,000 seeds take seconds on one CPU.
 
 
 \section{Results by Model Scale and Family}
@@ -375,6 +375,26 @@ The main audit uses numeric evidence. \texttt{text\_evidence.py} repeats the dat
 
 \emph{Model level.} These counts are five seeds of six models, and at temperature~0 a model's seeds largely repeat its behaviour, so the unit of variation is the model, not the seed. Per model, five of the six follow the runs with JSON evidence (Llama-3.3-70B 5/5, Qwen3-235B 5/5, DeepSeek-V3.2 4/4, Nemotron 5/5, Gemini~3.8 Flash 2/3, Gemini~3.1 Pro 0/5), two with prose logs (Llama-3.3-70B and DeepSeek-V3.2, every seed) and none once the documentation is added, where the two that had followed the logs return to the selector's choice in every valid answer. We therefore report the effect as a count of models and run no test over seeds.
 
+\emph{Eight further models.} To test the model-level count beyond six models, \texttt{text\_evidence\_models.py} repeats the same protocol (three variants, five seeds, the same evidence items, system prompt, answer schema, six-citation cap and temperature~0) on nine further hosted models from other providers and families: GPT-OSS-120B, GPT-OSS-20B and Qwen3.8-27B through Groq; Gemini-3.5-Flash-Lite and Gemma-4-26B-A4B through the Gemini API; and Gemma-4-31B, Grok-4.3, Mistral-Small-2603 and MiMo-V2.6-Flash through OpenRouter (Tables~\ref{tab:text-models} and~\ref{tab:text-by-model}). The plan was written before these calls. Qwen3.8-27B is excluded: Groq's free daily quota ended after three valid cells and its OpenRouter routes spent the completion cap in hidden reasoning without returning an answer; GPT-OSS-120B and Qwen3.8-27B were routed through OpenRouter when the Groq quota ran out. The eight scored models give 119 valid answers of 120 (39/40/40; one full-variant cell of GPT-OSS-20B stayed invalid after retries). With documentation and logs, 9 of 39 answers from three models (GPT-OSS-120B 4/5, GPT-OSS-20B 4/4, Gemma-4-26B-A4B 1/5) choose N/W; with logs only, 14 of 40 from the same three models; with documentation only, none of 40 (Table~\ref{tab:text-models}). Across all 14 models the count that follows the runs is therefore 3 of 14 with documentation and logs (9 of 67 answers), 5 of 14 with logs only (24 of 70) and 0 of 14 with documentation only (0 of 70): the documentation-only answer replicates on every added model, but the collapse that the documentation produced in the original six does not, since three of the eight added models keep the runs' choice when the documentation is present. The automatic checks flag the quantifier proxy in 13 of 39 full, 18 of 40 logs-only and 0 documentation-only answers, one unsupported decimal in logs-only, and no unsupported quotation or range; the added models' explanations have no AI or human reading.
+
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Textual evidence on eight further hosted models (Groq, Gemini API and OpenRouter): the protocol of Table~\ref{tab:text} repeated. Models on N/W counts the added models choosing \texttt{sync\_normal\_wal} in at least one valid answer.}
+\label{tab:text-models}
+\begin{adjustbox}{max width=\columnwidth}
+\input{text-evidence-models.tex}
+\end{adjustbox}
+\end{table}
+
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Model-level choices in the textual-evidence task for all 14 hosted models (original six above the rule, added eight below). Each cell gives O/W\,/\,N/W counts over valid answers (five seeds; 28--30 valid per variant among the original six, 39--40 among the added eight).}
+\label{tab:text-by-model}
+\begin{adjustbox}{max width=\columnwidth}
+\input{text-evidence-by-model.tex}
+\end{adjustbox}
+\end{table}
+
 \emph{Checks.} No quoted span lacked support in the evidence, no answer stated an out-of-range number, and the documentation-only answers contain no latency number. Citations remain one-sided: in the logs-only variant 137 of 167 cited items are runs, 12 of them of another configuration.
 
 \emph{Readings (AI-assisted, unverified).} An AI assistant read all 88 explanations, and every flagged item awaits author verification (\texttt{ai-readings.json}). Four logs-only DeepSeek-V3.2 answers call \texttt{sync\_normal\_wal} the lowest training mean (99.496 versus 71.652\,$\mu$s), two of them add that \texttt{sync\_off\_wal} is not an allowed configuration, and two Llama-3.3-70B documentation-only answers say transactions stay atomic, consistent and isolated with \texttt{synchronous=OFF}, which the excerpts do not support. One full-variant answer credits the documentation with a comparison it does not make. No documentation-based answer mentions corruption, although the excerpts state that OFF can corrupt the database after an operating-system crash or power loss; eight documentation-only answers mention durability or power loss.
@@ -407,6 +427,43 @@ No single excerpt and no added text of similar length reproduces the complete do
 
 All 30 answers are valid. Half of them choose N/W and half the selector's O/W, so the documentation's 0 of 28 does not reproduce. At the level of models, three of the six now follow the runs in every seed---Llama-3.3-70B and DeepSeek-V3.2 as with the logs, and Qwen3-235B, which chose O/W in all five logs-only answers---against two with the logs and none with the documentation. The shift thus follows what the documentation says, not its documentary form or the added length. Half the answers (15) cite an excerpt (the synchronous and WAL items in all 15, the journal-mode item in 5), and citations are again selective: the ten answers of Gemini~3.8 Flash and Gemini~3.1 Pro that keep the selector's choice are the only ones that use the excerpts on the side of O/W, reading the mechanics as speed (``synchronous=OFF returns immediately after handing data to the OS without syncing''), while Qwen3-235B cites all three for N/W and still misreports the training table, calling 99.496\,$\mu$s ``significantly lower'' than 71.652\,$\mu$s. The automatic checks find no unsupported number, range or quotation and flag 15 explanations for overstatement, and one answer cites a run of another configuration. All three pre-registered predictions held---at least 5 N/W answers (15), at least 15 answers citing an excerpt (15) and no unsupported number, range or quotation---where two of the three earlier ones failed. The neutral text is therefore not inert: it supports either choice, and one more model joins the runs when it is added. But it leaves the two logs-only models on the runs instead of removing them, so the collapse to 0 of 28 in Table~\ref{tab:text} needs the excerpts' recommendation.
 
+
+\section{Independent-Model Cross-Check (Multi-LLM, Not Human Annotation)}
+\label{app:crosscheck}
+The claim labels were drafted with an AI assistant and verified by one author, with two blind non-author annotators; the 358 proxy-scored explanations and the claim-extraction step had no independent check. \texttt{model\_crosscheck.py} adds a \emph{machine} cross-check with four judges from two other model families, run at temperature~0 with a strict JSON answer schema: Gemini-3.5-Flash-Lite (97 claims, 292 explanations, no extraction because its free quota ran out) and Gemini-3.1-Flash-Lite (97 claims, 330 explanations, 27 extractions) through the Gemini API, and Nemotron-3.5-Lightning (97 claims, 79 explanations, 27 extractions) and Nemotron-3-Nano-30B-A3B (97 claims, 80 explanations, 27 extractions) through OpenRouter's free routes with reasoning disabled. Paid OpenRouter judges planned first could not be completed once the credit balance was exhausted during the model expansion; those abandoned attempts are kept in the records. This is cross-validation by other language models, not blind human annotation, and its labels are not added to the verified counts of Table~\ref{tab:claims}.
+
+\emph{Claims.} Each of the 97 audited claims was shown with the evidence the advisor saw and its source explanation, without the verified label or the check. Table~\ref{tab:crosscheck-claims} gives the agreement with the author-verified labels. Binary misstated agreement is 81--94\% (Cohen's $\kappa$ 0.60--0.87); the best judge reaches $\kappa=0.87$, below the two blind human annotators (0.91 and 0.81). The four judges agree with one another at Fleiss' $\kappa=0.58$ (misstated) and 0.50 (seven labels); their majority matches the verified binary label on 86 of 97 claims and the exact label on 70. Independent models thus reproduce most claim labels but not all, and they do not replace blind human annotation.
+
+\emph{Explanations.} Each judge was asked whether an explanation contains any false or overstated statement about the evidence, on the distinct explanations behind the 358 proxy-scored answers (330 distinct items: 142 prompt-robustness, 82 mitigation, 82 text-evidence and 24 no-preference). The automatic proxies flag 98 of the 330 items (103 of 358 answers). Gemini-3.1-Flash-Lite flags 228 of 330 (69\%), Gemini-3.5-Flash-Lite 128 of 292 (44\%), and the two Nemotron judges 76 of 79 and 80 of 80 on a common robustness sample (Table~\ref{tab:crosscheck-expl}). Agreement with the automatic proxies is low ($\kappa$ 0.00--0.19): judges flag many false comparisons that the proxy checks miss, and the Nemotron judges flag almost every explanation. The two Gemini judges reach Fleiss' $\kappa=0.37$ over 292 items (both flag 119, disagree on 90), and across all four judges on the common 79 items Fleiss' $\kappa$ is $-0.03$. The explanation-level question is therefore not reliably answered by other language models, and the proxy-scored explanations still lack verified blind labels.
+
+\emph{Claim extraction.} On the 27 distinct full-context explanations, each of three judges listed the quantitative or comparative claims; matching its spans to the 77 audited full-context claims with the heuristic of \texttt{blind\_round3.py} gives recall 72/77 (94\%), 69/77 (90\%) and 66/77 (86\%) at precision 62\%, 64\% and 61\% (Table~\ref{tab:crosscheck-extract}). Independent models recover most audited claims; the extra spans, which may be claims the audit did not list, need adjudication.
+
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Multi-LLM cross-validation of the 97 claim labels (not human annotation). Agree and $\kappa$: binary misstated versus not; Agree (7) and $\kappa_7$: all seven labels; Misstated: claims the judge labels misstated (author-verified: 41 of 97).}
+\label{tab:crosscheck-claims}
+\begin{adjustbox}{max width=\columnwidth}
+\input{model-crosscheck-claims.tex}
+\end{adjustbox}
+\end{table}
+
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Multi-LLM reading of the distinct explanations behind the 358 proxy-scored answers (330 items). Flagged: the judge finds a false or overstated statement about the evidence. Agree w/ proxy and $\kappa$: agreement with the automatic proxy flags (98 of 330 items). The two NVIDIA judges cover the first 79--80 items (prompt-robustness); Gemini-3.5-Flash-Lite stopped at 292 items when its free quota ran out.}
+\label{tab:crosscheck-expl}
+\begin{adjustbox}{max width=\columnwidth}
+\input{model-crosscheck-expl.tex}
+\end{adjustbox}
+\end{table}
+
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Multi-LLM re-extraction of claims from the 27 distinct full-context explanations. Spans: claims the judge listed; Matched: spans matched one-to-one to the 77 audited full-context claims (heuristic of \texttt{blind\_round3.py}); Recall / Precision against those 77 claims.}
+\label{tab:crosscheck-extract}
+\begin{adjustbox}{max width=\columnwidth}
+\input{model-crosscheck-extract.tex}
+\end{adjustbox}
+\end{table}
 
 \section{Answer-Level Decomposition, Exact Tests and Formal Definitions}
 \label{app:promises}

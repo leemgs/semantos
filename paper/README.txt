@@ -65,7 +65,7 @@ blind annotators (not authors) agree with kappa 0.92 and 0.86
 (second-annotator-labels.csv, third-annotator-labels.csv). No
 LLM-superiority, deployment-efficacy or production-safety result is claimed.
 
-Current PDF: 29 pages (body fills pages 1-8; Limitations starts on page 9 and
+Current PDF: 32 pages (body fills pages 1-8; Limitations starts on page 9 and
 the Ethical considerations on page 10; references on pages 11-14, with the
 appendix starting on page 14). Abstract: 196 words (ACL limit: 200).
-reproduce_paper.py: 46 of 46 checks.
+reproduce_paper.py: 58 of 58 checks.

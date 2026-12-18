@@ -14,7 +14,7 @@ python3 code/evaluation/reproduce_paper.py
 The script copies `code/evaluation/results/` to a temporary directory, reruns
 every analysis on the raw logs, and compares the regenerated LaTeX tables
 byte for byte with the files the paper includes. It also recomputes the
-numbers quoted in the text. Expected output: `46 of 46 checks passed`
+numbers quoted in the text. Expected output: `58 of 58 checks passed`
 (about 20 seconds on a laptop CPU; no GPU, no API key, no network).
 
 ## 2. Where each claim in the paper comes from
@@ -39,8 +39,10 @@ numbers quoted in the text. Expected output: `46 of 46 checks passed`
 | §5.4, Limitations; Appendix I (Table 17): redesigned reliance test (split table; kind- and configuration-matched controls) | `results/reliance-redesign/` | `reliance_redesign.py score` (`run` needs `OPENROUTER_API_KEY`, 0.64 USD) |
 | §5.1, §5.5, Limitations; Appendix J (Table 18): further evidence instances (4 ms runs, permuted labels, second session) | `results/evidence-instances/` (`plan.json`, `records.jsonl`, `explanations-for-review.csv`) | `evidence_instances.py score` (`run` needs `OPENROUTER_API_KEY`, 0.45 USD) |
 | §5.5 (Table 5), Limitations; Appendix K: second domain, SQLite synchronous × journal mode | `results/domain-sqlite/` (`plan.json`, `runs.jsonl`, `SHA256SUMS.json`, `records.jsonl`, `explanations-read.csv`) | `domain_sqlite.py score` (`measure` reruns the 120 SQLite runs; `run` needs `OPENROUTER_API_KEY`, 0.28 USD) |
-| §5.5, Limitations; Appendix L (Tables 19, 20 and 21): the same database task with textual evidence (prose logs, documentation, both), controls for the documentation effect, and a no-preference control | `results/text-evidence/`, `results/text-evidence-controls/`, `results/text-evidence-nopref/` (`plan.json`, `records.jsonl`, `ai-readings.json`, `explanations-for-review.csv`) | `text_evidence.py score`, `text_evidence_controls.py score`, `text_evidence_nopref.py score` (`run` needs `OPENROUTER_API_KEY`, 0.45, 0.51 and 0.22 USD) |
-| §6, Appendix O: the assigned-decision test of whether one-sided citation follows the decision | `results/assigned-choice/` (`plan.json`, `records.jsonl`, `ai-readings.json`, `explanations-for-review.csv`) | `assigned_choice.py score` (`run` needs `OPENROUTER_API_KEY`, 0.53 USD) |
+| §5.5, Limitations; Appendix L (Table 19; control tables 22–23): the same database task with textual evidence (prose logs, documentation, both), controls for the documentation effect, and a no-preference control | `results/text-evidence/`, `results/text-evidence-controls/`, `results/text-evidence-nopref/` (`plan.json`, `records.jsonl`, `ai-readings.json`, `explanations-for-review.csv`) | `text_evidence.py score`, `text_evidence_controls.py score`, `text_evidence_nopref.py score` (`run` needs `OPENROUTER_API_KEY`, 0.45, 0.51 and 0.22 USD) |
+| §5.5, Limitations; Appendix L (Tables 20–21): eight further hosted models in the text-evidence task (Groq, Gemini API, OpenRouter) | `results/text-evidence-models/` (`plan.json`, `records.jsonl`, `summary.json`, `explanations-for-review.csv`) | `text_evidence_models.py score` (`plan`, `run` need `GROQ_API_KEY`, `GEMINI_API_KEY_*`, `OPENROUTER_ALT_KEY`; 165 recorded calls, 0.16 USD; Qwen3.8-27B excluded, see `plan.json` and `summary.json`) |
+| §5.3, Limitations; Appendix M (Tables 24–26): multi-LLM cross-check of the 97 claim labels, 330 distinct proxy-scored explanations and claim extraction (not human annotation) | `results/model-crosscheck/` (`plan.json`, `records.jsonl`, `summary.json`, `records-abandoned-openrouter.jsonl`) | `model_crosscheck.py score` (`run` uses free-tier Gemini API, OpenRouter `:free` and Groq routes; 1,257 recorded calls, 0 USD) |
+| §6, Appendix P: the assigned-decision test of whether one-sided citation follows the decision | `results/assigned-choice/` (`plan.json`, `records.jsonl`, `ai-readings.json`, `explanations-for-review.csv`) | `assigned_choice.py score` (`run` needs `OPENROUTER_API_KEY`, 0.53 USD) |
 | Not in the paper: human-impact study materials (protocol, consent template, stimuli, static instrument and claude.ai online collection page; not yet run, no human data) | `paper/human-study/` | `human_study.py build`, `power`, `analyze` |
 | §5.1 metric robustness; Appendix B (Table 7): held-out grid re-scored with mean and median lateness and 200\,$\mu$s misses | `results/controlled-2026-09-26/runs.jsonl` | `metric_sensitivity.py` (verifies its P95 column against `analysis.json` before writing the table) |
 | Appendix B local and temporal-holdout measurements | `results/local-2026-09-26/`, `results/kernel-local-2026-09-26/` | `analyze.py`, `analyze_kernel_local.py` |
@@ -60,7 +62,9 @@ recorded SHA-256 hashes, six hosted models via OpenRouter), each with the exact
 prompt and its hash, the raw response, the parsed answer and, for hosted
 models, the routed provider; the robustness, mitigation, reasoning, precision,
 reliance, instance, database and text-evidence reruns are recorded the same
-way in their own result directories (§2). (c) Claim annotations: 97 quantitative or comparative claims from
+way in their own result directories (§2), together with the text-evidence
+model expansion (165 calls) and the multi-LLM cross-check (1,257 calls, plus
+abandoned paid-route attempts). (c) Claim annotations: 97 quantitative or comparative claims from
 the explanations, each with a label and a one-line check against the evidence.
 
 **How the claim labels were made.** Labels were drafted with an AI assistant
@@ -84,7 +88,9 @@ to a fixed technical prompt.
 
 **Known limitations.** One task, one host and one workload family; the default
 configuration is best on the test grid; hosted responses are not reproducible
-bit for bit. See the paper's Limitations section.
+bit for bit; the multi-LLM cross-check of Appendix M is not blind human
+annotation and its explanation-level judgments disagree across models. See
+the paper's Limitations section.
 
 **License.** Apache License 2.0 (`LICENSE`); stored model responses are also
 subject to each model's license and provider terms (see `README.md`).

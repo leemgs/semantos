@@ -167,8 +167,12 @@ Yes. Parameter scale is given by the model names (7B–550B); Appendix C
 - SQLite domain (Appendix K): 120 measured runs on the CPU container (about
   a minute) and 65 calls, 0.28 USD.
 - Text-evidence rerun (Appendix L): 93 calls, 0.45 USD; its documentation
-  controls: 90 calls, 0.51 USD; its no-preference control: 30 calls, 0.22 USD.
-  Total: about 1,065 hosted calls.
+  controls: 90 calls, 0.51 USD; its no-preference control: 30 calls, 0.22 USD;
+  its model expansion on eight further hosted models: 165 calls, about 0.16 USD.
+- Multi-LLM cross-check (Appendix M, 2026-12-18): 1,257 calls plus 58 abandoned
+  paid-route attempts, on free-tier routes (about 0.01 USD).
+  (Plus 102 calls, 0.53 USD, in the assigned-decision test, Appendix P.)
+  Total: about 2,647 hosted calls.
 
 **C2. Did you discuss the experimental setup, including hyperparameter search
 and best-found hyperparameter values?**
