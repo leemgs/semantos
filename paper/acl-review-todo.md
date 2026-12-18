@@ -379,3 +379,9 @@ pre-registered human study, and the decision on repository visibility during rev
 
 ## 2026-12-16 final desk-reject re-check at 743ac21 (this session)
 Pages 28 (body ends on page 8; Limitations from page 9; ethics and references after); A4 review mode, template and bib unchanged; no table, figure or drawing beyond the text block; final-mode aclpubcheck All Clear; 0 overfull/undefined; reproduce_paper.py 41/41; anonymous zip free of internal documents. References: 68 entries checked the same day, no missing or wrong record (see reference-check.md).
+
+## 2026-12-18 strict re-review: wording fixes
+- Introduction: "sufficient" now limited to evidence that agrees with itself (conflicts with the database task otherwise).
+- Abstract: the database sentence separates the JSON and prose-log counts; 200 words or fewer.
+- Section 5.5: corrected an inverted phrase ("leave 10 of 30 answers on the selector's choice" -> "only 10 of 30 answers leave the selector's choice"); marks the no-preference control as post hoc and only the first three control predictions as pre-registered; condensed to keep the body on 8 pages (the layout has no spare lines: any added text must be offset).
+- Build check: body ends on page 8, Limitations starts page 9, 28 pages, final-mode aclpubcheck All Clear, reproduce_paper.py 41/41.
