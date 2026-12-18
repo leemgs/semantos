@@ -26,6 +26,18 @@ def get(url, accept=None, tries=5):
             if i < tries - 1: time.sleep(3); continue
             return None, str(e)
 
+def parse_string(text):
+    """Return entries as 1.x-style dicts, for bibtexparser 1.x or 2.x."""
+    try:
+        return bibtexparser.loads(text).entries
+    except AttributeError:
+        out = []
+        for e in bibtexparser.parse_string(text).entries:
+            d = {f.key: f.value for f in e.fields}
+            d['ID'], d['ENTRYTYPE'] = e.key, e.entry_type
+            out.append(d)
+        return out
+
 def norm(s):
     s = unicodedata.normalize('NFKD', s or '')
     s = re.sub(r"""\\[`'"^~=.]\{?([a-zA-Z])\}?""", r'\1', s)  # LaTeX accents
@@ -47,9 +59,17 @@ def cmp_authors(bib, rec):
     if b == r: return None
     return f'authors bib={b[:6]}{"..." if len(b)>6 else ""}({len(b)}) rec={r[:6]}{"..." if len(r)>6 else ""}({len(r)})'
 
-db = bibtexparser.load(open(sys.argv[1]))
+try:  # bibtexparser 1.x
+    db = bibtexparser.load(open(sys.argv[1]))
+    ENTRIES = db.entries
+except AttributeError:  # bibtexparser 2.x: normalise to the 1.x dict form
+    ENTRIES = []
+    for e in bibtexparser.parse_file(sys.argv[1]).entries:
+        d = {f.key: f.value for f in e.fields}
+        d['ID'], d['ENTRYTYPE'] = e.key, e.entry_type
+        ENTRIES.append(d)
 cited = set(open(sys.argv[2]).read().split()) if len(sys.argv) > 2 else None
-for e in db.entries:
+for e in ENTRIES:
     key, title, url = e['ID'], e.get('title', ''), re.search(r'refurl\{([^}]*)\}', e.get('note', ''))
     url = url.group(1) if url else e.get('url', '')
     issues, src = [], ''
@@ -63,7 +83,7 @@ for e in db.entries:
         st, b = get(f'https://aclanthology.org/{m.group(1)}.bib')
         if st != 200: issues.append(f'anthology {st}')
         else:
-            r = bibtexparser.loads(b).entries[0]
+            r = parse_string(b)[0]
             rec_title, rec_auth, rec_year = r.get('title'), re.split(r'\s+and\s+', r.get('author', '')), r.get('year')
             rec_venue, rec_pages = r.get('booktitle', r.get('journal')), r.get('pages', '').replace('--', '-')
     elif 'doi.org/' in url:

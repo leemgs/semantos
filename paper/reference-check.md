@@ -117,3 +117,40 @@ run recorded above:
   bib resolve, with titles and years matching the entries (including
   Herodotou2020Survey = 2021 and Wallat2025Correctness = 2025). No dead or invented
   reference was found.
+
+## Re-run 2026-12-19 (after adding 20 references from 2025-2026)
+
+`scripts/check_references.py paper/reference-data.bib` (patched to work with
+`bibtexparser` 2.x, which the environment now provides; the 1.x path is kept):
+88 entries, 87 cited. The 20 new entries were checked one by one with the same
+script against the ACL Anthology BibTeX, Crossref and the arXiv API before they
+were cited, and again after the paper build:
+
+| New entry | Record used | Result |
+|---|---|---|
+| Xu2025CiteEval | ACL Anthology 2025.acl-long.1574 | exact |
+| Chu2026ETracer | ACL Anthology 2026.emnlp-main.314 | exact |
+| Xing2025EvidenceAttribution | ACL Anthology 2025.naacl-long.282 | exact |
+| Shen2025TrustworthyCitation | ACL Anthology 2025.findings-acl.919 | exact |
+| Ernst2025SentenceAttribution | ACL Anthology 2025.findings-emnlp.339 | exact (bib writes "Cheung, Jackie C. K." for the record's "Jackie CK") |
+| Ravichander2025HaloGen | ACL Anthology 2025.acl-long.71 | exact |
+| Li2025ContextFaithfulness | ACL Anthology 2025.findings-acl.247 | exact |
+| Ming2025FaithEval | arXiv:2410.03727 + ICLR 2025 record | title/authors exact; flagged `year bib=2025 rec=2024` because the arXiv v1 is 2024 and the venue year is 2025 (benign, same class as Quach2024ConformalLM) |
+| Kirichenko2025AbstentionBench | arXiv:2506.09038 + NeurIPS 2025 D&B record | exact |
+| Wen2025AbstentionSurvey | Crossref 10.1162/tacl_a_00754 | exact (TACL 13:529-556, 2025) |
+| Kim2025WhenToSpeak | ACL Anthology 2025.acl-long.479 | exact |
+| Matton2025WalkTheTalk | arXiv:2504.14150 + ICLR 2025 spotlight | exact |
+| Admoni2026Aligning | ACL Anthology 2026.findings-acl.49 | exact |
+| Alon2026FaithfulSerum | ACL Anthology 2026.acl-long.300 | exact |
+| Arcuschin2026CoTInTheWild | arXiv:2503.08679 + ICML 2026 | title/authors exact; flagged `year bib=2026 rec=2025` (arXiv preprint 2025, ICML 2026), benign |
+| Pham2026Grace | ACL Anthology 2026.emnlp-main.1582 | exact |
+| Jiang2025Decoupling | arXiv:2505.17406 | exact |
+| LewisLim2025CoTDynamics | ACL Anthology 2025.emnlp-main.1516 | exact |
+| Saxena2025CitationParadigms | arXiv:2509.21557 (NeurIPS 2025 LLM Eval workshop) | exact |
+| Arunkumar2026ContentDetermination | ACL Anthology 2026.inlg-long.45 | title/venue/pages exact; the record types the author as `V, Arunkumar` while the paper's byline reads "Arunkumar V"; the bib uses `Arunkumar, V.` so the citation reads "(Arunkumar, 2026)" (benign, documented) |
+
+The ICLR/ICML/NeurIPS entries use arXiv links rather than `openreview.net`
+links because the PDF anonymity check forbids that host in the document (it
+would also match a submission's own forum page); each venue was confirmed from
+the accepted OpenReview record or the venue page before the entry was written.
+No dead, duplicated or invented reference was found in this run either.

@@ -89,9 +89,32 @@ was invented; every figure quoted here comes from the saved logs under
 
 ## 4. P2 — optional, camera-ready
 
-- Search 2026 work on selective or post-hoc citation and add only papers whose
-  record is verified (`scripts/check_references.py`); `reference-check.md` lists
-  the 68 checked entries as of 2026-12-16.
+- ~~Search 2026 work on selective or post-hoc citation and add only papers whose
+  record is verified (`scripts/check_references.py`).~~ **Done 2026-12-19**: 20
+  references from 2025-2026 added and each verified against the ACL Anthology,
+  Crossref or arXiv record (`paper/reference-check.md`); the bib now has 88
+  entries (87 cited). The checker was patched to run on `bibtexparser` 2.x.
+- **Theory pass, 2026-12-19** (no new data, no new claims about measurement):
+  Appendix N now holds Propositions 2-4 with proofs. Prop. 2 adds the
+  estimation-error bound (`l(a) >= l(s(E)) - 2eps`) so "no added value" is the
+  `eps=0` case of a quantitative statement, and states independence as "none of
+  the three certifies another" with one witness from the results per failed
+  implication. Prop. 3 proves that a free-choice audit cannot identify a
+  decision-conditioned citation policy while the choice is a function of the
+  evidence (premise verified: 45/50 answers, 9/10 models in every seed), which
+  is what Appendix P's assignment identifies. Prop. 4 plus corollary prove that
+  per-citation attribution scores are invariant to the uncited remainder, the
+  formal form of the Discussion's metric claim. A following paragraph records
+  what each proposition assumes and where the assumption is checked.
+- **Originality framing, 2026-12-19**: §1 states the failure as a coupling
+  between the three products of one answer, and §1/§2 place the audit against
+  CiteEval, eTracer, Faithful Serum, GRACE, "Walk the Talk", FaithEval and
+  AbstentionBench: those hold the evidence fixed, this audit varies it and
+  scores the decision against an equally informed selector.
+- Space cost of that pass: the SQLite table moved to Appendix K (Table 18) and
+  the claim-example table to Appendix C (Table 9, full width); the Discussion's
+  "what deletion can and cannot show" paragraph was dropped (Limitations keeps
+  the point). Body still ends on page 8.
 - If space allows, enlarge the 8 pt tables (Tables 2–4 region) toward 9 pt — the
   body currently ends exactly at the bottom of page 8, so this needs text cuts.
 - Shorten Appendix A (the runtime the audit never evaluates) if an AC asks for

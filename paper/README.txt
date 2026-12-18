@@ -10,7 +10,7 @@ identifies the authors (scripts/check_pdf_anonymity.py: text, metadata, links);
 `make pubcheck` runs the official aclpubcheck on a `[final]` build of the same
 sources. The build is stamped in UTC from SOURCE_DATE_EPOCH, so no time-zone
 offset reaches the metadata and a rebuild is byte-identical; the tracked
-main.pdf was built with SOURCE_DATE_EPOCH=1797514238 (set it explicitly when
+main.pdf was built with SOURCE_DATE_EPOCH=1797636600 (set it explicitly when
 rebuilding to reproduce the tracked bytes).
 
 Framing: the paper is an NLP audit of evidence-grounded LLM configuration
@@ -65,7 +65,42 @@ blind annotators (not authors) agree with kappa 0.92 and 0.86
 (second-annotator-labels.csv, third-annotator-labels.csv). No
 LLM-superiority, deployment-efficacy or production-safety result is claimed.
 
-Current PDF: 32 pages (body fills pages 1-8; Limitations starts on page 9 and
-the Ethical considerations on page 10; references on pages 11-14, with the
-appendix starting on page 14). Abstract: 196 words (ACL limit: 200).
+Current PDF: 35 pages (body fills pages 1-8; Limitations starts on page 9 and
+the Ethical considerations on page 10; references on pages 11-15, with the
+appendix starting on page 16). Abstract: 196 words (ACL limit: 200).
 reproduce_paper.py: 58 of 58 checks.
+
+Originality, theory and 2025-2026 related work (2026-12-19)
+----------------------------------------------------------
+- Appendix N now holds Propositions 2-4 with proofs. Prop. 2 (decision value)
+  adds the estimation-error bound: for any epsilon>=0, l(s(E)) <= l(s*) + 2eps
+  and l(a) >= l(s(E)) - 2eps, so what a rule can gain over the selector is at
+  most twice the selector's own error (the old sufficiency statement is the
+  eps=0 case); part (iii) states independence as "none of the three certifies
+  another" and gives one witness from the results for each failed implication.
+- Prop. 3 (identification) proves that a free-choice audit cannot separate a
+  decision-conditioned from an evidence-conditioned citation policy while the
+  model's choice is a function of the evidence (verified: 45/50 answers, nine
+  of ten models in every seed), and that assigning a decision the evidence does
+  not support (Appendix P, 89/89 valid worse answers kept) does identify it.
+- Prop. 4 plus corollary prove that any attribution score aggregating per-
+  citation scores over cited items is invariant to the uncited remainder, so a
+  one-sided list scores exactly as a balanced one; the corollary names the
+  metrics that are not of that form (CiteEval, eTracer) and why they still do
+  not score what the decision needed. This is the formal form of the Discussion
+  claim and of checklist item 3.
+- A paragraph after the propositions states what each assumes and where the
+  assumption is checked, so the theory is not read as an empirical result.
+- Section 4's formal view now states the three results in one paragraph.
+- 20 new references (2025-2026), every one verified against its ACL Anthology,
+  Crossref or arXiv record (reference-check.md, 2026-12-19): CiteEval, eTracer,
+  Xing et al., Shen et al., Ernst et al., HALoGEN, Li et al. (context
+  faithfulness), FaithEval, AbstentionBench, the TACL abstention survey, Kim et
+  al. (CDA), Walk the Talk, Admoni et al. (2026), Faithful Serum (2026),
+  Arcuschin et al. (ICML 2026), GRACE (EMNLP 2026), Jiang et al. (decoupling),
+  Lewis-Lim et al., Saxena et al., Arunkumar (INLG 2026). They are cited in
+  Sections 1, 2 and 6 only where the claim matches the cited paper.
+- Space: to keep the body at 8 pages, the SQLite table (now Table 18) moved to
+  Appendix K, the claim-example table (now Table 9, full width) to Appendix C,
+  and the redundant "what deletion can and cannot show" paragraph was dropped
+  from the Discussion (Limitations keeps the point). Body tables are now 1-3.

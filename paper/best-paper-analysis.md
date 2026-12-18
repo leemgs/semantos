@@ -42,3 +42,21 @@ Internal note for the authors; excluded from the anonymous release. 2026-12-18.
 3. **Label validation (trait 4)**: blind annotation round 3 (`paper/annotation-round3/`), verification of the AI-drafted readings, blind labels for the 358 proxy-scored explanations.
 4. **Reader effect**: the between-subjects study (IRB) that would show readers are misled.
 5. Procedural: designated service contributor, OpenReview profiles.
+
+## Added in the 2026-12-19 pass (originality, theory, recency)
+- **Trait 2 (explanation, not only measurement)** now has a formal spine: Appendix N
+  holds Propositions 2-4 with proofs. Prop. 2 gives the estimation-error bound
+  (what a rule can gain over the selector is at most twice the selector's error) and
+  states that validity, claim correctness and reliance do not certify one another;
+  Prop. 3 proves that a free-choice audit cannot identify a decision-conditioned
+  citation policy while the decision is a function of the evidence, which is exactly
+  what the assigned-decision test (Appendix P) breaks; Prop. 4 proves that
+  per-citation attribution scores are blind to the uncited remainder. Section 4
+  states the three results in one paragraph, and a paragraph in Appendix N records
+  what each assumes and where the assumption is checked.
+- **Trait 5 (reach) unchanged by this pass**; the only addition is 20 cited
+  2025-2026 papers that position the audit against CiteEval, eTracer, Faithful
+  Serum, GRACE, Walk the Talk, FaithEval and AbstentionBench: they hold the
+  evidence fixed, we vary it. No number, label or claim was added.
+- Layout cost: two body tables moved to the appendix (SQLite to K, claim
+  examples to C, now full width) so the body still ends on page 8.
