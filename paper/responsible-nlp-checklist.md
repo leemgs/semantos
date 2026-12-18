@@ -13,7 +13,8 @@ attribution judges, compute budget), D (scale and family), E (prompt, order,
 cap and decoding robustness), F (mitigations), G (reasoning), H (precision),
 I (redesigned reliance test), J (further evidence instances), K (SQLite domain),
 L (the database task with textual evidence, and controls for the documentation
-effect).
+effect), M (answer-level decomposition of the three promises, exact tests and
+formal definitions).
 
 Answers are written in English so they can be pasted into the ARR form.
 All items are answered; no open decisions remain.
@@ -261,16 +262,16 @@ check.
    the remaining, small risk that reviewers find it through other wording.
 4. Fill in the ARR form from `paper/arr-submission-form.md`.
 
-## Final format check (2026-12-17, rebuilt with TeX Live 2026)
+## Final format check (2026-12-18, rebuilt with TeX Live 2026)
 
 - Official ACL style files, unmodified (`acl.sty`, `acl_natbib.bst` identical
   byte for byte to acl-org/acl-style-files); review mode with line numbers; A4
   (595.3 x 841.9 pt).
 - Body ends on page 8; the unnumbered Limitations (required) starts on page 9
   and Ethical considerations on page 10; references on pages 11-14; appendix
-  from page 14; 29 pages in total (the metric-sensitivity table of
-  Appendix B adds one appendix page; the body still ends on page 8).
-- Abstract 198 words (ACL limit: no more than 200).
+  from page 14; 29 pages in total (the body still ends on page 8; Appendix M
+  is on the last page).
+- Abstract 196 words (ACL limit: no more than 200).
 - No undefined references or citations, no overfull boxes; cross-references
   stable after two pdflatex passes; all fonts embedded and no Type 3: the text
   fonts are Type 1 (Nimbus Roman/Sans, Inconsolata, Computer Modern), and the
@@ -281,7 +282,7 @@ check.
   `scripts/check_pdf_anonymity.py` (text, metadata and links) in `make check`.
 - Anonymity: no author name, e-mail, earlier venue, old project name, self-
   citation or acknowledgments in the PDF text; system named GroundKern.
-  `scripts/make_anonymous_release.py` builds the 283-file release with no
+  `scripts/make_anonymous_release.py` builds the 288-file release with no
   identifying match.
 - aclpubcheck (final-mode build of the same sources): "All Clear!".
 - Widths: no table, figure or text extends beyond the text block or a column

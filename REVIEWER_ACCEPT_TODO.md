@@ -11,7 +11,7 @@ below, and listed under "Fixed in this pass") from what needs **new API calls,
 new measurements or author decisions** (P0/P1/P2). No number, label or citation
 was invented; every figure quoted here comes from the saved logs under
 `code/evaluation/results/` and is re-checked by
-`python3 code/evaluation/reproduce_paper.py` (43 of 43 checks).
+`python3 code/evaluation/reproduce_paper.py` (46 of 46 checks).
 
 ---
 
@@ -50,7 +50,7 @@ was invented; every figure quoted here comes from the saved logs under
       `paper/acl-review-todo.md`).
 - [ ] **ARR form + Responsible NLP checklist** from
       `paper/arr-submission-form.md` and `paper/responsible-nlp-checklist.md`
-      (abstract now 198 words; hosted-call total now 1,065).
+      (abstract now 196 words; hosted-call total now 1,065).
 - [ ] **Repository visibility during review** (public is permitted; the paper
       and supplement do not link to it, and the release renames the system).
 - [ ] **Confirm the appendix-content judgment**: ARR warns that material needed
@@ -150,3 +150,77 @@ was invented; every figure quoted here comes from the saved logs under
 - Citations independently recounted from `model-audit-*/records.json`: 285
   citations over 50 full-context answers = 25 table + 260 retrieval, 0 graph,
   matching §5.2 exactly.
+
+---
+
+## 7. Best Paper perspective: diagnosis and the 2026-12-18 pass
+
+Written after a strict "ACL Accept + Best Paper candidate" read of the paper
+at `fd598c9`. The five ACL Best Paper commonalities (ACL Awards Policy wording:
+"particularly fascinating, controversial, surprising, impressive, and/or
+potentially field-changing"; top 0.25-0.6% of reviews) were checked one by one.
+
+| Best Paper commonality | Before this pass | After this pass | Still capped by |
+|---|---|---|---|
+| 1. A sharp, memorable thesis rather than a method | "Cited but not correct: the three promises come apart"; abstract quoted the counts but did not name the pattern | Abstract opens with the thesis ("the three promises fail independently"); the pattern is named **selective grounding** in §5.2, §6 and the Conclusion; the answer-level facts (45/50 optimal but 41 of the 45 one-sided; 32/77 full-context claims misstated; 10/10 models) are stated in the introduction | Author-only: a task where the default is not best (P1 #4) to show when an LLM *does* add value |
+| 2. Formal definitions tied to controlled mechanisms and ablations | A protocol table and the ablation/deletion experiments, but no formal definition or proposition; the link between "evidence is sufficient" and "what remains to audit is the rationale" was implicit | §4 formal view defines decision value, claim correctness and citation-specific reliance delta; Proposition 2 (Sufficiency bound) with proof in Appendix M; the held-out optimality under P95 and three other lateness summaries is tied to it; the ablation is quoted against the citation distribution ("removing 40 of 42 items changes no choice, while those 40 runs receive 260 of 285 citations") and the citation counts are tested exactly (binomial p = 9.0e-139; 7.0e-24) | No new theory of *why* the model misstates beyond the checkable-error result; a mechanistic account of internal computation is not claimed |
+| 3. General, reproducible artifact | `reproduce_paper.py` 43 checks, anonymous release, one-command reproduction | New `promise_audit.py` (answer-level decomposition, Wilson re-derivation, exact binomial and block sign tests, JSON + LaTeX table); 46 of 46 reproduction checks; Appendix M Table 22 | Verified blind labels for the 358 proxy-scored explanations, annotation round 3: author-only (P0) |
+| 4. First-page hook and honest Limitations | Abstract and intro on page 1; Figure 1 on page 2; Limitations very detailed | Figure 1 now opens the right column of page 1 with a verdict banner ("decision optimal; citations valid, but one-sided; claim false"); abstract 196 words; the Limitations section is unchanged and still states every scope limit | Human reader study (P1, IRB/consent) cannot be run offline |
+| 5. Exact ACL format, anonymity, aclpubcheck | 43/43, All Clear, UTC metadata, anonymity gate | Re-verified after the edits: 29 pages; body ends on page 8; 0 overfull; aclpubcheck All Clear; anonymity clean; pytest 39 + 5 | None |
+
+### 7.1 New executions in this pass (saved data only, no API calls)
+
+`code/evaluation/promise_audit.py` (reproduces the JSON
+`results/model-audit-summary/promise-audit.json` and the paper table):
+
+- **Decision**: 45 of 50 full-context answers choose the held-out optimal
+  configuration; 9 of 10 models do so in every seed.
+- **Citation**: 50/50 cite only valid supplied IDs; 46/50 cite only runs of the
+  chosen configuration (4 Gemini-3.1-Pro answers cite a competing run); 41 of
+  the 45 optimal answers are one-sided; 252/260 retrieval citations are of the
+  chosen configuration (exact binomial against 25%: p = 9.0e-139); 209/260 are
+  in the first half (against 50%: p = 7.0e-24).
+- **Claim**: the 27 distinct full-context explanations contain 77 claims, 32
+  misstated (7/8 local, 25/69 hosted); all 10 models have at least one
+  misstated full-context claim; the 9 models whose answers are always optimal
+  are among them.
+- **Ablation**: removing all 40 retrieval items or the graph item leaves every
+  seed-matched choice unchanged (50/50); those 40 retrieval runs still receive
+  260 of the 285 citations.
+- **Other checks**: Wilson intervals re-derived (42% [33-52%], 57% [39-73%],
+  36% [26-48%], 97% [94-98%], 80% [75-85%]); block sign tests for the control
+  against `s50000_aone` on the held-out grid: 9/10 blocks at 5 ms (p = 0.021),
+  8/10 at 8 ms (p = 0.109); the paired interval remains the primary summary.
+
+### 7.2 Left undefended here (cannot be produced offline)
+
+No number, label or citation was generated without data. The following remain
+as listed in Sections 2-3 and are unchanged:
+
+- **P0 author-only**: annotation round 3 (`paper/annotation-round3/`); author
+  sign-off (`paper/author-verification.md`, now with the 2026-12-18 items);
+  blind labels for the 358 proxy-scored explanations; ARR form and checklist;
+  service contributor and OpenReview profiles; repository visibility during
+  review.
+- **P1 new measurements**: more hosted models for the text-evidence effect; a
+  task where the default is not best; a published-tuner head-to-head; the
+  pre-registered human reader study (IRB/consent required). These need new API
+  calls, human participants or both and were deliberately not simulated.
+- **P2 camera-ready**: optional 2026 citation search; enlarging 8 pt tables.
+
+### 7.3 Verification record (2026-12-18, this pass)
+
+- Build: TeX Live 2026, `pdflatex` + `bibtex`; cross-references stable; 29
+  pages; **0 overfull boxes**; no undefined citation or reference.
+- Layout: Conclusion ends on **page 8**; Limitations starts p9; Ethical
+  considerations p10; references pp11-14; appendix from p14; Appendix M
+  (Table 22) on p29; Figure 1 on page 1 (top right column).
+- `aclpubcheck` on a `[final]` build of the same sources: **All Clear!**
+- `code/evaluation/reproduce_paper.py`: **46 of 46** checks pass (3 new checks
+  for promise_audit and its exact tests).
+- `pytest code/tests`: 39 passed; `pytest code/reproduce`: 5 passed.
+- `scripts/check_pdf_anonymity.py`: clean (70 links; UTC creation date
+  `D:20261217133038Z`, `SOURCE_DATE_EPOCH=1797514238`).
+- Abstract: 196 words (ACL limit 200).
+- Anonymous release (`scripts/make_anonymous_release.py --zip` from this commit):
+  288 files, no forbidden match.

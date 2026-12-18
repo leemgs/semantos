@@ -243,6 +243,21 @@ def main():
         got = (cites['retrieval_chosen'], cites['retrieval_citations'], cites['retrieval_in_first_half'], cites['graph'])
         check('Citations: 252/260 of the chosen configuration, 209 in the first half, graph never cited',
               got == (252, 260, 209, 0), str(got))
+        run('promise_audit.py', '--results', res, '--out', tmp/'promise-audit.json', '--tex', tmp/'promise-audit.tex')
+        same_file('Answer-level promise table', tmp/'promise-audit.tex', 'promise-audit.tex')
+        pa = json.loads((tmp/'promise-audit.json').read_text())
+        A, C, B = pa['answers'], pa['claims_full_context'], pa['binomial']
+        got = (A['full_valid'], A['optimal_choice'], A['models_optimal_in_every_seed'],
+               A['valid_citation_ids'], A['one_sided'], A['one_sided_and_optimal'], A['contrary_citation_answers'],
+               A['retrieval_citations'], A['retrieval_chosen'], A['retrieval_first_half'],
+               A['distinct_full_explanations'], C['claims'], C['misstated'], C['models_with_misstatement'],
+               pa['ablation']['no_retrieval_same'], pa['ablation']['no_retrieval_pairs'])
+        check('Promises: 45/50 optimal, 46/50 one-sided (41 also optimal), 32/77 full-context claims misstated, 10/10 models',
+              got == (50, 45, 9, 50, 46, 41, 4, 260, 252, 209, 27, 77, 32, 10, 50, 50), str(got))
+        check('Exact tests: one-sided vs 25% p<1e-100; first-half vs 50% p<1e-20; block sign p 0.0215 and 0.1094',
+              B['one_sided_vs_quarter']['p'] < 1e-100 and B['first_half_vs_half']['p'] < 1e-20
+              and pa['block_sign_test']['5ms']['p_two_sided'] == 0.0215
+              and pa['block_sign_test']['8ms']['p_two_sided'] == 0.1094)
         auto = run('claim_label_autocheck.py', '--mutation-test')
         check('Rule check: 56 rule-decided claims, 0 flagged, 76/97 flips detected',
               '56 of 97 claims are decided' in auto and '0 flagged' in auto and '76 of 97 flipped' in auto)

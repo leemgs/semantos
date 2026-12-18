@@ -416,3 +416,47 @@ required Limitations, unlimited Limitations/ethics/references, two-way anonymise
 6. **Author-only, unchanged:** annotation round 3, sign-off, blind labels for the 358
    proxy-scored explanations, service contributor and OpenReview profiles, the ARR form and
    checklist, the human study, and repository visibility during review.
+
+## 2026-12-18 Best-paper pass (ACL Best Paper commonalities)
+
+Fifth read, against the five ACL Best Paper commonalities (a memorable
+thesis, formal definitions tied to controlled experiments, reusable
+artifacts, a first-page hook with honest limitations, and exact ACL
+format/anonymity). Changes, all from existing logs and no new model calls:
+
+1. **First-page hook.** Figure 1 moved to the top of the right column of
+   page 1 and given a verdict banner ("One answer, three verdicts: decision
+   optimal; citations valid, but one-sided; claim false"), so the abstract
+   and the real counterexample are read together.
+2. **Formal core.** §4 now opens with a formal view (advisor, evidence-only
+   selector, decision value, claim correctness, citation-specific reliance
+   delta) and Proposition 2 (Sufficiency bound); its formal definitions,
+   proof and the note that the kernel selector is held-out optimal under
+   P95 and three other lateness summaries are in Appendix M. The bound
+   explains why the audit's remaining object is the rationale.
+3. **Named phenomenon.** *Selective grounding* names the combination of
+   valid-but-one-sided citation and overstatement of what the cited subset
+   shows (abstract-level thesis now "the three promises fail independently").
+4. **Answer-level decomposition and exact tests (new script).**
+   `code/evaluation/promise_audit.py` recomputes from saved records:
+   45/50 full-context answers choose the held-out optimum, 50/50 cite only
+   valid IDs, 46/50 cite only runs of the chosen configuration (41 of the
+   45 optimal answers), 32/77 full-context claims are misstated and 10/10
+   models have at least one misstated full-context claim; the ablation
+   removes 40 of 42 evidence items with no choice change (50/50) although
+   those 40 runs supply 260 of 285 citations; exact binomial tests give
+   p = 9.0e-139 (one-sided vs 25%) and p = 7.0e-24 (first half vs 50%);
+   block sign tests give p = 0.021 (5 ms) and 0.109 (8 ms). Appendix M
+   Table 22, §5.1–§5.3, §6 and the introduction quote these numbers;
+   `reproduce_paper.py` checks them (46 of 46).
+5. **Narrative trims.** Introduction, §4, §5, §6 and Conclusion were
+   tightened to keep the body ending on page 8 while adding the above;
+   no claim, denominator or scope was weakened (re-checked against the
+   previous text).
+
+Verified after the edits: 29 pages; Conclusion ends on page 8 (Limitations
+starts p9, ethics p10, references pp11-14, appendix from p14, Appendix M on
+p29); 0 overfull boxes; no undefined reference or citation; final-mode
+aclpubcheck All Clear; `reproduce_paper.py` 46/46; `pytest code/tests` 39
+passed and `code/reproduce` 5 passed; `scripts/check_pdf_anonymity.py` clean
+with a UTC creation date; anonymous release 288 files, no forbidden match.

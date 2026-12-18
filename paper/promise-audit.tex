@@ -1,0 +1,25 @@
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Property & Result & Share \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Decision (50 full-context answers, ten models)}} \\
+Chose the held-out optimal configuration & 45/50 & 90\% \\
+Models that did so in every seed & 9/10 & -- \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Citations (same 50 answers)}} \\
+All cited IDs belong to the supplied evidence & 50/50 & 100\% \\
+Cited only runs of the chosen configuration & 46/50 & 92\% \\
+Cited a run of a competing configuration & 4/50 & 8\% \\
+Cited retrieval runs of the chosen configuration & 252/260 & 97\% \\
+Cited retrieval runs in the first half of the list & 209/260 & 80\% \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Claims (full-context explanations)}} \\
+Misstated claims & 32/77 & 42\% \\
+Models with at least one misstated full-context claim & 10/10 & -- \\
+Misstated claims, all audited variants (Table~\ref{tab:claims}) & 41/97 & 42\\% \\\\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Evidence ablation (same 50 answers)}} \\
+Choice unchanged when all retrieval items are removed & 50/50 & 100\% \\
+Choice unchanged when the graph item is removed & 50/50 & 100\% \\
+\bottomrule
+\end{tabular}
