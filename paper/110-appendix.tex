@@ -429,3 +429,18 @@ Table~\ref{tab:promises} places the three promises side by side for the same 50 
 \input{promise-audit.tex}
 \end{adjustbox}
 \end{table}
+
+\section{Reporting Checklist for Evidence-Grounded Advice}
+\label{app:checklist}
+Each item below follows from a finding of this paper; the pointer gives the evidence. A study of cited advice can adopt it without our testbed.
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item \textbf{Give a non-LLM selector the same evidence} and report whether the model beats it. Without this baseline, a correct decision cannot be told from a reading of the evidence (\S\ref{subsec:decisions}).
+\item \textbf{Report the three promises per answer}, not as separate averages: decision value, citation validity and claim correctness, and how often they hold together (\S\ref{subsec:citations}; Appendix~\ref{app:promises}).
+\item \textbf{Measure what the citations leave out.} Report the share of cited runs that belong to the chosen option and the share from the first half of the list; per-citation support scores cannot see one-sided lists (\S\ref{subsec:citations}).
+\item \textbf{Check claims against the supplied evidence exactly} where the evidence is structured: values, ranges, superlatives and quantifiers (\S\ref{subsec:claims}).
+\item \textbf{Test several evidence formats.} The same measurements gave different decisions as JSON, as prose logs and with documentation excerpts (\S\ref{subsec:generality}; Appendix~\ref{app:text}).
+\item \textbf{Count models, not seeds}, when seeds largely repeat a model's behaviour at temperature~0, and say which comparisons were not tested (Appendix~\ref{app:text}).
+\item \textbf{Register predictions before running controls} and report the failed ones (Appendix~\ref{app:text}).
+\item \textbf{State who verified each label}: an AI draft, one author, or blind annotators, and which results rest only on automatic checks (Limitations).
+\end{enumerate}
+

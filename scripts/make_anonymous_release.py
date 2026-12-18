@@ -46,6 +46,7 @@ EXCLUDE = [
     'scripts/check_references.py',         # internal bibliography checker
     'scripts/check_pdf_anonymity.py',      # lists the identifying terms itself
     'code/semantos_logo01.png',            # logo shows the public project name
+    'paper/best-paper-analysis.md',        # internal analysis of award papers
     'REVIEWER_ACCEPT_TODO.md',             # internal reviewer-risk list for the authors
     'scripts/make_anonymous_release.py',   # lists the identifying terms itself
 ]
