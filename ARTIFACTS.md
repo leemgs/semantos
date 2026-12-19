@@ -14,7 +14,7 @@ python3 code/evaluation/reproduce_paper.py
 The script copies `code/evaluation/results/` to a temporary directory, reruns
 every analysis on the raw logs, and compares the regenerated LaTeX tables
 byte for byte with the files the paper includes. It also recomputes the
-numbers quoted in the text. Expected output: `58 of 58 checks passed`
+numbers quoted in the text. Expected output: `64 of 64 checks passed`
 (about 20 seconds on a laptop CPU; no GPU, no API key, no network).
 
 ## 2. Where each claim in the paper comes from
@@ -43,6 +43,9 @@ numbers quoted in the text. Expected output: `58 of 58 checks passed`
 | §5.5, Limitations; Appendix L (Tables 20–21): eight further hosted models in the text-evidence task (Groq, Gemini API, OpenRouter) | `results/text-evidence-models/` (`plan.json`, `records.jsonl`, `summary.json`, `explanations-for-review.csv`) | `text_evidence_models.py score` (`plan`, `run` need `GROQ_API_KEY`, `GEMINI_API_KEY_*`, `OPENROUTER_ALT_KEY`; 165 recorded calls, 0.16 USD; Qwen3.8-27B excluded, see `plan.json` and `summary.json`) |
 | §5.3, Limitations; Appendix M (Tables 24–26): multi-LLM cross-check of the 97 claim labels, 330 distinct proxy-scored explanations and claim extraction (not human annotation) | `results/model-crosscheck/` (`plan.json`, `records.jsonl`, `summary.json`, `records-abandoned-openrouter.jsonl`) | `model_crosscheck.py score` (`run` uses free-tier Gemini API, OpenRouter `:free` and Groq routes; 1,257 recorded calls, 0 USD) |
 | §6, Appendix P: the assigned-decision test of whether one-sided citation follows the decision | `results/assigned-choice/` (`plan.json`, `records.jsonl`, `ai-readings.json`, `explanations-for-review.csv`) | `assigned_choice.py score` (`run` needs `OPENROUTER_API_KEY`, 0.53 USD) |
+| §6 meta-evaluation paragraph; Appendix M (Table 28): same four judges on 97 claims vs explanations (pairwise kappa matrix, severity ordering 77/79, union 79 vs proxy 45) | `results/model-crosscheck/records.jsonl`, `summary.json` | `judge_failure.py` → `results/model-crosscheck/judge-failure.json`, `paper/judge-failure.tex` |
+| §5.3 mechanism summary, §6 proposition links; Appendix N (Table 30): mechanism split of the 41 misstatements, 35/41 control choice, selective-grounding / assigned / SQLite / entailment counts | `model-audit-summary/claim-audit.json`, `promise-audit.json`, `entailment-judge.json`, `model-audit-*/records.json`, `results/assigned-choice/summary.json`, `results/domain-sqlite/explanations-read.csv` | `failure_taxonomy.py` → `model-audit-summary/failure-taxonomy.json`, `paper/failure-taxonomy.tex` |
+| §5.5 format contrast; Appendix L (Table 19): same SQLite measurements in JSON, prose logs, logs+documentation, documentation only and neutral excerpts, plus the eight added models | `results/domain-sqlite/summary.json`, `results/text-evidence*/summary.json` | `evidence_format.py` → `results/domain-sqlite/evidence-format.json`, `paper/evidence-format.tex` |
 | Not in the paper: human-impact study materials (protocol, consent template, stimuli, static instrument and claude.ai online collection page; not yet run, no human data) | `paper/human-study/` | `human_study.py build`, `power`, `analyze` |
 | §5.1 metric robustness; Appendix B (Table 7): held-out grid re-scored with mean and median lateness and 200\,$\mu$s misses | `results/controlled-2026-09-26/runs.jsonl` | `metric_sensitivity.py` (verifies its P95 column against `analysis.json` before writing the table) |
 | Appendix B local and temporal-holdout measurements | `results/local-2026-09-26/`, `results/kernel-local-2026-09-26/` | `analyze.py`, `analyze_kernel_local.py` |

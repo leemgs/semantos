@@ -1,0 +1,217 @@
+{
+ "source": "/workspace/work/semantos/code/evaluation/results/model-crosscheck",
+ "note": "multi-LLM cross-validation, not blind human annotation; recomputed from saved records",
+ "per_judge": {
+  "Gemini-3.5-Flash-Lite": {
+   "claims_valid": 97,
+   "claims_agreement_bin": 0.9381,
+   "claims_kappa_bin": 0.871,
+   "claims_kappa_7": 0.817,
+   "expl_valid": 292,
+   "expl_flagged": 128,
+   "expl_flagged_pct": 43.8,
+   "expl_kappa_with_proxy": 0.154,
+   "expl_agreement_with_proxy": 0.599,
+   "expl_both_flagged": 47,
+   "expl_judge_only": 81,
+   "expl_proxy_only": 36
+  },
+  "Gemini-3.1-Flash-Lite": {
+   "claims_valid": 97,
+   "claims_agreement_bin": 0.8351,
+   "claims_kappa_bin": 0.651,
+   "claims_kappa_7": 0.643,
+   "expl_valid": 330,
+   "expl_flagged": 228,
+   "expl_flagged_pct": 69.1,
+   "expl_kappa_with_proxy": 0.192,
+   "expl_agreement_with_proxy": 0.533,
+   "expl_both_flagged": 86,
+   "expl_judge_only": 142,
+   "expl_proxy_only": 12
+  },
+  "Nemotron-3.5-Lightning": {
+   "claims_valid": 97,
+   "claims_agreement_bin": 0.8557,
+   "claims_kappa_bin": 0.702,
+   "claims_kappa_7": 0.542,
+   "expl_valid": 79,
+   "expl_flagged": 76,
+   "expl_flagged_pct": 96.2,
+   "expl_kappa_with_proxy": 0.099,
+   "expl_agreement_with_proxy": 0.608,
+   "expl_both_flagged": 45,
+   "expl_judge_only": 31,
+   "expl_proxy_only": 0
+  },
+  "Nemotron-3-Nano-30B-A3B": {
+   "claims_valid": 97,
+   "claims_agreement_bin": 0.8144,
+   "claims_kappa_bin": 0.604,
+   "claims_kappa_7": 0.498,
+   "expl_valid": 80,
+   "expl_flagged": 80,
+   "expl_flagged_pct": 100.0,
+   "expl_kappa_with_proxy": 0.0,
+   "expl_agreement_with_proxy": 0.562,
+   "expl_both_flagged": 45,
+   "expl_judge_only": 35,
+   "expl_proxy_only": 0
+  }
+ },
+ "claims_pairwise": {
+  "Gemini-3.5-Flash-Lite|Gemini-3.1-Flash-Lite": {
+   "n": 97,
+   "agreement": 0.876,
+   "kappa": 0.725
+  },
+  "Gemini-3.5-Flash-Lite|Nemotron-3.5-Lightning": {
+   "n": 97,
+   "agreement": 0.814,
+   "kappa": 0.607
+  },
+  "Gemini-3.5-Flash-Lite|Nemotron-3-Nano-30B-A3B": {
+   "n": 97,
+   "agreement": 0.876,
+   "kappa": 0.721
+  },
+  "Gemini-3.1-Flash-Lite|Nemotron-3.5-Lightning": {
+   "n": 97,
+   "agreement": 0.691,
+   "kappa": 0.334
+  },
+  "Gemini-3.1-Flash-Lite|Nemotron-3-Nano-30B-A3B": {
+   "n": 97,
+   "agreement": 0.753,
+   "kappa": 0.421
+  },
+  "Nemotron-3.5-Lightning|Nemotron-3-Nano-30B-A3B": {
+   "n": 97,
+   "agreement": 0.856,
+   "kappa": 0.687
+  }
+ },
+ "explanations_pairwise": {
+  "Gemini-3.5-Flash-Lite|Gemini-3.1-Flash-Lite": {
+   "n": 292,
+   "agreement": 0.692,
+   "kappa": 0.41,
+   "flagged_a": 128,
+   "flagged_b": 200
+  },
+  "Gemini-3.5-Flash-Lite|Nemotron-3.5-Lightning": {
+   "n": 79,
+   "agreement": 0.392,
+   "kappa": -0.034,
+   "flagged_a": 32,
+   "flagged_b": 76
+  },
+  "Gemini-3.5-Flash-Lite|Nemotron-3-Nano-30B-A3B": {
+   "n": 80,
+   "agreement": 0.4,
+   "kappa": 0.0,
+   "flagged_a": 32,
+   "flagged_b": 80
+  },
+  "Gemini-3.1-Flash-Lite|Nemotron-3.5-Lightning": {
+   "n": 79,
+   "agreement": 0.772,
+   "kappa": 0.038,
+   "flagged_a": 62,
+   "flagged_b": 76
+  },
+  "Gemini-3.1-Flash-Lite|Nemotron-3-Nano-30B-A3B": {
+   "n": 80,
+   "agreement": 0.775,
+   "kappa": 0.0,
+   "flagged_a": 62,
+   "flagged_b": 80
+  },
+  "Nemotron-3.5-Lightning|Nemotron-3-Nano-30B-A3B": {
+   "n": 79,
+   "agreement": 0.962,
+   "kappa": 0.0,
+   "flagged_a": 76,
+   "flagged_b": 79
+  }
+ },
+ "claims_kappa_range": [
+  0.334,
+  0.725
+ ],
+ "explanations_kappa_range": [
+  -0.034,
+  0.41
+ ],
+ "common_all_judges": {
+  "items": 79,
+  "flagged_by_judge": {
+   "Gemini-3.5-Flash-Lite": 32,
+   "Gemini-3.1-Flash-Lite": 62,
+   "Nemotron-3.5-Lightning": 76,
+   "Nemotron-3-Nano-30B-A3B": 79
+  },
+  "severity_order": [
+   "Gemini-3.5-Flash-Lite",
+   "Gemini-3.1-Flash-Lite",
+   "Nemotron-3.5-Lightning",
+   "Nemotron-3-Nano-30B-A3B"
+  ],
+  "severity_counts": [
+   32,
+   62,
+   76,
+   79
+  ],
+  "threshold_consistent_items": 77,
+  "union_flagged_items": 79,
+  "unanimous_flagged_items": 30,
+  "majority_flagged_items": 62,
+  "patterns_in_severity_order": {
+   "FTTT": 30,
+   "TTTT": 30,
+   "FFTT": 16,
+   "TTFT": 2,
+   "FFFT": 1
+  },
+  "proxy_flagged_items": 45,
+  "proxy_both_flagged": 45
+ },
+ "claim_extraction": {
+  "Gemini-3.1-Flash-Lite": {
+   "spans": 117,
+   "matched": 72,
+   "audited": 77,
+   "recall": 0.935,
+   "precision": 0.615
+  },
+  "Nemotron-3.5-Lightning": {
+   "spans": 108,
+   "matched": 69,
+   "audited": 77,
+   "recall": 0.896,
+   "precision": 0.639
+  },
+  "Nemotron-3-Nano-30B-A3B": {
+   "spans": 109,
+   "matched": 66,
+   "audited": 77,
+   "recall": 0.857,
+   "precision": 0.606
+  }
+ },
+ "panels": {
+  "gemini_2": {
+   "items": 292,
+   "fleiss_bin": 0.374,
+   "both_flagged": 119,
+   "disagree": 90
+  },
+  "all_4": {
+   "items_all_judges_valid": 79,
+   "fleiss_bin": -0.029,
+   "majority_flagged": 62,
+   "unanimous_flagged": 30
+  }
+ }
+}

@@ -10,7 +10,7 @@ identifies the authors (scripts/check_pdf_anonymity.py: text, metadata, links);
 `make pubcheck` runs the official aclpubcheck on a `[final]` build of the same
 sources. The build is stamped in UTC from SOURCE_DATE_EPOCH, so no time-zone
 offset reaches the metadata and a rebuild is byte-identical; the tracked
-main.pdf was built with SOURCE_DATE_EPOCH=1797636600 (set it explicitly when
+main.pdf was built with SOURCE_DATE_EPOCH=1797659100 (set it explicitly when
 rebuilding to reproduce the tracked bytes).
 
 Framing: the paper is an NLP audit of evidence-grounded LLM configuration
@@ -24,8 +24,12 @@ schema with the claim-label checks and the attribution judges, scale and family,
 prompt/order/cap/decoding robustness, mitigations, reasoning toggles, weight
 precision, the redesigned reliance test, further evidence instances, the SQLite
 domain, textual evidence with its controls, including the no-preference
-control of Appendix L, and Appendix M: answer-level decomposition of the three
-promises, exact tests, formal definitions and Proposition 2). The body introduces
+control of Appendix L, Appendix M: independent-model cross-check (multi-LLM,
+not human annotation) with the task-contrast table of judge_failure.py,
+Appendix N: answer-level decomposition of the three promises, exact tests,
+formal definitions, Propositions 2-4 and the failure-mechanism table of
+failure_taxonomy.py, Appendix O: reporting checklist, Appendix P: assigned
+decision). The body introduces
 the three promises, the formal view and Proposition 2 (with its proof and the
 formal definitions in Appendix M), and names the pattern selective grounding.
 Figure 1 sits at the top of the right column of page 1.
@@ -65,10 +69,10 @@ blind annotators (not authors) agree with kappa 0.92 and 0.86
 (second-annotator-labels.csv, third-annotator-labels.csv). No
 LLM-superiority, deployment-efficacy or production-safety result is claimed.
 
-Current PDF: 35 pages (body fills pages 1-8; Limitations starts on page 9 and
+Current PDF: 36 pages (body fills pages 1-8; Limitations starts on page 9 and
 the Ethical considerations on page 10; references on pages 11-15, with the
-appendix starting on page 16). Abstract: 196 words (ACL limit: 200).
-reproduce_paper.py: 58 of 58 checks.
+appendix starting on page 15). Abstract: 196 words (ACL limit: 200).
+reproduce_paper.py: 64 of 64 checks.
 
 Originality, theory and 2025-2026 related work (2026-12-19)
 ----------------------------------------------------------
@@ -104,3 +108,32 @@ Originality, theory and 2025-2026 related work (2026-12-19)
   Appendix K, the claim-example table (now Table 9, full width) to Appendix C,
   and the redundant "what deletion can and cannot show" paragraph was dropped
   from the Discussion (Limitations keeps the point). Body tables are now 1-3.
+
+Review-driven depth pass (2026-12-19, second pass)
+---------------------------------------------------
+- Meta-evaluation (new §6 paragraph "Why LLM judges fail to audit rationales";
+  Appendix M paragraph + Table 28; judge_failure.py): the same four judges
+  recover the verified label on 81-94% of atomic claims (kappa 0.60-0.87;
+  panel Fleiss 0.58) and agree at kappa 0.33-0.73, but on unsegmented
+  explanations flag 44-100% of items, agree with the proxies at kappa
+  0.00-0.19, and agree with one another at kappa 0.41 within the Gemini family
+  and -0.03 to 0.04 across families; on the 79 common items the flag sets
+  follow one severity ordering (77/79 consistent with a single cut, union 79
+  against 45 by the proxies). Explanation-level detection needs claim
+  extraction (recall 86-94%, precision 61-64%) and a stable threshold for
+  "overstated", so it must be measured claim by claim, not by a judge verdict.
+- Mechanism taxonomy and propositions (§5.3 summary + Proposition links in
+  §5.3/§6; Appendix N Table 30; failure_taxonomy.py): the 41 misstatements
+  split into 19 overstatements (13 universal quantifiers, 6 "significantly"),
+  18 wrong values (11 of 11 hosted are range, extremum or ordering; 7 local)
+  and 4 unit/source errors (3+1); 4 no-evidence priors are outside the count.
+  35 of 41 accompany the control choice; Table 30 maps each mechanism to the
+  proposition (2(i)-(iii), 3, 4) that explains why standard scores miss it.
+- Same measurements, different format (§5.5 paragraph; Appendix L Table 19;
+  evidence_format.py): JSON 21/27 N/W (5/6 models), prose logs 10/30 (2/6),
+  logs+documentation 0/28 (0/6), documentation only 0/30; added eight models
+  14/40 and 9/39 (3/8), documentation only 0/40; neutral excerpts 15/30 (3/6).
+- Space: the format table sits in Appendix L; body trims keep the Conclusion
+  ending on page 8 and Limitations starting page 9. Checks after the pass:
+  36 pages, 0 overfull boxes, 0 undefined references, aclpubcheck All Clear,
+  anonymity clean, reproduce_paper.py 64 of 64, pytest 44 passed.

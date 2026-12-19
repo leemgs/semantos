@@ -461,3 +461,22 @@ Hosted runs (2026-09-27, OpenRouter, `--response-format json_schema`,
   versions, probes with answers computed from the evidence) and a static
   response instrument; `power` sizes the study by simulation; `analyze` runs
   the planned tests on returned response files. No human data exist.
+
+## Review-driven derived analyses (2026-12-19; saved data only, no API)
+
+```bash
+python3 judge_failure.py --out results/model-crosscheck/judge-failure.json --tex ../../paper/judge-failure.tex
+python3 failure_taxonomy.py --results results --out results/model-audit-summary/failure-taxonomy.json --tex ../../paper/failure-taxonomy.tex
+python3 evidence_format.py --results results --out results/domain-sqlite/evidence-format.json --tex ../../paper/evidence-format.tex
+```
+
+- `judge_failure.py` compares the same four judges on the 97 atomic claims and on
+  the explanations they scored (pairwise kappa, severity ordering on the 79 common
+  items), from `results/model-crosscheck/`.
+- `failure_taxonomy.py` splits the 41 verified misstatements by deterministic rules
+  on the audited claim text, reads each claim's model/variant choice from the model
+  records, and assembles the Proposition 2-4 crosswalk (Appendix N Table 30).
+- `evidence_format.py` builds the SQLite evidence-format contrast from
+  `domain-sqlite` and `text-evidence*` summaries (Appendix L Table 19).
+
+All three are rerun and checked by `reproduce_paper.py` (64 of 64).

@@ -320,6 +320,31 @@ def main():
         auto = run('claim_label_autocheck.py', '--mutation-test')
         check('Rule check: 56 rule-decided claims, 0 flagged, 76/97 flips detected',
               '56 of 97 claims are decided' in auto and '0 flagged' in auto and '76 of 97 flipped' in auto)
+        run('judge_failure.py', '--crosscheck', res/'model-crosscheck',
+            '--out', tmp/'judge-failure.json', '--tex', tmp/'judge-failure.tex')
+        same_file('Judge task-contrast table', tmp/'judge-failure.tex', 'judge-failure.tex')
+        jf = json.loads((tmp/'judge-failure.json').read_text())
+        ca = jf['common_all_judges']
+        check('Judge failure: claim kappa 0.334-0.725; explanation kappa 0.410 (Gemini pair) and -0.034-0.038; 77/79 threshold; union 79 vs proxy 45',
+              jf['claims_kappa_range'] == [0.334, 0.725] and jf['explanations_kappa_range'] == [-0.034, 0.41]
+              and ca['threshold_consistent_items'] == 77 and ca['union_flagged_items'] == 79
+              and ca['proxy_flagged_items'] == 45, str((jf['claims_kappa_range'], jf['explanations_kappa_range'])))
+        run('failure_taxonomy.py', '--results', res, '--out', tmp/'failure-taxonomy.json', '--tex', tmp/'failure-taxonomy.tex')
+        same_file('Failure-mechanism table', tmp/'failure-taxonomy.tex', 'failure-taxonomy.tex')
+        ft = json.loads((tmp/'failure-taxonomy.json').read_text())
+        ck, dc = ft['mechanisms']['checks'], ft['decoupling']
+        check('Mechanisms: 13 quantifier, 6 significance, 7 range, 11 extremum/ordering, 3 unit, 1 source; 35/41 control; 9 always-optimal misstate',
+              (ck['quantifier'], ck['significance'], ck['range'], ck['extremum_or_ordering'], ck['unit'], ck['source'],
+               dc['misstated_with_control_choice'], dc['always_optimal_with_misstatement']) ==
+              (13, 6, 7, 11, 3, 1, 35, 9), str(ck))
+        run('evidence_format.py', '--results', res, '--out', tmp/'evidence-format.json', '--tex', tmp/'evidence-format.tex')
+        same_file('Evidence-format contrast table', tmp/'evidence-format.tex', 'evidence-format.tex')
+        ef = json.loads((tmp/'evidence-format.json').read_text())['rows']
+        got_ef = tuple((ef[k]['valid'], ef[k]['normal_wal'], ef[k]['models_any']) for k in
+                       ('json', 'logs', 'logs_docs', 'docs', 'logs_neutral', 'added_logs', 'added_logs_docs', 'added_docs'))
+        check('Format contrast: 21/27 JSON, 10/30 logs, 0/28 logs+docs, 0/30 docs, 15/30 neutral; added 14/40, 9/39, 0/40',
+              got_ef == ((27, 21, 5), (30, 10, 2), (28, 0, 0), (30, 0, 0), (30, 15, 3),
+                         (40, 14, 3), (39, 9, 3), (40, 0, 0)), str(got_ef))
 
         if a.keep:
             if a.keep.exists():

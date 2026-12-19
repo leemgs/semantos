@@ -129,3 +129,16 @@ added from saved API records and should be confirmed:
       κ 0.37 between the two Gemini judges).
 - [ ] Ethics/Appendix compute: "about 2,647 hosted API calls" (adds 165 in the
       text-evidence model expansion, 1,315 in the multi-model cross-check).
+
+## Review-driven depth pass (2026-12-19) — new wording to sign off
+
+No new data or API call; the counts are produced by `judge_failure.py`,
+`failure_taxonomy.py` and `evidence_format.py` and checked by
+`reproduce_paper.py` (64 of 64). Please confirm the statements and their wording:
+
+- [ ] "The 41 misstatements split into 19 overstatements (13 quantifiers, 6 'significantly'), 18 wrong values (all 11 hosted are a range, extremum or ordering; 7 local) and 4 unit or source errors (3+1); 4 further no-evidence claims invent a prior" (`claim-audit.json`, `failure-taxonomy.json` rule split).
+- [ ] "35 of the 41 misstated claims accompany a choice of the control" (read from `model-audit-*/records.json` config per model and variant; 35/41) and "32 of 77 full-context claims" / "nine that always choose the optimum".
+- [ ] The same four judges: "recover the verified label on 81–94% of atomic claims (κ 0.60–0.87; panel Fleiss 0.58) and agree at κ 0.33–0.73"; "on unsegmented explanations flag 44–100%, agree with the proxies at κ 0.00–0.19, agree with one another at κ 0.41 within the Gemini family and −0.03 to 0.04 across families (79 common items: 77 follow one severity ordering, union 79 against 45)" (`judge-failure.json`, Table 28).
+- [ ] "Same measurements in five evidence formats": JSON 21/27 (5/6), prose logs 10/30 (2/6), logs+documentation 0/28 (0/6), documentation only 0/30, neutral excerpts 15/30 (3/6); added models 14/40, 9/39 (3/8), 0/40; documentation alone 0/70 across 14 models (`evidence-format.json`, Table 19).
+- [ ] Proposition mapping in §5.3, §6 and Appendix N Table 30: Prop. 2(i)–(ii) for decision–rationale decoupling, 2(iii) for validity without correctness, 4 for uncited remainder/quantifier refutation, 3 for one-sided citation under free choice vs assigned decision, and the SQLite conflict row.
+- [ ] Placement: the evidence-format table sits in Appendix L (Table 19); the body keeps the Conclusion ending on page 8.

@@ -372,3 +372,56 @@ superseded plans as `plan-abandoned-*.json`. Coverage: Gemini-3.1 completed
   only because the OpenRouter balance ran out. Qwen3.8-27B in the text-evidence
   expansion is unscored (hidden reasoning on OpenRouter; Groq daily quota).
 - **P2 camera-ready:** optional 2026 citation search; enlarge 8 pt tables.
+
+---
+
+## 9. 2026-12-19 second pass: review-driven depth without new API calls
+
+Written after the external top-tier review (80/100, Probably accept) named three
+objections: (1) the main task is one host with the default best, so added value
+is not shown; (2) the 358 explanations are proxy-scored while multi-LLM judges
+disagree (kappa -0.03 to 0.37); (3) the 97 claim labels rest on one author.
+This pass brought three analyses already derivable from the committed data into
+the body (§5.3, §5.5, §6) and the appendices; no number, label or citation was
+invented and no API call was made.
+
+- **Meta-evaluation (new §6 paragraph "Why LLM judges fail to audit rationales";
+  Appendix M paragraph and Table 28; `judge_failure.py`).** The same four
+  judges recover the verified label on 81-94% of the 97 atomic claims (kappa
+  0.60-0.87; panel Fleiss 0.58; pairwise kappa 0.33-0.73) but on unsegmented
+  explanations flag 44-100% of items, agree with the proxies at kappa 0.00-0.19
+  and with one another at kappa 0.41 (Gemini pair, 292 items) and -0.03 to 0.04
+  across families. On the 79 items all four scored, the flag sets follow one
+  severity ordering (32, 62, 76, 79 items flagged; 77/79 consistent with a
+  single cut; union 79 against 45 by the proxies). Claim extraction accounts
+  for part of the gap (108-117 spans for 77 claims; recall 86-94%, precision
+  61-64%). The task boundary, not a general inability to check arithmetic, is
+  the finding: explanation-level audit should be measured claim by claim with
+  exact checks and blind labels, not delegated to a judge verdict.
+- **Mechanism taxonomy and Propositions 2-4 (§5.3 summary and proposition links;
+  Appendix N Table 30; `failure_taxonomy.py`).** The 41 misstatements split by
+  deterministic rules on the audited claim text into 19 overstatements (13
+  universal quantifiers, 6 "significantly"), 18 wrong values (all 11 hosted are
+  range 7 or extremum/ordering 4; 7 local) and 4 unit/source errors (3+1); 4
+  no-evidence priors are reported outside the misstated count. 35 of 41
+  accompany the control choice (32/77 full-context claims; 10/10 models, 9/9
+  always-optimal). Table 30 maps each mechanism to Prop. 2(i)-(iii), 3 and 4
+  (e.g. Prop. 4 makes a per-citation score blind to the uncited blocks that
+  refute a quantifier; Prop. 3 identifies decision-conditioned citation only
+  under an assigned decision: 89/89 kept, 129/139 runs of the assigned config
+  under worse; SQLite: 13/21 run-following answers misstate, 9/27 report the
+  table as agreeing, 0/6 table-keeping answers misstate).
+- **Same measurements, different evidence format (§5.5 paragraph; Appendix L
+  Table 19; `evidence_format.py`).** JSON 21/27 N/W (5/6 models), prose logs
+  10/30 (2/6), logs+documentation 0/28 (0/6), documentation only 0/30, neutral
+  excerpts 15/30 (3/6); eight added models give 14/40, 9/39 (3/8) and 0/40;
+  documentation alone sends none of 70 answers across 14 models.
+- **Space kept at 8 pages**: the format table is in Appendix L; trims in §1, §2,
+  §4, §5 and §6 offset the new body text. Conclusion ends on page 8,
+  Limitations starts page 9. 36 pages; 0 overfull boxes; no undefined
+  references; `aclpubcheck` All Clear; anonymity clean; `reproduce_paper.py`
+  64 of 64; `pytest` 44 passed; anonymous release builds and scans clean.
+- **Still open (unchanged):** P0 author-only (round 3, sign-off, blind labels
+  for 358 explanations, ARR form, profiles); P1 new measurements (task where
+  the default is not best, tuner head-to-head, reader study, paid judge panel);
+  P2 camera-ready.
