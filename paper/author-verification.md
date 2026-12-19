@@ -155,3 +155,20 @@ by `reproduce_paper.py` (74 of 74). Please confirm the statements:
 - [ ] Assigned worse: 29 kept, 129/139 assigned runs, 91/139 first half, proxy 9/29; invited 95/133, 117/133, 19/30; 89/89 valid assigned answers kept (`assigned-choice/`). Default-optimal reruns: 180/180, 120/120, 20/20, 40/40 control.
 - [ ] §6 / Appendix N envelope: 79 common items, judge flags 32/62/76/79, 77/79 single severity cut, 30 unanimous, 62 majority; proxy 45, all inside the union, 34 union items without proxy flag (12 unanimous); 292 Gemini items union 209 vs proxy 83; Gemini-3.1-Flash-Lite 228/330 vs proxy 98 (`judge-failure.json`, Table 30).
 - [ ] Framing paragraphs in §1, §4 and §6 link the selector, ablation/deletion/reversal and atomic claim checks to Propositions 2-4 and to the narrow gap between the abstract framing and the observed counts.
+
+
+## Round 3 and further blind claim sheet (2026-12-20) — sign-off needed
+
+The returned blind annotation (`paper/annotation-round3/taskA-claims.csv`,
+`taskB-sqlite.csv`, `paper/fourth-annotator-labels.csv`) was processed by
+`blind_round3.py score` and `claim_review_agreement.py`. The automatic figures
+(heuristic Task A match, Task B kappa, claim-label kappa/confusion matrices)
+are recomputed by `reproduce_paper.py` and `code/tests/test_annotation_round3.py`.
+The span-by-span reconciliation in `paper/annotation-round3/taskA-adjudication.csv`
+is an assistant-prepared judgment under fixed rules (match / fragment / extra /
+nonclaim) and should be checked by the author before it is treated as an author
+verification; it covers all 77 audited claims and marks 21 extra spans, 11
+fragments and 5 period setup values. Please also confirm that the further blind
+annotator is not an author and consents to the release of the labels and the
+reported agreement, and note that the blind sheet still had stale sentences on
+rows 48 and 53 (the annotator flagged both).

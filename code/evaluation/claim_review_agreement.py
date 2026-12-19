@@ -33,6 +33,8 @@ import argparse
 import collections
 import csv
 import json
+import math
+import random
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -49,6 +51,29 @@ def cohen_kappa(a, b):
     ca, cb = collections.Counter(a), collections.Counter(b)
     pe = sum(ca[k] * cb[k] for k in set(ca) | set(cb)) / n**2
     return po, (po - pe) / (1 - pe) if pe < 1 else 1.0
+
+
+def wilson(k, n, z=1.959963984540054):
+    """Wilson score interval (point, low, high) for k successes in n trials."""
+    if n == 0:
+        return 0.0, 0.0, 0.0
+    p = k / n
+    d = 1 + z * z / n
+    c = (p + z * z / (2 * n)) / d
+    h = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
+    return p, max(0.0, c - h), min(1.0, c + h)
+
+
+def bootstrap_kappa(a, b, reps=20000, seed=0):
+    """Percentile 95% interval of Cohen's kappa by resampling items (fixed seed)."""
+    rng = random.Random(seed)
+    n = len(a)
+    ks = []
+    for _ in range(reps):
+        idx = [rng.randrange(n) for _ in range(n)]
+        ks.append(cohen_kappa([a[i] for i in idx], [b[i] for i in idx])[1])
+    ks.sort()
+    return round(ks[int(0.025 * reps)], 4), round(ks[int(0.975 * reps) - 1], 4)
 
 
 def export(args):
@@ -170,8 +195,24 @@ def kappa(args):
     for i, (v, lab) in enumerate(zip(first, second)):
         if v != lab:
             disagreements.append({'id': i, 'verified': v, 'annotator': lab, **({'note': notes[i]} if i in notes else {})})
+    # confusion matrices (rows = verified labels, columns = annotator labels)
+    def matrix(x, y, labs):
+        return {v: {l: sum(1 for a, b in zip(x, y) if a == v and b == l) for l in labs} for v in labs}
+    xb = [x in MISSTATED for x in first]
+    yb = [x in MISSTATED for x in second]
     rec.update({'claims': len(first), 'agreement_7': round(po, 4), 'kappa_7': round(k, 4),
                 'agreement_binary': round(pb, 4), 'kappa_binary': round(kb, 4),
+                'agree_7_count': sum(x == y for x, y in zip(first, second)),
+                'agree_binary_count': sum(x == y for x, y in zip(xb, yb)),
+                'wilson_agreement_7': [round(v, 4) for v in wilson(sum(x == y for x, y in zip(first, second)), len(first))],
+                'wilson_agreement_binary': [round(v, 4) for v in wilson(sum(x == y for x, y in zip(xb, yb)), len(first))],
+                'bootstrap_kappa_7': list(bootstrap_kappa(first, second)),
+                'bootstrap_kappa_binary': list(bootstrap_kappa(xb, yb, seed=1)),
+                'confusion_7': {'labels': LABELS, 'counts': matrix(first, second, LABELS)},
+                'confusion_binary': {'tp': sum(a and b for a, b in zip(xb, yb)),
+                                     'fp': sum((not a) and b for a, b in zip(xb, yb)),
+                                     'fn': sum(a and (not b) for a, b in zip(xb, yb)),
+                                     'tn': sum((not a) and (not b) for a, b in zip(xb, yb))},
                 'procedure': 'independent annotator labeled blind (without drafted labels or checks)',
                 'disagreements': disagreements,
                 'misstated_by_annotator': sum(x in MISSTATED for x in second)})
@@ -208,26 +249,37 @@ def panel(args):
     items = list(zip(*raters))
     f7 = fleiss_kappa(items)
     fb = fleiss_kappa([[x in MISSTATED for x in it] for it in items])
-    majority, no_majority = [], 0
+    same, tied, tied_with_verified, no_majority = 0, 0, 0, 0
     for it in items:
-        lab, cnt = collections.Counter(it).most_common(1)[0]
-        no_majority += cnt * 2 <= len(it)
-        majority.append(lab)
-    same = sum(m == v for m, v in zip(majority, verified))
+        counts = collections.Counter(it)
+        top = max(counts.values())
+        winners = [lab for lab, cnt in counts.items() if cnt == top]
+        if len(winners) > 1:
+            tied += 1
+            tied_with_verified += it[0] in winners
+        else:
+            same += winners[0] == it[0]
+        no_majority += top * 2 <= len(it)
     pairs = {}
     for i in range(len(annot)):
         for j in range(i + 1, len(annot)):
             _, k = cohen_kappa(annot[i], annot[j])
             _, kb = cohen_kappa([x in MISSTATED for x in annot[i]], [x in MISSTATED for x in annot[j]])
-            pairs[f'{i + 2}-{j + 2}'] = {'kappa_7': round(k, 4), 'kappa_binary': round(kb, 4)}
+            pairs[f'{i + 2}-{j + 2}'] = {'kappa_7': round(k, 4), 'kappa_binary': round(kb, 4),
+                                          'agreement_7': round(sum(a == b for a, b in zip(annot[i], annot[j])) / len(verified), 4)}
     print(f'Fleiss kappa: seven labels {f7:.3f}, misstated vs not {fb:.3f}; '
-          f'majority = verified label for {same} of {len(verified)} claims ({no_majority} without majority)')
+          f'strict majority = verified label for {same} of {len(verified) - tied} claims; '
+          f'{tied} ties ({tied_with_verified} include the verified label); '
+          f'{no_majority} items without a majority')
     for key, v in pairs.items():
         print(f'annotators {key}: kappa {v["kappa_7"]:.3f} (seven labels), {v["kappa_binary"]:.3f} (binary)')
     audit['annotator_panel'] = {
         'raters': ['author-verified labels'] + [f'blind annotator {i + 2}' for i in range(len(annot))],
         'fleiss_kappa_7': round(f7, 4), 'fleiss_kappa_binary': round(fb, 4),
         'majority_equals_verified': same, 'items_without_majority': no_majority,
+        'tied_items': tied, 'tied_items_including_verified': tied_with_verified,
+        'strict_majority_items': len(verified) - tied,
+        'verified_in_top_label_set': same + tied_with_verified,
         'pairwise_annotators': pairs}
     AUDIT.write_text(json.dumps(audit, indent=2, ensure_ascii=False) + '\n')
 

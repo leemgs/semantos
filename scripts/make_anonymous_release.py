@@ -42,7 +42,7 @@ EXCLUDE = [
     'paper/arr-submission-form.md',        # mentions the earlier venue
     'paper/reference-check.md',            # internal bibliography check report
     'paper/author-verification.md',        # internal sign-off sheet
-    'paper/annotation-round3/*',           # blind sheets and key for the third annotator
+    'paper/annotation-round3/taskB-key.json', # row-to-model key of the blind SQLite sheet (the filled sheets are released)
     'scripts/check_references.py',         # internal bibliography checker
     'scripts/check_pdf_anonymity.py',      # lists the identifying terms itself
     'code/semantos_logo01.png',            # logo shows the public project name

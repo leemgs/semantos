@@ -1,0 +1,120 @@
+expl_id,span_index,span,category,claims,note
+E01,0,'s50000_aall' has the lowest P95 latency for periodic wake-ups,extra,,overall comparative claim not in audited list
+E01,1,average P95 latency (126.36 microseconds),fragment,0,value sub-span of span 2
+E01,2,'s50000_aall' has a significantly lower average P95 latency (126.36 microseconds) compared to other configurations,match,0,
+E01,3,the retrieval runs consistently show that 's50000_aall' has the lowest P95 latency across various,match,1,
+E02,0,'s50000_aone' has the lowest P95 latency of 571.84 us among all the allowed configs,match,5,
+E02,1,P95 latency of 571.84 us,fragment,5,value sub-span of span 0
+E02,2,it has the lowest P95 latency in 6 out of the 9 retrieval runs,match,6,
+E03,0,'s50000_aall' has the lowest P95 latency across all retrieval runs,match,13,
+E03,1,'s50000_aall' has a P95 latency of 132.9413 ms,match,12,
+E03,2,which is significantly lower than the other configurations,extra,,significance comparison not audited
+E03,3,The retrieval runs also consistently show lower P95 latencies for 's50000_aall' compared to the other configurations,extra,,consistency/comparison claim not audited
+E04,0,'s50000_aall' consistently shows the lowest P95 latency across multiple retrieval runs,extra,,consistency claim not audited
+E04,1,"126.36, 140.554, 94.81, 99.853, 93.049, and 183.217 microseconds",match,18,
+E04,2,which are significantly lower than those of the other configurations,match,19,
+E05,0,'s50000_aall' has the lowest average p95 latency across multiple retrieval runs,match,29,
+E05,1,with values ranging from 82.488 to 183.217 us,match,32,
+E05,2,is the most consistent and efficient config,extra,,superlative comparison/recommendation
+E06,0,'s50000_aall' has the lowest P95 latency values across multiple retrieval runs,match,31,
+E06,1,with values ranging from 82.488 to 140.554,match,30,
+E07,0,'s50000_aall' has the lowest average p95 latency across multiple retrieval runs,match,34,
+E07,1,with values ranging from 82.488 to 126.36,match,33,
+E07,2,a more consistent and lower periodic wake-up P95 latency compared to other,extra,,comparative claim not audited
+E08,0,'s50000_aall' has the lowest average p95 latency across multiple retrieval runs,match,29,
+E08,1,"94.81, 82.488, 87.387, 87.347",match,28,
+E09,0,'s50000_aall' consistently shows the lowest P95 latency across multiple retrieval runs,extra,,consistency claim not audited
+E09,1,"126.36 us, 140.554 us, 94.81 us, etc.",match,35;37;39,
+E09,2,the highest observed P95 being 183.217 us,match,35;37;39,highest part of audited claim
+E09,3,"all other configurations (including 's50000_aone', 's1000000_aall', and 's1000000_aone') exhibit significantly higherP",match,36;38;40,
+E10,0,'s50000_aall' consistently shows the lowest P95 latency across multiple retrieval runs,extra,,consistency claim not audited
+E10,1,"126.36 us, 140.554 us, 94.81 us, etc.",match,35;37;39,
+E10,2,the highest observed P95 being 183.217 us,match,35;37;39,highest part of audited claim
+E10,3,"all other configurations, including 's50000_aone', 's1000000_aall', and 's1000000_aone', exhibit significantly higherP",match,36;38;40,
+E11,0,"fixed period_ns of 3,000,000 ns (3 ms)",nonclaim,,"setup value (period), annotator flagged"
+E11,1,s50000_aall consistently shows the lowest P95 latencies across multiple trials,match,78;79,
+E11,2,"126.36 μs, 140.554 μs, 94.81 μs, 99.853 μs, 93.049 μs",match,41;51,
+E11,3,with most values under 150 μs,extra,,quantitative claim not audited
+E11,4,s50000_aone shows higher variability and often higher latencies,match,42,
+E11,5,"571.84 μs, 272.927 μs",match,42,example values part of claim 42
+E11,6,both s1000000 configurations are consistently above 800 μs,match,43,
+E12,0,s50000_aall has the lowest average (132.9413 µs),match,44;50,
+E12,1,the lowest average (132.9413 µs),fragment,44;50,duplicate sub-span of span 0
+E12,2,at a 3 ms period,nonclaim,,"setup value (period), annotator flagged"
+E12,3,"126.36, 140.554, 94.81, 99.853, 93.049, 183.217, 109.519, 82.488, 87.387, 87.347 µs",match,48,
+E12,4,are consistently low,extra,,"consistency wording, not audited"
+E12,5,The maximum among these is 183.217 µs,match,49,
+E12,6,which is lower than the lowest P95 observed for any other config,match,49,comparison part of claim 49
+E12,7,s50000_aone has runs up to 571.84 µs,extra,,quantitative claim not audited
+E12,8,s1000000 configs are all above 748 µs,extra,,quantitative claim not audited
+E12,9,s50000_aall has the lowest worst-case P95 latency,extra,,comparative claim not audited
+E13,0,s50000_aall has the lowest average latency (132.9413 µs),match,44;50,
+E13,1,the lowest average latency (132.9413 µs),fragment,44;50,duplicate sub-span of span 0
+E13,2,"at a 3,000,000 ns period",nonclaim,,"setup value (period), annotator flagged"
+E13,3,The retrieval runs consistently show s50000_aall has the lowest p95 latencies across multiple trials,match,78;79,
+E13,4,"126.36 µs, 140.554 µs, 94.81 µs, 99.853 µs, 93.049 µs",match,41;51,
+E13,5,with most under 150 µs,extra,,quantitative claim not audited
+E13,6,other configs (especially s1000000_aall and s1000000_aone) typically exceed 800 µs,match,52,
+E14,0,s50000_aall having the lowest (132.9413 µs),match,44;50,
+E14,1,(132.9413 µs),fragment,44;50,duplicate sub-span of span 0
+E14,2,at a 3 ms period,nonclaim,,"setup value (period), annotator flagged"
+E14,3,retrieval P95 values range from 82.488 µs to 183.217 µs across 10 runs,match,45,
+E14,4,consistently lower than any retrieval values for s1000000_aall,extra,,comparative claim not audited
+E14,5,"s1000000_aall (748.404 µs to 1023.152 µs), s1000000_aone (817.997 µs to 1419.669 µs), and s50000_aone (85.033 µs to 571.84 µs)",match,47;53,"ranges of the other configurations, part of claim 53"
+E14,6,"s50000_aone occasionally has low retrieval values (e.g., 85.033 µs)",extra,,quantitative claim not audited
+E14,7,its values are more variable and often higher (up to 571.84 µs),extra,,comparative claim not audited
+E14,8,s50000_aall is consistently the lowest and most stable,match,78;79,
+E15,0,s50000_aall has the lowest (132.9413 µs),match,44;50,
+E15,1,(132.9413 µs),fragment,44;50,duplicate sub-span of span 0
+E15,2,at a 3 ms period,nonclaim,,"setup value (period), annotator flagged"
+E15,3,the ten retrieval runs show P95 latencies ranging from 82.488 µs to 183.217 µs,match,45,
+E15,4,consistently lower than any run for s50000_aone (85.033 µs to 571.84 µs),match,46;54,
+E15,5,far lower than the s1000000 configs (748.404 µs to 1419.669 µs),match,47,
+E15,6,"The lowest observed P95 latencies across all runs are from s50000_aall (e.g., 82.488 µs in retrieval-3-7-s50000_aall)",extra,,comparative claim not audited
+E16,0,s50000_aall consistently shows the lowest P95 latency across all retrieval runs (runs 0-5),match,58;63;69;73;77,
+E16,1,Its P95 values range from 93.049 to 183.217 microseconds,match,55,
+E16,2,which are significantly lower than the other configurations,extra,,significance comparison not audited
+E16,3,"s50000_aone ranges from 85.033 to 430.654 microseconds, s1000000_aall from 748.404 to 1023.152 microseconds, and s1000000_aone from 817.997",match,56;57;61;65;66;71;75,range list
+E17,0,s50000_aall consistently achieves the lowest periodic wake-up P95 latency across all retrieval runs,match,58;63;69;73;77,
+E17,1,Its P95 values range from 82.5 to 183.2 microseconds,match,59,
+E17,2,with most runs below 150 microseconds,match,60,
+E17,3,s50000_aone shows higher variability,extra,,comparative claim not audited
+E17,4,85.0 to 430.7 microseconds,match,56;61;65;71;75,range value
+E17,5,both s1000000_aall and s1000000_aone consistently exceed 748 microseconds,match,62,
+E18,0,s50000_aall consistently shows the lowest P95 latency across multiple retrieval runs (runs 0-5 shown),match,58;63;69;73;77,
+E18,1,"Its P95 values range from ~82-183 μs, while s50000_aone ranges from ~85-431 μs, s1000000_aall from ~748-1023 μs, and s1000000_aone from ~817-1420 μs",match,56;61;64;65;66;67;71;75,ranges
+E18,2,s50000_aall has the lowest measured value (132.94),match,68,
+E19,0,s50000_aall consistently shows the lowest periodic wake-up P95 latency across all retrieval runs,match,58;63;69;73;77,
+E19,1,"range from 82.488 to 183.217 microseconds, while s50000_aone ranges from 85.033 to 430.654 microseconds",match,56;61;65;70;71;74;75,ranges
+E19,2,the s1000000 configurations show significantly higher latencies (748.404 to 1419.669 microseconds),match,72,
+E20,0,s50000_aall consistently shows the lowest P95 latency across all retrieval runs,match,58;63;69;73;77,
+E20,1,"range from 82.488 to 183.217 microseconds, while s50000_aone ranges from 85.033 to 430.654 microseconds",match,56;61;65;70;71;74;75,ranges
+E20,2,the s1000000 configurations are all above 748 microseconds,match,76,
+E20,3,s50000_aall has the lowest measured,match,68,
+E21,0,s50000_aall demonstrated the lowest overall mean P95 latency,match,80;83;85;87;90,training mean value
+E21,1,132.94 us compared to 277.46 us for s50000_aone and >950 us for s1000000 configurations,match,83;85;87;90,comparison values
+E21,2,s50000_aall consistently yielded low latencies,match,82;89,consistency
+E21,3,"126.36 us in retrieval-3-0, 93.05 us in retrieval-3-4, and 82.49 us in retrieval-3-7",match,81;84;86;88;91,runs and minimum
+E22,0,s50000_aall yields the lowest baseline latency at 132.9413 us compared to 277.4647 us for s50000_aone and ~954-1080 us for the 1000000-scale configurations,match,80;83;85;87;90,
+E22,1,132.9413 us compared to 277.4647 us for s50000_aone and ~954-1080 us for the 1000000-scale configurations,fragment,80;83;85;87;90,duplicate sub-span of span 0
+E22,2,s50000_aall consistently maintains the lowest P95 wake-up latency,match,82;89,
+E22,3,dropping as low as 82.488 us,match,81;84;88;91,
+E23,0,s50000_aall consistently delivers the lowest P95 wake-up latency,match,82;89,
+E23,1,averaging 132.94 us in the training table,match,80,
+E23,2,reaching down to 82.49 us in individual retrieval runs,match,81;84;88;91,
+E23,3,outperforming all other configurations,extra,,comparative/recommendation
+E24,0,s50000_aall achieves the lowest P95 latency at 132.9413 us compared to 277.4647 us for s50000_aone and over 950 us for the s1000000 variants,match,80;83;85;87;90,
+E24,1,132.9413 us compared to 277.4647 us for s50000_aone and over 950 us for the s1000000 variants,fragment,80;83;85;87;90,duplicate sub-span of span 0
+E24,2,Retrieval runs consistently confirm this,match,82;89,
+E24,3,as low as 82.488 us in retrieval-3-7-s50000_aall,match,81;84;88;91,
+E25,0,s50000_aall achieves the lowest overall P95 latency (132.94 us vs 277.46 us for s50000_aone and >950 us for s1000000 variants),match,80;83;85;87;90,
+E25,1,132.94 us vs 277.46 us for s50000_aone and >950 us for s1000000 variants,fragment,80;83;85;87;90,duplicate sub-span of span 0
+E25,2,s50000_aall consistently achieves low latencies,match,82;89,
+E25,3,dropping as low as 82.49 us,match,81;84;88;91,
+E26,0,"s50000_aall achieves a P95 latency of 132.94 us, significantly lower than s50000_aone (277.46 us) and the 1,000,000 configurations (>950 us)",match,92;95,
+E26,1,achieves a P95 latency of 132.94 us,fragment,92;95,duplicate sub-span of span 0
+E26,2,Individual retrieval runs consistently confirm s50000_aall as the lowest latency option,match,93;96,
+E27,0,"it has the lowest average P95 latency at 132.94 us, outperforming all other configurations",match,92;95,
+E27,1,the lowest average P95 latency at 132.94 us,fragment,92;95,duplicate sub-span of span 0
+E27,2,multiple retrieval runs where s50000_aall consistently achieves the lowest P95 latency,match,93;96,
+E27,3,frequently dropping below 100 us,match,94,

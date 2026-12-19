@@ -352,7 +352,8 @@ summarizes four runs, all on a four-core CPU container with llama-cpp-python
 * [`claim-audit.json`](results/model-audit-summary/claim-audit.json) checks all 28
   quantitative claims in the 20 distinct explanations (labels drafted with an AI
   assistant, verified by one author with no changes, labeled blind by two
-  annotators who are not authors (Cohen's kappa 0.918 and 0.856), and released with their
+  annotators who are not authors and a further blind annotator (Cohen's kappa 0.918, 0.856
+  and 0.885; Fleiss 0.859), and released with their
   checks; see `claim_review_agreement.py`): 7 correct, 1 partly
   wrong, 4 unsupported priors, 16 wrong, misattributed, overstated or in the wrong
   unit (8 of 12 for the 7-8B models, 8 of 16 for the 14B models). All quoted
@@ -448,13 +449,22 @@ Hosted runs (2026-09-27, OpenRouter, `--response-format json_schema`,
   checks. `explanations-read.csv` holds an AI-assisted reading of the 27
   full-evidence explanations; an author verified every reported misstatement
   (`paper/author-verification.md`).
-* `blind_round3.py` (not in the paper; not yet run): blind sheets for a third
-  annotator in `paper/annotation-round3/`. Task A has the annotator extract claims
-  from the 27 full-context explanations, so claim extraction is checked
-  independently. Task B has the annotator label the 27 SQLite explanations,
-  the only check of §5.5 not done by an author. `score` reports extraction
-  recall/precision with an adjudication list, and Cohen's kappa against the
-  author-verified SQLite readings. No annotations exist yet.
+* `blind_round3.py` (Appendix C of the paper): blind sheets and scoring for
+  the third annotation round in `paper/annotation-round3/`. Task A has the
+  annotator extract claims from the 27 full-context explanations (returned
+  `taskA-claims.csv`: 119 spans; heuristic recall 71/77 = 92.2%, precision
+  71/119 = 59.7%; the span-by-span reconciliation `taskA-adjudication.csv`
+  covers 77/77 audited claims and 82/119 spans). Task B has the annotator
+  label the 27 SQLite explanations (returned `taskB-sqlite.csv`: agreement 26/27
+  = 96.3%, Cohen's kappa 0.926; training table 27/27, kappa 1.00). `score`
+  reads the returned files, checks the adjudication against the blind sheet,
+  and writes `results/model-audit-summary/blind-round3.json` with Wilson and
+  bootstrap intervals, confusion matrices and the unmatched lists:
+
+  ```
+  python3 blind_round3.py score --dir ../../paper/annotation-round3 \
+      --json results/model-audit-summary/blind-round3.json
+  ```
  (not in the paper; study not yet run): materials for a
   human-impact study ready for pre-registration (`paper/human-study/protocol.md`). `build`
   writes the stimuli (verbatim misstated explanations, minimally corrected

@@ -109,20 +109,51 @@ def main():
         import claim_review_agreement as cra
         verified = [c['verdict'] for c in audit['claims']]
         annot = [cra.read_annotator(PAPER/f, len(verified))
-                 for f in ('second-annotator-labels.csv', 'third-annotator-labels.csv')]
+                 for f in ('second-annotator-labels.csv', 'third-annotator-labels.csv', 'fourth-annotator-labels.csv')]
         ks = []
         for lab in annot:
             ks += [round(cra.cohen_kappa(verified, lab)[1], 3),
                    round(cra.cohen_kappa([x in cra.MISSTATED for x in verified], [x in cra.MISSTATED for x in lab])[1], 3)]
-        check('Blind annotators: kappa 0.918/0.914 and 0.856/0.808 (seven labels/misstated vs not)',
-              ks == [0.918, 0.914, 0.856, 0.808], str(ks))
+        check('Blind annotators: kappa 0.918/0.914, 0.856/0.808 and 0.885/0.871 (seven labels/misstated vs not)',
+              ks == [0.918, 0.914, 0.856, 0.808, 0.885, 0.871], str(ks))
         items = list(zip(verified, *annot))
         f7 = round(cra.fleiss_kappa(items), 3)
         fb = round(cra.fleiss_kappa([[x in cra.MISSTATED for x in it] for it in items]), 3)
-        maj = sum(collections.Counter(it).most_common(1)[0][0] == it[0] for it in items)
+        strict, ties, ties_v = 0, 0, 0
+        for it in items:
+            c = collections.Counter(it)
+            top = max(c.values())
+            winners = [k for k, v in c.items() if v == top]
+            if len(winners) > 1:
+                ties += 1
+                ties_v += it[0] in winners
+            else:
+                strict += winners[0] == it[0]
         mis_a = [sum(x in cra.MISSTATED for x in lab) for lab in annot]
-        check("Fleiss' kappa 0.847/0.814, majority = verified label for 97/97, annotators' misstated 37 and 38",
-              (f7, fb, maj, mis_a) == (0.847, 0.814, 97, [37, 38]), str((f7, fb, maj, mis_a)))
+        check("Fleiss' kappa 0.859/0.830, strict majority = verified 91/91, 6 ties all include verified, annotators' misstated 37/38/35",
+              (f7, fb, strict, ties, ties_v, mis_a) == (0.859, 0.83, 91, 6, 6, [37, 38, 35]),
+              str((f7, fb, strict, ties, ties_v, mis_a)))
+        rec4 = audit.get('fourth_annotator', {})
+        check('Fourth annotator: 90/97 (92.78%) seven labels, 91/97 (93.81%) binary, confusion TP/FP/FN/TN 35/0/6/56',
+              (rec4.get('agree_7_count'), rec4.get('agree_binary_count'), rec4.get('confusion_binary')) ==
+              (90, 91, {'tp': 35, 'fp': 0, 'fn': 6, 'tn': 56}), str(rec4.get('confusion_binary')))
+        run('blind_round3.py', 'score', '--dir', PAPER/'annotation-round3', '--json', tmp/'blind-round3.json')
+        r3 = json.loads((res/'model-audit-summary/blind-round3.json').read_text())
+        check('Round 3 JSON regenerates from the returned sheets', r3 == json.loads((tmp/'blind-round3.json').read_text()))
+        ta, tb, adj = r3['taskA'], r3['taskB'], r3['taskA']['adjudicated']
+        check('Round 3 Task A: 119 spans; heuristic 71/77 (92.2%) recall, 71/119 (59.7%) precision; adjudicated 77/77, 82/119 (68.9%), 21 extra, 11 fragments, 5 non-claims',
+              (ta['annotator_spans'], ta['matched'], ta['audited_claims'], ta['recall'], ta['precision'],
+               adj['audited_claims_covered'], adj['match_precision'], adj['categories']['extra'],
+               adj['categories']['fragment'], adj['categories']['nonclaim'],
+               adj['explanations_with_a_matched_claim'], adj['explanations_with_only_audited_spans']) ==
+              (119, 71, 77, 0.922, 0.597, 77, 0.6891, 21, 11, 5, 27, 6),
+              str((ta['recall'], ta['precision'], adj['match_precision'], adj['categories'])))
+        check('Round 3 Task B: 26/27 (96.3%), kappa 0.926, TP/FP/FN/TN 13/1/0/13; training table 27/27, kappa 1.00, 9 yes',
+              (tb['misstatement']['agreement_count'], tb['misstatement']['agreement'], tb['misstatement']['kappa'],
+               tb['misstatement']['confusion'], tb['training_table']['agreement_count'],
+               tb['training_table']['kappa'], tb['training_table']['annotator_yes']) ==
+              (26, 0.963, 0.926, {'tp': 13, 'fp': 1, 'fn': 0, 'tn': 13}, 27, 1.0, 9),
+              str((tb['misstatement'], tb['training_table'])))
 
         run('entailment_judge.py', '--out', res/'model-audit-summary/entailment-judge.json', '--tex', tmp/'entailment-judges.tex')
         same_file('Entailment-judge table (from saved judge outputs)', tmp/'entailment-judges.tex', 'entailment-judges.tex')

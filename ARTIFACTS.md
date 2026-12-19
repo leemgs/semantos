@@ -75,14 +75,40 @@ the explanations, each with a label and a one-line check against the evidence.
 under fixed rules (paper §4), re-checked where possible by
 `claim_label_autocheck.py` (56 of 97 claims are decided by a rule), and then
 verified by one author, who changed none. Two further annotators who are not
-authors then labeled all 97 claims blind and independently
-(`paper/second-annotator-labels.csv`, `paper/third-annotator-labels.csv`):
-Cohen's kappa with the verified labels is 0.918 and 0.856 over the seven labels
-(0.914 and 0.808 for misstated vs not); Fleiss' kappa over all three is 0.847,
-and the majority label equals the verified label for all 97 claims. The
-disagreements, with notes, are listed in `claim-audit.json`
-(`second_annotator`, `third_annotator`, `annotator_panel`). `claim_review_agreement.py`
-(`export-blind`, `kappa`, `panel`) lets further annotators repeat this.
+authors and a further blind annotator (returned 2026-12-20) then labeled all
+97 claims blind and independently (`paper/second-annotator-labels.csv`,
+`paper/third-annotator-labels.csv`, `paper/fourth-annotator-labels.csv`):
+Cohen's kappa with the verified labels is 0.918, 0.856 and 0.885 over the
+seven labels (0.914, 0.808 and 0.871 for misstated vs not), with Wilson
+intervals for agreement and bootstrap intervals for kappa; over the verified
+labels and all three annotators Fleiss' kappa is 0.859 (seven labels) and
+0.830 (misstated vs not), the verified label is the strict 3-of-4 majority for
+91 claims and ties with one annotator label for the other 6 (all including the
+verified label). The disagreements, confusion matrices and confidence
+intervals are listed in `claim-audit.json` (`second_annotator`,
+`third_annotator`, `fourth_annotator`, `annotator_panel`).
+`claim_review_agreement.py` (`export-blind`, `kappa`, `panel`) lets further
+annotators repeat this.
+
+**Round 3: blind claim extraction and SQLite readings.** A blind annotator
+extracted the claims from the 27 distinct full-context explanations
+(`paper/annotation-round3/taskA-claims.csv`, 119 spans) and read the 27 SQLite
+explanations (`paper/annotation-round3/taskB-sqlite.csv`). The automatic
+heuristic of `blind_round3.py` (the same match used for the LLM judge
+extraction cross-check) recovers 71 of 77 audited claims (92.2%) at 59.7%
+precision; the span-by-span reconciliation (`paper/annotation-round3/taskA-adjudication.csv`)
+covers all 77 audited claims (77/77) with 82/119 spans (68.9%) matching an
+audited claim, 11 duplicate fragments, 21 further quantitative or comparative
+statements the audit did not list and 5 period setup values. On Task B the
+annotator agrees with the author-verified SQLite readings on 26 of 27
+explanations (96.3%, Cohen's kappa 0.926; TP 13, FP 1, FN 0, TN 13) and on all
+27 on the training-table misreport (kappa 1.00; 9 yes, 18 no); with the
+annotator's reading 14 rather than 13 of the 21 answers choosing
+`sync_normal_wal` misstate. The full summary with confusion matrices and
+intervals is `code/evaluation/results/model-audit-summary/blind-round3.json`.
+The round-3 package (`GUIDELINES.md`, blind sheets, explanatory key) is kept in
+`paper/annotation-round3/`; the anonymous release excludes only
+`taskB-key.json`.
 
 **Language and domain.** English prompts and responses; Linux per-thread
 timing configuration on one host (Intel Core i5-3570, Linux 6.17).
@@ -131,7 +157,7 @@ Then:
   uncited items (`delete_cited` / `delete_uncited` variants).
 
 Extensions the paper calls for: tasks where the default is not optimal and
-documentation priors could help, more annotators beyond the two blind annotators reported
+documentation priors could help, more annotators beyond the three blind annotators reported
 (a blind annotation package is produced by `claim_review_agreement.py export-blind`),
 and claim checkers that aggregate evidence: the eight attribution judges tested
 here, including the fact-checkers AlignScore and MiniCheck, reach balanced

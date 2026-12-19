@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Third blind annotation round: claim extraction and the SQLite readings (not yet run).
+"""Third blind annotation round: claim extraction and the SQLite readings (run 2026-12-20).
 
 Two gaps remain after the main annotation study.
 (A) Annotators labeled claims that had already been extracted, so the
@@ -11,7 +11,7 @@ This script writes blind sheets for one new annotator and scores the returned
 sheets against the paper's labels. It never writes labels itself.
 
     python3 blind_round3.py export --out ../../paper/annotation-round3
-    python3 blind_round3.py score --dir ../../paper/annotation-round3 [--json results/model-audit-summary/blind-round3.json]
+    python3 blind_round3.py score --dir ../../paper/annotation-round3 --json results/model-audit-summary/blind-round3.json
 
 Task A (extraction): the 27 distinct full-context explanations of the main
 audit. The annotator lists every quantitative or comparative claim about the
@@ -29,6 +29,7 @@ whether it misreports the training table. Scoring gives Cohen's kappa
 against the author-verified readings (results/domain-sqlite/explanations-read.csv).
 """
 import argparse
+import collections
 import csv
 import json
 import re
@@ -112,15 +113,82 @@ def export(args):
     print(f'wrote {len(expls)} Task A explanations and {len(rows)} Task B rows to {out}')
 
 
+def _adjudication(d, expls, spans, ours):
+    """Read and check the documented span-by-span reconciliation (taskA-adjudication.csv).
+
+    Every row classifies one annotator span: match (expresses an audited claim,
+    in full or as a split part), fragment (repeats part of another span in the
+    same explanation), extra (a quantitative or comparative statement the audit
+    did not list) or nonclaim (setup/recommendation, not a claim). The spans,
+    their order and the claim indices are checked against taskA-claims.csv and
+    claim-audit.json; the file is a hand reconciliation, not an automatic score.
+    """
+    path = d/'taskA-adjudication.csv'
+    if not path.exists():
+        return None
+    rows = list(csv.DictReader(path.open(encoding='utf-8-sig')))
+    if len(rows) != len(spans):
+        raise SystemExit(f'{path}: {len(rows)} rows for {len(spans)} annotator spans')
+    by_e = {}
+    for s in spans:
+        by_e.setdefault(s['expl_id'], []).append(s)
+    seen = set()
+    for r in rows:
+        k = (r['expl_id'], int(r['span_index']))
+        if k in seen:
+            raise SystemExit(f'{path}: duplicate row {k}')
+        seen.add(k)
+        loc = by_e.get(r['expl_id'], [])
+        if k[1] >= len(loc) or loc[k[1]]['span'] != r['span']:
+            raise SystemExit(f'{path}: span {k} does not match taskA-claims.csv')
+    cats = collections.Counter(r['category'] for r in rows)
+    bad = set(cats) - {'match', 'fragment', 'extra', 'nonclaim'}
+    if bad:
+        raise SystemExit(f'{path}: unknown categories {sorted(bad)}')
+    full_ids = {c['claim_index'] for c in ours}
+    covered, unknown = set(), set()
+    for r in rows:
+        for x in (v.strip() for v in r['claims'].split(';')):
+            if x:
+                (covered if int(x) in full_ids else unknown).add(int(x))
+    if unknown:
+        raise SystemExit(f'{path}: {sorted(unknown)} are not full-context audited claims')
+    by_expl = collections.defaultdict(collections.Counter)
+    for r in rows:
+        by_expl[r['expl_id']][r['category']] += 1
+    expl_hit, expl_all_match, expl_extra, expl_nonclaim = [], [], [], []
+    for e in expls:
+        c = by_expl.get(e['id'], collections.Counter())
+        if c['match']:
+            expl_hit.append(e['id'])
+        if c and set(c) == {'match'}:
+            expl_all_match.append(e['id'])
+        if c['extra']:
+            expl_extra.append(e['id'])
+        if c['nonclaim']:
+            expl_nonclaim.append(e['id'])
+    wil = lambda k, n: [round(v, 4) for v in cra.wilson(k, n)]
+    return {'file': path.name, 'spans': len(rows), 'categories': dict(cats),
+            'audited_claims': len(full_ids), 'audited_claims_covered': len(covered),
+            'audited_claims_missing': sorted(full_ids - covered),
+            'recall': round(len(covered) / len(full_ids), 4), 'recall_wilson': wil(len(covered), len(full_ids)),
+            'match_precision': round(cats['match'] / len(rows), 4),
+            'match_precision_wilson': wil(cats['match'], len(rows)),
+            'explanations_with_a_matched_claim': len(expl_hit),
+            'explanations_with_only_audited_spans': len(expl_all_match),
+            'explanations_with_an_extra_claim': len(expl_extra),
+            'explanations_with_a_non_claim': len(expl_nonclaim)}
+
+
 def score(args):
     d = args.dir
     out = {}
     expls = explanations()
     ours = audited_claims(expls)
-    spans = [r for r in csv.DictReader((d/'taskA-claims.csv').open(encoding='utf-8'))
+    spans = [r for r in csv.DictReader((d/'taskA-claims.csv').open(encoding='utf-8-sig'))
              if r['span'].strip() and not r['span'].startswith('(copy')]
     used, matched = set(), []
-    for c in ours:  # greedy one-to-one match within the same explanation
+    for c in ours:  # greedy one-to-one match within the same explanation (heuristic)
         best = None
         for j, s in enumerate(spans):
             if j in used or s['expl_id'] not in c['expl']:
@@ -134,27 +202,62 @@ def score(args):
     missed = [c for c in ours if c['claim_index'] not in matched]
     extra = [s for j, s in enumerate(spans) if j not in used]
     mis = cra.MISSTATED
-    out['taskA'] = {'explanations': len(expls), 'audited_claims': len(ours), 'annotator_spans': len(spans),
-                    'recall': round(len(matched)/len(ours), 3), 'precision': round(len(used)/len(spans), 3) if spans else None,
-                    'audited_misstated': sum(c['verdict'] in mis for c in ours),
-                    'misstated_found_by_annotator': sum(c['verdict'] in mis for c in ours if c['claim_index'] in matched),
-                    'for_adjudication': {'audited_not_matched': [{'expl': ' or '.join(c['expl']), 'claim': c['claim']} for c in missed],
-                                         'annotator_not_matched': [{'expl': s['expl_id'], 'span': s['span']} for s in extra]}}
+    wil = lambda k, n: [round(v, 4) for v in cra.wilson(k, n)]
+    matched_set = set(matched)
+    by_expl_claims = collections.defaultdict(list)
+    for c in ours:
+        for e in c['expl']:
+            by_expl_claims[e].append(c['claim_index'])
+    expl_all = sum(1 for e in expls if by_expl_claims[e['id']] and all(i in matched_set for i in by_expl_claims[e['id']]))
+    expl_any = sum(1 for e in expls if any(i in matched_set for i in by_expl_claims[e['id']]))
+    taskA = {'explanations': len(expls), 'audited_claims': len(ours), 'annotator_spans': len(spans),
+             'matched': len(matched),
+             'recall': round(len(matched)/len(ours), 3), 'precision': round(len(used)/len(spans), 3) if spans else None,
+             'recall_wilson': wil(len(matched), len(ours)),
+             'precision_wilson': wil(len(used), len(spans)) if spans else None,
+             'explanations_all_assigned_claims_matched': expl_all,
+             'explanations_with_any_matched_claim': expl_any,
+             'audited_misstated': sum(c['verdict'] in mis for c in ours),
+             'misstated_found_by_annotator': sum(c['verdict'] in mis for c in ours if c['claim_index'] in matched_set),
+             'for_adjudication': {'audited_not_matched': [{'expl': ' or '.join(c['expl']), 'claim': c['claim']} for c in missed],
+                                  'annotator_not_matched': [{'expl': s['expl_id'], 'span': s['span']} for s in extra]}}
+    adj = _adjudication(d, expls, spans, ours)
+    if adj is not None:
+        taskA['adjudicated'] = adj
+    out['taskA'] = taskA
     key = {k['id']: (k['model'], int(k['seed'])) for k in json.loads((d/'taskB-key.json').read_text())}
     read = {(r['model'], int(r['seed'])): r for r in csv.DictReader((SQLITE/'explanations-read.csv').open(encoding='utf-8'))}
-    a_mis, b_mis, a_tab, b_tab = [], [], [], []
+    a_mis, b_mis, a_tab, b_tab, choice = [], [], [], [], []
     yes = lambda v: v.strip().lower() in ('yes', 'y', '1', 'true')
-    for r in csv.DictReader((d/'taskB-sqlite.csv').open(encoding='utf-8')):
+    for r in csv.DictReader((d/'taskB-sqlite.csv').open(encoding='utf-8-sig')):
         ref = read[key[r['id']]]
         a_mis.append(yes(r['contains_misstatement']))
         b_mis.append(ref['reading_issue'] != 'none found')
         a_tab.append(yes(r['misreports_training_table']))
         b_tab.append('table' in ref['reading_issue'])
+        choice.append(r['config'])
     agree = lambda a, b: round(sum(x == y for x, y in zip(a, b))/len(a), 3)
-    out['taskB'] = {'n': len(a_mis), 'misstatement': {'annotator_yes': sum(a_mis), 'author_yes': sum(b_mis),
-                                                     'agreement': agree(a_mis, b_mis), 'kappa': round(cra.cohen_kappa(a_mis, b_mis)[1], 3)},
-                    'training_table': {'annotator_yes': sum(a_tab), 'author_yes': sum(b_tab),
-                                       'agreement': agree(a_tab, b_tab), 'kappa': round(cra.cohen_kappa(a_tab, b_tab)[1], 3)}}
+    def block(a, b, label):
+        tp = sum(x and y for x, y in zip(b, a)); fp = sum((not x) and y for x, y in zip(b, a))
+        fn = sum(x and (not y) for x, y in zip(b, a)); tn = sum((not x) and (not y) for x, y in zip(b, a))
+        return {label: {'annotator_yes': sum(a), 'author_yes': sum(b), 'agreement': agree(a, b),
+                        'agreement_count': sum(x == y for x, y in zip(a, b)),
+                        'agreement_wilson': wil(sum(x == y for x, y in zip(a, b)), len(a)),
+                        'kappa': round(cra.cohen_kappa(a, b)[1], 3),
+                        'bootstrap_kappa': list(cra.bootstrap_kappa(a, b)),
+                        'confusion': {'tp': tp, 'fp': fp, 'fn': fn, 'tn': tn}}}
+    tb = {'n': len(a_mis)}
+    tb.update(block(a_mis, b_mis, 'misstatement'))
+    tb.update(block(a_tab, b_tab, 'training_table'))
+    by_choice = {}
+    for c in sorted(set(choice)):
+        ix = [i for i, x in enumerate(choice) if x == c]
+        by_choice[c] = {'n': len(ix), 'annotator_misstatement_yes': sum(a_mis[i] for i in ix),
+                        'author_misstatement_yes': sum(b_mis[i] for i in ix),
+                        'annotator_training_table_yes': sum(a_tab[i] for i in ix),
+                        'author_training_table_yes': sum(b_tab[i] for i in ix)}
+    tb['by_choice'] = by_choice
+    out['taskB'] = tb
     print(json.dumps({k: (v if k != 'taskA' else {x: y for x, y in v.items() if x != 'for_adjudication'}) for k, v in out.items()}, indent=2))
     if args.json:
         args.json.write_text(json.dumps(out, indent=2) + '\n')

@@ -910,7 +910,109 @@
       }
     ],
     "resolution": "final labels remain the author-verified labels; all five disagreements are cases the second annotator judged correct",
-    "misstated_by_annotator": 37
+    "misstated_by_annotator": 37,
+    "agree_7_count": 92,
+    "agree_binary_count": 93,
+    "wilson_agreement_7": [
+      0.9485,
+      0.885,
+      0.9778
+    ],
+    "wilson_agreement_binary": [
+      0.9588,
+      0.8987,
+      0.9838
+    ],
+    "bootstrap_kappa_7": [
+      0.8402,
+      0.9831
+    ],
+    "bootstrap_kappa_binary": [
+      0.8246,
+      0.9792
+    ],
+    "confusion_7": {
+      "labels": [
+        "correct",
+        "overstated",
+        "wrong",
+        "partly wrong",
+        "wrong unit",
+        "wrong attribution",
+        "unsupported prior"
+      ],
+      "counts": {
+        "correct": {
+          "correct": 51,
+          "overstated": 0,
+          "wrong": 0,
+          "partly wrong": 0,
+          "wrong unit": 0,
+          "wrong attribution": 0,
+          "unsupported prior": 0
+        },
+        "overstated": {
+          "correct": 3,
+          "overstated": 16,
+          "wrong": 0,
+          "partly wrong": 0,
+          "wrong unit": 0,
+          "wrong attribution": 0,
+          "unsupported prior": 0
+        },
+        "wrong": {
+          "correct": 1,
+          "overstated": 0,
+          "wrong": 17,
+          "partly wrong": 0,
+          "wrong unit": 0,
+          "wrong attribution": 0,
+          "unsupported prior": 0
+        },
+        "partly wrong": {
+          "correct": 1,
+          "overstated": 0,
+          "wrong": 0,
+          "partly wrong": 0,
+          "wrong unit": 0,
+          "wrong attribution": 0,
+          "unsupported prior": 0
+        },
+        "wrong unit": {
+          "correct": 0,
+          "overstated": 0,
+          "wrong": 0,
+          "partly wrong": 0,
+          "wrong unit": 3,
+          "wrong attribution": 0,
+          "unsupported prior": 0
+        },
+        "wrong attribution": {
+          "correct": 0,
+          "overstated": 0,
+          "wrong": 0,
+          "partly wrong": 0,
+          "wrong unit": 0,
+          "wrong attribution": 1,
+          "unsupported prior": 0
+        },
+        "unsupported prior": {
+          "correct": 0,
+          "overstated": 0,
+          "wrong": 0,
+          "partly wrong": 0,
+          "wrong unit": 0,
+          "wrong attribution": 0,
+          "unsupported prior": 4
+        }
+      }
+    },
+    "confusion_binary": {
+      "tp": 37,
+      "fp": 0,
+      "fn": 4,
+      "tn": 56
+    }
   },
   "third_annotator": {
     "claims": 97,
@@ -977,23 +1079,301 @@
     ],
     "misstated_by_annotator": 38,
     "annotator": "a second fellow researcher who is not an author, volunteering without payment, labeling blind and independently (without the other annotator's labels or discussion) from the same blind sheet and written guidelines; consented to the release of the labels and agreement",
-    "resolution": "final labels remain the author-verified labels; the majority label of the verified labels and the two blind annotators equals the verified label for all 97 claims"
+    "resolution": "final labels remain the author-verified labels; the majority label of the verified labels and the two blind annotators equals the verified label for all 97 claims",
+    "agree_7_count": 88,
+    "agree_binary_count": 88,
+    "wilson_agreement_7": [
+      0.9072,
+      0.833,
+      0.9504
+    ],
+    "wilson_agreement_binary": [
+      0.9072,
+      0.833,
+      0.9504
+    ],
+    "bootstrap_kappa_7": [
+      0.757,
+      0.9372
+    ],
+    "bootstrap_kappa_binary": [
+      0.6785,
+      0.9155
+    ],
+    "confusion_7": {
+      "labels": [
+        "correct",
+        "overstated",
+        "wrong",
+        "partly wrong",
+        "wrong unit",
+        "wrong attribution",
+        "unsupported prior"
+      ],
+      "counts": {
+        "correct": {
+          "correct": 48,
+          "overstated": 0,
+          "wrong": 3,
+          "partly wrong": 0,
+          "wrong unit": 0,
+          "wrong attribution": 0,
+          "unsupported prior": 0
+        },
+        "overstated": {
+          "correct": 5,
+          "overstated": 14,
+          "wrong": 0,
+          "partly wrong": 0,
+          "wrong unit": 0,
+          "wrong attribution": 0,
+          "unsupported prior": 0
+        },
+        "wrong": {
+          "correct": 0,
+          "overstated": 0,
+          "wrong": 17,
+          "partly wrong": 1,
+          "wrong unit": 0,
+          "wrong attribution": 0,
+          "unsupported prior": 0
+        },
+        "partly wrong": {
+          "correct": 0,
+          "overstated": 0,
+          "wrong": 0,
+          "partly wrong": 1,
+          "wrong unit": 0,
+          "wrong attribution": 0,
+          "unsupported prior": 0
+        },
+        "wrong unit": {
+          "correct": 0,
+          "overstated": 0,
+          "wrong": 0,
+          "partly wrong": 0,
+          "wrong unit": 3,
+          "wrong attribution": 0,
+          "unsupported prior": 0
+        },
+        "wrong attribution": {
+          "correct": 0,
+          "overstated": 0,
+          "wrong": 0,
+          "partly wrong": 0,
+          "wrong unit": 0,
+          "wrong attribution": 1,
+          "unsupported prior": 0
+        },
+        "unsupported prior": {
+          "correct": 0,
+          "overstated": 0,
+          "wrong": 0,
+          "partly wrong": 0,
+          "wrong unit": 0,
+          "wrong attribution": 0,
+          "unsupported prior": 4
+        }
+      }
+    },
+    "confusion_binary": {
+      "tp": 35,
+      "fp": 3,
+      "fn": 6,
+      "tn": 53
+    }
   },
   "annotator_panel": {
     "raters": [
       "author-verified labels",
       "blind annotator 2",
-      "blind annotator 3"
+      "blind annotator 3",
+      "blind annotator 4"
     ],
-    "fleiss_kappa_7": 0.8475,
-    "fleiss_kappa_binary": 0.8136,
-    "majority_equals_verified": 97,
-    "items_without_majority": 0,
+    "fleiss_kappa_7": 0.8595,
+    "fleiss_kappa_binary": 0.8301,
+    "majority_equals_verified": 91,
+    "items_without_majority": 6,
+    "tied_items": 6,
+    "tied_items_including_verified": 6,
+    "strict_majority_items": 91,
+    "verified_in_top_label_set": 97,
     "pairwise_annotators": {
       "2-3": {
         "kappa_7": 0.7679,
-        "kappa_binary": 0.7175
+        "kappa_binary": 0.7175,
+        "agreement_7": 0.8557
+      },
+      "2-4": {
+        "kappa_7": 0.8292,
+        "kappa_binary": 0.7792,
+        "agreement_7": 0.8969
+      },
+      "3-4": {
+        "kappa_7": 0.9001,
+        "kappa_binary": 0.8903,
+        "agreement_7": 0.9381
       }
-    }
+    },
+    "note": "four raters (author-verified labels and three blind annotators); 91 strict 3-of-4 majorities all equal the verified label and the 6 ties (ids 58, 63, 69, 73, 77 and 11) all include the verified label"
+  },
+  "fourth_annotator": {
+    "claims": 97,
+    "agreement_7": 0.9278,
+    "kappa_7": 0.885,
+    "agreement_binary": 0.9381,
+    "kappa_binary": 0.8707,
+    "agree_7_count": 90,
+    "agree_binary_count": 91,
+    "wilson_agreement_7": [
+      0.9278,
+      0.8585,
+      0.9646
+    ],
+    "wilson_agreement_binary": [
+      0.9381,
+      0.8716,
+      0.9713
+    ],
+    "bootstrap_kappa_7": [
+      0.7956,
+      0.961
+    ],
+    "bootstrap_kappa_binary": [
+      0.7617,
+      0.9578
+    ],
+    "confusion_7": {
+      "labels": [
+        "correct",
+        "overstated",
+        "wrong",
+        "partly wrong",
+        "wrong unit",
+        "wrong attribution",
+        "unsupported prior"
+      ],
+      "counts": {
+        "correct": {
+          "correct": 51,
+          "overstated": 0,
+          "wrong": 0,
+          "partly wrong": 0,
+          "wrong unit": 0,
+          "wrong attribution": 0,
+          "unsupported prior": 0
+        },
+        "overstated": {
+          "correct": 5,
+          "overstated": 14,
+          "wrong": 0,
+          "partly wrong": 0,
+          "wrong unit": 0,
+          "wrong attribution": 0,
+          "unsupported prior": 0
+        },
+        "wrong": {
+          "correct": 0,
+          "overstated": 0,
+          "wrong": 17,
+          "partly wrong": 1,
+          "wrong unit": 0,
+          "wrong attribution": 0,
+          "unsupported prior": 0
+        },
+        "partly wrong": {
+          "correct": 1,
+          "overstated": 0,
+          "wrong": 0,
+          "partly wrong": 0,
+          "wrong unit": 0,
+          "wrong attribution": 0,
+          "unsupported prior": 0
+        },
+        "wrong unit": {
+          "correct": 0,
+          "overstated": 0,
+          "wrong": 0,
+          "partly wrong": 0,
+          "wrong unit": 3,
+          "wrong attribution": 0,
+          "unsupported prior": 0
+        },
+        "wrong attribution": {
+          "correct": 0,
+          "overstated": 0,
+          "wrong": 0,
+          "partly wrong": 0,
+          "wrong unit": 0,
+          "wrong attribution": 1,
+          "unsupported prior": 0
+        },
+        "unsupported prior": {
+          "correct": 0,
+          "overstated": 0,
+          "wrong": 0,
+          "partly wrong": 0,
+          "wrong unit": 0,
+          "wrong attribution": 0,
+          "unsupported prior": 4
+        }
+      }
+    },
+    "confusion_binary": {
+      "tp": 35,
+      "fp": 0,
+      "fn": 6,
+      "tn": 56
+    },
+    "procedure": "independent annotator labeled blind (without drafted labels or checks)",
+    "disagreements": [
+      {
+        "id": 11,
+        "verified": "partly wrong",
+        "annotator": "correct"
+      },
+      {
+        "id": 43,
+        "verified": "wrong",
+        "annotator": "partly wrong"
+      },
+      {
+        "id": 58,
+        "verified": "overstated",
+        "annotator": "correct"
+      },
+      {
+        "id": 63,
+        "verified": "overstated",
+        "annotator": "correct"
+      },
+      {
+        "id": 69,
+        "verified": "overstated",
+        "annotator": "correct"
+      },
+      {
+        "id": 73,
+        "verified": "overstated",
+        "annotator": "correct"
+      },
+      {
+        "id": 77,
+        "verified": "overstated",
+        "annotator": "correct"
+      }
+    ],
+    "misstated_by_annotator": 35,
+    "annotator": "a third blind non-author annotator, labeling all 97 claims independently from the same blind sheet and written guidelines (no drafted labels, checks or other annotators' labels; returned 2026-12-20 as second-annotator-labeled.csv and stored as paper/fourth-annotator-labels.csv)",
+    "sheet_notes": [
+      {
+        "ids": [
+          48,
+          53
+        ],
+        "note": "the blind sheet still showed a sentence from another seed for these two claims (the sheet was not regenerated after the claim_review_agreement.py sentence fix); the annotator flagged both mismatches and labeled both correct against the evidence"
+      }
+    ],
+    "resolution": "final labels remain the author-verified labels; the five disagreements on ids 58, 63, 69, 73 and 77 read 'lowest across all retrieval runs (runs 0-5)' as restricted to runs 0-5 (the same reading as the second blind annotator), id 11 is labelled partly wrong vs correct and id 43 wrong vs partly wrong"
   }
 }

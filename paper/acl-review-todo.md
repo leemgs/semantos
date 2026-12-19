@@ -51,12 +51,11 @@ Checks after the edits: body still ends on page 8 (Limitations starts on page
 
 ### P0 - before submission (author action, cannot be done by the assistant)
 
-- [ ] Run annotation round 3 (`paper/annotation-round3/`, scorer
-      `code/evaluation/blind_round3.py`). Task B checks the §5.5/abstract
-      database readings; Task A checks claim extraction. If Task B kappa is low,
-      weaken the database sentence in the abstract, §1 and §5.5 before
-      submission; if it is high, replace "verified by an author" with the
-      agreement figure.
+- [x] Run annotation round 3 (`paper/annotation-round3/`, scorer
+      `code/evaluation/blind_round3.py`) — **returned 2026-12-20**. Task B: 26/27
+      agreement, kappa 0.926 (training table 27/27, kappa 1.00). Task A: 119
+      spans, heuristic 71/77 recall (92.2%) / 59.7% precision; adjudicated
+      77/77 covered, 82/119 matched. The paper now quotes the agreement figure.
 - [ ] Author sign-off on the three wording changes above
       (`paper/author-verification.md`).
 - [ ] Decide repository visibility during review. A public, non-anonymous
@@ -486,3 +485,17 @@ checklist and assigned-decision appendix that were N and O are now O and P;
 the PDF is 32 pages with the Conclusion ending on page 8, 0 overfull boxes,
 final-mode aclpubcheck All Clear, anonymity clean. Details, numbers and
 remaining limits: `REVIEWER_ACCEPT_TODO.md` §8.
+
+
+---
+
+## Update 2026-12-20: annotation Round 3 returned
+
+`paper/annotation-round3/taskA-claims.csv` (119 spans), `taskB-sqlite.csv` (27 readings)
+and `paper/fourth-annotator-labels.csv` (a further blind annotator on the same
+97-claim sheet) were returned. Claim-label kappas are now 0.918, 0.856, 0.885
+(Fleiss 0.859 over verified + three blind; strict majority = verified 91/91,
+6 ties all include verified); Task B agreement 26/27 (kappa 0.926; table
+27/27, kappa 1.00); Task A adjudication 77/77 audited claims covered
+(`taskA-adjudication.csv`). `blind-round3.json` holds the summary;
+`reproduce_paper.py` 78/78; body still ends on page 8.

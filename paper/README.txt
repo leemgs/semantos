@@ -69,14 +69,19 @@ which re-runs the hash/lineage checks and asserts its counts match analysis.json
 The follow-up covers one workload family on one host. Selector comparisons are
 paired offline replay. Claim labels were drafted with an AI assistant
 and verified by one author, who changed none (claim-label-review.csv); two
-blind annotators (not authors) agree with kappa 0.92 and 0.86
-(second-annotator-labels.csv, third-annotator-labels.csv). No
+blind annotators (not authors) and a further blind annotator on the same sheet
+agree with kappa 0.92, 0.86 and 0.885 (second-annotator-labels.csv,
+third-annotator-labels.csv, fourth-annotator-labels.csv; Fleiss 0.859 over the
+verified labels and all three). A blind Round-3 annotator also extracted the
+claims from the 27 full-context explanations (paper/annotation-round3/taskA-claims.csv,
+taskA-adjudication.csv) and read the 27 SQLite explanations
+(taskB-sqlite.csv; 26/27 agreement, kappa 0.926). No
 LLM-superiority, deployment-efficacy or production-safety result is claimed.
 
-Current PDF: 36 pages (body fills pages 1-8; Limitations starts on page 9 and
-the Ethical considerations on page 10; references on pages 11-15, with the
-appendix starting on page 15). Abstract: 196 words (ACL limit: 200).
-reproduce_paper.py: 64 of 64 checks.
+Current PDF: 38 pages (body fills pages 1-8; Limitations starts on page 9 and
+the Ethical considerations on page 10; references start on page 11, with the
+appendix starting on page 16). Abstract: 196 words (ACL limit: 200).
+reproduce_paper.py: 78 of 78 checks.
 
 Originality, theory and 2025-2026 related work (2026-12-19)
 ----------------------------------------------------------

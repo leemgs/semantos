@@ -477,3 +477,30 @@ call, number or label invented: every count is recomputed from the committed
   for the 358 explanations, ARR form, profiles); P1 new measurements (a task
   where the default is not best, tuner head-to-head, reader study, paid judge
   panel); P2 camera-ready.
+
+---
+
+## 2026-12-20: Annotation Round 3 and the further blind claim sheet returned
+
+The returned zip (`taskA-claims.csv`, `taskB-sqlite.csv`, `second-annotator-labeled.csv`)
+is committed in the canonical places: `paper/annotation-round3/taskA-claims.csv`,
+`paper/annotation-round3/taskB-sqlite.csv`, `paper/fourth-annotator-labels.csv`
+(a further blind annotator on the same 97-claim blind sheet; distinct from the
+existing `second-annotator-labels.csv` and `third-annotator-labels.csv`), and the
+span reconciliation `paper/annotation-round3/taskA-adjudication.csv`.
+
+- Claim labels: the further annotator agrees on 90/97 (92.8%, kappa 0.885; 91/97
+  = 93.8%, kappa 0.871 binary; 35 misstated); with the verified labels and
+  three blind annotators Fleiss' kappa is 0.859 (seven labels) / 0.830 (binary),
+  strict 3-of-4 majority = verified on 91/91, 6 ties all include verified.
+- Task A (extraction): 119 spans; heuristic 71/77 = 92.2% recall, 71/119 =
+  59.7% precision; reconciliation covers 77/77 audited claims (100%) and 82/119
+  spans (68.9%) match an audited claim, 11 duplicate fragments, 21 further
+  quantitative/comparative statements not audited, 5 period setup values.
+- Task B (SQLite): 26/27 agreement (96.3%, kappa 0.926; TP 13, FP 1, FN 0,
+  TN 13), training table 27/27 (kappa 1.00); the one difference is S06.
+- `code/evaluation/results/model-audit-summary/blind-round3.json`,
+  `reproduce_paper.py` 78 of 78, `pytest code/tests code/reproduce` 49 passed.
+- Still author-only: confirm the further annotator's identity/consent (not an
+  author, release consent) and sign off the Task A reconciliation; the 358
+  proxy-scored explanations still have no blind labels.
