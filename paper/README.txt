@@ -68,11 +68,11 @@ which re-runs the hash/lineage checks and asserts its counts match analysis.json
 
 The follow-up covers one workload family on one host. Selector comparisons are
 paired offline replay. Claim labels were drafted with an AI assistant
-and verified by one author, who changed none (claim-label-review.csv); two
-blind annotators (not authors) and a further blind annotator on the same sheet
-agree with kappa 0.92, 0.86 and 0.885 (second-annotator-labels.csv,
+and verified by one author, who changed none (claim-label-review.csv); three
+blind annotators (not authors) on the same sheet agree with kappa 0.92, 0.86
+and 0.885 (second-annotator-labels.csv,
 third-annotator-labels.csv, fourth-annotator-labels.csv; Fleiss 0.859 over the
-verified labels and all three). A blind Round-3 annotator also extracted the
+verified labels and all three). The third blind annotator also extracted the
 claims from the 27 full-context explanations (paper/annotation-round3/taskA-claims.csv,
 taskA-adjudication.csv) and read the 27 SQLite explanations
 (taskB-sqlite.csv; 26/27 agreement, kappa 0.926). No

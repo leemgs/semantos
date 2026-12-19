@@ -498,4 +498,7 @@ and `paper/fourth-annotator-labels.csv` (a further blind annotator on the same
 6 ties all include verified); Task B agreement 26/27 (kappa 0.926; table
 27/27, kappa 1.00); Task A adjudication 77/77 audited claims covered
 (`taskA-adjudication.csv`). `blind-round3.json` holds the summary;
-`reproduce_paper.py` 78/78; body still ends on page 8.
+`reproduce_paper.py` 78/78; body still ends on page 8. The third blind
+annotator's non-author status and public release consent (labels, Task A, Task B)
+were confirmed by the user on 2026-12-20; the Task A reconciliation sign-off
+remains open (see `paper/author-verification.md`).

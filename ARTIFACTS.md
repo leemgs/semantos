@@ -74,9 +74,10 @@ the explanations, each with a label and a one-line check against the evidence.
 **How the claim labels were made.** Labels were drafted with an AI assistant
 under fixed rules (paper §4), re-checked where possible by
 `claim_label_autocheck.py` (56 of 97 claims are decided by a rule), and then
-verified by one author, who changed none. Two further annotators who are not
-authors and a further blind annotator (returned 2026-12-20) then labeled all
-97 claims blind and independently (`paper/second-annotator-labels.csv`,
+verified by one author, who changed none. Three further annotators who are not
+authors (the third blind annotator, returned 2026-12-20; public release consent
+confirmed 2026-12-20) then labeled all 97 claims blind and independently
+(`paper/second-annotator-labels.csv`,
 `paper/third-annotator-labels.csv`, `paper/fourth-annotator-labels.csv`):
 Cohen's kappa with the verified labels is 0.918, 0.856 and 0.885 over the
 seven labels (0.914, 0.808 and 0.871 for misstated vs not), with Wilson
@@ -90,8 +91,8 @@ intervals are listed in `claim-audit.json` (`second_annotator`,
 `claim_review_agreement.py` (`export-blind`, `kappa`, `panel`) lets further
 annotators repeat this.
 
-**Round 3: blind claim extraction and SQLite readings.** A blind annotator
-extracted the claims from the 27 distinct full-context explanations
+**Round 3: blind claim extraction and SQLite readings.** The third blind
+annotator extracted the claims from the 27 distinct full-context explanations
 (`paper/annotation-round3/taskA-claims.csv`, 119 spans) and read the 27 SQLite
 explanations (`paper/annotation-round3/taskB-sqlite.csv`). The automatic
 heuristic of `blind_round3.py` (the same match used for the LLM judge

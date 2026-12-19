@@ -1364,7 +1364,7 @@
       }
     ],
     "misstated_by_annotator": 35,
-    "annotator": "a third blind non-author annotator, labeling all 97 claims independently from the same blind sheet and written guidelines (no drafted labels, checks or other annotators' labels; returned 2026-12-20 as second-annotator-labeled.csv and stored as paper/fourth-annotator-labels.csv)",
+    "annotator": "the third blind annotator, a fellow researcher who is not an author, volunteering without payment, labeling all 97 claims independently from the same blind sheet and written guidelines (no drafted labels, checks or other annotators' labels; returned 2026-12-20 as second-annotator-labeled.csv and stored as paper/fourth-annotator-labels.csv); non-author status and public release consent (labels, Task A extraction, Task B readings and reported agreement) confirmed by the user on 2026-12-20",
     "sheet_notes": [
       {
         "ids": [

@@ -501,6 +501,8 @@ span reconciliation `paper/annotation-round3/taskA-adjudication.csv`.
   TN 13), training table 27/27 (kappa 1.00); the one difference is S06.
 - `code/evaluation/results/model-audit-summary/blind-round3.json`,
   `reproduce_paper.py` 78 of 78, `pytest code/tests code/reproduce` 49 passed.
-- Still author-only: confirm the further annotator's identity/consent (not an
-  author, release consent) and sign off the Task A reconciliation; the 358
+- Resolved 2026-12-20 (user): the further annotator is kept as the third blind
+  annotator; not an author; public release consent confirmed (labels, Task A
+  extraction, Task B readings, reported agreement).
+- Still author-only: sign off the Task A reconciliation; the 358
   proxy-scored explanations still have no blind labels.

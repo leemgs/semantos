@@ -157,10 +157,11 @@ by `reproduce_paper.py` (74 of 74). Please confirm the statements:
 - [ ] Framing paragraphs in §1, §4 and §6 link the selector, ablation/deletion/reversal and atomic claim checks to Propositions 2-4 and to the narrow gap between the abstract framing and the observed counts.
 
 
-## Round 3 and further blind claim sheet (2026-12-20) — sign-off needed
+## Round 3 and third blind claim sheet (2026-12-20) — consent confirmed, Task A sign-off open
 
-The returned blind annotation (`paper/annotation-round3/taskA-claims.csv`,
-`taskB-sqlite.csv`, `paper/fourth-annotator-labels.csv`) was processed by
+The returned blind annotation of the third blind annotator
+(`paper/annotation-round3/taskA-claims.csv`, `taskB-sqlite.csv`,
+`paper/fourth-annotator-labels.csv`) was processed by
 `blind_round3.py score` and `claim_review_agreement.py`. The automatic figures
 (heuristic Task A match, Task B kappa, claim-label kappa/confusion matrices)
 are recomputed by `reproduce_paper.py` and `code/tests/test_annotation_round3.py`.
@@ -168,7 +169,21 @@ The span-by-span reconciliation in `paper/annotation-round3/taskA-adjudication.c
 is an assistant-prepared judgment under fixed rules (match / fragment / extra /
 nonclaim) and should be checked by the author before it is treated as an author
 verification; it covers all 77 audited claims and marks 21 extra spans, 11
-fragments and 5 period setup values. Please also confirm that the further blind
-annotator is not an author and consents to the release of the labels and the
-reported agreement, and note that the blind sheet still had stale sentences on
-rows 48 and 53 (the annotator flagged both).
+fragments and 5 period setup values. The third blind annotator's non-author
+status and consent to the release of the labels and the reported agreement were
+confirmed by the user on 2026-12-20 (below); the blind sheet still had stale sentences on rows 48 and 53 (the
+annotator flagged both).
+
+**Confirmed by the user on 2026-12-20** ("세번째 맹검 주석자로 공개 동의하면 됨"):
+
+- [x] The returned annotator is kept as the **third blind annotator** and is not
+      an author.
+- [x] **Public release consent confirmed**: release of the 97 claim labels
+      (`paper/fourth-annotator-labels.csv`), the blind claim extraction
+      (`paper/annotation-round3/taskA-claims.csv`) and SQLite readings
+      (`paper/annotation-round3/taskB-sqlite.csv`), and the reported agreement
+      in the paper and anonymous supplement.
+
+Still open (author-only): sign off the Task A span-by-span reconciliation
+(`paper/annotation-round3/taskA-adjudication.csv`, assistant-prepared under
+fixed rules). The 358 proxy-scored explanations still have no blind labels.
