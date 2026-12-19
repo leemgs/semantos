@@ -1,5 +1,5 @@
 {
- "source": "/workspace/work/semantos/code/evaluation/results/model-crosscheck",
+ "source": "results/model-crosscheck",
  "note": "multi-LLM cross-validation, not blind human annotation; recomputed from saved records",
  "per_judge": {
   "Gemini-3.5-Flash-Lite": {
@@ -176,6 +176,40 @@
   },
   "proxy_flagged_items": 45,
   "proxy_both_flagged": 45
+ },
+ "envelope": {
+  "common_items": 79,
+  "strictest_judge": "Gemini-3.5-Flash-Lite",
+  "strictest_flagged": 32,
+  "union_flagged": 79,
+  "unanimous_flagged": 30,
+  "majority_flagged": 62,
+  "proxy_flagged": 45,
+  "proxy_in_union": 45,
+  "proxy_not_in_union": 0,
+  "union_not_proxy": 34,
+  "strictest_and_proxy": 18,
+  "strictest_not_proxy": 14,
+  "proxy_not_strictest": 27,
+  "unanimous_not_proxy": 12,
+  "majority_not_proxy": 26,
+  "gemini_pair": {
+   "items": 292,
+   "flagged": [
+    128,
+    200
+   ],
+   "both_flagged": 119,
+   "union_flagged": 209,
+   "proxy_flagged": 83,
+   "union_not_proxy": 137,
+   "proxy_not_union": 11
+  },
+  "gemini_3_1_all": {
+   "items": 330,
+   "flagged": 228,
+   "proxy_flagged": 98
+  }
  },
  "claim_extraction": {
   "Gemini-3.1-Flash-Lite": {

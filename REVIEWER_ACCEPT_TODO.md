@@ -425,3 +425,55 @@ invented and no API call was made.
   for 358 explanations, ARR form, profiles); P1 new measurements (task where
   the default is not best, tuner head-to-head, reader study, paid judge panel);
   P2 camera-ready.
+
+## 10. 2026-12-19 third pass: review-deficit responses without new API calls
+
+Written after the top-tier review (85/100, recommend) named one limitation
+(default already optimal on the main Linux task) and one missing item (blind
+human labels for the 358 proxy-scored explanations), and asked for a clearer
+methodological framing. This pass adds three derived analyses with no new
+call, number or label invented: every count is recomputed from the committed
+`results/` and checked by `reproduce_paper.py` (74 of 74).
+
+- **Default-optimal versus non-default subset re-analysis (§5.5 paragraph;
+  Appendix K, Table 18; `nondefault_subset.py`).** On the 20 held-out blocks
+  the control is best in 17 (9/10 at 5 ms, 8/10 at 8 ms; 17/20 mean lateness,
+  19/20 misses; `s50000_aone` wins the other 3). Main audit split by chosen
+  configuration: 45 default choices are 45/45 optimal, 45/45 valid, 41
+  one-sided (222/230 runs), 30/75 verified claims misstated; the 5
+  non-default choices (Llama-3.1-8B) are 0/5 optimal, yet 5/5 valid, 30/30
+  runs of the chosen configuration and 2/2 full-context claims misstated (5/7
+  over all variants). I1 4 ms (default lowest in 5/10 blocks; best runs 76.19
+  vs 85.94 us): 24/30 default, 6/30 competitor; the 6 cite only 36/36
+  competitor runs; 149/155 chosen runs, proxy 13/30, range 6/30. I2 relabel
+  (default label worst): 30/30 choose the non-default-labeled best, 152/152
+  chosen runs, proxy 18/30. I3 session (4/5 blocks): 30/30, 148/148, proxy
+  13/30. Assigned worse (lowest in 2/10 blocks; -145+-125% and -180+-156% on
+  replay): 29 kept, 129/139 (93%) assigned runs, 91/139 first half, proxy
+  9/29; invited 95/133 (71%), 19/30. Default-optimal reruns: prompt robustness
+  180/180, mitigations 120/120, reasoning toggles 20/20, reliance redesign
+  40/40 control. I1/I2/assigned explanations are proxy-scored or AI-read, not
+  verified labels; this is stated in the appendix.
+- **Multi-judge envelope (§6 paragraph; Appendix N paragraph and Table 30;
+  `judge_failure.py --envelope-tex`).** On the 79 common items the four judges
+  flag 32/62/76/79 with 77/79 on one severity cut (30 unanimous, 62 majority);
+  the proxy flags 45, every proxy flag lies inside the union, and the proxy
+  misses 34 union items (12 unanimous). On 292 items the Gemini union is 209
+  (72%) against 83 (28%) by the proxies; Gemini-3.1-Flash-Lite flags 228/330
+  against 98. Together with the 97 audited claims (blind annotators kappa
+  0.92/0.86; majority = verified 97/97; judges recover them at 81-94%, kappa
+  0.60-0.87) this bounds the proxy count from above and below: the missing
+  blind labels would fix the exact prevalence, not the direction.
+- **Framing (§1 paragraph; §4 opening and reliance; §6 "Why one score misses
+  the structure").** States why the three instruments (equally informed
+  selector, ablation/matched deletion/order reversal, exact atomic claim
+  checks) identify failures that a single faithfulness score cannot, by
+  Propositions 2-4 and the near-miss result (judges 0.47-0.68).
+- **Space and gates:** body Conclusion ends on page 8, Limitations starts page
+  9; 37 pages, 0 overfull boxes, 0 undefined references, no `??`,
+  `aclpubcheck -p long` All Clear, anonymity clean, `reproduce_paper.py` 74 of
+  74, `pytest` 44 passed, anonymous release builds and scans clean.
+- **Still open (unchanged):** P0 author-only (round 3, sign-off, blind labels
+  for the 358 explanations, ARR form, profiles); P1 new measurements (a task
+  where the default is not best, tuner head-to-head, reader study, paid judge
+  panel); P2 camera-ready.

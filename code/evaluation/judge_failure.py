@@ -94,6 +94,60 @@ def analyse(crosscheck):
     unanimous = sum(all(flags[j][i] for j in judges) for i in common)
     majority = sum(sum(flags[j][i] for j in judges) * 2 > len(judges) for i in common)
 
+    # the proxy flags on the same items, and the bracket they leave against the judges' flags
+    import model_crosscheck as mc
+    old_res = mc.RES
+    mc.RES = crosscheck.parent
+    try:
+        items, _ = mc.explanation_items()
+    finally:
+        mc.RES = old_res
+    proxy = {it['id']: bool(it['proxy_flag']) for it in items}
+    strict = severity[0]
+    strict_set = {i for i in common if flags[strict][i]}
+    union_set = {i for i in common if any(flags[j][i] for j in judges)}
+    unanimous_set = {i for i in common if all(flags[j][i] for j in judges)}
+    majority_set = {i for i in common if sum(flags[j][i] for j in judges) * 2 > len(judges)}
+    proxy_set = {i for i in common if proxy[i]}
+    gem = [j for j in judges if j.startswith('Gemini')]
+    gem_flags = {j: {i: bool(latest[(j, 'explanations', i)]['contains_misstatement'])
+                     for i in explained_items(latest, j)} for j in gem}
+    gem_common = sorted(set(gem_flags[gem[0]]) & set(gem_flags[gem[1]]))
+    gem_union = {i for i in gem_common if gem_flags[gem[0]][i] or gem_flags[gem[1]][i]}
+    gem_both = {i for i in gem_common if gem_flags[gem[0]][i] and gem_flags[gem[1]][i]}
+    gem_proxy = {i for i in gem_common if proxy[i]}
+    g31 = 'Gemini-3.1-Flash-Lite'
+    all_items = set(gem_flags[g31])
+    envelope = {
+        'common_items': len(common),
+        'strictest_judge': strict,
+        'strictest_flagged': len(strict_set),
+        'union_flagged': len(union_set),
+        'unanimous_flagged': len(unanimous_set),
+        'majority_flagged': len(majority_set),
+        'proxy_flagged': len(proxy_set),
+        'proxy_in_union': len(proxy_set & union_set),
+        'proxy_not_in_union': len(proxy_set - union_set),
+        'union_not_proxy': len(union_set - proxy_set),
+        'strictest_and_proxy': len(strict_set & proxy_set),
+        'strictest_not_proxy': len(strict_set - proxy_set),
+        'proxy_not_strictest': len(proxy_set - strict_set),
+        'unanimous_not_proxy': len(unanimous_set - proxy_set),
+        'majority_not_proxy': len(majority_set - proxy_set),
+        'gemini_pair': {
+            'items': len(gem_common),
+            'flagged': [sum(gem_flags[j][i] for i in gem_common) for j in gem],
+            'both_flagged': len(gem_both), 'union_flagged': len(gem_union),
+            'proxy_flagged': len(gem_proxy), 'union_not_proxy': len(gem_union - gem_proxy),
+            'proxy_not_union': len(gem_proxy - gem_union),
+        },
+        'gemini_3_1_all': {
+            'items': len(all_items),
+            'flagged': sum(gem_flags[g31][i] for i in all_items),
+            'proxy_flagged': sum(proxy[i] for i in all_items),
+        },
+    }
+
     # the automatic proxies on the same 79 items: take the per-judge counts of a
     # judge whose valid set is exactly the common set (both_flagged + proxy_only)
     proxy_counts = None
@@ -143,6 +197,7 @@ def analyse(crosscheck):
             'proxy_flagged_items': proxy_counts['flagged'],
             'proxy_both_flagged': proxy_counts['both_flagged'],
         },
+        'envelope': envelope,
         'claim_extraction': {
             name: {'spans': v['annotator_spans'], 'matched': v['matched'], 'audited': v['audited_claims'],
                    'recall': v['recall'], 'precision': v['precision']}
@@ -180,11 +235,32 @@ def tex(out):
     return '\n'.join(lines) + '\n'
 
 
+def tex_envelope(out):
+    """Flag counts of the judges against the automatic proxy: the envelope table."""
+    e, g, a = out['envelope'], out['envelope']['gemini_pair'], out['envelope']['gemini_3_1_all']
+
+    def pct(k, n):
+        return f'{round(100 * k / n)}\\%'
+
+    sev = ' / '.join(str(x) for x in out['common_all_judges']['severity_counts'])
+    gem = ' / '.join(str(x) for x in g['flagged'])
+    rows = [
+        f"All four judges & {e['common_items']} & {sev} & {e['union_flagged']} ({pct(e['union_flagged'], e['common_items'])}) & {e['proxy_flagged']} ({pct(e['proxy_flagged'], e['common_items'])}) \\\\",
+        f"Two Gemini judges & {g['items']} & {gem} & {g['union_flagged']} ({pct(g['union_flagged'], g['items'])}) & {g['proxy_flagged']} ({pct(g['proxy_flagged'], g['items'])}) \\\\",
+        f"Gemini-3.1-Flash-Lite & {a['items']} & {a['flagged']} ({pct(a['flagged'], a['items'])}) & -- & {a['proxy_flagged']} ({pct(a['proxy_flagged'], a['items'])}) \\\\",
+    ]
+    lines = [r'\begin{tabular}{@{}lrrrr@{}}', r'\toprule',
+             r'Set & Items & Flags per judge & Union & Proxy \\', r'\midrule', *rows,
+             r'\bottomrule', r'\end{tabular}']
+    return '\n'.join(lines) + '\n'
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--crosscheck', type=Path, default=HERE/'results/model-crosscheck')
     ap.add_argument('--out', type=Path, help='write the JSON summary here')
     ap.add_argument('--tex', type=Path, help='write the LaTeX tabular here')
+    ap.add_argument('--envelope-tex', type=Path, help='write the judge-flag envelope table here')
     a = ap.parse_args()
     out = analyse(a.crosscheck)
     text = json.dumps(out, indent=1, ensure_ascii=False) + '\n'
@@ -195,6 +271,8 @@ def main():
         print(text, end='')
     if a.tex:
         a.tex.write_text(tex(out))
+    if a.envelope_tex:
+        a.envelope_tex.write_text(tex_envelope(out))
 
 
 if __name__ == '__main__':

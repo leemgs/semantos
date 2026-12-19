@@ -142,3 +142,16 @@ No new data or API call; the counts are produced by `judge_failure.py`,
 - [ ] "Same measurements in five evidence formats": JSON 21/27 (5/6), prose logs 10/30 (2/6), logs+documentation 0/28 (0/6), documentation only 0/30, neutral excerpts 15/30 (3/6); added models 14/40, 9/39 (3/8), 0/40; documentation alone 0/70 across 14 models (`evidence-format.json`, Table 19).
 - [ ] Proposition mapping in §5.3, §6 and Appendix N Table 30: Prop. 2(i)–(ii) for decision–rationale decoupling, 2(iii) for validity without correctness, 4 for uncited remainder/quantifier refutation, 3 for one-sided citation under free choice vs assigned decision, and the SQLite conflict row.
 - [ ] Placement: the evidence-format table sits in Appendix L (Table 19); the body keeps the Conclusion ending on page 8.
+
+## Review-deficit pass (2026-12-19) — new wording to sign off
+
+No new labels or measurements; the counts below are recomputed from the
+committed results by `nondefault_subset.py` and `judge_failure.py` and checked
+by `reproduce_paper.py` (74 of 74). Please confirm the statements:
+
+- [ ] §5.5 / Appendix K (Table 18) — held-out blocks: control best in 17/20 on P95 and mean lateness (9/10 at 5 ms, 8/10 at 8 ms), 19/20 on misses; `s50000_aone` wins 3/20 (`nondefault-subset.json`).
+- [ ] Main audit split: default-chosen 45 answers (45/45 optimal, 45/45 valid IDs, 41 one-sided, 222/230 chosen runs, 184/230 first half, 30/75 full-context verified claims misstated); non-default-chosen 5 (0/5 optimal, 5/5 valid, 30/30 chosen runs, 25/30 first half, 2/2 full-context and 5/7 all-variant claims misstated) (`nondefault-subset.json`).
+- [ ] I1 4 ms: selector 24/30, 149/155 chosen runs, 113/155 first half, proxy 13/30, range 6/30; the six non-default answers cite 36/36 competitor runs (their "lowest average"/"consistently lowest" claims were read in Appendix J); I2 relabel: 30/30, 152/152, 104/152, proxy 18/30; I3 session: 30/30, 148/148, proxy 13/30 (`evidence-instances/`, `nondefault-subset.json`).
+- [ ] Assigned worse: 29 kept, 129/139 assigned runs, 91/139 first half, proxy 9/29; invited 95/133, 117/133, 19/30; 89/89 valid assigned answers kept (`assigned-choice/`). Default-optimal reruns: 180/180, 120/120, 20/20, 40/40 control.
+- [ ] §6 / Appendix N envelope: 79 common items, judge flags 32/62/76/79, 77/79 single severity cut, 30 unanimous, 62 majority; proxy 45, all inside the union, 34 union items without proxy flag (12 unanimous); 292 Gemini items union 209 vs proxy 83; Gemini-3.1-Flash-Lite 228/330 vs proxy 98 (`judge-failure.json`, Table 30).
+- [ ] Framing paragraphs in §1, §4 and §6 link the selector, ablation/deletion/reversal and atomic claim checks to Propositions 2-4 and to the narrow gap between the abstract framing and the observed counts.

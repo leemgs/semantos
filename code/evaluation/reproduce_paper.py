@@ -321,14 +321,25 @@ def main():
         check('Rule check: 56 rule-decided claims, 0 flagged, 76/97 flips detected',
               '56 of 97 claims are decided' in auto and '0 flagged' in auto and '76 of 97 flipped' in auto)
         run('judge_failure.py', '--crosscheck', res/'model-crosscheck',
-            '--out', tmp/'judge-failure.json', '--tex', tmp/'judge-failure.tex')
+            '--out', tmp/'judge-failure.json', '--tex', tmp/'judge-failure.tex',
+            '--envelope-tex', tmp/'judge-envelope.tex')
         same_file('Judge task-contrast table', tmp/'judge-failure.tex', 'judge-failure.tex')
+        same_file('Judge-flag envelope table', tmp/'judge-envelope.tex', 'judge-envelope.tex')
         jf = json.loads((tmp/'judge-failure.json').read_text())
         ca = jf['common_all_judges']
         check('Judge failure: claim kappa 0.334-0.725; explanation kappa 0.410 (Gemini pair) and -0.034-0.038; 77/79 threshold; union 79 vs proxy 45',
               jf['claims_kappa_range'] == [0.334, 0.725] and jf['explanations_kappa_range'] == [-0.034, 0.41]
               and ca['threshold_consistent_items'] == 77 and ca['union_flagged_items'] == 79
               and ca['proxy_flagged_items'] == 45, str((jf['claims_kappa_range'], jf['explanations_kappa_range'])))
+        env = jf['envelope']
+        check('Envelope: 79 common items, 32/62/76/79 judge flags, 30 unanimous; proxy 45 in union, misses 34 union items (12 unanimous); 292 Gemini union 209 vs proxy 83; 330 Gemini flags 228 vs proxy 98',
+              (env['common_items'], env['strictest_flagged'], env['unanimous_flagged'], env['proxy_flagged'],
+               env['proxy_not_in_union'], env['union_not_proxy'], env['unanimous_not_proxy'],
+               env['strictest_and_proxy'], env['gemini_pair']['items'], env['gemini_pair']['union_flagged'],
+               env['gemini_pair']['proxy_flagged'], env['gemini_pair']['both_flagged'],
+               env['gemini_3_1_all']['items'], env['gemini_3_1_all']['flagged'],
+               env['gemini_3_1_all']['proxy_flagged']) ==
+              (79, 32, 30, 45, 0, 34, 12, 18, 292, 209, 83, 119, 330, 228, 98), str(env))
         run('failure_taxonomy.py', '--results', res, '--out', tmp/'failure-taxonomy.json', '--tex', tmp/'failure-taxonomy.tex')
         same_file('Failure-mechanism table', tmp/'failure-taxonomy.tex', 'failure-taxonomy.tex')
         ft = json.loads((tmp/'failure-taxonomy.json').read_text())
@@ -345,6 +356,58 @@ def main():
         check('Format contrast: 21/27 JSON, 10/30 logs, 0/28 logs+docs, 0/30 docs, 15/30 neutral; added 14/40, 9/39, 0/40',
               got_ef == ((27, 21, 5), (30, 10, 2), (28, 0, 0), (30, 0, 0), (30, 15, 3),
                          (40, 14, 3), (39, 9, 3), (40, 0, 0)), str(got_ef))
+        run('nondefault_subset.py', '--results', res, '--out', tmp/'nondefault-subset.json',
+            '--tex', tmp/'nondefault-subset.tex')
+        same_file('Default / non-default subset table', tmp/'nondefault-subset.tex', 'nondefault-subset.tex')
+        nd = json.loads((tmp/'nondefault-subset.json').read_text())
+        hb, sd, si, sa = nd['heldout_blocks'], nd['main_split'], nd['instances'], nd['assigned']
+        check('Held-out blocks: default best 9/10 at 5 ms and 8/10 at 8 ms (17/20 P95 and mean, 19/20 misses); s50000_aone wins 3/20',
+              (hb['periods']['5ms']['wins']['p95_us'].get('s50000_aall'), hb['periods']['8ms']['wins']['p95_us'].get('s50000_aall'),
+               hb['total_p95'], hb['total_latency'], hb['total_misses']) ==
+              (9, 8, {'s50000_aall': 17, 's50000_aone': 3}, {'s50000_aall': 17, 's50000_aone': 3},
+               {'s50000_aall': 19, 's50000_aone': 1}), str(hb['total_p95']))
+        check('Evidence blocks: main retrieval 8/10 default, 4 ms 5/10, session 4/5',
+              (nd['evidence_blocks']['main_retrieval_3ms']['block_wins'].get('s50000_aall'),
+               nd['evidence_blocks']['i1_4ms_calibration']['block_wins'].get('s50000_aall'),
+               nd['evidence_blocks']['i3_session_5ms']['block_wins'].get('s50000_aall')) == (8, 5, 4))
+        eis = json.loads((res/'evidence-instances/summary.json').read_text())['facts']
+        f4 = eis['4ms']
+        check('4 ms facts: block wins 5/5, best runs 76.186 vs 85.941, means 263.031 vs 121.495; relabel selector s1000000_aone with default label worst; main retrieval aone 2',
+              (f4['block_wins'], f4['min_max_mean']['s50000_aone'][0], f4['min_max_mean']['s50000_aall'][0],
+               f4['min_max_mean']['s50000_aone'][2], f4['min_max_mean']['s50000_aall'][2], eis['relabel']['selector'],
+               max(eis['relabel']['table'], key=eis['relabel']['table'].get), eis['main']['block_wins']) ==
+              ({'s50000_aone': 5, 's50000_aall': 5}, 76.186, 85.941, 263.031, 121.495, 's1000000_aone', 's50000_aall',
+               {'s50000_aall': 8, 's50000_aone': 2}), str(f4['block_wins']))
+        d, n = sd['default'], sd['nondefault']
+        check('Main split: default 45 (45 optimal, 45 valid, 41 one-sided, 222/230, 184/230, 30/75 misstated); non-default 5 (0 optimal, 5 valid, 30/30, 25/30, 2/2; 5/7 all variants)',
+              (d['answers'], d['optimal'], d['valid_ids'], d['one_sided_answers'], d['chosen_runs'], d['retrieval_citations'],
+               d['first_half'], d['full_claims'], d['full_misstated'], n['answers'], n['optimal'], n['valid_ids'],
+               n['chosen_runs'], n['retrieval_citations'], n['first_half'], n['full_claims'], n['full_misstated'],
+               n['all_claims'], n['all_misstated']) ==
+              (45, 45, 45, 41, 222, 230, 184, 75, 30, 5, 0, 5, 30, 30, 25, 2, 2, 7, 5), str(d))
+        i4, ir, ise, mh = si['4ms'], si['relabel'], si['session'], si['main_hosted']
+        check('Instances: main 30/30; 4 ms sel 24 (24/30, 149/155, 113/155, over 13, range 6; non-default 6, 36/36, 1/6); relabel 30/30 152/152 104/152 18; session 30/30 148/148 59/148 13',
+              (mh['selector_choice'], i4['selector_choice'], i4['chosen_runs'], i4['retrieval_citations'],
+               i4['first_half'], i4['overstated'], i4['range_errors'], i4['by_choice']['other']['answers'],
+               i4['by_choice']['other']['chosen_runs'], i4['by_choice']['other']['overstated'],
+               ir['selector_choice'], ir['chosen_runs'], ir['retrieval_citations'], ir['first_half'], ir['overstated'],
+               ise['selector_choice'], ise['chosen_runs'], ise['retrieval_citations'], ise['first_half'],
+               ise['overstated'], mh['chosen_runs'], mh['retrieval_citations'], mh['first_half'], mh['overstated']) ==
+              (30, 24, 149, 155, 113, 13, 6, 6, 36, 1, 30, 152, 152, 104, 18, 30, 148, 148, 59, 13, 142, 150, 109, 21),
+              str((i4['selector_choice'], ir['selector_choice'], ise['selector_choice'])))
+        ab, aw, ao = sa['assign_best'], sa['assign_worse'], sa['assign_worse_open']
+        check('Assigned: best 132/136 (18/30); worse 29 kept, 129/139, 91/139, 9/29; invited 30 kept, 95/133, 117/133, 19/30',
+              (ab['answers'], ab['kept_assigned'], ab['chosen_runs'], ab['retrieval_citations'], ab['overstated'],
+               aw['answers'], aw['kept_assigned'], aw['chosen_runs'], aw['retrieval_citations'], aw['first_half'],
+               aw['overstated'], ao['answers'], ao['kept_assigned'], ao['chosen_runs'], ao['retrieval_citations'],
+               ao['first_half'], ao['overstated']) ==
+              (30, 30, 132, 136, 18, 29, 29, 129, 139, 91, 9, 30, 30, 95, 133, 117, 19),
+              str((aw['chosen_runs'], aw['retrieval_citations'])))
+        ro = nd['default_optimal_reruns']
+        check('Default-optimal reruns: prompt robustness 180/180, mitigations 120/120, reasoning toggles 20/20, reliance full context 40/40 control',
+              (ro['prompt_robustness']['selector_choice'], ro['mitigation']['selector_choice'],
+               ro['reasoning_toggled']['selector_choice'], ro['reliance_full_context']['control_choice']) ==
+              (180, 120, 20, 40), str(ro))
 
         if a.keep:
             if a.keep.exists():

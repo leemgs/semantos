@@ -465,18 +465,31 @@ Hosted runs (2026-09-27, OpenRouter, `--response-format json_schema`,
 ## Review-driven derived analyses (2026-12-19; saved data only, no API)
 
 ```bash
-python3 judge_failure.py --out results/model-crosscheck/judge-failure.json --tex ../../paper/judge-failure.tex
+python3 judge_failure.py --out results/model-crosscheck/judge-failure.json --tex ../../paper/judge-failure.tex --envelope-tex ../../paper/judge-envelope.tex
 python3 failure_taxonomy.py --results results --out results/model-audit-summary/failure-taxonomy.json --tex ../../paper/failure-taxonomy.tex
 python3 evidence_format.py --results results --out results/domain-sqlite/evidence-format.json --tex ../../paper/evidence-format.tex
 ```
 
 - `judge_failure.py` compares the same four judges on the 97 atomic claims and on
   the explanations they scored (pairwise kappa, severity ordering on the 79 common
-  items), from `results/model-crosscheck/`.
+  items, and the envelope of judge flags against the automatic proxies), from
+  `results/model-crosscheck/`.
 - `failure_taxonomy.py` splits the 41 verified misstatements by deterministic rules
   on the audited claim text, reads each claim's model/variant choice from the model
   records, and assembles the Proposition 2-4 crosswalk (Appendix N Table 30).
 - `evidence_format.py` builds the SQLite evidence-format contrast from
-  `domain-sqlite` and `text-evidence*` summaries (Appendix L Table 19).
+  `domain-sqlite` and `text-evidence*` summaries (Appendix M Table 20).
 
-All three are rerun and checked by `reproduce_paper.py` (64 of 64).
+And the default-optimal versus non-default split of the committed Linux results:
+
+```bash
+python3 nondefault_subset.py --results results --out results/model-audit-summary/nondefault-subset.json --tex ../../paper/nondefault-subset.tex
+```
+
+- `nondefault_subset.py` recomputes, with no new model call, the held-out and
+  retrieval block winners, the 50 main-audit full-context answers split by the
+  chosen configuration (default versus the five non-default choices, with the
+  verified claims), the I1 4 ms / I2 relabel / I3 session instances and the
+  assigned-decision rows, plus the default-optimal reruns (Appendix K, Table 18).
+
+All four scripts are rerun and checked by `reproduce_paper.py` (74 of 74).
