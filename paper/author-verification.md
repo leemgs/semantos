@@ -59,8 +59,9 @@ Source: `code/evaluation/results/text-evidence-nopref/explanations-for-review.cs
 quotes two of these explanations; check both, and decide whether the automatic proxy flags below should be
 reported as verified overstatements (they are not labeled in the paper).
 
-- [ ] Qwen3-235B seed 4088: training table misreported — 99.496 us called "significantly lower" than 71.652 us
-      (the number the appendix quotes).
+- [ ] Qwen3-235B seed 4088: calls `sync_normal_wal` the configuration that "minimizes P95 commit latency
+      compared to other configurations", while giving 99.496 us as "significantly lower than 'sync_normal_delete'
+      (2404.271 us) and competitive with 'sync_off_wal' (71.652 us)" (the wording the appendix quotes).
 - [ ] Gemini-3.8-Flash seed 4088: the no-preference excerpts are read as speed ("synchronous=OFF returns
       immediately after handing data to the OS without syncing"); the excerpts state no such comparison
       (the wording the appendix quotes).

@@ -218,8 +218,9 @@ def score(args):
         w.writeheader()
         w.writerows(rows)
     if args.tex:
-        # Reference rows repeat Tables 18 and 19: valid, O/W, N/W, number of the six models choosing N/W at least once.
-        ref = [('Logs only', 30, 20, 10, 2), ('Documentation + logs', 28, 28, 0, 0)]
+        # Reference rows repeat Tables 21 and 24: valid, O/W, N/W, number of the six models choosing N/W at least once,
+        # and number of answers citing any excerpt.
+        ref = [('Logs only', 30, 20, 10, 2, 0), ('Documentation + logs', 28, 28, 0, 0, 14)]
         nfollow = sum(1 for m in out['models'].values() if 'sync_normal_wal' in m)
         L = [r'\begin{tabular}{@{}lrrrrr@{}}', r'\toprule',
              r'Evidence & Valid & O/W & N/W & Models on N/W & Doc.\ cited \\', r'\midrule']
