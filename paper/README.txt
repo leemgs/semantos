@@ -78,10 +78,10 @@ taskA-adjudication.csv) and read the 27 SQLite explanations
 (taskB-sqlite.csv; 26/27 agreement, kappa 0.926). No
 LLM-superiority, deployment-efficacy or production-safety result is claimed.
 
-Current PDF: 46 pages (body fills pages 1-8 and the Conclusion ends on page 8;
+Current PDF: 48 pages (body fills pages 1-8 and the Conclusion ends on page 8;
 Limitations starts on page 9 and the Ethical considerations on page 10;
 references start on page 11, with the appendix starting on page 16). Abstract:
-196 words (ACL limit: 200). reproduce_paper.py: 93 of 93 checks.
+196 words (ACL limit: 200). reproduce_paper.py: 103 of 103 checks.
 
 Originality, theory and 2025-2026 related work (2026-12-19)
 ----------------------------------------------------------
@@ -172,7 +172,7 @@ Review-driven depth pass (2026-12-19, second pass)
   length, and condition; the judge-only items are grouped by the surface form
   of the judge's quoted misstatement (37 quantifier, 27 table/source, 27
   value/range, 19 comparison, 13 significance, 10 incomplete, 9 other).
-- Appendix T (evidence-regime boundary of added value; Table 37;
+- Appendix T (evidence-regime boundary of added value; Table 38;
   boundary_analysis.py -> results/model-audit-summary/boundary.json,
   success-boundary.tex): agreeing-evidence free-choice Linux answers choose
   the selector 405/410 (98.8%); every departure occurs in a conflict/contested
@@ -192,7 +192,7 @@ Review-driven depth pass (2026-12-19, second pass)
 
 Success-boundary contrast and blind variant-explanation sheet (2026-12-20, second pass)
 ----------------------------------------------------------------------------------------
-- Appendix T (controlled contrast at the success boundary; Table 38;
+- Appendix T (controlled contrast at the success boundary; Table 39;
   success_contrast.py -> results/model-audit-summary/success-contrast.json,
   success-contrast.tex): saved results only, no new call or measurement.
   Kernel main task: naive prior (LLM without evidence) chooses the control
@@ -228,3 +228,28 @@ Success-boundary contrast and blind variant-explanation sheet (2026-12-20, secon
   page 9; 0 overfull boxes; no undefined references; aclpubcheck [final] All
   Clear; anonymity clean; reproduce_paper.py 93 of 93 checks; pytest
   code/tests code/reproduce 61 passed.
+
+Completed 60-item blind variant-explanation audit (2026-12-20, third pass)
+---------------------------------------------------------------------------
+- Appendix S.1 (blind human audit; Table 37; `score_variant_blind.py` ->
+  results/model-audit-summary/variant-blind.json, variant-blind.tex,
+  annotation-variant-blind/RESULTS.md; completed sheet
+  paper/annotation-variant-blind/variant-blind-60-completed.csv): all 60 rows
+  labeled (30 yes, 30 no); explanations match the key SHA-256; 40 of 40 quote
+  lines are literal substrings. 30 of 60 explanations misstated = 50.0%
+  (Wilson 95% CI 37.7-62.3%); post-stratified to 330 items 50.4%. Families:
+  prompt robustness 19/26 (73.1%), mitigation 2/15 (13.3%), text evidence
+  7/15 (46.7%), no-preference 2/4; kernel 21/41 (51.2%), SQLite 9/19
+  (47.4%); chosen configs s50000_aall 21/41, sync_off_wal 6/15,
+  sync_normal_wal 3/4; proxy-flagged 14/18 (77.8%) vs proxy-clean 16/42
+  (38.1%). Agreement with the blind labels: automatic proxy 40/60 (66.7%,
+  kappa 0.33; TP14/FP4/FN16/TN26), Gemini-3.1-Flash-Lite 48/60 (80.0%,
+  kappa 0.60; 29/11/1/19), Gemini-3.5-Flash-Lite 39/54 (72.2%, kappa 0.44),
+  Nemotron judges 7/12 each (kappa 0, degenerate). Quote forms: 17 universal/
+  frequency, 11 significance without test, 5 decimal ranges, 3 table/source/
+  unit, 2 truncated. Body 5.3, Appendix E/F/N/S/S.1/P, Limitations, Ethics
+  and the checklist now report the blind sample.
+- Verification: 48 pages; Conclusion ends on page 8; Limitations starts on
+  page 9; 0 overfull boxes; no undefined references; aclpubcheck [final] All
+  Clear; anonymity clean; reproduce_paper.py 103 of 103 checks; pytest
+  code/tests code/reproduce 68 passed.

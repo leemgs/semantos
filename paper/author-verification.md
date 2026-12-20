@@ -233,6 +233,34 @@ data checked by `reproduce_paper.py` (93 of 93) and `pytest` (61 passed).
       +3922.8±499.8% vs text+logs 28/28 choosing test-best sync_off_wal (still
       27/28 one-sided, 101/101 chosen run citations, 9/28 proxy); relabel name
       rule +631.2±182.7% / +699.0±206.4% vs LLM 30/30.
-- [ ] 60-item blind human-annotation sheet (`paper/annotation-variant-blind/`):
-      prepared for a non-author annotator (blinded V01–V60; private key with
-      proxy/judge flags; `score` computes Cohen's κ). Labels not yet collected.
+- [X] 60-item blind human-annotation sheet (`paper/annotation-variant-blind/`):
+      completed sheet returned and scored in the third pass below (30/60
+      misstated); the original prep used blinded V01–V60, the private key with
+      proxy/judge flags, and `score` computes Cohen's κ.
+
+## Completed 60-item blind variant-explanation audit (2026-12-20, third pass)
+
+The returned blind sheet `paper/annotation-variant-blind/variant-blind-60-completed.csv`
+was scored by `score_variant_blind.py` against the private key
+(`reproduce_paper.py` 103 of 103; `pytest` 68 passed; 48 pages; Conclusion ends
+on page 8; Limitations starts on page 9; `aclpubcheck` [final] All Clear;
+anonymity clean).
+
+- [X] Validation: 60/60 labeled (30 yes, 30 no, 0 missing); ids match key;
+      60/60 explanation SHA-256 match; 40/40 quote lines literal; confidence
+      high/medium/low 29/18/13 (yes: 12/11/7).
+- [X] Headline (Appendix S.1, Table 37; §5.3; Limitations): 30 of 60 misstated
+      = 50.0% (Wilson 95% CI 37.7–62.3%); post-stratified 50.4%. Families:
+      19/26 prompt robustness, 2/15 mitigation, 7/15 text evidence, 2/4
+      no-preference; kernel 21/41, SQLite 9/19; chosen configs s50000_aall
+      21/41, sync_off_wal 6/15, sync_normal_wal 3/4; proxy-flagged 14/18
+      (77.8%) vs proxy-clean 16/42 (38.1%).
+- [X] Agreement: automatic proxy 40/60 (66.7%, κ 0.33; TP14/FP4/FN16/TN26);
+      Gemini-3.1-Flash-Lite 48/60 (80.0%, κ 0.60; 29/11/1/19);
+      Gemini-3.5-Flash-Lite 39/54 (72.2%, κ 0.44; 22/9/6/17); Nemotron judges
+      n=12 each, 7/12 (κ 0, degenerate, all 12 flagged).
+- [X] Qualitative quote forms: 17 universal/frequency, 11 significance without
+      test, 5 decimal ranges, 3 table/source/unit, 2 truncated.
+- [ ] Author sign-off of the new appendix wording and of the annotator
+      description ("one blind annotator"; no non-author or consent claim was
+      added for this sheet).

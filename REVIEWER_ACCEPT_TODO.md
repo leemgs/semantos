@@ -661,3 +661,36 @@ full coverage is wanted; author sign-off of the new appendix wording in
 whose held-out loss favors the non-table source / beats the selector; a
 published-tuner head-to-head; pre-registered reader study; paid judge panel);
 ARR form/checklist and account administration.
+
+## 2026-12-20 (third pass): completed 60-item blind variant-explanation audit
+
+The completed blind sheet `paper/annotation-variant-blind/variant-blind-60-completed.csv`
+was returned and scored by `score_variant_blind.py`. Verification:
+`reproduce_paper.py` 103 of 103; `pytest code/tests code/reproduce` 68 passed;
+48 pages; Conclusion ends on page 8; Limitations starts on page 9; 0 overfull
+boxes; `aclpubcheck` [final] All Clear; anonymity clean.
+
+- [X] Validation: 60/60 rows labeled (30 yes, 30 no, 0 missing); ids match the
+  private key; 60/60 explanation SHA-256 match; 40/40 quote lines are literal
+  substrings; confidence high/medium/low 29/18/13 (yes: 12/11/7).
+- [X] Headline (Appendix S.1, Table 37; body §5.3; Limitations): 30 of 60
+  misstated = 50.0% (Wilson 95% CI 37.7-62.3%); post-stratified 50.4%.
+  Families: prompt robustness 19/26 (73.1%), mitigation 2/15 (13.3%), text
+  evidence 7/15 (46.7%), no-preference 2/4; kernel 21/41 (51.2%), SQLite 9/19
+  (47.4%); chosen configs s50000_aall 21/41, sync_off_wal 6/15,
+  sync_normal_wal 3/4; proxy-flagged 14/18 (77.8%) vs proxy-clean 16/42
+  (38.1%).
+- [X] Agreement: automatic proxy 40/60 (66.7%, kappa 0.33; TP14/FP4/FN16/TN26);
+  Gemini-3.1-Flash-Lite 48/60 (80.0%, kappa 0.60; 29/11/1/19);
+  Gemini-3.5-Flash-Lite 39/54 (72.2%, kappa 0.44; 22/9/6/17); Nemotron judges
+  n=12 each, 7/12 (kappa 0, degenerate, all 12 flagged).
+- [X] Quote forms: 17 universal/frequency, 11 significance without test,
+  5 decimal ranges, 3 table/source/unit, 2 truncated.
+- [X] Paper and artifacts updated: `050-results.tex`, Appendix E/F/N/S/S.1/P
+  (`110-appendix.tex`), `090-limitations.tex`, `085-ethics.tex`,
+  `responsible-nlp-checklist.md`, `variant-blind.tex`, `variant-blind.json`,
+  `annotation-variant-blind/RESULTS.md`; `reproduce_paper.py` and
+  `test_variant_blind_audit.py`.
+- [ ] Still open: the remaining 270 of 330 distinct explanations have no blind
+  human labels (one blind annotator covered the stratified 60-item sample);
+  author sign-off of the new wording in `paper/author-verification.md`.

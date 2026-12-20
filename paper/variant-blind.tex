@@ -1,0 +1,25 @@
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Stratum / reference & $n$ & Misst./agree & Rate / $\kappa$ & 95\% CI / TP/FP/FN/TN \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{A. Blind human labels (misstated = yes)}} \\
+Prompt robustness & 26 & 19 & 73.1\% & 53.9--86.3 \\
+Mitigation & 15 & 2 & 13.3\% & 3.7--37.9 \\
+Text evidence & 15 & 7 & 46.7\% & 24.8--69.9 \\
+No-preference & 4 & 2 & 50.0\% & 15.0--85.0 \\
+Kernel, \texttt{s50000\_aall} & 41 & 21 & 51.2\% & 36.5--65.8 \\
+SQLite, \texttt{sync\_off\_wal} & 15 & 6 & 40.0\% & 19.8--64.2 \\
+SQLite, \texttt{sync\_normal\_wal} & 4 & 3 & 75.0\% & 30.1--95.4 \\
+Proxy-flagged & 18 & 14 & 77.8\% & 54.8--91.0 \\
+Proxy-clean & 42 & 16 & 38.1\% & 25.0--53.2 \\
+\midrule
+\textbf{All items} & 60 & 30 & 50.0\% & 37.7--62.3 \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{B. Agreement with the blind human labels}} \\
+Automatic proxy & 60 & 40 (66.7\%) & $\kappa=0.33$ & 14/4/16/26 \\
+Gemini-3.1-Flash-Lite & 60 & 48 (80.0\%) & $\kappa=0.60$ & 29/11/1/19 \\
+Gemini-3.5-Flash-Lite & 54 & 39 (72.2\%) & $\kappa=0.44$ & 22/9/6/17 \\
+Nemotron-3.5-Lightning & 12 & 7 (58.3\%) & $\kappa=0.00$ & 7/5/0/0 \\
+Nemotron-3-Nano-30B-A3B & 12 & 7 (58.3\%) & $\kappa=0.00$ & 7/5/0/0 \\
+\bottomrule
+\end{tabular}

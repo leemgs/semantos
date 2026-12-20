@@ -502,3 +502,16 @@ and `paper/fourth-annotator-labels.csv` (a further blind annotator on the same
 annotator's non-author status and public release consent (labels, Task A, Task B)
 were confirmed by the user on 2026-12-20; the Task A reconciliation sign-off
 remains open (see `paper/author-verification.md`).
+
+---
+
+## Update 2026-12-20 (third pass): completed 60-item blind variant-explanation audit
+
+`paper/annotation-variant-blind/variant-blind-60-completed.csv` was returned and
+scored by `score_variant_blind.py`: 60/60 labeled (30 yes, 30 no), 30 of 60
+misstated (50.0%, Wilson 37.7–62.3%, post-stratified 50.4%). Agreement with the
+automatic proxy is 40/60 (66.7%, κ 0.33; TP14/FP4/FN16/TN26) and with
+Gemini-3.1-Flash-Lite 48/60 (80.0%, κ 0.60). Results are in Appendix S.1
+(Table 37), §5.3, Limitations, and `annotation-variant-blind/RESULTS.md`;
+`reproduce_paper.py` 103/103, `pytest` 68 passed, 48 pages, Conclusion ends on
+page 8, `aclpubcheck` [final] All Clear.

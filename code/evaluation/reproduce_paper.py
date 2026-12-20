@@ -519,6 +519,55 @@ def main():
               ({'mitigation': 15, 'nopref': 4, 'robustness': 26, 'text': 15}, 18, [60, 54, 12, 12]),
               str(vb_key_j['allocation']))
 
+        # completed 60-item blind human audit (returned 2026-12-20)
+        vb_dir = PAPER/'annotation-variant-blind'
+        run('score_variant_blind.py', '--sheet', vb_dir/'variant-blind-60-completed.csv',
+            '--key', vb_dir/'variant-blind-60-key.json',
+            '--out', tmp/'variant-blind.json', '--tex', tmp/'variant-blind.tex',
+            '--md', tmp/'variant-blind-results.md')
+        same_file('Variant blind audit table', tmp/'variant-blind.tex', 'variant-blind.tex')
+        same_file('Variant blind audit summary', tmp/'variant-blind-results.md',
+                  'annotation-variant-blind/RESULTS.md')
+        vbj = json.loads((tmp/'variant-blind.json').read_text())
+        check('Variant blind audit JSON regenerates from the returned sheet',
+              vbj == json.loads((res/'model-audit-summary/variant-blind.json').read_text()))
+        vv = vbj['validation']
+        check('Variant blind audit validation: 60/60 labeled (30 yes, 30 no), explanations match key SHA-256, 40/40 quote lines literal',
+              (vv['labeled'], vv['missing'], vv['yes'], vv['no'], vv['explanations_match_key_sha256'],
+               vv['quote_lines'], vv['quote_lines_literal']) == (60, 0, 30, 30, True, 40, 40), str(vv))
+        vbs = vbj['summary']
+        check('Variant blind audit: 30/60 misstated (50.0%, Wilson 37.7-62.3%); post-stratified 50.4%',
+              (vbs['positive'], vbs['n'], vbs['rate'], vbs['wilson'], vbs['post_stratified_rate']) ==
+              (30, 60, 0.5, [0.5, 0.3774, 0.6226], 0.5039), str(vbs))
+        vbf = vbj['by_source']
+        check('Variant blind audit by family: 19/26 robustness, 2/15 mitigation, 7/15 text, 2/4 no-preference; proxy 14/18 vs clean 16/42',
+              ([(vbf[s]['positive'], vbf[s]['n']) for s in ('robustness', 'mitigation', 'text', 'nopref')],
+               (vbj['by_proxy_stratum']['proxy-flagged']['positive'], vbj['by_proxy_stratum']['proxy-flagged']['n']),
+               (vbj['by_proxy_stratum']['proxy-clean']['positive'], vbj['by_proxy_stratum']['proxy-clean']['n'])) ==
+              ([(19, 26), (2, 15), (7, 15), (2, 4)], (14, 18), (16, 42)), str(vbf))
+        check('Variant blind audit task/config: kernel 21/41, sync_off_wal 6/15, sync_normal_wal 3/4',
+              ((vbj['by_task']['kernel']['positive'], vbj['by_task']['kernel']['n']),
+               (vbj['by_chosen_config']['sync_off_wal']['positive'], vbj['by_chosen_config']['sync_off_wal']['n']),
+               (vbj['by_chosen_config']['sync_normal_wal']['positive'], vbj['by_chosen_config']['sync_normal_wal']['n'])) ==
+              ((21, 41), (6, 15), (3, 4)), str(vbj['by_chosen_config']))
+        vbc = vbj['comparisons']
+        check('Variant blind audit agreement: proxy 40/60 kappa 0.33 (TP14/FP4/FN16/TN26); G-3.1 48/60 kappa 0.60 (29/11/1/19); G-3.5 n=54 kappa 0.44; Nemotron n=12 kappa 0',
+              (vbc['proxy']['confusion'], vbc['proxy']['kappa'], vbc['proxy']['agreement'],
+               vbc['Gemini-3.1-Flash-Lite']['confusion'], vbc['Gemini-3.1-Flash-Lite']['kappa'],
+               vbc['Gemini-3.5-Flash-Lite']['n'], vbc['Gemini-3.5-Flash-Lite']['kappa'],
+               vbc['Nemotron-3.5-Lightning']['n'], vbc['Nemotron-3.5-Lightning']['kappa']) ==
+              ({'tp': 14, 'fp': 4, 'fn': 16, 'tn': 26}, 0.3333, 0.6667,
+               {'tp': 29, 'fp': 11, 'fn': 1, 'tn': 19}, 0.6, 54, 0.4414, 12, 0.0),
+              str({k: vbc[k]['confusion'] for k in vbc}))
+        vq = vbj['quote_surface']
+        check('Variant blind audit quote forms: 17 universal/frequency, 11 significance without test, 5 decimal ranges, 3 table/source/unit, 2 truncated',
+              (vq['universal_frequency']['n'], vq['significance_no_test']['n'], vq['decimal_range']['n'],
+               vq['table_source_unit']['n'], vq['truncated_in_note']['n']) == (17, 11, 5, 3, 2), str(vq))
+        body = (PAPER/'050-results.tex').read_text() + (PAPER/'110-appendix.tex').read_text()
+        check('Paper quotes the blind audit: 30 of 60, 50.0%, 37.7--62.3%, 14 of 18 proxy-flagged, 16 of 42 proxy-clean',
+              all(t in body for t in ('30 of 60', '50.0\\%', '37.7--62.3\\%',
+                                      '14 of 18 proxy-flagged', '16 of 42 proxy-clean')))
+
         if a.keep:
             if a.keep.exists():
                 shutil.rmtree(a.keep)

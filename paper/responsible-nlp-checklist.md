@@ -27,7 +27,8 @@ All items are answered; no open decisions remain.
 Yes. The unnumbered Limitations section covers task and generality (one task,
 English prompts, small numeric evidence, opaque labels), annotation (AI-drafted labels
 verified by one author and three further blind annotators who are not authors,
-97 claims; blind Round-3 claim extraction and SQLite readings), models and prompting (one prompt, no decoding or
+97 claims; blind Round-3 claim extraction and SQLite readings; a blind 60-item
+variant-explanation sample with 30/60 misstated), models and prompting (one prompt, no decoding or
 formatting variation, quantized local weights, non-reproducible hosted
 serving, citation cap confounding the position effect), reliance measurement,
 measurement scope and system/safety scope.
@@ -197,7 +198,9 @@ Student-t half-widths (§5.1 and Table 6); every claim, citation and decision
 count is reported with its denominator. The paper states that greedy local
 runs were byte-identical across seeds, so seeds are not independent
 replicates (§4, Limitations). Results by model scale and family, with
-Spearman's rho and Fisher's exact test, are in Appendix D.
+Spearman's rho and Fisher's exact test, are in Appendix D. The blind 60-item
+explanation audit reports Wilson 95% intervals and Cohen's kappa against the
+proxy and LLM judges (Appendix S).
 
 **C4. If you used existing packages (e.g., for preprocessing, normalization,
 or evaluation), did you report the implementation, model, and parameter
@@ -218,8 +221,10 @@ independently for an agreement study (Cohen's kappa 0.918, 0.856 and 0.885;
 Fleiss' kappa 0.859 over the verified labels and the three blind annotators);
 the third also completed the same 97-claim sheet plus the blind
 claim-extraction and SQLite-reading tasks (77/77 audited claims recovered in
-reconciliation; 26/27 SQLite agreement, kappa 0.926). No crowdworkers were
-involved.
+reconciliation; 26/27 SQLite agreement, kappa 0.926). A further blind reading
+of a stratified 60-item sample of the variant explanations was also completed
+(30 of 60 misstated; Cohen's kappa 0.33 against the automatic proxy and 0.60
+against Gemini-3.1-Flash-Lite; Appendix S). No crowdworkers were involved.
 
 **D1.** Yes. The labeling rules are in §4; the annotators received the
 written guidelines (`paper/second-annotator-guidelines.md`, Round-3
