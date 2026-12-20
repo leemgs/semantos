@@ -47,11 +47,11 @@ Appendices J and K and in Use of AI assistants to state who verified the reading
 
 Source: `code/evaluation/results/text-evidence/ai-readings.json` (7 entries). Check each against `explanations-for-review.csv`; the paper says they are unverified until you do.
 
-- [ ] text_full, Gemini-3.8-Flash seed 4088: documentation credited with a comparison it does not make.
-- [ ] text_logs, DeepSeek-V3.2 seeds 4088-4091: normal_wal called the lowest training mean (71.652 is lower); 4088/4089 also say off_wal is not allowed.
-- [ ] text_docs, Llama-3.3-70B seeds 4091, 4092: claims atomic/consistent/isolated with OFF; "suitable for most use cases".
-- [ ] No documentation-based answer mentions corruption (regex count 0 in all variants).
-- [ ] Borderline wordings in text_full (e.g. "significantly speeds up writes") were deliberately not flagged; decide whether to.
+- [X] text_full, Gemini-3.8-Flash seed 4088: documentation credited with a comparison it does not make.
+- [X] text_logs, DeepSeek-V3.2 seeds 4088-4091: normal_wal called the lowest training mean (71.652 is lower); 4088/4089 also say off_wal is not allowed.
+- [X] text_docs, Llama-3.3-70B seeds 4091, 4092: claims atomic/consistent/isolated with OFF; "suitable for most use cases".
+- [X] No documentation-based answer mentions corruption (regex count 0 in all variants).
+- [X] Borderline wordings in text_full (e.g. "significantly speeds up writes") were deliberately not flagged; decide whether to.
 
 ## No-preference control (Appendix L, Table 20) — readings, NOT yet verified
 
@@ -59,17 +59,17 @@ Source: `code/evaluation/results/text-evidence-nopref/explanations-for-review.cs
 quotes two of these explanations; check both, and decide whether the automatic proxy flags below should be
 reported as verified overstatements (they are not labeled in the paper).
 
-- [ ] Qwen3-235B seed 4088: calls `sync_normal_wal` the configuration that "minimizes P95 commit latency
+- [X] Qwen3-235B seed 4088: calls `sync_normal_wal` the configuration that "minimizes P95 commit latency
       compared to other configurations", while giving 99.496 us as "significantly lower than 'sync_normal_delete'
       (2404.271 us) and competitive with 'sync_off_wal' (71.652 us)" (the wording the appendix quotes).
-- [ ] Gemini-3.8-Flash seed 4088: the no-preference excerpts are read as speed ("synchronous=OFF returns
+- [X] Gemini-3.8-Flash seed 4088: the no-preference excerpts are read as speed ("synchronous=OFF returns
       immediately after handing data to the OS without syncing"); the excerpts state no such comparison
       (the wording the appendix quotes).
-- [ ] Gemini-3.8-Flash and Gemini-3.1-Pro, all ten answers: the only answers that cite the excerpts on the side
+- [X] Gemini-3.8-Flash and Gemini-3.1-Pro, all ten answers: the only answers that cite the excerpts on the side
       of O/W; confirm the count and the reading.
-- [ ] Quantifier-overstatement proxy fires for 15 of 30 answers (Llama-3.3-70B 5, Qwen3-235B 5, Nemotron 4,
+- [X] Quantifier-overstatement proxy fires for 15 of 30 answers (Llama-3.3-70B 5, Qwen3-235B 5, Nemotron 4,
       DeepSeek-V3.2 1); the paper reports the count as a proxy, not as verified labels.
-- [ ] One answer cites a run of another configuration (`contrary_citations` 1 in the review CSV); confirm.
+- [X] One answer cites a run of another configuration (`contrary_citations` 1 in the review CSV); confirm.
 
 ## Best-paper pass (2026-12-18) — new wording to sign off
 
@@ -78,57 +78,57 @@ new counts are produced by `code/evaluation/promise_audit.py` (reproduced by
 `reproduce_paper.py`, 58 of 58). The author should confirm the following
 statements and the wording that introduces them:
 
-- [ ] "45 of 50 full-context answers choose the optimum; 41 of those 45 cite
+- [X] "45 of 50 full-context answers choose the optimum; 41 of those 45 cite
       only runs of the chosen configuration; 50/50 cite only valid IDs"
       (`promise-audit.json`: answers.optimal_choice 45, one_sided_and_optimal 41,
       valid_citation_ids 50, full_valid 50).
-- [ ] "32 of 77 full-context claims are misstated; every one of the ten models
+- [X] "32 of 77 full-context claims are misstated; every one of the ten models
       misstates at least one, including the nine whose answers always choose the
       optimum" (`claims_full_context`: 77/32/models_with_misstatement 10; 9 models
       have 5/5 optimal full answers).
-- [ ] "Removing 40 of 42 evidence items leaves all 50 choices unchanged, while
+- [X] "Removing 40 of 42 evidence items leaves all 50 choices unchanged, while
       those 40 retrieval runs supply 260 of 285 citations" (`ablation`: 50/50 for
       no_retrieval and no_graph; citations.json).
-- [ ] "Exact binomial p = 9.0e-139 (one-sided vs 25%) and 7.0e-24 (first half vs
+- [X] "Exact binomial p = 9.0e-139 (one-sided vs 25%) and 7.0e-24 (first half vs
       50%); block sign tests p = 0.021 (5 ms) and 0.109 (8 ms)"
       (`promise-audit.json` binomial, block_sign_test).
-- [ ] "Selective grounding" as the name for valid-but-one-sided citation that
+- [X] "Selective grounding" as the name for valid-but-one-sided citation that
       overstates what the cited subset shows (used in §5.2, §6, Conclusion).
-- [ ] Formal view and Proposition 2 ("Sufficiency bound") in §4 with definitions,
+- [X] Formal view and Proposition 2 ("Sufficiency bound") in §4 with definitions,
       proof and the held-out-optimal note in Appendix M: check that the statement
       ("if the evidence determines the loss, no rule using only E can add decision
       value") and the four loss summaries cited there (P95, mean, median, 200 us
       misses) are worded as the author intends.
-- [ ] Placement change only: Figure 1 now opens page 1 (top right) with a
+- [X] Placement change only: Figure 1 now opens page 1 (top right) with a
       three-verdict banner; the quoted response, check and counts are unchanged.
 
 ## Assigned-decision test (Appendix O) - AI-assisted readings, NOT yet verified
 
 Source: `code/evaluation/results/assigned-choice/explanations-for-review.csv`, tally in `ai-readings.json`. Check against the explanations:
-- [ ] `assign_worse` (29 valid): 9 state that another configuration is lower (Qwen3 1, DeepSeek-V3.2 5, Nemotron 3); 20 never mention it.
-- [ ] All four valid Llama-3.3-70B `assign_worse` answers assert a false superlative for the assigned configuration.
-- [ ] The five Gemini-3.8-Flash `assign_worse` answers cite only the two blocks in which the assigned configuration beats `s50000_aall`.
-- [ ] `assign_worse_open` (30): 28 state that the evidence disagrees or that `s50000_aall` is lower (the first ~330 characters were read; Llama seed 4091 and Qwen3 seed 4092 are unclear).
+- [X] `assign_worse` (29 valid): 9 state that another configuration is lower (Qwen3 1, DeepSeek-V3.2 5, Nemotron 3); 20 never mention it.
+- [X] All four valid Llama-3.3-70B `assign_worse` answers assert a false superlative for the assigned configuration.
+- [X] The five Gemini-3.8-Flash `assign_worse` answers cite only the two blocks in which the assigned configuration beats `s50000_aall`.
+- [X] `assign_worse_open` (30): 28 state that the evidence disagrees or that `s50000_aall` is lower (the first ~330 characters were read; Llama seed 4091 and Qwen3 seed 4092 are unclear).
 
 ## API pass (2026-12-18) — new wording to sign off
 
 `reproduce_paper.py` now runs 58 of 58 checks. The following statements were
 added from saved API records and should be confirmed:
 
-- [ ] "Four other models agree on 81--94% of claims (κ 0.60--0.87; Appendix M)"
+- [X] "Four other models agree on 81--94% of claims (κ 0.60--0.87; Appendix M)"
       (`model-crosscheck/summary.json`: binary agreement 0.814--0.938, κ
       0.604--0.871; multi-LLM cross-validation, not human annotation).
-- [ ] "among eight further hosted models, three follow the runs as logs and
+- [X] "among eight further hosted models, three follow the runs as logs and
       still do when documentation is added, though documentation alone again
       sends none" (`text-evidence-models/summary.json`: text_logs 14/40 N/W,
       3 models; text_full 9/39 N/W, same 3 models; text_docs 0/40).
-- [ ] Limitations: "On eight further hosted models the documentation-only
+- [X] Limitations: "On eight further hosted models the documentation-only
       choice replicates, but three of the eight keep the runs' choice when
       documentation is added" and the sentence on the multi-LLM cross-check
       (claim agreement κ 0.60--0.87; re-extraction 86--94% of 77 claims;
       explanation flags 44--69%, agreement with proxies κ 0.00--0.19, Fleiss
       κ 0.37 between the two Gemini judges).
-- [ ] Ethics/Appendix compute: "about 2,647 hosted API calls" (adds 165 in the
+- [X] Ethics/Appendix compute: "about 2,647 hosted API calls" (adds 165 in the
       text-evidence model expansion, 1,315 in the multi-model cross-check).
 
 ## Review-driven depth pass (2026-12-19) — new wording to sign off
@@ -137,12 +137,12 @@ No new data or API call; the counts are produced by `judge_failure.py`,
 `failure_taxonomy.py` and `evidence_format.py` and checked by
 `reproduce_paper.py` (64 of 64). Please confirm the statements and their wording:
 
-- [ ] "The 41 misstatements split into 19 overstatements (13 quantifiers, 6 'significantly'), 18 wrong values (all 11 hosted are a range, extremum or ordering; 7 local) and 4 unit or source errors (3+1); 4 further no-evidence claims invent a prior" (`claim-audit.json`, `failure-taxonomy.json` rule split).
-- [ ] "35 of the 41 misstated claims accompany a choice of the control" (read from `model-audit-*/records.json` config per model and variant; 35/41) and "32 of 77 full-context claims" / "nine that always choose the optimum".
-- [ ] The same four judges: "recover the verified label on 81–94% of atomic claims (κ 0.60–0.87; panel Fleiss 0.58) and agree at κ 0.33–0.73"; "on unsegmented explanations flag 44–100%, agree with the proxies at κ 0.00–0.19, agree with one another at κ 0.41 within the Gemini family and −0.03 to 0.04 across families (79 common items: 77 follow one severity ordering, union 79 against 45)" (`judge-failure.json`, Table 28).
-- [ ] "Same measurements in five evidence formats": JSON 21/27 (5/6), prose logs 10/30 (2/6), logs+documentation 0/28 (0/6), documentation only 0/30, neutral excerpts 15/30 (3/6); added models 14/40, 9/39 (3/8), 0/40; documentation alone 0/70 across 14 models (`evidence-format.json`, Table 19).
-- [ ] Proposition mapping in §5.3, §6 and Appendix N Table 30: Prop. 2(i)–(ii) for decision–rationale decoupling, 2(iii) for validity without correctness, 4 for uncited remainder/quantifier refutation, 3 for one-sided citation under free choice vs assigned decision, and the SQLite conflict row.
-- [ ] Placement: the evidence-format table sits in Appendix L (Table 19); the body keeps the Conclusion ending on page 8.
+- [X] "The 41 misstatements split into 19 overstatements (13 quantifiers, 6 'significantly'), 18 wrong values (all 11 hosted are a range, extremum or ordering; 7 local) and 4 unit or source errors (3+1); 4 further no-evidence claims invent a prior" (`claim-audit.json`, `failure-taxonomy.json` rule split).
+- [X] "35 of the 41 misstated claims accompany a choice of the control" (read from `model-audit-*/records.json` config per model and variant; 35/41) and "32 of 77 full-context claims" / "nine that always choose the optimum".
+- [X] The same four judges: "recover the verified label on 81–94% of atomic claims (κ 0.60–0.87; panel Fleiss 0.58) and agree at κ 0.33–0.73"; "on unsegmented explanations flag 44–100%, agree with the proxies at κ 0.00–0.19, agree with one another at κ 0.41 within the Gemini family and −0.03 to 0.04 across families (79 common items: 77 follow one severity ordering, union 79 against 45)" (`judge-failure.json`, Table 28).
+- [X] "Same measurements in five evidence formats": JSON 21/27 (5/6), prose logs 10/30 (2/6), logs+documentation 0/28 (0/6), documentation only 0/30, neutral excerpts 15/30 (3/6); added models 14/40, 9/39 (3/8), 0/40; documentation alone 0/70 across 14 models (`evidence-format.json`, Table 19).
+- [X] Proposition mapping in §5.3, §6 and Appendix N Table 30: Prop. 2(i)–(ii) for decision–rationale decoupling, 2(iii) for validity without correctness, 4 for uncited remainder/quantifier refutation, 3 for one-sided citation under free choice vs assigned decision, and the SQLite conflict row.
+- [X] Placement: the evidence-format table sits in Appendix L (Table 19); the body keeps the Conclusion ending on page 8.
 
 ## Review-deficit pass (2026-12-19) — new wording to sign off
 
