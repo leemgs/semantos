@@ -175,7 +175,7 @@ status and consent to the release of the labels and the reported agreement were
 confirmed by the user on 2026-12-20 (below); the blind sheet still had stale sentences on rows 48 and 53 (the
 annotator flagged both).
 
-**Confirmed by the user on 2026-12-20** ("세번째 맹검 주석자로 공개 동의하면 됨"):
+**Confirmed by the user on 2026-12-20** ("OK to disclose as the third blind annotator"):
 
 - [x] The returned annotator is kept as the **third blind annotator** and is not
       an author.

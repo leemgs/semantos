@@ -66,7 +66,7 @@ appendix).
 
 The ARR form asks only about earlier ARR submissions. The work was previously
 submitted to AAAI-27 under a different, systems-oriented framing; ARR does not
-require reporting submissions to non-ARR venues. **[저자 확인]** Check the
+require reporting submissions to non-ARR venues. **[Author check]** Check the
 current cycle's call for papers in case it asks about this.
 
 ## Software / data upload

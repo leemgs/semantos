@@ -16,7 +16,7 @@ KB_URL = os.environ.get("KB_URL", "http://kb-service:8000")
 SAFETY_URL = os.environ.get("SAFETY_URL", "http://safety-runtime:8000")
 REASONER_URL = os.environ.get("REASONER_URL", "http://reasoner:8000")
 
-# ❗ static 경로를 templates/static으로 마운트 (실존 폴더)
+# ❗ Mount the static path at templates/static (existing folder)
 STATIC_DIR = DATA / "static"
 STATIC_DIR.mkdir(parents=True, exist_ok=True)
 app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
@@ -66,7 +66,7 @@ async def _post(client, url, payload=None):
 
 @app.get("/", response_class=HTMLResponse)
 async def index(request: Request):
-    # 서버 사이드에서는 로그 테이블만 렌더링, 추천 목록은 클라이언트에서 /api/recommendations로 로드
+    # Server-side renders only the log table; the recommendation list is loaded client-side from /api/recommendations
     workloads = ["web", "oltp", "streaming", "sensor", "hpc_ml", "audio"]
     rows = []
     for w in workloads:
