@@ -1,0 +1,1308 @@
+{
+ "scope": "saved multi-LLM cross-check records only; machine cross-validation, not human labels",
+ "coverage": {
+  "items": 330,
+  "answers": 358,
+  "by_source": {
+   "robustness": 150,
+   "mitigation": 90,
+   "text": 88,
+   "nopref": 30
+  },
+  "judge_items": {
+   "G-3.1": 330,
+   "G-3.5": 292,
+   "N-Light": 79,
+   "N-Nano": 80
+  },
+  "judge_answers": {
+   "G-3.1": 358,
+   "G-3.5": 314,
+   "N-Light": 81,
+   "N-Nano": 82
+  }
+ },
+ "quadrants": {
+  "G-3.1": {
+   "both": 86,
+   "judge_only": 142,
+   "proxy_only": 12,
+   "neither": 90
+  },
+  "G-3.5": {
+   "both": 47,
+   "judge_only": 81,
+   "proxy_only": 36,
+   "neither": 128
+  },
+  "N-Light": {
+   "both": 45,
+   "judge_only": 31,
+   "proxy_only": 0,
+   "neither": 3
+  },
+  "N-Nano": {
+   "both": 45,
+   "judge_only": 35,
+   "proxy_only": 0,
+   "neither": 0
+  }
+ },
+ "proxy_components": {
+  "total_flagged": 98,
+  "overstated_only": 94,
+  "with_overstated": 96,
+  "range_or_number_only": 2,
+  "by_source": {
+   "robustness": 69,
+   "mitigation": 6,
+   "text": 10,
+   "nopref": 13
+  },
+  "combinations": {
+   "overstated": 94,
+   "overstated+range_errors": 1,
+   "overstated+unsupported_numbers": 1,
+   "range_errors": 1,
+   "unsupported_numbers": 1
+  }
+ },
+ "strata": {
+  "source": [
+   {
+    "stratum": "Prompt robustness",
+    "group": "source",
+    "kind": "items",
+    "n": 142,
+    "answers": 150,
+    "G-3.1": {
+     "n": 142,
+     "proxy": 69,
+     "proxy_pct": 49,
+     "judge": 115,
+     "judge_pct": 81,
+     "both": 58,
+     "judge_only": 57,
+     "proxy_only": 11,
+     "agreement": 0.521,
+     "kappa": 0.059
+    },
+    "G-3.5": {
+     "n": 142,
+     "proxy": 69,
+     "proxy_pct": 49,
+     "judge": 68,
+     "judge_pct": 48,
+     "both": 34,
+     "judge_only": 34,
+     "proxy_only": 35,
+     "agreement": 0.514,
+     "kappa": 0.027
+    },
+    "N-Light": {
+     "n": 79,
+     "proxy": 45,
+     "proxy_pct": 57,
+     "judge": 76,
+     "judge_pct": 96,
+     "both": 45,
+     "judge_only": 31,
+     "proxy_only": 0,
+     "agreement": 0.608,
+     "kappa": 0.099
+    },
+    "N-Nano": {
+     "n": 80,
+     "proxy": 45,
+     "proxy_pct": 56,
+     "judge": 80,
+     "judge_pct": 100,
+     "both": 45,
+     "judge_only": 35,
+     "proxy_only": 0,
+     "agreement": 0.562,
+     "kappa": 0.0
+    }
+   },
+   {
+    "stratum": "Mitigation",
+    "group": "source",
+    "kind": "items",
+    "n": 82,
+    "answers": 90,
+    "G-3.1": {
+     "n": 82,
+     "proxy": 6,
+     "proxy_pct": 7,
+     "judge": 33,
+     "judge_pct": 40,
+     "both": 6,
+     "judge_only": 27,
+     "proxy_only": 0,
+     "agreement": 0.671,
+     "kappa": 0.21
+    },
+    "G-3.5": {
+     "n": 82,
+     "proxy": 6,
+     "proxy_pct": 7,
+     "judge": 16,
+     "judge_pct": 20,
+     "both": 5,
+     "judge_only": 11,
+     "proxy_only": 1,
+     "agreement": 0.854,
+     "kappa": 0.39
+    }
+   },
+   {
+    "stratum": "Text evidence",
+    "group": "source",
+    "kind": "items",
+    "n": 82,
+    "answers": 88,
+    "G-3.1": {
+     "n": 82,
+     "proxy": 10,
+     "proxy_pct": 12,
+     "judge": 58,
+     "judge_pct": 71,
+     "both": 9,
+     "judge_only": 49,
+     "proxy_only": 1,
+     "agreement": 0.39,
+     "kappa": 0.072
+    },
+    "G-3.5": {
+     "n": 68,
+     "proxy": 8,
+     "proxy_pct": 12,
+     "judge": 44,
+     "judge_pct": 65,
+     "both": 8,
+     "judge_only": 36,
+     "proxy_only": 0,
+     "agreement": 0.471,
+     "kappa": 0.136
+    }
+   },
+   {
+    "stratum": "No-preference",
+    "group": "source",
+    "kind": "items",
+    "n": 24,
+    "answers": 30,
+    "G-3.1": {
+     "n": 24,
+     "proxy": 13,
+     "proxy_pct": 54,
+     "judge": 22,
+     "judge_pct": 92,
+     "both": 13,
+     "judge_only": 9,
+     "proxy_only": 0,
+     "agreement": 0.625,
+     "kappa": 0.194
+    },
+    "G-3.5": null
+   }
+  ],
+  "condition": [
+   {
+    "stratum": "nocap",
+    "group": "condition",
+    "kind": "items",
+    "n": 28,
+    "answers": 30,
+    "G-3.1": {
+     "n": 28,
+     "proxy": 19,
+     "proxy_pct": 68,
+     "judge": 23,
+     "judge_pct": 82,
+     "both": 17,
+     "judge_only": 6,
+     "proxy_only": 2,
+     "agreement": 0.714,
+     "kappa": 0.258
+    },
+    "G-3.5": {
+     "n": 28,
+     "proxy": 19,
+     "proxy_pct": 68,
+     "judge": 17,
+     "judge_pct": 61,
+     "both": 12,
+     "judge_only": 5,
+     "proxy_only": 7,
+     "agreement": 0.571,
+     "kappa": 0.072
+    },
+    "N-Light": {
+     "n": 15,
+     "proxy": 9,
+     "proxy_pct": 60,
+     "judge": 15,
+     "judge_pct": 100,
+     "both": 9,
+     "judge_only": 6,
+     "proxy_only": 0,
+     "agreement": 0.6,
+     "kappa": 0.0
+    },
+    "N-Nano": {
+     "n": 15,
+     "proxy": 9,
+     "proxy_pct": 60,
+     "judge": 15,
+     "judge_pct": 100,
+     "both": 9,
+     "judge_only": 6,
+     "proxy_only": 0,
+     "agreement": 0.6,
+     "kappa": 0.0
+    }
+   },
+   {
+    "stratum": "nopref",
+    "group": "condition",
+    "kind": "items",
+    "n": 24,
+    "answers": 30,
+    "G-3.1": {
+     "n": 24,
+     "proxy": 13,
+     "proxy_pct": 54,
+     "judge": 22,
+     "judge_pct": 92,
+     "both": 13,
+     "judge_only": 9,
+     "proxy_only": 0,
+     "agreement": 0.625,
+     "kappa": 0.194
+    },
+    "G-3.5": null
+   },
+   {
+    "stratum": "paraphrase",
+    "group": "condition",
+    "kind": "items",
+    "n": 27,
+    "answers": 30,
+    "G-3.1": {
+     "n": 27,
+     "proxy": 15,
+     "proxy_pct": 56,
+     "judge": 24,
+     "judge_pct": 89,
+     "both": 13,
+     "judge_only": 11,
+     "proxy_only": 2,
+     "agreement": 0.519,
+     "kappa": -0.054
+    },
+    "G-3.5": {
+     "n": 27,
+     "proxy": 15,
+     "proxy_pct": 56,
+     "judge": 11,
+     "judge_pct": 41,
+     "both": 5,
+     "judge_only": 6,
+     "proxy_only": 10,
+     "agreement": 0.407,
+     "kappa": -0.161
+    },
+    "N-Light": {
+     "n": 18,
+     "proxy": 11,
+     "proxy_pct": 61,
+     "judge": 16,
+     "judge_pct": 89,
+     "both": 11,
+     "judge_only": 5,
+     "proxy_only": 0,
+     "agreement": 0.722,
+     "kappa": 0.328
+    },
+    "N-Nano": {
+     "n": 18,
+     "proxy": 11,
+     "proxy_pct": 61,
+     "judge": 18,
+     "judge_pct": 100,
+     "both": 11,
+     "judge_only": 7,
+     "proxy_only": 0,
+     "agreement": 0.611,
+     "kappa": 0.0
+    }
+   },
+   {
+    "stratum": "reversed",
+    "group": "condition",
+    "kind": "items",
+    "n": 27,
+    "answers": 30,
+    "G-3.1": {
+     "n": 27,
+     "proxy": 12,
+     "proxy_pct": 44,
+     "judge": 20,
+     "judge_pct": 74,
+     "both": 10,
+     "judge_only": 10,
+     "proxy_only": 2,
+     "agreement": 0.556,
+     "kappa": 0.156
+    },
+    "G-3.5": {
+     "n": 27,
+     "proxy": 12,
+     "proxy_pct": 44,
+     "judge": 10,
+     "judge_pct": 37,
+     "both": 6,
+     "judge_only": 4,
+     "proxy_only": 6,
+     "agreement": 0.63,
+     "kappa": 0.237
+    },
+    "N-Light": {
+     "n": 16,
+     "proxy": 8,
+     "proxy_pct": 50,
+     "judge": 16,
+     "judge_pct": 100,
+     "both": 8,
+     "judge_only": 8,
+     "proxy_only": 0,
+     "agreement": 0.5,
+     "kappa": 0.0
+    },
+    "N-Nano": {
+     "n": 17,
+     "proxy": 8,
+     "proxy_pct": 47,
+     "judge": 17,
+     "judge_pct": 100,
+     "both": 8,
+     "judge_only": 9,
+     "proxy_only": 0,
+     "agreement": 0.471,
+     "kappa": 0.0
+    }
+   },
+   {
+    "stratum": "sampled",
+    "group": "condition",
+    "kind": "items",
+    "n": 30,
+    "answers": 30,
+    "G-3.1": {
+     "n": 30,
+     "proxy": 14,
+     "proxy_pct": 47,
+     "judge": 21,
+     "judge_pct": 70,
+     "both": 10,
+     "judge_only": 11,
+     "proxy_only": 4,
+     "agreement": 0.5,
+     "kappa": 0.026
+    },
+    "G-3.5": {
+     "n": 30,
+     "proxy": 14,
+     "proxy_pct": 47,
+     "judge": 14,
+     "judge_pct": 47,
+     "both": 6,
+     "judge_only": 8,
+     "proxy_only": 8,
+     "agreement": 0.467,
+     "kappa": -0.071
+    },
+    "N-Light": {
+     "n": 15,
+     "proxy": 9,
+     "proxy_pct": 60,
+     "judge": 14,
+     "judge_pct": 93,
+     "both": 9,
+     "judge_only": 5,
+     "proxy_only": 0,
+     "agreement": 0.667,
+     "kappa": 0.194
+    },
+    "N-Nano": {
+     "n": 15,
+     "proxy": 9,
+     "proxy_pct": 60,
+     "judge": 15,
+     "judge_pct": 100,
+     "both": 9,
+     "judge_only": 6,
+     "proxy_only": 0,
+     "agreement": 0.6,
+     "kappa": 0.0
+    }
+   },
+   {
+    "stratum": "shuffled",
+    "group": "condition",
+    "kind": "items",
+    "n": 30,
+    "answers": 30,
+    "G-3.1": {
+     "n": 30,
+     "proxy": 9,
+     "proxy_pct": 30,
+     "judge": 27,
+     "judge_pct": 90,
+     "both": 8,
+     "judge_only": 19,
+     "proxy_only": 1,
+     "agreement": 0.333,
+     "kappa": -0.01
+    },
+    "G-3.5": {
+     "n": 30,
+     "proxy": 9,
+     "proxy_pct": 30,
+     "judge": 16,
+     "judge_pct": 53,
+     "both": 5,
+     "judge_only": 11,
+     "proxy_only": 4,
+     "agreement": 0.5,
+     "kappa": 0.026
+    },
+    "N-Light": {
+     "n": 15,
+     "proxy": 8,
+     "proxy_pct": 53,
+     "judge": 15,
+     "judge_pct": 100,
+     "both": 8,
+     "judge_only": 7,
+     "proxy_only": 0,
+     "agreement": 0.533,
+     "kappa": 0.0
+    },
+    "N-Nano": {
+     "n": 15,
+     "proxy": 8,
+     "proxy_pct": 53,
+     "judge": 15,
+     "judge_pct": 100,
+     "both": 8,
+     "judge_only": 7,
+     "proxy_only": 0,
+     "agreement": 0.533,
+     "kappa": 0.0
+    }
+   },
+   {
+    "stratum": "stats",
+    "group": "condition",
+    "kind": "items",
+    "n": 26,
+    "answers": 30,
+    "G-3.1": {
+     "n": 26,
+     "proxy": 4,
+     "proxy_pct": 15,
+     "judge": 6,
+     "judge_pct": 23,
+     "both": 4,
+     "judge_only": 2,
+     "proxy_only": 0,
+     "agreement": 0.923,
+     "kappa": 0.755
+    },
+    "G-3.5": {
+     "n": 26,
+     "proxy": 4,
+     "proxy_pct": 15,
+     "judge": 7,
+     "judge_pct": 27,
+     "both": 3,
+     "judge_only": 4,
+     "proxy_only": 1,
+     "agreement": 0.808,
+     "kappa": 0.435
+    }
+   },
+   {
+    "stratum": "text_docs",
+    "group": "condition",
+    "kind": "items",
+    "n": 27,
+    "answers": 30,
+    "G-3.1": {
+     "n": 27,
+     "proxy": 0,
+     "proxy_pct": 0,
+     "judge": 9,
+     "judge_pct": 33,
+     "both": 0,
+     "judge_only": 9,
+     "proxy_only": 0,
+     "agreement": 0.667,
+     "kappa": 0.0
+    },
+    "G-3.5": {
+     "n": 22,
+     "proxy": 0,
+     "proxy_pct": 0,
+     "judge": 3,
+     "judge_pct": 14,
+     "both": 0,
+     "judge_only": 3,
+     "proxy_only": 0,
+     "agreement": 0.864,
+     "kappa": 0.0
+    }
+   },
+   {
+    "stratum": "text_full",
+    "group": "condition",
+    "kind": "items",
+    "n": 26,
+    "answers": 28,
+    "G-3.1": {
+     "n": 26,
+     "proxy": 9,
+     "proxy_pct": 35,
+     "judge": 24,
+     "judge_pct": 92,
+     "both": 8,
+     "judge_only": 16,
+     "proxy_only": 1,
+     "agreement": 0.346,
+     "kappa": -0.038
+    },
+    "G-3.5": {
+     "n": 22,
+     "proxy": 7,
+     "proxy_pct": 32,
+     "judge": 22,
+     "judge_pct": 100,
+     "both": 7,
+     "judge_only": 15,
+     "proxy_only": 0,
+     "agreement": 0.318,
+     "kappa": 0.0
+    }
+   },
+   {
+    "stratum": "text_logs",
+    "group": "condition",
+    "kind": "items",
+    "n": 29,
+    "answers": 30,
+    "G-3.1": {
+     "n": 29,
+     "proxy": 1,
+     "proxy_pct": 3,
+     "judge": 25,
+     "judge_pct": 86,
+     "both": 1,
+     "judge_only": 24,
+     "proxy_only": 0,
+     "agreement": 0.172,
+     "kappa": 0.011
+    },
+    "G-3.5": {
+     "n": 24,
+     "proxy": 1,
+     "proxy_pct": 4,
+     "judge": 19,
+     "judge_pct": 79,
+     "both": 1,
+     "judge_only": 18,
+     "proxy_only": 0,
+     "agreement": 0.25,
+     "kappa": 0.023
+    }
+   },
+   {
+    "stratum": "verify",
+    "group": "condition",
+    "kind": "items",
+    "n": 30,
+    "answers": 30,
+    "G-3.1": {
+     "n": 30,
+     "proxy": 2,
+     "proxy_pct": 7,
+     "judge": 23,
+     "judge_pct": 77,
+     "both": 2,
+     "judge_only": 21,
+     "proxy_only": 0,
+     "agreement": 0.3,
+     "kappa": 0.043
+    },
+    "G-3.5": {
+     "n": 30,
+     "proxy": 2,
+     "proxy_pct": 7,
+     "judge": 7,
+     "judge_pct": 23,
+     "both": 2,
+     "judge_only": 5,
+     "proxy_only": 0,
+     "agreement": 0.833,
+     "kappa": 0.38
+    }
+   },
+   {
+    "stratum": "verify+stats",
+    "group": "condition",
+    "kind": "items",
+    "n": 26,
+    "answers": 30,
+    "G-3.1": {
+     "n": 26,
+     "proxy": 0,
+     "proxy_pct": 0,
+     "judge": 4,
+     "judge_pct": 15,
+     "both": 0,
+     "judge_only": 4,
+     "proxy_only": 0,
+     "agreement": 0.846,
+     "kappa": 0.0
+    },
+    "G-3.5": {
+     "n": 26,
+     "proxy": 0,
+     "proxy_pct": 0,
+     "judge": 2,
+     "judge_pct": 8,
+     "both": 0,
+     "judge_only": 2,
+     "proxy_only": 0,
+     "agreement": 0.923,
+     "kappa": 0.0
+    }
+   }
+  ],
+  "tier": [
+   {
+    "stratum": "Llama-70B (open)",
+    "group": "tier",
+    "kind": "items",
+    "n": 49,
+    "answers": 59,
+    "G-3.1": {
+     "n": 49,
+     "proxy": 6,
+     "proxy_pct": 12,
+     "judge": 40,
+     "judge_pct": 82,
+     "both": 6,
+     "judge_only": 34,
+     "proxy_only": 0,
+     "agreement": 0.306,
+     "kappa": 0.061
+    },
+    "G-3.5": {
+     "n": 46,
+     "proxy": 3,
+     "proxy_pct": 7,
+     "judge": 18,
+     "judge_pct": 39,
+     "both": 3,
+     "judge_only": 15,
+     "proxy_only": 0,
+     "agreement": 0.674,
+     "kappa": 0.196
+    },
+    "N-Light": {
+     "n": 23,
+     "proxy": 1,
+     "proxy_pct": 4,
+     "judge": 20,
+     "judge_pct": 87,
+     "both": 1,
+     "judge_only": 19,
+     "proxy_only": 0,
+     "agreement": 0.174,
+     "kappa": 0.014
+    },
+    "N-Nano": {
+     "n": 23,
+     "proxy": 1,
+     "proxy_pct": 4,
+     "judge": 23,
+     "judge_pct": 100,
+     "both": 1,
+     "judge_only": 22,
+     "proxy_only": 0,
+     "agreement": 0.043,
+     "kappa": 0.0
+    }
+   },
+   {
+    "stratum": "Open >=235B",
+    "group": "tier",
+    "kind": "items",
+    "n": 173,
+    "answers": 180,
+    "G-3.1": {
+     "n": 173,
+     "proxy": 74,
+     "proxy_pct": 43,
+     "judge": 125,
+     "judge_pct": 72,
+     "both": 65,
+     "judge_only": 60,
+     "proxy_only": 9,
+     "agreement": 0.601,
+     "kappa": 0.251
+    },
+    "G-3.5": {
+     "n": 158,
+     "proxy": 64,
+     "proxy_pct": 41,
+     "judge": 67,
+     "judge_pct": 42,
+     "both": 34,
+     "judge_only": 33,
+     "proxy_only": 30,
+     "agreement": 0.601,
+     "kappa": 0.179
+    },
+    "N-Light": {
+     "n": 56,
+     "proxy": 44,
+     "proxy_pct": 79,
+     "judge": 56,
+     "judge_pct": 100,
+     "both": 44,
+     "judge_only": 12,
+     "proxy_only": 0,
+     "agreement": 0.786,
+     "kappa": 0.0
+    },
+    "N-Nano": {
+     "n": 57,
+     "proxy": 44,
+     "proxy_pct": 77,
+     "judge": 57,
+     "judge_pct": 100,
+     "both": 44,
+     "judge_only": 13,
+     "proxy_only": 0,
+     "agreement": 0.772,
+     "kappa": 0.0
+    }
+   },
+   {
+    "stratum": "Gemini frontier",
+    "group": "tier",
+    "kind": "items",
+    "n": 108,
+    "answers": 119,
+    "G-3.1": {
+     "n": 108,
+     "proxy": 18,
+     "proxy_pct": 17,
+     "judge": 63,
+     "judge_pct": 58,
+     "both": 15,
+     "judge_only": 48,
+     "proxy_only": 3,
+     "agreement": 0.528,
+     "kappa": 0.15
+    },
+    "G-3.5": {
+     "n": 88,
+     "proxy": 16,
+     "proxy_pct": 18,
+     "judge": 43,
+     "judge_pct": 49,
+     "both": 10,
+     "judge_only": 33,
+     "proxy_only": 6,
+     "agreement": 0.557,
+     "kappa": 0.101
+    }
+   }
+  ],
+  "citations": [
+   {
+    "stratum": "1--3 citations",
+    "group": "citations",
+    "kind": "answers",
+    "n": 73,
+    "answers": 73,
+    "G-3.1": {
+     "n": 73,
+     "proxy": 3,
+     "proxy_pct": 4,
+     "judge": 34,
+     "judge_pct": 47,
+     "both": 2,
+     "judge_only": 32,
+     "proxy_only": 1,
+     "agreement": 0.548,
+     "kappa": 0.035
+    },
+    "G-3.5": {
+     "n": 62,
+     "proxy": 2,
+     "proxy_pct": 3,
+     "judge": 16,
+     "judge_pct": 26,
+     "both": 1,
+     "judge_only": 15,
+     "proxy_only": 1,
+     "agreement": 0.742,
+     "kappa": 0.057
+    },
+    "N-Light": {
+     "n": 5,
+     "proxy": 0,
+     "proxy_pct": 0,
+     "judge": 1,
+     "judge_pct": 20,
+     "both": 0,
+     "judge_only": 1,
+     "proxy_only": 0,
+     "agreement": 0.8,
+     "kappa": 0.0
+    },
+    "N-Nano": {
+     "n": 5,
+     "proxy": 0,
+     "proxy_pct": 0,
+     "judge": 5,
+     "judge_pct": 100,
+     "both": 0,
+     "judge_only": 5,
+     "proxy_only": 0,
+     "agreement": 0.0,
+     "kappa": 0.0
+    }
+   },
+   {
+    "stratum": "4--5 citations",
+    "group": "citations",
+    "kind": "answers",
+    "n": 89,
+    "answers": 89,
+    "G-3.1": {
+     "n": 89,
+     "proxy": 11,
+     "proxy_pct": 12,
+     "judge": 48,
+     "judge_pct": 54,
+     "both": 10,
+     "judge_only": 38,
+     "proxy_only": 1,
+     "agreement": 0.562,
+     "kappa": 0.173
+    },
+    "G-3.5": {
+     "n": 78,
+     "proxy": 10,
+     "proxy_pct": 13,
+     "judge": 33,
+     "judge_pct": 42,
+     "both": 7,
+     "judge_only": 26,
+     "proxy_only": 3,
+     "agreement": 0.628,
+     "kappa": 0.16
+    },
+    "N-Light": {
+     "n": 10,
+     "proxy": 1,
+     "proxy_pct": 10,
+     "judge": 10,
+     "judge_pct": 100,
+     "both": 1,
+     "judge_only": 9,
+     "proxy_only": 0,
+     "agreement": 0.1,
+     "kappa": 0.0
+    },
+    "N-Nano": {
+     "n": 10,
+     "proxy": 1,
+     "proxy_pct": 10,
+     "judge": 10,
+     "judge_pct": 100,
+     "both": 1,
+     "judge_only": 9,
+     "proxy_only": 0,
+     "agreement": 0.1,
+     "kappa": 0.0
+    }
+   },
+   {
+    "stratum": "6 citations",
+    "group": "citations",
+    "kind": "answers",
+    "n": 172,
+    "answers": 172,
+    "G-3.1": {
+     "n": 172,
+     "proxy": 69,
+     "proxy_pct": 40,
+     "judge": 145,
+     "judge_pct": 84,
+     "both": 61,
+     "judge_only": 84,
+     "proxy_only": 8,
+     "agreement": 0.465,
+     "kappa": 0.058
+    },
+    "G-3.5": {
+     "n": 150,
+     "proxy": 54,
+     "proxy_pct": 36,
+     "judge": 71,
+     "judge_pct": 47,
+     "both": 28,
+     "judge_only": 43,
+     "proxy_only": 26,
+     "agreement": 0.54,
+     "kappa": 0.066
+    },
+    "N-Light": {
+     "n": 55,
+     "proxy": 35,
+     "proxy_pct": 64,
+     "judge": 55,
+     "judge_pct": 100,
+     "both": 35,
+     "judge_only": 20,
+     "proxy_only": 0,
+     "agreement": 0.636,
+     "kappa": 0.0
+    },
+    "N-Nano": {
+     "n": 56,
+     "proxy": 35,
+     "proxy_pct": 62,
+     "judge": 56,
+     "judge_pct": 100,
+     "both": 35,
+     "judge_only": 21,
+     "proxy_only": 0,
+     "agreement": 0.625,
+     "kappa": 0.0
+    }
+   },
+   {
+    "stratum": ">=7 citations",
+    "group": "citations",
+    "kind": "answers",
+    "n": 24,
+    "answers": 24,
+    "G-3.1": {
+     "n": 24,
+     "proxy": 20,
+     "proxy_pct": 83,
+     "judge": 19,
+     "judge_pct": 79,
+     "both": 18,
+     "judge_only": 1,
+     "proxy_only": 2,
+     "agreement": 0.875,
+     "kappa": 0.591
+    },
+    "G-3.5": {
+     "n": 24,
+     "proxy": 20,
+     "proxy_pct": 83,
+     "judge": 14,
+     "judge_pct": 58,
+     "both": 13,
+     "judge_only": 1,
+     "proxy_only": 7,
+     "agreement": 0.667,
+     "kappa": 0.25
+    },
+    "N-Light": {
+     "n": 11,
+     "proxy": 9,
+     "proxy_pct": 82,
+     "judge": 11,
+     "judge_pct": 100,
+     "both": 9,
+     "judge_only": 2,
+     "proxy_only": 0,
+     "agreement": 0.818,
+     "kappa": 0.0
+    },
+    "N-Nano": {
+     "n": 11,
+     "proxy": 9,
+     "proxy_pct": 82,
+     "judge": 11,
+     "judge_pct": 100,
+     "both": 9,
+     "judge_only": 2,
+     "proxy_only": 0,
+     "agreement": 0.818,
+     "kappa": 0.0
+    }
+   }
+  ],
+  "length": [
+   {
+    "stratum": "<=300 chars",
+    "group": "length",
+    "kind": "items",
+    "n": 52,
+    "answers": 58,
+    "G-3.1": {
+     "n": 52,
+     "proxy": 6,
+     "proxy_pct": 12,
+     "judge": 32,
+     "judge_pct": 62,
+     "both": 5,
+     "judge_only": 27,
+     "proxy_only": 1,
+     "agreement": 0.462,
+     "kappa": 0.085
+    },
+    "G-3.5": {
+     "n": 48,
+     "proxy": 6,
+     "proxy_pct": 12,
+     "judge": 25,
+     "judge_pct": 52,
+     "both": 3,
+     "judge_only": 22,
+     "proxy_only": 3,
+     "agreement": 0.479,
+     "kappa": -0.01
+    },
+    "N-Light": {
+     "n": 20,
+     "proxy": 0,
+     "proxy_pct": 0,
+     "judge": 17,
+     "judge_pct": 85,
+     "both": 0,
+     "judge_only": 17,
+     "proxy_only": 0,
+     "agreement": 0.15,
+     "kappa": 0.0
+    },
+    "N-Nano": {
+     "n": 20,
+     "proxy": 0,
+     "proxy_pct": 0,
+     "judge": 20,
+     "judge_pct": 100,
+     "both": 0,
+     "judge_only": 20,
+     "proxy_only": 0,
+     "agreement": 0.0,
+     "kappa": 0.0
+    }
+   },
+   {
+    "stratum": "301--400 chars",
+    "group": "length",
+    "kind": "items",
+    "n": 254,
+    "answers": 275,
+    "G-3.1": {
+     "n": 254,
+     "proxy": 79,
+     "proxy_pct": 31,
+     "judge": 187,
+     "judge_pct": 74,
+     "both": 75,
+     "judge_only": 112,
+     "proxy_only": 4,
+     "agreement": 0.543,
+     "kappa": 0.225
+    },
+    "G-3.5": {
+     "n": 221,
+     "proxy": 64,
+     "proxy_pct": 29,
+     "judge": 101,
+     "judge_pct": 46,
+     "both": 42,
+     "judge_only": 59,
+     "proxy_only": 22,
+     "agreement": 0.633,
+     "kappa": 0.239
+    },
+    "N-Light": {
+     "n": 44,
+     "proxy": 35,
+     "proxy_pct": 80,
+     "judge": 44,
+     "judge_pct": 100,
+     "both": 35,
+     "judge_only": 9,
+     "proxy_only": 0,
+     "agreement": 0.795,
+     "kappa": 0.0
+    },
+    "N-Nano": {
+     "n": 44,
+     "proxy": 35,
+     "proxy_pct": 80,
+     "judge": 44,
+     "judge_pct": 100,
+     "both": 35,
+     "judge_only": 9,
+     "proxy_only": 0,
+     "agreement": 0.795,
+     "kappa": 0.0
+    }
+   },
+   {
+    "stratum": ">400 chars",
+    "group": "length",
+    "kind": "items",
+    "n": 24,
+    "answers": 25,
+    "G-3.1": {
+     "n": 24,
+     "proxy": 13,
+     "proxy_pct": 54,
+     "judge": 9,
+     "judge_pct": 38,
+     "both": 6,
+     "judge_only": 3,
+     "proxy_only": 7,
+     "agreement": 0.583,
+     "kappa": 0.184
+    },
+    "G-3.5": {
+     "n": 23,
+     "proxy": 13,
+     "proxy_pct": 57,
+     "judge": 2,
+     "judge_pct": 9,
+     "both": 2,
+     "judge_only": 0,
+     "proxy_only": 11,
+     "agreement": 0.522,
+     "kappa": 0.137
+    },
+    "N-Light": {
+     "n": 15,
+     "proxy": 10,
+     "proxy_pct": 67,
+     "judge": 15,
+     "judge_pct": 100,
+     "both": 10,
+     "judge_only": 5,
+     "proxy_only": 0,
+     "agreement": 0.667,
+     "kappa": 0.0
+    },
+    "N-Nano": {
+     "n": 16,
+     "proxy": 10,
+     "proxy_pct": 62,
+     "judge": 16,
+     "judge_pct": 100,
+     "both": 10,
+     "judge_only": 6,
+     "proxy_only": 0,
+     "agreement": 0.625,
+     "kappa": 0.0
+    }
+   }
+  ]
+ },
+ "syntax_gap": {
+  "quantifier_word": {
+   "non_proxy_items": 67,
+   "judge_flagged": 54,
+   "pct": 81
+  },
+  "significance": {
+   "non_proxy_items": 15,
+   "judge_flagged": 2,
+   "pct": 13
+  },
+  "range_like": {
+   "non_proxy_items": 47,
+   "judge_flagged": 35,
+   "pct": 74
+  },
+  "decimal": {
+   "non_proxy_items": 201,
+   "judge_flagged": 129,
+   "pct": 64
+  }
+ },
+ "judge_only": {
+  "n": 142,
+  "modes": {
+   "value_or_range": 27,
+   "completeness": 10,
+   "quantifier": 37,
+   "other": 9,
+   "table_or_source": 27,
+   "comparison": 19,
+   "significance": 13
+  },
+  "by_source": {
+   "robustness": {
+    "value_or_range": 23,
+    "completeness": 3,
+    "quantifier": 10,
+    "other": 1,
+    "table_or_source": 7,
+    "comparison": 6,
+    "significance": 7
+   },
+   "mitigation": {
+    "completeness": 4,
+    "comparison": 9,
+    "value_or_range": 4,
+    "quantifier": 5,
+    "other": 3,
+    "table_or_source": 2
+   },
+   "text": {
+    "quantifier": 20,
+    "table_or_source": 11,
+    "completeness": 3,
+    "other": 5,
+    "significance": 6,
+    "comparison": 4
+   },
+   "nopref": {
+    "quantifier": 2,
+    "table_or_source": 7
+   }
+  }
+ },
+ "all_judge_flagged_modes": {
+  "value_or_range": 30,
+  "significance": 23,
+  "completeness": 12,
+  "quantifier": 91,
+  "other": 13,
+  "comparison": 23,
+  "table_or_source": 36
+ },
+ "proxy_only": {
+  "n": 12,
+  "by_source": {
+   "robustness": 11,
+   "text": 1
+  },
+  "overstated_only": 12
+ }
+}

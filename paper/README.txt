@@ -10,7 +10,7 @@ identifies the authors (scripts/check_pdf_anonymity.py: text, metadata, links);
 `make pubcheck` runs the official aclpubcheck on a `[final]` build of the same
 sources. The build is stamped in UTC from SOURCE_DATE_EPOCH, so no time-zone
 offset reaches the metadata and a rebuild is byte-identical; the tracked
-main.pdf was built with SOURCE_DATE_EPOCH=1797661200 (set it explicitly when
+main.pdf was built with SOURCE_DATE_EPOCH=1797693000 (set it explicitly when
 rebuilding to reproduce the tracked bytes).
 
 Framing: the paper is an NLP audit of evidence-grounded LLM configuration
@@ -78,10 +78,10 @@ taskA-adjudication.csv) and read the 27 SQLite explanations
 (taskB-sqlite.csv; 26/27 agreement, kappa 0.926). No
 LLM-superiority, deployment-efficacy or production-safety result is claimed.
 
-Current PDF: 38 pages (body fills pages 1-8; Limitations starts on page 9 and
-the Ethical considerations on page 10; references start on page 11, with the
-appendix starting on page 16). Abstract: 196 words (ACL limit: 200).
-reproduce_paper.py: 78 of 78 checks.
+Current PDF: 45 pages (body fills pages 1-8 and the Conclusion ends on page 8;
+Limitations starts on page 9 and the Ethical considerations on page 10;
+references start on page 11, with the appendix starting on page 16). Abstract:
+196 words (ACL limit: 200). reproduce_paper.py: 88 of 88 checks.
 
 Originality, theory and 2025-2026 related work (2026-12-19)
 ----------------------------------------------------------
@@ -146,3 +146,46 @@ Review-driven depth pass (2026-12-19, second pass)
   ending on page 8 and Limitations starting page 9. Checks after the pass:
   36 pages, 0 overfull boxes, 0 undefined references, aclpubcheck All Clear,
   anonymity clean, reproduce_paper.py 64 of 64, pytest 44 passed.
+
+90+ depth pass (2026-12-20): claim boundary, proxy-judge strata, success boundary
+------------------------------------------------------------------------------
+- Appendix R (claim-boundary taxonomy and expanded-set audit; Table 34;
+  claim_boundary.py -> results/model-audit-summary/claim-boundary.json,
+  claim-boundary.tex): Round 3 Task A lists 119 spans in the 27 full-context
+  explanations: 82 express the 77 audited claims, 11 are fragments, 5 are
+  period setup values and 21 are unlisted quantitative or comparative
+  statements. All 21 are cataloged and checked by deterministic rule against
+  the frozen runs recomputed from results/controlled-2026-09-26/runs.jsonl:
+  15 supported, 6 overstated (4 regularity, 2 significance), 0 wrong.
+  Expanded coverage 103/114 substantive spans (90.4%, 83.5-94.5%); pairing the
+  verified labels of the 97 audited claims with the 21 rule checks gives
+  47/118 misstated (39.8%, 31.5-48.9%) against 41/97 (42.3%, 32.9-52.2%)
+  (annotator labels: 41-44/118). The added verdicts are programmatic, not
+  blind human labels; the expanded rate is a sensitivity bound.
+- Appendix S (stratified proxy-judge divergence; Tables 35-36;
+  proxy_judge_strata.py -> results/model-crosscheck/proxy-judge-strata.json,
+  proxy-judge-strata.tex, proxy-judge-modes.tex): on the 330 distinct
+  explanations behind the 358 answers the proxies flag 98 and
+  Gemini-3.1-Flash-Lite 228 (both 86, judge-only 142, proxy-only 12; kappa
+  0.19). 94 of 98 proxy flags are the quantifier template alone (96 include
+  it). Strata: family, model tier, citations per answer (1-3, 4-5, 6, >=7),
+  length, and condition; the judge-only items are grouped by the surface form
+  of the judge's quoted misstatement (37 quantifier, 27 table/source, 27
+  value/range, 19 comparison, 13 significance, 10 incomplete, 9 other).
+- Appendix T (evidence-regime boundary of added value; Table 37;
+  boundary_analysis.py -> results/model-audit-summary/boundary.json,
+  success-boundary.tex): agreeing-evidence free-choice Linux answers choose
+  the selector 405/410 (98.8%); every departure occurs in a conflict/contested
+  regime and follows the non-table source (SQLite JSON 21/27 to the run-mean
+  winner, prose logs 10/30, logs+docs 0/28, neutral 15/30, I1 6/30 to aone);
+  selector best on the held-out grid (kernel 17/20 blocks; SQLite 7/10;
+  N/W +20.6 +/- 26.7%, interval includes 0); assigned decisions kept 89/89,
+  citations of the assigned configuration 129/139 (93%) under the worse one.
+- Reporting checklist (Appendix P) gains items 9-12: evidence regime, claim
+  list boundary, judge-verdict caution with stratification, and the
+  assigned-decision test.
+- Verification: 45 pages; Conclusion ends on page 8; Limitations starts on
+  page 9; 0 overfull boxes; no undefined references; aclpubcheck [final] All
+  Clear; anonymity clean; reproduce_paper.py 88 of 88 checks; pytest
+  code/tests code/reproduce 53 passed; anonymous release builds and scans
+  clean.

@@ -14,7 +14,7 @@ python3 code/evaluation/reproduce_paper.py
 The script copies `code/evaluation/results/` to a temporary directory, reruns
 every analysis on the raw logs, and compares the regenerated LaTeX tables
 byte for byte with the files the paper includes. It also recomputes the
-numbers quoted in the text. Expected output: `74 of 74 checks passed`
+numbers quoted in the text. Expected output: `88 of 88 checks passed`
 (about 20 seconds on a laptop CPU; no GPU, no API key, no network).
 
 ## 2. Where each claim in the paper comes from
@@ -47,6 +47,9 @@ numbers quoted in the text. Expected output: `74 of 74 checks passed`
 | §6 meta-evaluation paragraph; Appendix N (Table 29): same four judges on 97 claims vs explanations (pairwise kappa matrix, severity ordering 77/79, union 79 vs proxy 45; envelope Table 30: 32/62/76/79 flags, proxy 45 misses 34 union items incl. 12 unanimous; 292 Gemini union 209 vs 83) | `results/model-crosscheck/records.jsonl`, `summary.json` | `judge_failure.py` → `results/model-crosscheck/judge-failure.json`, `paper/judge-failure.tex`, `paper/judge-envelope.tex` |
 | §5.3 mechanism summary, §6 proposition links; Appendix N (Table 30): mechanism split of the 41 misstatements, 35/41 control choice, selective-grounding / assigned / SQLite / entailment counts | `model-audit-summary/claim-audit.json`, `promise-audit.json`, `entailment-judge.json`, `model-audit-*/records.json`, `results/assigned-choice/summary.json`, `results/domain-sqlite/explanations-read.csv` | `failure_taxonomy.py` → `model-audit-summary/failure-taxonomy.json`, `paper/failure-taxonomy.tex` |
 | §5.5 format contrast; Appendix L (Table 19): same SQLite measurements in JSON, prose logs, logs+documentation, documentation only and neutral excerpts, plus the eight added models | `results/domain-sqlite/summary.json`, `results/text-evidence*/summary.json` | `evidence_format.py` → `results/domain-sqlite/evidence-format.json`, `paper/evidence-format.tex` |
+| §4, §5.3, Limitations; Appendix R (Table 34): claim-boundary taxonomy and the 21 unlisted statements of Round 3 Task A, checked by deterministic rule against the runs (15 supported, 6 overstated, 0 wrong; expanded coverage 103/114; expanded sensitivity 47/118) | `paper/annotation-round3/taskA-adjudication.csv`, `taskA-claims.csv`, `taskA-explanations.csv`, `model-audit-summary/claim-audit.json`, `results/controlled-2026-09-26/runs.jsonl` (recomputed retrieval and training values) | `claim_boundary.py` → `results/model-audit-summary/claim-boundary.json`, `paper/claim-boundary.tex` |
+| §5.3, §6, Limitations; Appendix S (Tables 35–36): stratified proxy–judge divergence over the 330 distinct explanations behind the 358 proxy-scored answers (quadrants, perturbation family, model tier, citations, length, condition; surface-form classes of judge-only flags) | `results/model-crosscheck/records.jsonl`, `results/prompt-robustness/`, `results/mitigation-baseline/`, `results/text-evidence/`, `results/text-evidence-nopref/` | `proxy_judge_strata.py` → `results/model-crosscheck/proxy-judge-strata.json`, `paper/proxy-judge-strata.tex`, `paper/proxy-judge-modes.tex` |
+| §5.5, §6, Limitations; Appendix T (Table 37): evidence-regime boundary of added value across the kernel, assigned-decision, SQLite and text-evidence settings (405/410 agreeing free-choice answers choose the selector; departures follow the non-table source) | `results/model-audit-summary/` (`promise-audit.json`, `nondefault-subset.json`, `summary.json`), `results/evidence-instances/summary.json`, `results/domain-sqlite/summary.json`, `results/text-evidence*/summary.json`, `results/assigned-choice/summary.json`, `results/prompt-robustness/`, `results/mitigation-baseline/`, `results/reasoning-models/`, `results/reliance-redesign/` | `boundary_analysis.py` → `results/model-audit-summary/boundary.json`, `paper/success-boundary.tex` |
 | Not in the paper: human-impact study materials (protocol, consent template, stimuli, static instrument and claude.ai online collection page; not yet run, no human data) | `paper/human-study/` | `human_study.py build`, `power`, `analyze` |
 | §5.1 metric robustness; Appendix B (Table 7): held-out grid re-scored with mean and median lateness and 200\,$\mu$s misses | `results/controlled-2026-09-26/runs.jsonl` | `metric_sensitivity.py` (verifies its P95 column against `analysis.json` before writing the table) |
 | Appendix B local and temporal-holdout measurements | `results/local-2026-09-26/`, `results/kernel-local-2026-09-26/` | `analyze.py`, `analyze_kernel_local.py` |
@@ -110,6 +113,18 @@ intervals is `code/evaluation/results/model-audit-summary/blind-round3.json`.
 The round-3 package (`GUIDELINES.md`, blind sheets, explanatory key) is kept in
 `paper/annotation-round3/`; the anonymous release excludes only
 `taskB-key.json`.
+
+**Expanded claim-boundary audit (programmatic, not blind labels).**
+`claim_boundary.py` catalogs all 21 unlisted statements from the adjudication
+and checks each against the frozen runs recomputed from
+`results/controlled-2026-09-26/runs.jsonl` (the recomputation equals the prompt
+evidence shown to the models): 15 supported, 6 overstated (4 regularity, 2
+significance), 0 wrong. With the 97 audited claims the expanded coverage is
+103/114 substantive spans (90.4%); pairing the verified labels with the 21 rule
+checks gives 47/118 misstated (39.8%, 95% Wilson 31.5–48.9%) against 41/97
+(42.3%, 32.9–52.2%), and with the annotators' labels 41–44/118. The 21 verdicts
+are deterministic rule checks, not human labels; `results/model-audit-summary/claim-boundary.json`
+and `paper/claim-boundary.tex` hold the catalog (Appendix R).
 
 **Language and domain.** English prompts and responses; Linux per-thread
 timing configuration on one host (Intel Core i5-3570, Linux 6.17).

@@ -187,3 +187,35 @@ annotator flagged both).
 Still open (author-only): sign off the Task A span-by-span reconciliation
 (`paper/annotation-round3/taskA-adjudication.csv`, assistant-prepared under
 fixed rules). The 358 proxy-scored explanations still have no blind labels.
+
+## 90+ pass (2026-12-20) — new statements and programmatic catalog to sign off
+
+No new API call, measurement or human label was made; all counts come from
+`claim_boundary.py`, `proxy_judge_strata.py` and `boundary_analysis.py`, checked
+by `reproduce_paper.py` (88 of 88).
+
+- [ ] Round 3 Task A reconciliation (`paper/annotation-round3/taskA-adjudication.csv`)
+      as the author's span classification: 82 match, 11 fragment, 21 extra,
+      5 nonclaim.
+- [ ] The 21 unlisted statements catalog (Appendix R, Table 34;
+      `claim-boundary.json`): deterministic rule checks on the frozen runs
+      (15 supported, 6 overstated, 0 wrong). These are programmatic verdicts,
+      not blind human labels; the paper states this.
+- [ ] Expanded claim-set sensitivity wording: 47/118 (39.8%, 31.5-48.9%) pairing
+      verified labels with the 21 rule checks against 41/97 (42.3%,
+      32.9-52.2%); 41-44/118 with the annotators' labels.
+- [ ] Stratified proxy-judge divergence (Appendix S, Tables 35-36): G-3.1
+      quadrants 86 both / 142 judge-only / 12 proxy-only / 90 neither; 94 of 98
+      proxy flags quantifier-only; kappa by perturbation family, model tier,
+      citation count and length; the judge-only surface-form classes are
+      deterministic keyword classes of the judge's quoted text, not verified
+      error types.
+- [ ] Evidence-regime boundary (Appendix T, Table 37): 405/410 agreeing
+      free-choice Linux answers choose the selector (98.8%); SQLite JSON
+      21/27 and prose logs 10/30 depart to the run-mean winner; I1 6/30 to
+      s50000_aone; assigned decisions kept 89/89, citations 129/139 (93%) under
+      the worse decision; SQLite selector test-best in 7/10 blocks (N/W +20.6
+      +/- 26.7%, interval includes 0).
+- [ ] Reporting checklist items 9-12 (Appendix P): evidence regime, claim-list
+      boundary, judge-verdict caution with stratification, assigned-decision
+      test.

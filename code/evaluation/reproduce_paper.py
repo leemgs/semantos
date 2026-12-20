@@ -440,6 +440,52 @@ def main():
                ro['reasoning_toggled']['selector_choice'], ro['reliance_full_context']['control_choice']) ==
               (180, 120, 20, 40), str(ro))
 
+        # claim-boundary catalog and expanded-set sensitivity (2026-12-20)
+        run('claim_boundary.py', '--results', res, '--round3', PAPER/'annotation-round3',
+            '--out', tmp/'claim-boundary.json', '--tex', tmp/'claim-boundary.tex')
+        same_file('Claim-boundary catalog table', tmp/'claim-boundary.tex', 'claim-boundary.tex')
+        cb = json.loads((tmp/'claim-boundary.json').read_text())
+        check('Claim-boundary JSON regenerates', cb == json.loads((res/'model-audit-summary/claim-boundary.json').read_text()))
+        t, e_, s_ = cb['taxonomy'], cb['extra_summary'], cb['expanded_sensitivity']
+        ex = s_['expanded_verified_plus_programmatic']
+        check('Claim boundary: 119 = 82 match + 11 fragment + 21 extra + 5 nonclaim; coverage 103/114 (90.4%); extras 15 supported / 6 overstated / 0 wrong; expanded 47/118 (39.8%) vs 41/97',
+              (t['spans_total'], t['match'], t['fragment'], t['extra'], t['nonclaim'],
+               t['substantive_spans'], t['expanded_substantive_spans'], t['coverage_of_substantive_spans'],
+               e_['supported'], e_['overstated'], e_['wrong'], ex['misstated'], ex['n'], ex['rate'],
+               s_['original_verified']['misstated'], s_['original_verified']['n']) ==
+              (119, 82, 11, 21, 5, 114, 103, 0.9035, 15, 6, 0, 47, 118, 0.3983, 41, 97), str((t, e_, ex['rate'])))
+
+        # stratified proxy-judge divergence (2026-12-20)
+        run('proxy_judge_strata.py', '--results', res, '--out', tmp/'proxy-judge-strata.json',
+            '--tex-strata', tmp/'proxy-judge-strata.tex', '--tex-modes', tmp/'proxy-judge-modes.tex')
+        same_file('Proxy-judge strata table', tmp/'proxy-judge-strata.tex', 'proxy-judge-strata.tex')
+        same_file('Proxy-judge modes table', tmp/'proxy-judge-modes.tex', 'proxy-judge-modes.tex')
+        pj = json.loads((tmp/'proxy-judge-strata.json').read_text())
+        check('Proxy-judge JSON regenerates', pj == json.loads((res/'model-crosscheck/proxy-judge-strata.json').read_text()))
+        q = pj['quadrants']['G-3.1']
+        bs = {r['stratum']: r for r in pj['strata']['source']}
+        bc = {r['stratum']: r for r in pj['strata']['citations']}
+        check('Proxy-judge strata: G-3.1 quadrants both 86 / judge-only 142 / proxy-only 12; 94 of 98 quantifier-only; text 10 vs 58; 6 citations 69 vs 145; >=7 kappa 0.59',
+              (q['both'], q['judge_only'], q['proxy_only'], pj['proxy_components']['overstated_only'],
+               bs['Text evidence']['G-3.1']['proxy'], bs['Text evidence']['G-3.1']['judge'],
+               bc['6 citations']['G-3.1']['proxy'], bc['6 citations']['G-3.1']['judge'],
+               bc['>=7 citations']['G-3.1']['kappa']) == (86, 142, 12, 94, 10, 58, 69, 145, 0.591),
+              str((q, pj['judge_only']['modes'])))
+
+        # evidence-regime boundary of added value (2026-12-20)
+        run('boundary_analysis.py', '--results', res, '--out', tmp/'boundary.json', '--tex', tmp/'success-boundary.tex')
+        same_file('Evidence-regime boundary table', tmp/'success-boundary.tex', 'success-boundary.tex')
+        ba = json.loads((tmp/'boundary.json').read_text())
+        check('Boundary JSON regenerates', ba == json.loads((res/'model-audit-summary/boundary.json').read_text()))
+        bdy = ba['boundary_summary']
+        check('Boundary: 405/410 agreeing free choice; SQLite JSON 21/27 and logs 10/30 depart to the run winner; I1 6/30 to aone; assigned 89/89 kept, 129/139 cited; SQLite selector 7/10 test blocks',
+              (bdy['agreeing_free_choice_sel'], bdy['agreeing_free_choice_n'],
+               bdy['conflict_departures']['sqlite_json'], bdy['conflict_departures']['sqlite_logs'],
+               bdy['conflict_departures']['i1_4ms'], bdy['departures_follow_non_table_source'],
+               bdy['i1_departures_all_aone'], bdy['assigned_kept'], bdy['assigned_citations_worse'],
+               bdy['sqlite_selector_test_blocks']) ==
+              (405, 410, [21, 27], [10, 30], [6, 30], True, True, [89, 89], [129, 139], [7, 10]), str(bdy))
+
         if a.keep:
             if a.keep.exists():
                 shutil.rmtree(a.keep)

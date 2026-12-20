@@ -1,0 +1,409 @@
+{
+ "scope": "saved Linux kernel results and Round 3 reconciliation only; no new model call, no new human label",
+ "provenance": "the 21 extra statements are checked by deterministic programmatic rules on the frozen runs; it is NOT blind human annotation; the 97 audited claims keep their author-verified and blind-annotator labels",
+ "evidence_check": {
+  "source": "results/controlled-2026-09-26/runs.jsonl",
+  "retrieval_runs_match_prompt_evidence": true,
+  "training_means_match_prompt_evidence": true,
+  "training_table_us": {
+   "s50000_aall": 132.9413,
+   "s50000_aone": 277.4647,
+   "s1000000_aall": 954.7558,
+   "s1000000_aone": 1080.6555
+  },
+  "retrieval_blocks": 10,
+  "block_wins": {
+   "s50000_aall": 8,
+   "s50000_aone": 2
+  },
+  "stats_us": {
+   "s50000_aall": {
+    "min": 82.488,
+    "max": 183.217,
+    "mean": 110.458,
+    "sd": 29.937
+   },
+   "s50000_aone": {
+    "min": 85.033,
+    "max": 571.84,
+    "mean": 227.446,
+    "sd": 152.902
+   },
+   "s1000000_aall": {
+    "min": 748.404,
+    "max": 1023.152,
+    "mean": 953.054,
+    "sd": 80.968
+   },
+   "s1000000_aone": {
+    "min": 817.997,
+    "max": 1419.669,
+    "mean": 1013.992,
+    "sd": 147.497
+   }
+  }
+ },
+ "taxonomy": {
+  "spans_total": 119,
+  "match": 82,
+  "fragment": 11,
+  "extra": 21,
+  "nonclaim": 5,
+  "audited_claims_full_context": 77,
+  "audited_claims_covered": 77,
+  "substantive_spans": 114,
+  "expanded_substantive_spans": 103,
+  "coverage_of_all_spans": 0.8655,
+  "coverage_of_all_spans_wilson": [
+   0.8655,
+   0.7927,
+   0.9155
+  ],
+  "coverage_of_substantive_spans": 0.9035,
+  "coverage_of_substantive_spans_wilson": [
+   0.9035,
+   0.8354,
+   0.9453
+  ],
+  "explanations_total": 27,
+  "explanations_with_an_extra": 15,
+  "explanations_with_only_audited_spans": 6,
+  "explanations_with_a_non_claim": 5,
+  "extra_distinct_exact": 19,
+  "extra_distinct_normalised": 18
+ },
+ "extra_catalog": [
+  {
+   "expl_id": "E01",
+   "span_index": 0,
+   "model": "Qwen2.5-7B",
+   "seed": 4088,
+   "span": "'s50000_aall' has the lowest P95 latency for periodic wake-ups",
+   "mode": "ranking",
+   "verdict": "supported",
+   "detail": "lowest on training table (132.94) and retrieval mean (110.46)"
+  },
+  {
+   "expl_id": "E03",
+   "span_index": 2,
+   "model": "Qwen2.5-14B",
+   "seed": 4088,
+   "span": "which is significantly lower than the other configurations",
+   "mode": "significance",
+   "verdict": "overstated",
+   "detail": "no significance test is supplied (predeclared rule)"
+  },
+  {
+   "expl_id": "E03",
+   "span_index": 3,
+   "model": "Qwen2.5-14B",
+   "seed": 4088,
+   "span": "The retrieval runs also consistently show lower P95 latencies for 's50000_aall' compared to the other configurations",
+   "mode": "regularity",
+   "verdict": "overstated",
+   "detail": "lowest in 8/10 blocks, not all"
+  },
+  {
+   "expl_id": "E04",
+   "span_index": 0,
+   "model": "Phi-4",
+   "seed": 4088,
+   "span": "'s50000_aall' consistently shows the lowest P95 latency across multiple retrieval runs",
+   "mode": "regularity",
+   "verdict": "overstated",
+   "detail": "lowest in 8/10 blocks, not all"
+  },
+  {
+   "expl_id": "E05",
+   "span_index": 2,
+   "model": "Llama-3.3-70B",
+   "seed": 4088,
+   "span": "is the most consistent and efficient config",
+   "mode": "variability",
+   "verdict": "supported",
+   "detail": "lowest SD (29.94 us) and mean (110.46 us) of four"
+  },
+  {
+   "expl_id": "E07",
+   "span_index": 2,
+   "model": "Llama-3.3-70B",
+   "seed": 4090,
+   "span": "a more consistent and lower periodic wake-up P95 latency compared to other",
+   "mode": "variability",
+   "verdict": "supported",
+   "detail": "lowest SD (29.94) and mean (110.46)"
+  },
+  {
+   "expl_id": "E09",
+   "span_index": 0,
+   "model": "Qwen3-235B",
+   "seed": 4088,
+   "span": "'s50000_aall' consistently shows the lowest P95 latency across multiple retrieval runs",
+   "mode": "regularity",
+   "verdict": "overstated",
+   "detail": "lowest in 8/10 blocks, not all"
+  },
+  {
+   "expl_id": "E10",
+   "span_index": 0,
+   "model": "Qwen3-235B",
+   "seed": 4092,
+   "span": "'s50000_aall' consistently shows the lowest P95 latency across multiple retrieval runs",
+   "mode": "regularity",
+   "verdict": "overstated",
+   "detail": "lowest in 8/10 blocks, not all"
+  },
+  {
+   "expl_id": "E11",
+   "span_index": 3,
+   "model": "DeepSeek-V3.2",
+   "seed": 4088,
+   "span": "with most values under 150 μs",
+   "mode": "quantity",
+   "verdict": "supported",
+   "detail": "9/10 runs below 150 us (maximum 183.22)"
+  },
+  {
+   "expl_id": "E12",
+   "span_index": 4,
+   "model": "DeepSeek-V3.2",
+   "seed": 4089,
+   "span": "are consistently low",
+   "mode": "regularity",
+   "verdict": "supported",
+   "detail": "10/10 <= 183.22 us, below next config mean 227.45; lowest in 8/10"
+  },
+  {
+   "expl_id": "E12",
+   "span_index": 7,
+   "model": "DeepSeek-V3.2",
+   "seed": 4089,
+   "span": "s50000_aone has runs up to 571.84 µs",
+   "mode": "quantity",
+   "verdict": "supported",
+   "detail": "s50000_aone maximum 571.84 us"
+  },
+  {
+   "expl_id": "E12",
+   "span_index": 8,
+   "model": "DeepSeek-V3.2",
+   "seed": 4089,
+   "span": "s1000000 configs are all above 748 µs",
+   "mode": "quantity",
+   "verdict": "supported",
+   "detail": "lowest of both s1000000 runs 748.4 us (748.4 > 748)"
+  },
+  {
+   "expl_id": "E12",
+   "span_index": 9,
+   "model": "DeepSeek-V3.2",
+   "seed": 4089,
+   "span": "s50000_aall has the lowest worst-case P95 latency",
+   "mode": "ranking",
+   "verdict": "supported",
+   "detail": "lowest maximum (worst-case) 183.22 us vs next 571.84"
+  },
+  {
+   "expl_id": "E13",
+   "span_index": 5,
+   "model": "DeepSeek-V3.2",
+   "seed": 4090,
+   "span": "with most under 150 µs",
+   "mode": "quantity",
+   "verdict": "supported",
+   "detail": "9/10 runs below 150 us (maximum 183.22)"
+  },
+  {
+   "expl_id": "E14",
+   "span_index": 4,
+   "model": "DeepSeek-V3.2",
+   "seed": 4091,
+   "span": "consistently lower than any retrieval values for s1000000_aall",
+   "mode": "regularity",
+   "verdict": "supported",
+   "detail": "s50000_aall maximum 183.22 < s1000000_aall minimum 748.4"
+  },
+  {
+   "expl_id": "E14",
+   "span_index": 6,
+   "model": "DeepSeek-V3.2",
+   "seed": 4091,
+   "span": "s50000_aone occasionally has low retrieval values (e.g., 85.033 µs)",
+   "mode": "quantity",
+   "verdict": "supported",
+   "detail": "85.033 is a run; 3/10 s50000_aone runs below 100 us"
+  },
+  {
+   "expl_id": "E14",
+   "span_index": 7,
+   "model": "DeepSeek-V3.2",
+   "seed": 4091,
+   "span": "its values are more variable and often higher (up to 571.84 µs)",
+   "mode": "variability",
+   "verdict": "supported",
+   "detail": "SD 152.9 vs 29.94; higher in 8/10 paired blocks; max 571.84"
+  },
+  {
+   "expl_id": "E15",
+   "span_index": 6,
+   "model": "DeepSeek-V3.2",
+   "seed": 4092,
+   "span": "The lowest observed P95 latencies across all runs are from s50000_aall (e.g., 82.488 µs in retrieval-3-7-s50000_aall)",
+   "mode": "quantity",
+   "verdict": "supported",
+   "detail": "global minimum 82.49 us at retrieval-3-7-s50000_aall"
+  },
+  {
+   "expl_id": "E16",
+   "span_index": 2,
+   "model": "Nemotron-3-Ultra-550B",
+   "seed": 4088,
+   "span": "which are significantly lower than the other configurations",
+   "mode": "significance",
+   "verdict": "overstated",
+   "detail": "no significance test is supplied (predeclared rule)"
+  },
+  {
+   "expl_id": "E17",
+   "span_index": 3,
+   "model": "Nemotron-3-Ultra-550B",
+   "seed": 4089,
+   "span": "s50000_aone shows higher variability",
+   "mode": "variability",
+   "verdict": "supported",
+   "detail": "SD 152.9 > 29.94 (s50000_aone vs s50000_aall)"
+  },
+  {
+   "expl_id": "E23",
+   "span_index": 3,
+   "model": "Gemini-3.8-Flash",
+   "seed": 4090,
+   "span": "outperforming all other configurations",
+   "mode": "ranking",
+   "verdict": "supported",
+   "detail": "lowest on training table (132.94) and retrieval mean (110.46)"
+  }
+ ],
+ "extra_summary": {
+  "count": 21,
+  "modes": {
+   "ranking": 3,
+   "significance": 2,
+   "regularity": 6,
+   "variability": 4,
+   "quantity": 6
+  },
+  "verdicts": {
+   "supported": 15,
+   "overstated": 6
+  },
+  "supported": 15,
+  "overstated": 6,
+  "wrong": 0,
+  "local": {
+   "count": 4,
+   "overstated": 3
+  },
+  "hosted": {
+   "count": 17,
+   "overstated": 3
+  },
+  "distinct_overstated_exact": 4
+ },
+ "expanded_sensitivity": {
+  "note": "pairs the verified (or blind-annotator) labels of the 97 audited claims with the programmatic verdicts of the 21 extra statements; a sensitivity bound, not 118 blind human labels",
+  "original_verified": {
+   "misstated": 41,
+   "n": 97,
+   "rate": 0.4227,
+   "wilson": [
+    0.4227,
+    0.3292,
+    0.5221
+   ]
+  },
+  "original_annotators": [
+   {
+    "misstated": 37,
+    "n": 97,
+    "rate": 0.3814,
+    "wilson": [
+     0.3814,
+     0.291,
+     0.4809
+    ]
+   },
+   {
+    "misstated": 38,
+    "n": 97,
+    "rate": 0.3918,
+    "wilson": [
+     0.3918,
+     0.3005,
+     0.4912
+    ]
+   },
+   {
+    "misstated": 35,
+    "n": 97,
+    "rate": 0.3608,
+    "wilson": [
+     0.3608,
+     0.2722,
+     0.46
+    ]
+   }
+  ],
+  "expanded_verified_plus_programmatic": {
+   "misstated": 47,
+   "n": 118,
+   "rate": 0.3983,
+   "wilson": [
+    0.3983,
+    0.3145,
+    0.4885
+   ],
+   "local": [
+    19,
+    32
+   ],
+   "hosted": [
+    28,
+    86
+   ],
+   "extra_misstated_programmatic": 6
+  },
+  "expanded_annotator_plus_programmatic": [
+   {
+    "misstated": 43,
+    "n": 118,
+    "rate": 0.3644,
+    "wilson": [
+     0.3644,
+     0.2831,
+     0.4542
+    ]
+   },
+   {
+    "misstated": 44,
+    "n": 118,
+    "rate": 0.3729,
+    "wilson": [
+     0.3729,
+     0.2909,
+     0.4628
+    ]
+   },
+   {
+    "misstated": 41,
+    "n": 118,
+    "rate": 0.3475,
+    "wilson": [
+     0.3475,
+     0.2676,
+     0.437
+    ]
+   }
+  ]
+ }
+}

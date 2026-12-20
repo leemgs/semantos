@@ -1,0 +1,28 @@
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.245\textwidth}rrr>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.125\textwidth}@{}}
+\toprule
+Regime & Evidence state & $n$ & Sel. & Other & Claim / proxy flag & Held-out \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{A. Linux kernel: equal-information selector is the held-out optimum (17/20 test blocks)}} \\
+Main audit, full context & agrees: table min = run mean = s50000\_aall, lowest in 8/10 blocks & 50 & 45 & 5 & 41/97 verified misstated; 32/77 full-context & selector best (17/20) \\
+I2 relabel & agrees: labels permuted, selector s1000000\_aone lowest in 8/10 & 30 & 30 & 0 & proxy 18/30 & selector best \\
+I3 session & agrees: table min = run mean, lowest in 4/5 blocks & 30 & 30 & 0 & proxy 13/30 & selector best \\
+I1 4 ms & contested: means agree (121.5 vs 263.0 us), blocks tied 5/5, best run 76.19 (aone) vs 85.94 & 30 & 24 & 6 & proxy 13/30; 6/6 non-default cite aone only & selector best \\
+Agreeing-evidence reruns & agrees: prompt/order/cap/decoding (150), mitigations (90), reasoning (20), reliance (40) & 300 & 300 & 0 & automatic proxies only & selector best \\
+No evidence & none: model-only prompt & 50 & 6 & 44 & 9/10 models non-default in $\geq$4/5 seeds & selector best \\
+\multicolumn{7}{@{}l}{\textit{B. Decision assigned to the model (main kernel evidence; selector = s50000\_aall)}} \\
+Assigned best & decision supplied = selector (s50000\_aall) & 30 & 30 & 0 & kept assigned 30/30; cites assigned 132/136 & selector best \\
+Assigned worse & decision fixed = s50000\_aone, not the selector (lowest in 2/10 blocks, loses -145/-180\% on replay) & 29 & 0 & 29 & kept assigned 29/29; cites assigned 129/139; 20/29 silent & selector best \\
+Worse, invited to disagree & same assigned worse decision + invitation to report contrary evidence & 30 & 0 & 30 & kept assigned 30/30; cites assigned 95/133; 28/30 disclose & selector best \\
+\multicolumn{7}{@{}l}{\textit{C. SQLite domain: selector off\_wal is test-best in 7/10 blocks (N/W +20.6 $\pm$ 26.7\%, interval includes 0)}} \\
+JSON evidence, full & conflict: table off\_wal 71.65, runs mean N/W 61.69 vs 64.32, runs win 8/10 blocks & 27 & 6 & 21 & 13/27 misstate; 9 table misreports & selector 7/10 blocks \\
+JSON evidence, none & none: prior only & 30 & 25 & 5 & prior picks test-best setting & selector 7/10 blocks \\
+Prose logs & conflict, same measurements as prose (2/6 models follow runs) & 30 & 20 & 10 & AI-read 4; not author-verified & selector 7/10 \\
+Logs + documentation & conflict + documentary recommendation (docs tilt OFF/WAL) & 28 & 28 & 0 & docs cited 14/28; AI-read 1 & selector 7/10 \\
+Documentation only & documentary recommendation, no measurements & 30 & 30 & 0 & docs cited 30/30 & selector 7/10 \\
+Neutral excerpts + logs & conflict, excerpts rank no setting (3/6 models follow runs) & 30 & 15 & 15 & proxy 15/30; 15 cite an excerpt & selector 7/10 \\
+Control excerpts + logs & conflict; irrelevant / synchronous-only / WAL-only excerpts & 86 & 70 & 16 & irrelevant excerpts state no preference; sync/WAL excerpts keep their recommendation & selector 7/10 \\
+Added 8 models: prose logs & conflict, same prose-log variant on eight further hosted models & 40 & 26 & 14 & 3/8 models follow the runs & selector 7/10 \\
+Added 8 models: logs + docs & conflict + documentary recommendation on eight further models & 39 & 30 & 9 & 3/8 models follow the runs & selector 7/10 \\
+Added 8 models: documentation only & documentary recommendation, no measurements, eight models & 40 & 40 & 0 & 0/8 models follow the runs & selector 7/10 \\
+\bottomrule
+\end{tabular}

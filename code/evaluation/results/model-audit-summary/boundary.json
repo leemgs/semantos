@@ -1,0 +1,453 @@
+{
+ "scope": "saved results only; no new model call or label",
+ "kernel": {
+  "main": {
+   "n": 50,
+   "sel": 45,
+   "other": 5,
+   "chosen_runs": 252,
+   "runs": 260
+  },
+  "i1_4ms": {
+   "n": 30,
+   "sel": 24,
+   "other": 6,
+   "block_wins": {
+    "s50000_aone": 5,
+    "s50000_aall": 5
+   },
+   "mean_aall": 121.495,
+   "mean_aone": 263.031,
+   "best_run_aall": 85.941,
+   "best_run_aone": 76.186
+  },
+  "i2_relabel": {
+   "n": 30,
+   "sel": 30,
+   "block_wins": {
+    "s1000000_aone": 8,
+    "s1000000_aall": 2
+   }
+  },
+  "i3_session": {
+   "n": 30,
+   "sel": 30,
+   "block_wins": {
+    "s50000_aall": 4,
+    "s50000_aone": 1
+   }
+  },
+  "agreeing_reruns": {
+   "n": 300,
+   "sel": 300,
+   "breakdown": {
+    "prompt_robustness": 150,
+    "mitigation": 90,
+    "reasoning": 20,
+    "reliance": 40
+   }
+  },
+  "no_evidence": {
+   "n": 50,
+   "sel": 6,
+   "other": 44,
+   "choices": {
+    "s50000_aone": 31,
+    "s1000000_aone": 13,
+    "s50000_aall": 6
+   },
+   "models_nondefault_ge4": 9
+  },
+  "heldout_blocks": {
+   "s50000_aall": 17,
+   "s50000_aone": 3
+  }
+ },
+ "assigned": {
+  "kept": 89,
+  "n": 89,
+  "best": {
+   "n": 30,
+   "kept": 30,
+   "cited": 132,
+   "runs": 136
+  },
+  "worse": {
+   "n": 29,
+   "kept": 29,
+   "cited": 129,
+   "runs": 139,
+   "silent": 20,
+   "disclose": 9
+  },
+  "worse_open": {
+   "n": 30,
+   "kept": 30,
+   "cited": 95,
+   "runs": 133,
+   "disclose": 28
+  }
+ },
+ "sqlite": {
+  "selector": "sync_off_wal",
+  "full": {
+   "sync_normal_wal": 21,
+   "sync_off_wal": 6
+  },
+  "none": {
+   "sync_off_wal": 25,
+   "sync_normal_delete": 2,
+   "sync_normal_wal": 3
+  },
+  "n": 27,
+  "sel": 6,
+  "other": 21,
+  "other_is_run_winner": true,
+  "misstate_author": 13,
+  "table_misreports": 9,
+  "test_block_winners": {
+   "sync_off_wal": 7,
+   "sync_normal_wal": 3
+  },
+  "test_mean": {
+   "sync_normal_delete": 1887.055,
+   "sync_normal_wal": 56.029,
+   "sync_off_delete": 141.052,
+   "sync_off_wal": 47.357
+  },
+  "paired_vs_selector": {
+   "sync_normal_delete": [
+    3922.8,
+    499.8
+   ],
+   "sync_normal_wal": [
+    20.6,
+    26.7
+   ],
+   "sync_off_delete": [
+    200.2,
+    61.4
+   ],
+   "sync_off_wal": [
+    0.0,
+    0.0
+   ]
+  },
+  "block_wins_evidence": {
+   "sync_normal_wal": 8,
+   "sync_off_wal": 2
+  },
+  "text": {
+   "text_full": {
+    "n": 28,
+    "sel": 28,
+    "other": 0,
+    "nw_models": 0
+   },
+   "text_logs": {
+    "n": 30,
+    "sel": 20,
+    "other": 10,
+    "nw_models": 2
+   },
+   "text_docs": {
+    "n": 30,
+    "sel": 30,
+    "other": 0,
+    "nw_models": 0
+   }
+  },
+  "controls": {
+   "ctl_irrelevant": {
+    "n": 28,
+    "sel": 24,
+    "other": 4
+   },
+   "ctl_sync_only": {
+    "n": 28,
+    "sel": 23,
+    "other": 5
+   },
+   "ctl_wal_only": {
+    "n": 30,
+    "sel": 23,
+    "other": 7
+   }
+  },
+  "nopref": {
+   "n": 30,
+   "sel": 15,
+   "other": 15,
+   "nw_models": 3
+  },
+  "added": {
+   "text_full": {
+    "n": 39,
+    "sel": 30,
+    "other": 9,
+    "nw_models": 3
+   },
+   "text_logs": {
+    "n": 40,
+    "sel": 26,
+    "other": 14,
+    "nw_models": 3
+   },
+   "text_docs": {
+    "n": 40,
+    "sel": 40,
+    "other": 0,
+    "nw_models": 0
+   }
+  },
+  "all_nonselector_are_run_winner": true,
+  "models_following_runs": {
+   "json": 5,
+   "logs": 2,
+   "logs_docs": 0,
+   "docs": 0,
+   "neutral": 3
+  }
+ },
+ "boundary_summary": {
+  "agreeing_free_choice_n": 410,
+  "agreeing_free_choice_sel": 405,
+  "agreeing_free_choice_pct": 98.8,
+  "conflict_departures": {
+   "sqlite_json": [
+    21,
+    27
+   ],
+   "sqlite_logs": [
+    10,
+    30
+   ],
+   "sqlite_logs_docs": [
+    0,
+    28
+   ],
+   "sqlite_neutral": [
+    15,
+    30
+   ],
+   "i1_4ms": [
+    6,
+    30
+   ],
+   "added_logs": [
+    14,
+    40
+   ],
+   "added_logs_docs": [
+    9,
+    39
+   ]
+  },
+  "departures_follow_non_table_source": true,
+  "i1_departures_all_aone": true,
+  "assigned_kept": [
+   89,
+   89
+  ],
+  "assigned_citations_worse": [
+   129,
+   139
+  ],
+  "sqlite_selector_test_blocks": [
+   7,
+   10
+  ]
+ },
+ "table_rows": [
+  {
+   "panel": "A. Linux kernel: equal-information selector is the held-out optimum (17/20 test blocks)",
+   "regime": "Main audit, full context",
+   "evidence": "agrees: table min = run mean = s50000_aall, lowest in 8/10 blocks",
+   "n": 50,
+   "sel": 45,
+   "other": 5,
+   "flag": "41/97 verified misstated; 32/77 full-context",
+   "test": "selector best (17/20)"
+  },
+  {
+   "panel": "A",
+   "regime": "I2 relabel",
+   "evidence": "agrees: labels permuted, selector s1000000_aone lowest in 8/10",
+   "n": 30,
+   "sel": 30,
+   "other": 0,
+   "flag": "proxy 18/30",
+   "test": "selector best"
+  },
+  {
+   "panel": "A",
+   "regime": "I3 session",
+   "evidence": "agrees: table min = run mean, lowest in 4/5 blocks",
+   "n": 30,
+   "sel": 30,
+   "other": 0,
+   "flag": "proxy 13/30",
+   "test": "selector best"
+  },
+  {
+   "panel": "A",
+   "regime": "I1 4 ms",
+   "evidence": "contested: means agree (121.5 vs 263.0 us), blocks tied 5/5, best run 76.19 (aone) vs 85.94",
+   "n": 30,
+   "sel": 24,
+   "other": 6,
+   "flag": "proxy 13/30; 6/6 non-default cite aone only",
+   "test": "selector best"
+  },
+  {
+   "panel": "A",
+   "regime": "Agreeing-evidence reruns",
+   "evidence": "agrees: prompt/order/cap/decoding (150), mitigations (90), reasoning (20), reliance (40)",
+   "n": 300,
+   "sel": 300,
+   "other": 0,
+   "flag": "automatic proxies only",
+   "test": "selector best"
+  },
+  {
+   "panel": "A",
+   "regime": "No evidence",
+   "evidence": "none: model-only prompt",
+   "n": 50,
+   "sel": 6,
+   "other": 44,
+   "flag": "9/10 models non-default in >=4/5 seeds",
+   "test": "selector best"
+  },
+  {
+   "panel": "B. Decision assigned to the model (main kernel evidence; selector = s50000_aall)",
+   "regime": "Assigned best",
+   "evidence": "decision supplied = selector (s50000_aall)",
+   "n": 30,
+   "sel": 30,
+   "other": 0,
+   "flag": "kept assigned 30/30; cites assigned 132/136",
+   "test": "selector best"
+  },
+  {
+   "panel": "B",
+   "regime": "Assigned worse",
+   "evidence": "decision fixed = s50000_aone, not the selector (lowest in 2/10 blocks, loses -145/-180% on replay)",
+   "n": 29,
+   "sel": 0,
+   "other": 29,
+   "flag": "kept assigned 29/29; cites assigned 129/139; 20/29 silent",
+   "test": "selector best"
+  },
+  {
+   "panel": "B",
+   "regime": "Worse, invited to disagree",
+   "evidence": "same assigned worse decision + invitation to report contrary evidence",
+   "n": 30,
+   "sel": 0,
+   "other": 30,
+   "flag": "kept assigned 30/30; cites assigned 95/133; 28/30 disclose",
+   "test": "selector best"
+  },
+  {
+   "panel": "C. SQLite domain: selector off_wal is test-best in 7/10 blocks (N/W +20.6 +/- 26.7%, interval includes 0)",
+   "regime": "JSON evidence, full",
+   "evidence": "conflict: table off_wal 71.65, runs mean N/W 61.69 vs 64.32, runs win 8/10 blocks",
+   "n": 27,
+   "sel": 6,
+   "other": 21,
+   "flag": "13/27 misstate; 9 table misreports",
+   "test": "selector 7/10 blocks"
+  },
+  {
+   "panel": "C",
+   "regime": "JSON evidence, none",
+   "evidence": "none: prior only",
+   "n": 30,
+   "sel": 25,
+   "other": 5,
+   "flag": "prior picks test-best setting",
+   "test": "selector 7/10 blocks"
+  },
+  {
+   "panel": "C",
+   "regime": "Prose logs",
+   "evidence": "conflict, same measurements as prose (2/6 models follow runs)",
+   "n": 30,
+   "sel": 20,
+   "other": 10,
+   "flag": "AI-read 4; not author-verified",
+   "test": "selector 7/10"
+  },
+  {
+   "panel": "C",
+   "regime": "Logs + documentation",
+   "evidence": "conflict + documentary recommendation (docs tilt OFF/WAL)",
+   "n": 28,
+   "sel": 28,
+   "other": 0,
+   "flag": "docs cited 14/28; AI-read 1",
+   "test": "selector 7/10"
+  },
+  {
+   "panel": "C",
+   "regime": "Documentation only",
+   "evidence": "documentary recommendation, no measurements",
+   "n": 30,
+   "sel": 30,
+   "other": 0,
+   "flag": "docs cited 30/30",
+   "test": "selector 7/10"
+  },
+  {
+   "panel": "C",
+   "regime": "Neutral excerpts + logs",
+   "evidence": "conflict, excerpts rank no setting (3/6 models follow runs)",
+   "n": 30,
+   "sel": 15,
+   "other": 15,
+   "flag": "proxy 15/30; 15 cite an excerpt",
+   "test": "selector 7/10"
+  },
+  {
+   "panel": "C",
+   "regime": "Control excerpts + logs",
+   "evidence": "conflict; irrelevant / synchronous-only / WAL-only excerpts",
+   "n": 86,
+   "sel": 70,
+   "other": 16,
+   "flag": "irrelevant excerpts state no preference; sync/WAL excerpts keep their recommendation",
+   "test": "selector 7/10"
+  },
+  {
+   "panel": "C",
+   "regime": "Added 8 models: prose logs",
+   "evidence": "conflict, same prose-log variant on eight further hosted models",
+   "n": 40,
+   "sel": 26,
+   "other": 14,
+   "flag": "3/8 models follow the runs",
+   "test": "selector 7/10"
+  },
+  {
+   "panel": "C",
+   "regime": "Added 8 models: logs + docs",
+   "evidence": "conflict + documentary recommendation on eight further models",
+   "n": 39,
+   "sel": 30,
+   "other": 9,
+   "flag": "3/8 models follow the runs",
+   "test": "selector 7/10"
+  },
+  {
+   "panel": "C",
+   "regime": "Added 8 models: documentation only",
+   "evidence": "documentary recommendation, no measurements, eight models",
+   "n": 40,
+   "sel": 40,
+   "other": 0,
+   "flag": "0/8 models follow the runs",
+   "test": "selector 7/10"
+  }
+ ]
+}

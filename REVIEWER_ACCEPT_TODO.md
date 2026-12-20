@@ -506,3 +506,97 @@ span reconciliation `paper/annotation-round3/taskA-adjudication.csv`.
   extraction, Task B readings, reported agreement).
 - Still author-only: sign off the Task A reconciliation; the 358
   proxy-scored explanations still have no blind labels.
+
+---
+
+## 2026-12-20: 84 → 90+ pass (claim boundary, proxy-judge strata, success boundary)
+
+Written after the latest top-tier review (84/100, Probably accept: Tech 26,
+Orig 26, Validity 24, Impact 8) named three weaknesses: the claim list is not
+exhaustive at the margin (21 unlisted statements), the 358 explanations still
+rest on proxies and a judge envelope (kappa 0.00–0.19), and the tasks show
+failures of added value but no success condition. This pass adds three
+fully deterministic analyses of saved data — no new API call, measurement,
+human label or invented number — and tightens the body, appendices, checklist
+and reporting text. Every count is recomputed by `reproduce_paper.py`
+(88 of 88 checks) and `pytest code/tests code/reproduce` (53 passed).
+
+1. **Claim-boundary taxonomy and expanded-set audit (new §4/§5.3 text,
+   Appendix R, Table 34; `claim_boundary.py`).** The Round 3 reconciliation of
+   119 blind-extracted spans is formalised: 82 express the 77 audited claims,
+   11 are duplicate fragments, 5 are period setup values and 21 are unlisted
+   quantitative or comparative statements. All 21 are cataloged and checked
+   by deterministic rules against the raw runs recomputed from
+   `results/controlled-2026-09-26/runs.jsonl` (training means and retrieval
+   runs equal the prompt evidence): 15 supported, 6 overstated (4 regularity
+   where the control is lowest in 8/10 blocks; 2 significance with no test),
+   0 wrong. Expanded coverage is 103/114 substantive spans (90.4%, Wilson
+   83.5–94.5%) against 82/114 (71.9%) for the audited list; pairing the
+   verified labels with the 21 rule checks gives 47/118 misstated (39.8%,
+   31.5–48.9%) against 41/97 (42.3%, 32.9–52.2%), and 41–44/118 with the
+   annotators' labels (34.7–37.3%). The paper states explicitly that the 21
+   verdicts are programmatic rule checks, not blind human labels, and reports
+   the expanded rate as a sensitivity bound; the only unlisted margin left is
+   11 duplicate fragments and 5 setup values.
+
+2. **Stratified proxy–judge divergence (new §5.3 clause and §6 sentence,
+   Appendix S, Tables 35–36; `proxy_judge_strata.py`).** Over the 330 distinct
+   explanations behind the 358 answers: proxies flag 98, Gemini-3.1-Flash-Lite
+   228 (both 86, judge-only 142, proxy-only 12, neither 90; kappa 0.19). 94 of
+   98 proxy flags are the quantifier template alone (96 include it). Strata by
+   perturbation family (robustness proxy 69/142 vs judge 115/142, kappa 0.06;
+   mitigation 6/82 vs 33/82, kappa 0.21; text 10/82 vs 58/82, kappa 0.07;
+   no-preference 13/24 vs 22/24, kappa 0.19), model tier (Llama-70B 6/49 vs
+   40/49; open ≥235B 74/173 vs 125/173; Gemini 18/108 vs 63/108), citations per
+   answer (1–3: 3/73 vs 34/73; 4–5: 11/89 vs 48/89; 6: 69/172 vs 145/172; ≥7:
+   20/24 vs 19/24, kappa 0.59) and length (≤300, 301–400, >400 chars), plus
+   conditions (verify 2/30 vs 23/30; prose logs 1/29 vs 25/29; docs-only 0/27
+   vs 9/27; verify+stats 0/26 vs 4/26). The 142 judge-only flags are grouped
+   by the surface form of the judge's quoted misstatement (deterministic
+   keyword classes, not verified error types): 37 regularity wording, 27
+   table/source, 27 value/range, 19 comparison/ordering, 13 significance, 10
+   incomplete/omitted, 9 other. The 12 proxy-only flags are all the quantifier
+   template on explanations the judge reads as correct. The narrative now
+   states both the proxy's narrow syntax (67 non-proxy items contain a
+   quantifier word and 54/67 are judge-flagged; 47 range-like, 35 flagged) and
+   the judge's broader, model-specific threshold.
+
+3. **Evidence-regime boundary of added value (new §5.5 clause, §6 paragraph,
+   Appendix T, Table 37; `boundary_analysis.py`; checklist items 9–12).**
+   Agreeing-evidence free-choice Linux answers choose the selector in 405/410
+   (98.8%; main 45/50, I2 30/30, I3 30/30, reruns 300/300). Every departure
+   occurs in a conflict or contested regime and follows the non-table source:
+   SQLite JSON 21/27 (all the run-mean winner N/W), prose logs 10/30,
+   logs+docs 0/28, docs only 0/30, neutral excerpts 15/30, controls 4/5/7 of
+   28–30, added models logs 14/40 and logs+docs 9/39 (3/8 models each), I1
+   6/30 (all s50000_aone, the single best run 76.19 vs 85.94 us). Held-out
+   loss: kernel selector best 17/20 blocks; SQLite selector off_wal test-best
+   7/10 blocks (mean 47.36 vs 56.03; N/W +20.6 ± 26.7%, interval includes 0).
+   Without evidence only 6/50 choose the selector (9/10 models non-default in
+   ≥4/5 seeds). Assigned decisions are kept 89/89; citations of the assigned
+   configuration 132/136 (97%) best and 129/139 (93%) worse; 20/29 worse
+   answers stay silent and 28/30 disclose when invited (cited share falls to
+   95/133). The structural boundary is stated in §6 and Appendix T: an LLM
+   matches the optimal selector exactly when the evidence agrees with itself
+   and is numeric JSON; it adds value in none of the measured tasks because
+   the selector is held-out optimal (Proposition 2(ii) bounds any gain by
+   2ε); it leaves the selector only at source conflicts by following the
+   non-table source; and it follows a supplied decision. Checklist Appendix P
+   gains four items (evidence regime, claim-list boundary, judge-verdict
+   caution with stratification, assigned-decision test).
+
+4. **Verification:** 45 pages; Conclusion ends on page 8 and Limitations
+   starts on page 9; 0 overfull boxes; no undefined references;
+   `aclpubcheck` on a `[final]` build All Clear; anonymity clean;
+   `reproduce_paper.py` 88 of 88; `pytest code/tests code/reproduce` 53
+   passed; anonymous release builds and scans clean. Body trims offset the
+   added sentences (§1, §5.1–§5.5, §6) so the 8-page body limit holds.
+
+**Still open (unchanged, author/external):** P0 author-only (sign-off of the
+Task A reconciliation and the new wording in `paper/author-verification.md`;
+blind human labels for the 358 proxy-scored explanations — this pass shows
+why an LLM judge cannot replace them; ARR form/checklist; service contributor
+and OpenReview profiles); P1 new measurements (a task where the default is
+not best and the model's conflict-resolution rule can be tested against the
+selector on held-out loss; a published-tuner head-to-head; the pre-registered
+human reader study; a paid multi-family judge panel); P2 camera-ready.
