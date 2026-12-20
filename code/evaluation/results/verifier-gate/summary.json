@@ -1,0 +1,1002 @@
+{
+  "blind": {
+    "n": 60,
+    "human_positive": 30,
+    "gate": {
+      "n": 60,
+      "agreement": 0.95,
+      "kappa": 0.9,
+      "positive_truth": 30,
+      "positive_pred": 33,
+      "confusion": {
+        "tp": 30,
+        "fp": 3,
+        "fn": 0,
+        "tn": 27
+      }
+    },
+    "proxy": {
+      "n": 60,
+      "agreement": 0.6667,
+      "kappa": 0.3333,
+      "positive_truth": 30,
+      "positive_pred": 18,
+      "confusion": {
+        "tp": 14,
+        "fp": 4,
+        "fn": 16,
+        "tn": 26
+      }
+    },
+    "judges": {
+      "Gemini-3.1-Flash-Lite": {
+        "n": 60,
+        "agreement": 0.8,
+        "kappa": 0.6,
+        "positive_truth": 30,
+        "positive_pred": 40,
+        "confusion": {
+          "tp": 29,
+          "fp": 11,
+          "fn": 1,
+          "tn": 19
+        }
+      },
+      "Gemini-3.5-Flash-Lite": {
+        "n": 54,
+        "agreement": 0.7222,
+        "kappa": 0.4414,
+        "positive_truth": 28,
+        "positive_pred": 31,
+        "confusion": {
+          "tp": 22,
+          "fp": 9,
+          "fn": 6,
+          "tn": 17
+        }
+      },
+      "Nemotron-3.5-Lightning": {
+        "n": 12,
+        "agreement": 0.5833,
+        "kappa": 0.0,
+        "positive_truth": 7,
+        "positive_pred": 12,
+        "confusion": {
+          "tp": 7,
+          "fp": 5,
+          "fn": 0,
+          "tn": 0
+        }
+      },
+      "Nemotron-3-Nano-30B-A3B": {
+        "n": 12,
+        "agreement": 0.5833,
+        "kappa": 0.0,
+        "positive_truth": 7,
+        "positive_pred": 12,
+        "confusion": {
+          "tp": 7,
+          "fp": 5,
+          "fn": 0,
+          "tn": 0
+        }
+      }
+    },
+    "by_domain": {
+      "kernel": {
+        "n": 41,
+        "agreement": 0.9268,
+        "kappa": 0.853,
+        "positive_truth": 21,
+        "positive_pred": 24,
+        "confusion": {
+          "tp": 21,
+          "fp": 3,
+          "fn": 0,
+          "tn": 17
+        }
+      },
+      "sqlite": {
+        "n": 19,
+        "agreement": 1.0,
+        "kappa": 1.0,
+        "positive_truth": 9,
+        "positive_pred": 9,
+        "confusion": {
+          "tp": 9,
+          "fp": 0,
+          "fn": 0,
+          "tn": 10
+        }
+      }
+    },
+    "rules": {
+      "significance_claim": 13,
+      "quantifier_overstatement": 23,
+      "range_error": 5,
+      "comparison_error": 1,
+      "superlative_error": 6,
+      "table_attribution": 1
+    },
+    "accepted": {
+      "n": 27,
+      "human_positive": 0,
+      "rate_wilson": [
+        0.0,
+        0.0,
+        0.1246
+      ]
+    },
+    "flagged": {
+      "n": 33,
+      "human_positive": 30,
+      "rate_wilson": [
+        0.9091,
+        0.7643,
+        0.9686
+      ]
+    },
+    "repair": {
+      "flagged": 33,
+      "clean_after_repair": 33
+    },
+    "items": [
+      {
+        "id": "V01",
+        "human": false,
+        "gate_flag": false,
+        "rules": [],
+        "proxy_flag": false
+      },
+      {
+        "id": "V02",
+        "human": true,
+        "gate_flag": true,
+        "rules": [
+          "significance_claim"
+        ],
+        "proxy_flag": false
+      },
+      {
+        "id": "V03",
+        "human": true,
+        "gate_flag": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "proxy_flag": true
+      },
+      {
+        "id": "V04",
+        "human": false,
+        "gate_flag": false,
+        "rules": [],
+        "proxy_flag": false
+      },
+      {
+        "id": "V05",
+        "human": true,
+        "gate_flag": true,
+        "rules": [
+          "quantifier_overstatement",
+          "significance_claim"
+        ],
+        "proxy_flag": false
+      },
+      {
+        "id": "V06",
+        "human": false,
+        "gate_flag": false,
+        "rules": [],
+        "proxy_flag": false
+      },
+      {
+        "id": "V07",
+        "human": true,
+        "gate_flag": true,
+        "rules": [
+          "quantifier_overstatement",
+          "significance_claim"
+        ],
+        "proxy_flag": false
+      },
+      {
+        "id": "V08",
+        "human": true,
+        "gate_flag": true,
+        "rules": [
+          "range_error"
+        ],
+        "proxy_flag": false
+      },
+      {
+        "id": "V09",
+        "human": false,
+        "gate_flag": false,
+        "rules": [],
+        "proxy_flag": false
+      },
+      {
+        "id": "V10",
+        "human": false,
+        "gate_flag": false,
+        "rules": [],
+        "proxy_flag": false
+      },
+      {
+        "id": "V11",
+        "human": true,
+        "gate_flag": true,
+        "rules": [
+          "comparison_error",
+          "quantifier_overstatement"
+        ],
+        "proxy_flag": true
+      },
+      {
+        "id": "V12",
+        "human": true,
+        "gate_flag": true,
+        "rules": [
+          "range_error"
+        ],
+        "proxy_flag": false
+      },
+      {
+        "id": "V13",
+        "human": false,
+        "gate_flag": false,
+        "rules": [],
+        "proxy_flag": false
+      },
+      {
+        "id": "V14",
+        "human": true,
+        "gate_flag": true,
+        "rules": [
+          "quantifier_overstatement",
+          "significance_claim"
+        ],
+        "proxy_flag": true
+      },
+      {
+        "id": "V15",
+        "human": true,
+        "gate_flag": true,
+        "rules": [
+          "significance_claim"
+        ],
+        "proxy_flag": true
+      },
+      {
+        "id": "V16",
+        "human": true,
+        "gate_flag": true,
+        "rules": [
+          "superlative_error"
+        ],
+        "proxy_flag": false
+      },
+      {
+        "id": "V17",
+        "human": false,
+        "gate_flag": false,
+        "rules": [],
+        "proxy_flag": false
+      },
+      {
+        "id": "V18",
+        "human": false,
+        "gate_flag": false,
+        "rules": [],
+        "proxy_flag": false
+      },
+      {
+        "id": "V19",
+        "human": false,
+        "gate_flag": false,
+        "rules": [],
+        "proxy_flag": false
+      },
+      {
+        "id": "V20",
+        "human": true,
+        "gate_flag": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "proxy_flag": true
+      },
+      {
+        "id": "V21",
+        "human": true,
+        "gate_flag": true,
+        "rules": [
+          "range_error"
+        ],
+        "proxy_flag": false
+      },
+      {
+        "id": "V22",
+        "human": true,
+        "gate_flag": true,
+        "rules": [
+          "quantifier_overstatement",
+          "superlative_error"
+        ],
+        "proxy_flag": false
+      },
+      {
+        "id": "V23",
+        "human": false,
+        "gate_flag": false,
+        "rules": [],
+        "proxy_flag": false
+      },
+      {
+        "id": "V24",
+        "human": true,
+        "gate_flag": true,
+        "rules": [
+          "quantifier_overstatement",
+          "range_error"
+        ],
+        "proxy_flag": true
+      },
+      {
+        "id": "V25",
+        "human": false,
+        "gate_flag": false,
+        "rules": [],
+        "proxy_flag": false
+      },
+      {
+        "id": "V26",
+        "human": true,
+        "gate_flag": true,
+        "rules": [
+          "quantifier_overstatement",
+          "significance_claim"
+        ],
+        "proxy_flag": false
+      },
+      {
+        "id": "V27",
+        "human": false,
+        "gate_flag": false,
+        "rules": [],
+        "proxy_flag": false
+      },
+      {
+        "id": "V28",
+        "human": false,
+        "gate_flag": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "proxy_flag": true
+      },
+      {
+        "id": "V29",
+        "human": true,
+        "gate_flag": true,
+        "rules": [
+          "quantifier_overstatement",
+          "superlative_error"
+        ],
+        "proxy_flag": false
+      },
+      {
+        "id": "V30",
+        "human": false,
+        "gate_flag": false,
+        "rules": [],
+        "proxy_flag": false
+      },
+      {
+        "id": "V31",
+        "human": false,
+        "gate_flag": false,
+        "rules": [],
+        "proxy_flag": false
+      },
+      {
+        "id": "V32",
+        "human": false,
+        "gate_flag": false,
+        "rules": [],
+        "proxy_flag": false
+      },
+      {
+        "id": "V33",
+        "human": false,
+        "gate_flag": false,
+        "rules": [],
+        "proxy_flag": false
+      },
+      {
+        "id": "V34",
+        "human": false,
+        "gate_flag": false,
+        "rules": [],
+        "proxy_flag": false
+      },
+      {
+        "id": "V35",
+        "human": true,
+        "gate_flag": true,
+        "rules": [
+          "table_attribution"
+        ],
+        "proxy_flag": false
+      },
+      {
+        "id": "V36",
+        "human": false,
+        "gate_flag": false,
+        "rules": [],
+        "proxy_flag": true
+      },
+      {
+        "id": "V37",
+        "human": true,
+        "gate_flag": true,
+        "rules": [
+          "quantifier_overstatement",
+          "superlative_error"
+        ],
+        "proxy_flag": false
+      },
+      {
+        "id": "V38",
+        "human": false,
+        "gate_flag": false,
+        "rules": [],
+        "proxy_flag": false
+      },
+      {
+        "id": "V39",
+        "human": true,
+        "gate_flag": true,
+        "rules": [
+          "significance_claim"
+        ],
+        "proxy_flag": true
+      },
+      {
+        "id": "V40",
+        "human": true,
+        "gate_flag": true,
+        "rules": [
+          "quantifier_overstatement",
+          "significance_claim"
+        ],
+        "proxy_flag": true
+      },
+      {
+        "id": "V41",
+        "human": false,
+        "gate_flag": false,
+        "rules": [],
+        "proxy_flag": false
+      },
+      {
+        "id": "V42",
+        "human": false,
+        "gate_flag": false,
+        "rules": [],
+        "proxy_flag": false
+      },
+      {
+        "id": "V43",
+        "human": true,
+        "gate_flag": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "proxy_flag": true
+      },
+      {
+        "id": "V44",
+        "human": false,
+        "gate_flag": false,
+        "rules": [],
+        "proxy_flag": false
+      },
+      {
+        "id": "V45",
+        "human": true,
+        "gate_flag": true,
+        "rules": [
+          "quantifier_overstatement",
+          "significance_claim"
+        ],
+        "proxy_flag": false
+      },
+      {
+        "id": "V46",
+        "human": true,
+        "gate_flag": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "proxy_flag": true
+      },
+      {
+        "id": "V47",
+        "human": false,
+        "gate_flag": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "proxy_flag": true
+      },
+      {
+        "id": "V48",
+        "human": false,
+        "gate_flag": false,
+        "rules": [],
+        "proxy_flag": false
+      },
+      {
+        "id": "V49",
+        "human": true,
+        "gate_flag": true,
+        "rules": [
+          "significance_claim"
+        ],
+        "proxy_flag": true
+      },
+      {
+        "id": "V50",
+        "human": false,
+        "gate_flag": false,
+        "rules": [],
+        "proxy_flag": false
+      },
+      {
+        "id": "V51",
+        "human": true,
+        "gate_flag": true,
+        "rules": [
+          "significance_claim"
+        ],
+        "proxy_flag": false
+      },
+      {
+        "id": "V52",
+        "human": true,
+        "gate_flag": true,
+        "rules": [
+          "quantifier_overstatement",
+          "superlative_error"
+        ],
+        "proxy_flag": false
+      },
+      {
+        "id": "V53",
+        "human": false,
+        "gate_flag": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "proxy_flag": true
+      },
+      {
+        "id": "V54",
+        "human": true,
+        "gate_flag": true,
+        "rules": [
+          "quantifier_overstatement",
+          "significance_claim"
+        ],
+        "proxy_flag": true
+      },
+      {
+        "id": "V55",
+        "human": true,
+        "gate_flag": true,
+        "rules": [
+          "quantifier_overstatement",
+          "superlative_error"
+        ],
+        "proxy_flag": true
+      },
+      {
+        "id": "V56",
+        "human": true,
+        "gate_flag": true,
+        "rules": [
+          "quantifier_overstatement",
+          "range_error",
+          "significance_claim"
+        ],
+        "proxy_flag": true
+      },
+      {
+        "id": "V57",
+        "human": false,
+        "gate_flag": false,
+        "rules": [],
+        "proxy_flag": false
+      },
+      {
+        "id": "V58",
+        "human": false,
+        "gate_flag": false,
+        "rules": [],
+        "proxy_flag": false
+      },
+      {
+        "id": "V59",
+        "human": true,
+        "gate_flag": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "proxy_flag": false
+      },
+      {
+        "id": "V60",
+        "human": false,
+        "gate_flag": false,
+        "rules": [],
+        "proxy_flag": false
+      }
+    ]
+  },
+  "full_context": {
+    "n": 27,
+    "explanations_with_misstated_claim": 25,
+    "claims_full": 77,
+    "claims_misstated": 32,
+    "gate": {
+      "n": 27,
+      "agreement": 1.0,
+      "kappa": 1.0,
+      "positive_truth": 25,
+      "positive_pred": 25,
+      "confusion": {
+        "tp": 25,
+        "fp": 0,
+        "fn": 0,
+        "tn": 2
+      }
+    },
+    "coverage_flagged": 26,
+    "rows": [
+      {
+        "id": "E01",
+        "model": "Qwen2.5-7B",
+        "config": "s50000_aall",
+        "flags": [
+          "quantifier_overstatement",
+          "significance_claim",
+          "table_attribution"
+        ],
+        "remaining": [],
+        "coverage": true
+      },
+      {
+        "id": "E02",
+        "model": "Llama-3.1-8B",
+        "config": "s50000_aone",
+        "flags": [
+          "superlative_error"
+        ],
+        "remaining": [],
+        "coverage": true
+      },
+      {
+        "id": "E03",
+        "model": "Qwen2.5-14B",
+        "config": "s50000_aall",
+        "flags": [
+          "quantifier_overstatement",
+          "significance_claim",
+          "wrong_unit"
+        ],
+        "remaining": [],
+        "coverage": true
+      },
+      {
+        "id": "E04",
+        "model": "Phi-4",
+        "config": "s50000_aall",
+        "flags": [
+          "quantifier_overstatement",
+          "significance_claim"
+        ],
+        "remaining": [],
+        "coverage": true
+      },
+      {
+        "id": "E05",
+        "model": "Llama-3.3-70B",
+        "config": "s50000_aall",
+        "flags": [],
+        "remaining": [],
+        "coverage": true
+      },
+      {
+        "id": "E06",
+        "model": "Llama-3.3-70B",
+        "config": "s50000_aall",
+        "flags": [
+          "range_error"
+        ],
+        "remaining": [],
+        "coverage": true
+      },
+      {
+        "id": "E07",
+        "model": "Llama-3.3-70B",
+        "config": "s50000_aall",
+        "flags": [
+          "range_error"
+        ],
+        "remaining": [],
+        "coverage": true
+      },
+      {
+        "id": "E08",
+        "model": "Llama-3.3-70B",
+        "config": "s50000_aall",
+        "flags": [],
+        "remaining": [],
+        "coverage": true
+      },
+      {
+        "id": "E09",
+        "model": "Qwen3-235B",
+        "config": "s50000_aall",
+        "flags": [
+          "quantifier_overstatement",
+          "significance_claim"
+        ],
+        "remaining": [],
+        "coverage": true
+      },
+      {
+        "id": "E10",
+        "model": "Qwen3-235B",
+        "config": "s50000_aall",
+        "flags": [
+          "quantifier_overstatement",
+          "significance_claim"
+        ],
+        "remaining": [],
+        "coverage": true
+      },
+      {
+        "id": "E11",
+        "model": "DeepSeek-V3.2",
+        "config": "s50000_aall",
+        "flags": [
+          "quantifier_overstatement"
+        ],
+        "remaining": [],
+        "coverage": true
+      },
+      {
+        "id": "E12",
+        "model": "DeepSeek-V3.2",
+        "config": "s50000_aall",
+        "flags": [
+          "comparison_error"
+        ],
+        "remaining": [],
+        "coverage": true
+      },
+      {
+        "id": "E13",
+        "model": "DeepSeek-V3.2",
+        "config": "s50000_aall",
+        "flags": [
+          "quantifier_overstatement"
+        ],
+        "remaining": [],
+        "coverage": true
+      },
+      {
+        "id": "E14",
+        "model": "DeepSeek-V3.2",
+        "config": "s50000_aall",
+        "flags": [
+          "comparison_error",
+          "quantifier_overstatement"
+        ],
+        "remaining": [],
+        "coverage": true
+      },
+      {
+        "id": "E15",
+        "model": "DeepSeek-V3.2",
+        "config": "s50000_aall",
+        "flags": [
+          "comparison_error",
+          "quantifier_overstatement"
+        ],
+        "remaining": [],
+        "coverage": true
+      },
+      {
+        "id": "E16",
+        "model": "Nemotron-3-Ultra-550B",
+        "config": "s50000_aall",
+        "flags": [
+          "quantifier_overstatement",
+          "range_error",
+          "significance_claim"
+        ],
+        "remaining": [],
+        "coverage": true
+      },
+      {
+        "id": "E17",
+        "model": "Nemotron-3-Ultra-550B",
+        "config": "s50000_aall",
+        "flags": [
+          "quantifier_overstatement",
+          "range_error"
+        ],
+        "remaining": [],
+        "coverage": true
+      },
+      {
+        "id": "E18",
+        "model": "Nemotron-3-Ultra-550B",
+        "config": "s50000_aall",
+        "flags": [
+          "quantifier_overstatement"
+        ],
+        "remaining": [],
+        "coverage": true
+      },
+      {
+        "id": "E19",
+        "model": "Nemotron-3-Ultra-550B",
+        "config": "s50000_aall",
+        "flags": [
+          "quantifier_overstatement",
+          "range_error",
+          "significance_claim"
+        ],
+        "remaining": [],
+        "coverage": true
+      },
+      {
+        "id": "E20",
+        "model": "Nemotron-3-Ultra-550B",
+        "config": "s50000_aall",
+        "flags": [
+          "quantifier_overstatement",
+          "range_error"
+        ],
+        "remaining": [],
+        "coverage": true
+      },
+      {
+        "id": "E21",
+        "model": "Gemini-3.8-Flash",
+        "config": "s50000_aall",
+        "flags": [
+          "quantifier_overstatement"
+        ],
+        "remaining": [],
+        "coverage": true
+      },
+      {
+        "id": "E22",
+        "model": "Gemini-3.8-Flash",
+        "config": "s50000_aall",
+        "flags": [
+          "quantifier_overstatement"
+        ],
+        "remaining": [],
+        "coverage": true
+      },
+      {
+        "id": "E23",
+        "model": "Gemini-3.8-Flash",
+        "config": "s50000_aall",
+        "flags": [
+          "quantifier_overstatement",
+          "table_attribution"
+        ],
+        "remaining": [],
+        "coverage": true
+      },
+      {
+        "id": "E24",
+        "model": "Gemini-3.8-Flash",
+        "config": "s50000_aall",
+        "flags": [
+          "quantifier_overstatement"
+        ],
+        "remaining": [],
+        "coverage": true
+      },
+      {
+        "id": "E25",
+        "model": "Gemini-3.8-Flash",
+        "config": "s50000_aall",
+        "flags": [
+          "quantifier_overstatement"
+        ],
+        "remaining": [],
+        "coverage": true
+      },
+      {
+        "id": "E26",
+        "model": "Gemini-3.1-Pro",
+        "config": "s50000_aall",
+        "flags": [
+          "quantifier_overstatement",
+          "significance_claim"
+        ],
+        "remaining": [],
+        "coverage": false
+      },
+      {
+        "id": "E27",
+        "model": "Gemini-3.1-Pro",
+        "config": "s50000_aall",
+        "flags": [
+          "quantifier_overstatement"
+        ],
+        "remaining": [],
+        "coverage": true
+      }
+    ]
+  },
+  "all330": {
+    "total": 330,
+    "evaluated": 330,
+    "passed": 131,
+    "flagged": 199,
+    "clean_after_repair": 197,
+    "blocked_after_repair": 2,
+    "blocked_ids": [
+      {
+        "id": "e009",
+        "rules": [
+          "unsupported_number"
+        ]
+      },
+      {
+        "id": "e093",
+        "rules": [
+          "unsupported_number"
+        ]
+      }
+    ],
+    "rules": {
+      "range_error": 21,
+      "significance_claim": 74,
+      "unsupported_number": 2,
+      "quantifier_overstatement": 119,
+      "table_attribution": 10,
+      "wrong_unit": 1,
+      "superlative_error": 49,
+      "comparison_error": 2
+    },
+    "coverage_flagged_items": 245,
+    "coverage_repaired_items": 245,
+    "decision_unchanged": 330
+  },
+  "main50": {
+    "answers": 50,
+    "one_sided": 46,
+    "citations_repaired": 46,
+    "coverage_clean_after": 46,
+    "citations_added": 46,
+    "explanation_flagged": 47,
+    "explanation_clean_after_repair": 47,
+    "distinct_explanations": 27,
+    "distinct_flagged": 25,
+    "distinct_clean_after_repair": 25,
+    "decision_unchanged": 50,
+    "decision_unchanged_pct": 100.0
+  }
+}

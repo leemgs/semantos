@@ -503,3 +503,31 @@ python3 nondefault_subset.py --results results --out results/model-audit-summary
   assigned-decision rows, plus the default-optimal reruns (Appendix K, Table 18).
 
 All four scripts are rerun and checked by `reproduce_paper.py` (74 of 74).
+
+## Claim-to-evidence verifier and repair gate
+
+`verifier_gate.py` turns the exact claim checks of the audit into a deterministic
+post-hoc gate over saved answers and their frozen evidence, with no model call:
+
+```bash
+python3 evaluation/verifier_gate.py evaluate \
+  --out evaluation/results/verifier-gate --tex ../paper/verifier-gate.tex
+```
+
+It reads the table, retrieval runs, summary items and documentation text from the
+evidence schema (kernel JSON and SQLite prose), checks unsupported numbers and
+units, ranges against all-run or cited-run min/max, table attribution,
+superlatives, significance words, universal quantifiers/frequencies and false
+"lower than any" comparisons, and flags one-sided citation lists.  Each flag
+carries a exact-span replacement (range endpoints, measured block count, unit,
+table value, comparison or an added competitor run); replacements are applied
+right to left and re-checked, and explanations whose unsupported number cannot
+be grounded are blocked instead.  `evaluate` reports agreement with the 60
+blind human labels (33 flagged, TP 30 / FP 3 / FN 0 / TN 27, kappa 0.90; the
+27 passed items carry 0 human misstatements, 95% Wilson upper bound 12.5%),
+exactness on the 27 full-context explanations (25/25 flagged), the 330 variant
+explanations (199 flagged, 197 repaired clean, 2 blocked; 245 one-sided
+citation lists repaired) and the 50 main answers (47 flagged explanations
+repaired, 46 one-sided lists cleared, all 50 decisions unchanged).  The
+regression suite is `code/tests/test_verifier_gate.py`.
+

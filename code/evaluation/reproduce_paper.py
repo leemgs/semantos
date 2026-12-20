@@ -568,6 +568,57 @@ def main():
               all(t in body for t in ('30 of 60', '50.0\\%', '37.7--62.3\\%',
                                       '14 of 18 proxy-flagged', '16 of 42 proxy-clean')))
 
+        # deterministic claim-to-evidence verifier and repair/abstain gate (new)
+        run('verifier_gate.py', 'evaluate', '--results', res, '--paper', PAPER,
+            '--out', tmp/'verifier-gate', '--tex', tmp/'verifier-gate.tex')
+        same_file('Verifier-gate table', tmp/'verifier-gate.tex', 'verifier-gate.tex')
+        vgj = json.loads((tmp/'verifier-gate/summary.json').read_text())
+        check('Verifier-gate JSON regenerates',
+              vgj == json.loads((res/'verifier-gate/summary.json').read_text()))
+        vgb = vgj['blind']
+        vgg = vgb['gate']
+        vgc = vgg['confusion']
+        check('Verifier gate: blind 60 TP30 FP3 FN0 TN27, agreement 0.95, kappa 0.90; accepted 27 with 0 human positives (Wilson upper 0.1246)',
+              (vgc['tp'], vgc['fp'], vgc['fn'], vgc['tn'], vgg['agreement'], vgg['kappa'],
+               vgb['accepted']['n'], vgb['accepted']['human_positive'], vgb['accepted']['rate_wilson'][2]) ==
+              (30, 3, 0, 27, 0.95, 0.9, 27, 0, 0.1246), str(vgg))
+        vgp = vgb['proxy']['confusion']
+        vgj1 = vgb['judges']['Gemini-3.1-Flash-Lite']['confusion']
+        check('Gate comparison: automatic proxy TP14 FP4 FN16 TN26 kappa 0.33; LLM judge TP29 FP11 FN1 TN19 kappa 0.60',
+              (vgp['tp'], vgp['fp'], vgp['fn'], vgp['tn'], vgb['proxy']['kappa'],
+               vgj1['tp'], vgj1['fp'], vgj1['fn'], vgj1['tn'],
+               vgb['judges']['Gemini-3.1-Flash-Lite']['kappa']) ==
+              (14, 4, 16, 26, 0.3333, 29, 11, 1, 19, 0.6), str((vgb['proxy'], vgj1)))
+        check('Verifier gate by domain: kernel 41 (TP21 FP3 FN0 TN17, kappa 0.85), SQLite 19 (TP9 TN10, kappa 1.00); blind repairs 33/33 clean',
+              (vgb['by_domain']['kernel']['confusion']['tp'], vgb['by_domain']['kernel']['confusion']['fp'],
+               vgb['by_domain']['kernel']['confusion']['fn'], vgb['by_domain']['kernel']['confusion']['tn'],
+               round(vgb['by_domain']['kernel']['kappa'], 2), vgb['by_domain']['sqlite']['confusion']['tp'],
+               vgb['by_domain']['sqlite']['confusion']['tn'], vgb['by_domain']['sqlite']['kappa'],
+               vgb['repair']['flagged'], vgb['repair']['clean_after_repair']) ==
+              (21, 3, 0, 17, 0.85, 9, 10, 1.0, 33, 33), str(vgb['by_domain']))
+        vgf = vgj['full_context']
+        check('Verifier gate on 27 full-context explanations: flags exactly the 25 with verified misstated claims (TP25 FP0 FN0 TN2, kappa 1.0)',
+              (vgf['n'], vgf['explanations_with_misstated_claim'], vgf['gate']['confusion']['tp'],
+               vgf['gate']['confusion']['fp'], vgf['gate']['confusion']['fn'], vgf['gate']['confusion']['tn'],
+               vgf['gate']['kappa'], vgf['claims_full'], vgf['claims_misstated']) ==
+              (27, 25, 25, 0, 0, 2, 1.0, 77, 32), str(vgf))
+        vga = vgj['all330']
+        check('Verifier gate on 330 explanations: 131 pass, 199 flagged, 197 repaired clean, 2 blocked (unsupported numbers); decisions unchanged 330/330; one-sided citations 245/245 repaired',
+              (vga['evaluated'], vga['passed'], vga['flagged'], vga['clean_after_repair'],
+               vga['blocked_after_repair'], vga['decision_unchanged'], vga['coverage_flagged_items'],
+               vga['coverage_repaired_items']) == (330, 131, 199, 197, 2, 330, 245, 245), str(vga))
+        vgm = vgj['main50']
+        check('Verifier gate on 50 main answers: 47 explanations flagged and repaired, 25/27 distinct; 46/50 one-sided citations repaired; decisions unchanged 50/50',
+              (vgm['answers'], vgm['explanation_flagged'], vgm['explanation_clean_after_repair'],
+               vgm['distinct_explanations'], vgm['distinct_flagged'], vgm['one_sided'],
+               vgm['citations_repaired'], vgm['coverage_clean_after'], vgm['decision_unchanged']) ==
+              (50, 47, 47, 27, 25, 46, 46, 46, 50), str(vgm))
+        body_vg = ''.join((PAPER/f).read_text() for f in
+                          ('005-abstract.tex', '010-introduction.tex', '040-protocol.tex',
+                           '050-results.tex', '060-discussion.tex', '100-conclusion.tex', '110-appendix.tex'))
+        check('Paper quotes the verifier gate: 57 of 60, kappa 0.90, 12.5% upper bound, 197 of 199 repaired, blocks 2',
+              all(t in body_vg for t in ('57 of 60', '0.90', '12.5\\%', '197 of 199', 'blocks 2')))
+
         if a.keep:
             if a.keep.exists():
                 shutil.rmtree(a.keep)
