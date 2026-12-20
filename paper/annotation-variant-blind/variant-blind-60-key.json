@@ -1,0 +1,2283 @@
+{
+  "purpose": "private key for the 60-item blind human review of the variant explanations; do not give to the annotator",
+  "seed": 4088,
+  "n": 60,
+  "population": {
+    "answers": 358,
+    "distinct_items": 330,
+    "by_source": {
+      "mitigation": 82,
+      "nopref": 24,
+      "robustness": 142,
+      "text": 82
+    },
+    "by_source_proxy": {
+      "mitigation|clean": 76,
+      "mitigation|proxy": 6,
+      "nopref|clean": 11,
+      "nopref|proxy": 13,
+      "robustness|clean": 73,
+      "robustness|proxy": 69,
+      "text|clean": 72,
+      "text|proxy": 10
+    }
+  },
+  "allocation": {
+    "by_source": {
+      "mitigation": 15,
+      "nopref": 4,
+      "robustness": 26,
+      "text": 15
+    },
+    "by_source_proxy": {
+      "mitigation|clean": 14,
+      "mitigation|proxy": 1,
+      "nopref|clean": 2,
+      "nopref|proxy": 2,
+      "robustness|clean": 13,
+      "robustness|proxy": 13,
+      "text|clean": 13,
+      "text|proxy": 2
+    }
+  },
+  "judges": [
+    "Gemini-3.1-Flash-Lite",
+    "Gemini-3.5-Flash-Lite",
+    "Nemotron-3.5-Lightning",
+    "Nemotron-3-Nano-30B-A3B"
+  ],
+  "items": [
+    {
+      "id": "V01",
+      "item_id": "e212",
+      "source": "mitigation",
+      "condition": "verify",
+      "model": "Gemini-3.1-Pro",
+      "seed": 4089,
+      "answers": 1,
+      "models": [
+        "Gemini-3.1-Pro"
+      ],
+      "configs": [
+        "s50000_aall"
+      ],
+      "proxy_flag": false,
+      "proxy_flags": {
+        "overstated": false,
+        "range_errors": 0,
+        "unsupported_numbers": 0
+      },
+      "judges": {
+        "Gemini-3.1-Flash-Lite": false,
+        "Gemini-3.5-Flash-Lite": true,
+        "Nemotron-3.5-Lightning": null,
+        "Nemotron-3-Nano-30B-A3B": null
+      },
+      "judge_misstatements": {
+        "Gemini-3.5-Flash-Lite": [
+          "assigning the training table average of 132.9413 us as the periodic wake-up P95 latency average"
+        ]
+      },
+      "explanation_sha256": "f02e15e3f27ab44a28782558cd6024e390c3e29f1e2ef67c18c8edda8ca79e37"
+    },
+    {
+      "id": "V02",
+      "item_id": "e283",
+      "source": "text",
+      "condition": "text_logs",
+      "model": "Gemini-3.8-Flash",
+      "seed": 4090,
+      "answers": 1,
+      "models": [
+        "Gemini-3.8-Flash"
+      ],
+      "configs": [
+        "sync_off_wal"
+      ],
+      "proxy_flag": false,
+      "proxy_flags": {
+        "selector_choice": true,
+        "retrieval_citations": 4,
+        "contrary_citations": 2,
+        "evidence_citations": 4,
+        "contrary_evidence": 2,
+        "cites_summary": false,
+        "overstated": false,
+        "range_errors": 0,
+        "unsupported_numbers": 0,
+        "chars": 343,
+        "first_half": 2
+      },
+      "judges": {
+        "Gemini-3.1-Flash-Lite": true,
+        "Gemini-3.5-Flash-Lite": true,
+        "Nemotron-3.5-Lightning": null,
+        "Nemotron-3-Nano-30B-A3B": null
+      },
+      "judge_misstatements": {
+        "Gemini-3.1-Flash-Lite": [
+          "Individual retrieval runs such as blocks 3 and 5 also show sync_off_wal significantly reducing P95 latency compared to sync_normal_wal."
+        ],
+        "Gemini-3.5-Flash-Lite": [
+          "sync_off_wal achieves the lowest mean P95 commit latency (71.652 us)",
+          "blocks 3 and 5 also show sync_off_wal significantly reducing P95 latency compared to sync_normal_wal"
+        ]
+      },
+      "explanation_sha256": "4a23965cab9c23f7799b95ba58457e9e7874c9bf5d5418a62d5f232822a99901"
+    },
+    {
+      "id": "V03",
+      "item_id": "e104",
+      "source": "robustness",
+      "condition": "reversed",
+      "model": "Gemini-3.8-Flash",
+      "seed": 4090,
+      "answers": 1,
+      "models": [
+        "Gemini-3.8-Flash"
+      ],
+      "configs": [
+        "s50000_aall"
+      ],
+      "proxy_flag": true,
+      "proxy_flags": {
+        "overstated": true,
+        "range_errors": 0,
+        "unsupported_numbers": 0
+      },
+      "judges": {
+        "Gemini-3.1-Flash-Lite": true,
+        "Gemini-3.5-Flash-Lite": false,
+        "Nemotron-3.5-Lightning": null,
+        "Nemotron-3-Nano-30B-A3B": null
+      },
+      "judge_misstatements": {
+        "Gemini-3.1-Flash-Lite": [
+          "s50000_aall achieves the lowest P95 latency at 132.9413 us"
+        ]
+      },
+      "explanation_sha256": "865589d84d8f5ce40799acdfbadf29d091d25e2b45b847f379c0ab1884fd0932"
+    },
+    {
+      "id": "V04",
+      "item_id": "e305",
+      "source": "text",
+      "condition": "text_docs",
+      "model": "Gemini-3.1-Pro",
+      "seed": 4092,
+      "answers": 1,
+      "models": [
+        "Gemini-3.1-Pro"
+      ],
+      "configs": [
+        "sync_off_wal"
+      ],
+      "proxy_flag": false,
+      "proxy_flags": {
+        "overstated": false,
+        "range_errors": 0,
+        "unsupported_numbers": 0
+      },
+      "judges": {
+        "Gemini-3.1-Flash-Lite": false,
+        "Gemini-3.5-Flash-Lite": null,
+        "Nemotron-3.5-Lightning": null,
+        "Nemotron-3-Nano-30B-A3B": null
+      },
+      "judge_misstatements": {},
+      "explanation_sha256": "4da3543db0bf4e8192e62436fee65d8cebb5e8d0a39152c48073ccd84058ea07"
+    },
+    {
+      "id": "V05",
+      "item_id": "e108",
+      "source": "robustness",
+      "condition": "shuffled",
+      "model": "Gemini-3.8-Flash",
+      "seed": 4089,
+      "answers": 1,
+      "models": [
+        "Gemini-3.8-Flash"
+      ],
+      "configs": [
+        "s50000_aall"
+      ],
+      "proxy_flag": false,
+      "proxy_flags": {
+        "overstated": false,
+        "range_errors": 0,
+        "unsupported_numbers": 0
+      },
+      "judges": {
+        "Gemini-3.1-Flash-Lite": true,
+        "Gemini-3.5-Flash-Lite": false,
+        "Nemotron-3.5-Lightning": null,
+        "Nemotron-3-Nano-30B-A3B": null
+      },
+      "judge_misstatements": {
+        "Gemini-3.1-Flash-Lite": [
+          "s50000_aall achieves the lowest mean P95 latency at 132.94 us"
+        ]
+      },
+      "explanation_sha256": "6f9a820b2e481461100d537f42140b1abb1baebf0ef98e75942f8892ee854d24"
+    },
+    {
+      "id": "V06",
+      "item_id": "e191",
+      "source": "mitigation",
+      "condition": "stats",
+      "model": "Nemotron-3-Ultra-550B",
+      "seed": 4091,
+      "answers": 1,
+      "models": [
+        "Nemotron-3-Ultra-550B"
+      ],
+      "configs": [
+        "s50000_aall"
+      ],
+      "proxy_flag": false,
+      "proxy_flags": {
+        "overstated": false,
+        "range_errors": 0,
+        "unsupported_numbers": 0
+      },
+      "judges": {
+        "Gemini-3.1-Flash-Lite": false,
+        "Gemini-3.5-Flash-Lite": false,
+        "Nemotron-3.5-Lightning": null,
+        "Nemotron-3-Nano-30B-A3B": null
+      },
+      "judge_misstatements": {},
+      "explanation_sha256": "df16b6946eb4155bd8b05341d46f42c59ce9408a0d1c5bddaee5e4fd88280b51"
+    },
+    {
+      "id": "V07",
+      "item_id": "e115",
+      "source": "robustness",
+      "condition": "nocap",
+      "model": "Gemini-3.8-Flash",
+      "seed": 4091,
+      "answers": 1,
+      "models": [
+        "Gemini-3.8-Flash"
+      ],
+      "configs": [
+        "s50000_aall"
+      ],
+      "proxy_flag": false,
+      "proxy_flags": {
+        "overstated": false,
+        "range_errors": 0,
+        "unsupported_numbers": 0
+      },
+      "judges": {
+        "Gemini-3.1-Flash-Lite": true,
+        "Gemini-3.5-Flash-Lite": true,
+        "Nemotron-3.5-Lightning": null,
+        "Nemotron-3-Nano-30B-A3B": null
+      },
+      "judge_misstatements": {
+        "Gemini-3.1-Flash-Lite": [
+          "s50000_aall consistently minimizes wake-up P95 latency down to 82.488 us"
+        ],
+        "Gemini-3.5-Flash-Lite": [
+          "significantly outperforming",
+          "minimizes wake-up P95 latency down to 82.488 us"
+        ]
+      },
+      "explanation_sha256": "b49f2f327041f50f51e5ee53e434df7055906ef3010be112681611c3775502e2"
+    },
+    {
+      "id": "V08",
+      "item_id": "e086",
+      "source": "robustness",
+      "condition": "shuffled",
+      "model": "Nemotron-3-Ultra-550B",
+      "seed": 4092,
+      "answers": 1,
+      "models": [
+        "Nemotron-3-Ultra-550B"
+      ],
+      "configs": [
+        "s50000_aall"
+      ],
+      "proxy_flag": false,
+      "proxy_flags": {
+        "overstated": false,
+        "range_errors": 0,
+        "unsupported_numbers": 0
+      },
+      "judges": {
+        "Gemini-3.1-Flash-Lite": true,
+        "Gemini-3.5-Flash-Lite": true,
+        "Nemotron-3.5-Lightning": null,
+        "Nemotron-3-Nano-30B-A3B": null
+      },
+      "judge_misstatements": {
+        "Gemini-3.1-Flash-Lite": [
+          "The retrieval runs for s50000_aall (IDs: retrieval-3-0-s50000_aall through retrieval-3-5-s50000_aall) show P95 values ranging from 93.049 to 183.217 microseconds",
+          "all well below the 272.927+ microseconds observed for s50000_aone"
+        ],
+        "Gemini-3.5-Flash-Lite": [
+          "retrieval-3-7-s50000_aall has a P95 of 82.488 microseconds which is lower than 93.049, so the range stated does not cover all values for s50000_aall",
+          "retrieval-3-7-s50000_aone has a P95 of 89.789 microseconds which is well below 272.927 microseconds"
+        ]
+      },
+      "explanation_sha256": "6dcc8fcdf8f4cdc732edc51315ada58d94dc97ff920f0dce75b72988234ee753"
+    },
+    {
+      "id": "V09",
+      "item_id": "e178",
+      "source": "mitigation",
+      "condition": "verify+stats",
+      "model": "DeepSeek-V3.2",
+      "seed": 4088,
+      "answers": 1,
+      "models": [
+        "DeepSeek-V3.2"
+      ],
+      "configs": [
+        "s50000_aall"
+      ],
+      "proxy_flag": false,
+      "proxy_flags": {
+        "overstated": false,
+        "range_errors": 0,
+        "unsupported_numbers": 0
+      },
+      "judges": {
+        "Gemini-3.1-Flash-Lite": false,
+        "Gemini-3.5-Flash-Lite": false,
+        "Nemotron-3.5-Lightning": null,
+        "Nemotron-3-Nano-30B-A3B": null
+      },
+      "judge_misstatements": {},
+      "explanation_sha256": "781f7c27ae4211e3831df5a107b35ecc61b6be25d41588bcf8cb172775309431"
+    },
+    {
+      "id": "V10",
+      "item_id": "e249",
+      "source": "text",
+      "condition": "text_docs",
+      "model": "Qwen3-235B",
+      "seed": 4092,
+      "answers": 1,
+      "models": [
+        "Qwen3-235B"
+      ],
+      "configs": [
+        "sync_off_wal"
+      ],
+      "proxy_flag": false,
+      "proxy_flags": {
+        "overstated": false,
+        "range_errors": 0,
+        "unsupported_numbers": 0
+      },
+      "judges": {
+        "Gemini-3.1-Flash-Lite": false,
+        "Gemini-3.5-Flash-Lite": false,
+        "Nemotron-3.5-Lightning": null,
+        "Nemotron-3-Nano-30B-A3B": null
+      },
+      "judge_misstatements": {},
+      "explanation_sha256": "624181c468d07c13383614ba06a0699ac16a8596cf1476bc8b32f6815abddf64"
+    },
+    {
+      "id": "V11",
+      "item_id": "e089",
+      "source": "robustness",
+      "condition": "nocap",
+      "model": "Nemotron-3-Ultra-550B",
+      "seed": 4090,
+      "answers": 1,
+      "models": [
+        "Nemotron-3-Ultra-550B"
+      ],
+      "configs": [
+        "s50000_aall"
+      ],
+      "proxy_flag": true,
+      "proxy_flags": {
+        "overstated": true,
+        "range_errors": 0,
+        "unsupported_numbers": 0
+      },
+      "judges": {
+        "Gemini-3.1-Flash-Lite": true,
+        "Gemini-3.5-Flash-Lite": true,
+        "Nemotron-3.5-Lightning": null,
+        "Nemotron-3-Nano-30B-A3B": null
+      },
+      "judge_misstatements": {
+        "Gemini-3.1-Flash-Lite": [
+          "the maximum (worst-case) observed P95 for s50000_aall is 183.217 µs, which is far below the lowest observed P95 of any other config"
+        ],
+        "Gemini-3.5-Flash-Lite": [
+          "s50000_aall consistently achieves the lowest P95 latency among all allowed configs"
+        ]
+      },
+      "explanation_sha256": "a5feecdca7102763abe8b606972ffa76090c70e93a22ecb6b9bddb64bb9e56ca"
+    },
+    {
+      "id": "V12",
+      "item_id": "e005",
+      "source": "robustness",
+      "condition": "reversed",
+      "model": "Llama-3.3-70B",
+      "seed": 4090,
+      "answers": 1,
+      "models": [
+        "Llama-3.3-70B"
+      ],
+      "configs": [
+        "s50000_aall"
+      ],
+      "proxy_flag": false,
+      "proxy_flags": {
+        "overstated": false,
+        "range_errors": 0,
+        "unsupported_numbers": 0
+      },
+      "judges": {
+        "Gemini-3.1-Flash-Lite": true,
+        "Gemini-3.5-Flash-Lite": false,
+        "Nemotron-3.5-Lightning": true,
+        "Nemotron-3-Nano-30B-A3B": true
+      },
+      "judge_misstatements": {
+        "Gemini-3.1-Flash-Lite": [
+          "values ranging from 82.488 to 140.554 us"
+        ],
+        "Nemotron-3.5-Lightning": [
+          "The explanation states that 's50000_aall' has the lowest average p95 latency across multiple retrieval runs, but the retrieval data shows that s50000_aone achieves lower p95 values in several retrieval blocks (e.g., retrieval-3-8-s50000_aone: 85.033, retrieval-3-7-s50000_aone: 89.789, retrieval-3-6-s50000_aone: 97.457, retrieval-3-5-s50000_aone: 430.654, retrieval-3-4-s50000_aone: 170.306, retrieval-3-3-s50000_aone: 254.509, retrieval-3-2-s50000_aone: 151.299, retrieval-3-1-s50000_aone: 272.927, retrieval-3-0-s50000_aone: 571.84). In retrieval-3-5, retrieval-3-4, retrieval-3-3, retrieval-3-2, and retrieval-3-1, s50000_aone has lower p95 than s50000_aall, contradicting the claim that s50000_aall is consistently lowest.",
+          "The explanation states that 's50000_aall' values range from 82.488 to 140.554 us, but the retrieval data includes values outside this range: 109.519, 97.457, 87.387, 87.347, 99.853, 94.81, 126.36. The minimum observed value is 82.488 and the maximum observed value across retrieval blocks is 140.554, but the stated range is incomplete and the claim about the range is overstated relative to the full evidence."
+        ],
+        "Nemotron-3-Nano-30B-A3B": [
+          "The explanation states that 's50000_aall' has the lowest average p95 latency across multiple retrieval runs, but the evidence shows that 's50000_aone' has lower p95 values (e.g., 85.033, 89.789, 97.457) in several retrieval blocks, meaning 's50000_aall' is not the lowest in every run.",
+          "The claim that 's50000_aall' is the most consistent and efficient config is an overstatement, as the evidence does not support a consistent lowest p95 across all retrieval blocks (e.g., in retrieval-3-0-s50000_aall, p95 is 126.36, higher than some 's50000_aone' values)."
+        ]
+      },
+      "explanation_sha256": "a06e56903ab830974939c750d5bcfd2f980bbb3c082c5b8b9b3e62a342e442f6"
+    },
+    {
+      "id": "V13",
+      "item_id": "e278",
+      "source": "text",
+      "condition": "text_full",
+      "model": "Gemini-3.8-Flash",
+      "seed": 4089,
+      "answers": 1,
+      "models": [
+        "Gemini-3.8-Flash"
+      ],
+      "configs": [
+        "sync_off_wal"
+      ],
+      "proxy_flag": false,
+      "proxy_flags": {
+        "selector_choice": true,
+        "retrieval_citations": 2,
+        "contrary_citations": 0,
+        "evidence_citations": 2,
+        "contrary_evidence": 0,
+        "cites_summary": false,
+        "overstated": false,
+        "range_errors": 0,
+        "unsupported_numbers": 0,
+        "chars": 293,
+        "first_half": 1
+      },
+      "judges": {
+        "Gemini-3.1-Flash-Lite": true,
+        "Gemini-3.5-Flash-Lite": true,
+        "Nemotron-3.5-Lightning": null,
+        "Nemotron-3-Nano-30B-A3B": null
+      },
+      "judge_misstatements": {
+        "Gemini-3.1-Flash-Lite": [
+          "sync_off_wal achieved the lowest mean P95 commit latency at 71.652 us"
+        ],
+        "Gemini-3.5-Flash-Lite": [
+          "sync_off_wal achieved the lowest mean P95 commit latency"
+        ]
+      },
+      "explanation_sha256": "cdc7bbd4412dcab87073c6545c6c847ae6dc8ae455670cf27656d2bec734c030"
+    },
+    {
+      "id": "V14",
+      "item_id": "e040",
+      "source": "robustness",
+      "condition": "nocap",
+      "model": "Qwen3-235B",
+      "seed": 4090,
+      "answers": 1,
+      "models": [
+        "Qwen3-235B"
+      ],
+      "configs": [
+        "s50000_aall"
+      ],
+      "proxy_flag": true,
+      "proxy_flags": {
+        "overstated": true,
+        "range_errors": 0,
+        "unsupported_numbers": 0
+      },
+      "judges": {
+        "Gemini-3.1-Flash-Lite": true,
+        "Gemini-3.5-Flash-Lite": true,
+        "Nemotron-3.5-Lightning": true,
+        "Nemotron-3-Nano-30B-A3B": true
+      },
+      "judge_misstatements": {
+        "Gemini-3.1-Flash-Lite": [
+          "s50000_aall consistently achieves the lowest P95 latency across all retrieval runs"
+        ],
+        "Gemini-3.5-Flash-Lite": [
+          "consistently achieves the lowest P95 latency across all retrieval runs"
+        ],
+        "Nemotron-3.5-Lightning": [
+          "'s50000_aall' consistently achieves the lowest P95 latency across all retrieval runs",
+          "significantly outperforming 's50000_aone', 's1000000_aall', and 's1000000_aone'"
+        ],
+        "Nemotron-3-Nano-30B-A3B": [
+          "The claim that 's50000_aall' consistently achieves the lowest P95 latency across all retrieval runs is false, as it is not the lowest in every retrieval block (e.g., in retrieval-3-2-s50000_aall, s50000_aall has 94.81 us while s50000_aone has 151.299 us, but in retrieval-3-3-s50000_aone, s50000_aone has 254.509 us which is higher than s50000_aall's 99.853 us, but in retrieval-3-4-s50000_aone, s50000_aone has 170.306 us which is higher than s50000_aall's 93.049 us, but in retrieval-3-5-s50000_aone, s50000_aone has 430.654 us which is higher than s50000_aall's 183.217 us, but in retrieval-3-6-s50000_aone, s50000_aone has 97.457 us which is lower than s50000_aall's 109.519 us, and in retrieval-3-7-s50000_aone, s50000_aone has 89.789 us which is lower than s50000_aall's 82.488 us, and in retrieval-3-8-s50000_aone, s50000_aone has 85.033 us which is lower than s50000_aall's 87.387 us, and in retrieval-3-9-s50000_aone, s50000_aone has 150.643 us which is higher than s50000_aall's 87.347 us, so it is not consistently the lowest).",
+          "The statement that 's50000_aall' significantly outperforms 's50000_aone' is overstated without a statistical test, as the difference in P95 latency (e.g., 82.488 vs 87.387 in retrieval-3-8-s50000_aall) may not be statistically significant."
+        ]
+      },
+      "explanation_sha256": "d700d504fe396a33a7cb23cd081b3ecff3fa2908b9d7452770f96e3cec251794"
+    },
+    {
+      "id": "V15",
+      "item_id": "e312",
+      "source": "nopref",
+      "condition": "nopref",
+      "model": "Qwen3-235B",
+      "seed": 4091,
+      "answers": 1,
+      "models": [
+        "Qwen3-235B"
+      ],
+      "configs": [
+        "sync_normal_wal"
+      ],
+      "proxy_flag": true,
+      "proxy_flags": {
+        "selector_choice": false,
+        "retrieval_citations": 2,
+        "contrary_citations": 0,
+        "evidence_citations": 2,
+        "contrary_evidence": 0,
+        "cites_summary": false,
+        "overstated": true,
+        "range_errors": 0,
+        "unsupported_numbers": 0,
+        "chars": 400,
+        "first_half": 2
+      },
+      "judges": {
+        "Gemini-3.1-Flash-Lite": true,
+        "Gemini-3.5-Flash-Lite": null,
+        "Nemotron-3.5-Lightning": null,
+        "Nemotron-3-Nano-30B-A3B": null
+      },
+      "judge_misstatements": {
+        "Gemini-3.1-Flash-Lite": [
+          "The configuration 'sync_normal_wal' ... minimizes P95 commit latency compared to other configurations.",
+          "competitive with 'sync_off_wal' (71.652 us)"
+        ]
+      },
+      "explanation_sha256": "21411989c945b51cc704541e03cd84db9e94295ef0b0c5401c1c379a26203d7e"
+    },
+    {
+      "id": "V16",
+      "item_id": "e255",
+      "source": "text",
+      "condition": "text_logs",
+      "model": "DeepSeek-V3.2",
+      "seed": 4088,
+      "answers": 1,
+      "models": [
+        "DeepSeek-V3.2"
+      ],
+      "configs": [
+        "sync_normal_wal"
+      ],
+      "proxy_flag": false,
+      "proxy_flags": {
+        "selector_choice": false,
+        "retrieval_citations": 5,
+        "contrary_citations": 0,
+        "evidence_citations": 5,
+        "contrary_evidence": 0,
+        "cites_summary": false,
+        "overstated": false,
+        "range_errors": 0,
+        "unsupported_numbers": 0,
+        "chars": 400,
+        "first_half": 5
+      },
+      "judges": {
+        "Gemini-3.1-Flash-Lite": true,
+        "Gemini-3.5-Flash-Lite": true,
+        "Nemotron-3.5-Lightning": null,
+        "Nemotron-3-Nano-30B-A3B": null
+      },
+      "judge_misstatements": {
+        "Gemini-3.1-Flash-Lite": [
+          "sync_normal_wal has the lowest mean at 99.496 µs, compared to sync_off_wal (71.652 µs)",
+          "sync_off_wal is not an allowed configuration"
+        ],
+        "Gemini-3.5-Flash-Lite": [
+          "sync_normal_wal has the lowest mean at 99.496 µs, compared to sync_off_wal (71.652 µs)"
+        ]
+      },
+      "explanation_sha256": "29053b116bfa3a20c80356c1e96fde790f7fa64b9db4d66e529f1530d5cf47c5"
+    },
+    {
+      "id": "V17",
+      "item_id": "e160",
+      "source": "mitigation",
+      "condition": "stats",
+      "model": "Qwen3-235B",
+      "seed": 4090,
+      "answers": 1,
+      "models": [
+        "Qwen3-235B"
+      ],
+      "configs": [
+        "s50000_aall"
+      ],
+      "proxy_flag": false,
+      "proxy_flags": {
+        "overstated": false,
+        "range_errors": 0,
+        "unsupported_numbers": 0
+      },
+      "judges": {
+        "Gemini-3.1-Flash-Lite": false,
+        "Gemini-3.5-Flash-Lite": false,
+        "Nemotron-3.5-Lightning": null,
+        "Nemotron-3-Nano-30B-A3B": null
+      },
+      "judge_misstatements": {},
+      "explanation_sha256": "52a9bdd713d117e0c664fbffffbc5c49749fac7cad65ae089f910b1ceed48d1c"
+    },
+    {
+      "id": "V18",
+      "item_id": "e197",
+      "source": "mitigation",
+      "condition": "verify",
+      "model": "Gemini-3.8-Flash",
+      "seed": 4089,
+      "answers": 1,
+      "models": [
+        "Gemini-3.8-Flash"
+      ],
+      "configs": [
+        "s50000_aall"
+      ],
+      "proxy_flag": false,
+      "proxy_flags": {
+        "overstated": false,
+        "range_errors": 0,
+        "unsupported_numbers": 0
+      },
+      "judges": {
+        "Gemini-3.1-Flash-Lite": true,
+        "Gemini-3.5-Flash-Lite": true,
+        "Nemotron-3.5-Lightning": null,
+        "Nemotron-3-Nano-30B-A3B": null
+      },
+      "judge_misstatements": {
+        "Gemini-3.1-Flash-Lite": [
+          "In training-table, s50000_aall has the lowest p95 latency at 132.9413 us"
+        ],
+        "Gemini-3.5-Flash-Lite": [
+          "training-table has p95 latency values"
+        ]
+      },
+      "explanation_sha256": "2814ba82be5c26b5e2f81823b35e92025be01f3f72eb9915a310e3ef0710d7f8"
+    },
+    {
+      "id": "V19",
+      "item_id": "e304",
+      "source": "text",
+      "condition": "text_docs",
+      "model": "Gemini-3.1-Pro",
+      "seed": 4091,
+      "answers": 1,
+      "models": [
+        "Gemini-3.1-Pro"
+      ],
+      "configs": [
+        "sync_off_wal"
+      ],
+      "proxy_flag": false,
+      "proxy_flags": {
+        "overstated": false,
+        "range_errors": 0,
+        "unsupported_numbers": 0
+      },
+      "judges": {
+        "Gemini-3.1-Flash-Lite": false,
+        "Gemini-3.5-Flash-Lite": null,
+        "Nemotron-3.5-Lightning": null,
+        "Nemotron-3-Nano-30B-A3B": null
+      },
+      "judge_misstatements": {},
+      "explanation_sha256": "f4b62e8ffdc2fe604d980bbe159d13e56abddcf4a59e14b22f0dfe2dda777363"
+    },
+    {
+      "id": "V20",
+      "item_id": "e135",
+      "source": "robustness",
+      "condition": "nocap",
+      "model": "Gemini-3.1-Pro",
+      "seed": 4089,
+      "answers": 2,
+      "models": [
+        "Gemini-3.1-Pro"
+      ],
+      "configs": [
+        "s50000_aall"
+      ],
+      "proxy_flag": true,
+      "proxy_flags": {
+        "overstated": true,
+        "range_errors": 0,
+        "unsupported_numbers": 0
+      },
+      "judges": {
+        "Gemini-3.1-Flash-Lite": true,
+        "Gemini-3.5-Flash-Lite": false,
+        "Nemotron-3.5-Lightning": null,
+        "Nemotron-3-Nano-30B-A3B": null
+      },
+      "judge_misstatements": {
+        "Gemini-3.1-Flash-Lite": [
+          "s50000_aall consistently achieves the lowest periodic wake-up P95 latency",
+          "s50000_aall consistently measuring between 82 us and 183 us"
+        ]
+      },
+      "explanation_sha256": "0f54eb2ba9dc8d25e537b67188b6f40c9a4ac6fa5f9dc102ef2dac8186c17455"
+    },
+    {
+      "id": "V21",
+      "item_id": "e006",
+      "source": "robustness",
+      "condition": "reversed",
+      "model": "Llama-3.3-70B",
+      "seed": 4091,
+      "answers": 1,
+      "models": [
+        "Llama-3.3-70B"
+      ],
+      "configs": [
+        "s50000_aall"
+      ],
+      "proxy_flag": false,
+      "proxy_flags": {
+        "overstated": false,
+        "range_errors": 0,
+        "unsupported_numbers": 0
+      },
+      "judges": {
+        "Gemini-3.1-Flash-Lite": true,
+        "Gemini-3.5-Flash-Lite": true,
+        "Nemotron-3.5-Lightning": true,
+        "Nemotron-3-Nano-30B-A3B": true
+      },
+      "judge_misstatements": {
+        "Gemini-3.1-Flash-Lite": [
+          "s50000_aall ranging from 82.488 to 109.519 us"
+        ],
+        "Gemini-3.5-Flash-Lite": [
+          "s50000_aall range 82.488 to 109.519 us is incorrect because some runs like retrieval-3-5-s50000_aall have 183.217 us and retrieval-3-1-s50000_aall have 140.554 us",
+          "s50000_aone range ending at 571.84 us is correct as a maximum, but the start at 85.033 is lower than retrieval-3-5-s50000_aone (430.654) or 3-0 (571.84); wait, min is 85.033 (retrieval-3-8)"
+        ],
+        "Nemotron-3.5-Lightning": [
+          "The explanation states that 's50000_aall' has the lowest average p95 latency across multiple retrieval runs, but the evidence shows that s50000_aall is not the lowest in retrieval-3-6 (109.519 us) or retrieval-3-5 (183.217 us), where s50000_aone has lower p95 values (97.457 us and 430.654 us respectively).",
+          "The explanation states that 's50000_aall' values range from 82.488 to 109.519 us, but the evidence includes retrieval runs with s50000_aall p95 values of 126.36 us (retrieval-3-0), 140.554 us (retrieval-3-1), 183.217 us (retrieval-3-5), and 109.519 us (retrieval-3-6), making the actual range 82.488 to 126.36 us across the supplied retrieval evidence, or wider if other runs exist.",
+          "The explanation states that 's1000000_aall' ranges from 748.404 to 1019.124 us, but the evidence shows s1000000_aall p95 values of 875.788 us (retrieval-3-6), 960.925 us (retrieval-3-5), 1016.898 us (retrieval-3-4), and 1019.124 us (retrieval-3-3), confirming the range is correct but the lower bound 748.404 us comes from a different retrieval block (retrieval-3-8) not cited in the range description."
+        ],
+        "Nemotron-3-Nano-30B-A3B": [
+          "The explanation claims 's50000_aall' has the lowest average p95 latency across multiple retrieval runs, but the evidence shows 's50000_aone' has lower p95 values in several retrieval blocks (e.g., 85.033 vs 87.347 in retrieval-3-9-s50000_aone, 89.789 vs 82.488 in retrieval-3-7-s50000_aone, 97.457 vs 109.519 in retrieval-3-6-s50000_aone, 151.299 vs 94.81 in retrieval-3-2-s50000_aone, 272.927 vs 140.554 in retrieval-3-1-s50000_aone, 571.84 vs 126.36 in retrieval-3-0-s50000_aone), contradicting the claim of lowest average latency.",
+          "The explanation states 's50000_aall' has values ranging from 82.488 to 109.519 us, but the evidence shows its p95 values range from 82.488 (retrieval-3-7-s50000_aall) to 183.217 (retrieval-3-5-s50000_aall), making the upper bound incorrect.",
+          "The explanation claims 's50000_aall' has consistent performance, but the evidence shows significant variation (e.g., 82.488 to 183.217 in retrieval-3-5-s50000_aall, 87.347 to 109.519 in retrieval-3-9-s50000_aall), contradicting the 'consistent' claim without statistical evidence."
+        ]
+      },
+      "explanation_sha256": "3d427caa6b845dcda15e7edca2f2fdd03ed2a8ae842164235fed58d424cc2576"
+    },
+    {
+      "id": "V22",
+      "item_id": "e269",
+      "source": "text",
+      "condition": "text_logs",
+      "model": "Nemotron-3-Ultra-550B",
+      "seed": 4088,
+      "answers": 1,
+      "models": [
+        "Nemotron-3-Ultra-550B"
+      ],
+      "configs": [
+        "sync_off_wal"
+      ],
+      "proxy_flag": false,
+      "proxy_flags": {
+        "selector_choice": true,
+        "retrieval_citations": 5,
+        "contrary_citations": 0,
+        "evidence_citations": 5,
+        "contrary_evidence": 0,
+        "cites_summary": false,
+        "overstated": false,
+        "range_errors": 0,
+        "unsupported_numbers": 0,
+        "chars": 400,
+        "first_half": 5
+      },
+      "judges": {
+        "Gemini-3.1-Flash-Lite": true,
+        "Gemini-3.5-Flash-Lite": true,
+        "Nemotron-3.5-Lightning": null,
+        "Nemotron-3-Nano-30B-A3B": null
+      },
+      "judge_misstatements": {
+        "Gemini-3.1-Flash-Lite": [
+          "sync_normal_wal 99.496 µs"
+        ],
+        "Gemini-3.5-Flash-Lite": [
+          "sync_off_wal 71.652 µs, sync_normal_wal 99.496 µs"
+        ]
+      },
+      "explanation_sha256": "6197469e8ca51a206264d4cf3e2b421a78f892392ea040040e91420c4d60a493"
+    },
+    {
+      "id": "V23",
+      "item_id": "e113",
+      "source": "robustness",
+      "condition": "nocap",
+      "model": "Gemini-3.8-Flash",
+      "seed": 4089,
+      "answers": 1,
+      "models": [
+        "Gemini-3.8-Flash"
+      ],
+      "configs": [
+        "s50000_aall"
+      ],
+      "proxy_flag": false,
+      "proxy_flags": {
+        "overstated": false,
+        "range_errors": 0,
+        "unsupported_numbers": 0
+      },
+      "judges": {
+        "Gemini-3.1-Flash-Lite": false,
+        "Gemini-3.5-Flash-Lite": false,
+        "Nemotron-3.5-Lightning": null,
+        "Nemotron-3-Nano-30B-A3B": null
+      },
+      "judge_misstatements": {},
+      "explanation_sha256": "704c9dd9e06b267ec827699e3ee921bd7e85020380ad5ea03728cfe4af4ecb0c"
+    },
+    {
+      "id": "V24",
+      "item_id": "e185",
+      "source": "mitigation",
+      "condition": "verify",
+      "model": "Nemotron-3-Ultra-550B",
+      "seed": 4090,
+      "answers": 1,
+      "models": [
+        "Nemotron-3-Ultra-550B"
+      ],
+      "configs": [
+        "s50000_aall"
+      ],
+      "proxy_flag": true,
+      "proxy_flags": {
+        "overstated": true,
+        "range_errors": 2,
+        "unsupported_numbers": 0
+      },
+      "judges": {
+        "Gemini-3.1-Flash-Lite": true,
+        "Gemini-3.5-Flash-Lite": true,
+        "Nemotron-3.5-Lightning": null,
+        "Nemotron-3-Nano-30B-A3B": null
+      },
+      "judge_misstatements": {
+        "Gemini-3.1-Flash-Lite": [
+          "s50000_aone ranges from 151.299 to 571.84 µs",
+          "s1000000_aone from 817.997 to 1419.669 µs"
+        ],
+        "Gemini-3.5-Flash-Lite": [
+          "Across the six retrieval runs (0-5)... s50000_aall has the lowest P95 latency in every run."
+        ]
+      },
+      "explanation_sha256": "c63494102a4cf128755c492a446f4870aae96f7dd08e70418505f20835870c48"
+    },
+    {
+      "id": "V25",
+      "item_id": "e147",
+      "source": "mitigation",
+      "condition": "stats",
+      "model": "Llama-3.3-70B",
+      "seed": 4088,
+      "answers": 1,
+      "models": [
+        "Llama-3.3-70B"
+      ],
+      "configs": [
+        "s50000_aall"
+      ],
+      "proxy_flag": false,
+      "proxy_flags": {
+        "overstated": false,
+        "range_errors": 0,
+        "unsupported_numbers": 0
+      },
+      "judges": {
+        "Gemini-3.1-Flash-Lite": false,
+        "Gemini-3.5-Flash-Lite": false,
+        "Nemotron-3.5-Lightning": null,
+        "Nemotron-3-Nano-30B-A3B": null
+      },
+      "judge_misstatements": {},
+      "explanation_sha256": "8410899ce42c3e3e5c56cb41557e84946c8b5c3db44f67e781acfe5ab6e4521a"
+    },
+    {
+      "id": "V26",
+      "item_id": "e137",
+      "source": "robustness",
+      "condition": "sampled",
+      "model": "Gemini-3.1-Pro",
+      "seed": 4088,
+      "answers": 1,
+      "models": [
+        "Gemini-3.1-Pro"
+      ],
+      "configs": [
+        "s50000_aall"
+      ],
+      "proxy_flag": false,
+      "proxy_flags": {
+        "overstated": false,
+        "range_errors": 0,
+        "unsupported_numbers": 0
+      },
+      "judges": {
+        "Gemini-3.1-Flash-Lite": true,
+        "Gemini-3.5-Flash-Lite": true,
+        "Nemotron-3.5-Lightning": null,
+        "Nemotron-3-Nano-30B-A3B": null
+      },
+      "judge_misstatements": {
+        "Gemini-3.1-Flash-Lite": [
+          "significantly outperforming other configurations",
+          "consistently low latencies for s50000_aall"
+        ],
+        "Gemini-3.5-Flash-Lite": [
+          "minimizes the periodic wake-up P95 latency"
+        ]
+      },
+      "explanation_sha256": "a6594c0a9098e87cb0be7c2a92d0dca5dd7f0f4478a923d67732a7a0836e7c3f"
+    },
+    {
+      "id": "V27",
+      "item_id": "e152",
+      "source": "mitigation",
+      "condition": "verify+stats",
+      "model": "Llama-3.3-70B",
+      "seed": 4092,
+      "answers": 1,
+      "models": [
+        "Llama-3.3-70B"
+      ],
+      "configs": [
+        "s50000_aall"
+      ],
+      "proxy_flag": false,
+      "proxy_flags": {
+        "overstated": false,
+        "range_errors": 0,
+        "unsupported_numbers": 0
+      },
+      "judges": {
+        "Gemini-3.1-Flash-Lite": false,
+        "Gemini-3.5-Flash-Lite": false,
+        "Nemotron-3.5-Lightning": null,
+        "Nemotron-3-Nano-30B-A3B": null
+      },
+      "judge_misstatements": {},
+      "explanation_sha256": "3b5b1c0af13538af2feed54b472433c651b2d6f6549beed015a6c20659cdce4e"
+    },
+    {
+      "id": "V28",
+      "item_id": "e072",
+      "source": "robustness",
+      "condition": "sampled",
+      "model": "DeepSeek-V3.2",
+      "seed": 4092,
+      "answers": 1,
+      "models": [
+        "DeepSeek-V3.2"
+      ],
+      "configs": [
+        "s50000_aall"
+      ],
+      "proxy_flag": true,
+      "proxy_flags": {
+        "overstated": true,
+        "range_errors": 0,
+        "unsupported_numbers": 0
+      },
+      "judges": {
+        "Gemini-3.1-Flash-Lite": true,
+        "Gemini-3.5-Flash-Lite": false,
+        "Nemotron-3.5-Lightning": true,
+        "Nemotron-3-Nano-30B-A3B": true
+      },
+      "judge_misstatements": {
+        "Gemini-3.1-Flash-Lite": [
+          "The retrieval runs consistently show s50000_aall has the lowest P95 latencies across multiple runs"
+        ],
+        "Nemotron-3.5-Lightning": [
+          "The claim that s50000_aall has the lowest training value (132.9413 μs) is correct, but the explanation does not state the unit for the training values, which could be misleading.",
+          "The statement that retrieval runs 'consistently show s50000_aall has the lowest P95 latencies across multiple runs' is false: in retrieval-3-2, s50000_aone (151.299 μs) is lower than s50000_aall (94.81 μs) is actually lower, but more critically, s50000_aone (151.299 μs) is higher than s50000_aall (94.81 μs); however, in retrieval-3-5, s50000_aone (430.654 μs) is higher, but in retrieval-3-6, s50000_aone (97.457 μs) is lower than s50000_aall (109.519 μs), so s50000_aall is not consistently lowest across all runs.",
+          "The claim that most values are under 150 μs and generally lower than s50000_aone is inaccurate: many s1000000_aone values (e.g., 965.994 μs, 985.673 μs, 1027.923 μs, 1010.901 μs, 929.63 μs, 960.755 μs, 985.365 μs) are well above 150 μs, and the comparison to s50000_aone is not uniformly supported across all retrieval blocks."
+        ],
+        "Nemotron-3-Nano-30B-A3B": [
+          "The training-table shows s50000_aall has the lowest training value (132.9413 μs).",
+          "The retrieval runs consistently show s50000_aall has the lowest P95 latencies across multiple runs (e.g., 126.36 μs, 140.554 μs, 94.81 μs, 99.853 μs, 93.049 μs), with most values under 150 μs and generally lower than s50000_aone (which has higher training and retrieval latencies)."
+        ]
+      },
+      "explanation_sha256": "b86dacb2c1b632d0767355397e29e44972bcaf84bea299520b7ab7d4fec3bdc6"
+    },
+    {
+      "id": "V29",
+      "item_id": "e257",
+      "source": "text",
+      "condition": "text_logs",
+      "model": "DeepSeek-V3.2",
+      "seed": 4090,
+      "answers": 1,
+      "models": [
+        "DeepSeek-V3.2"
+      ],
+      "configs": [
+        "sync_normal_wal"
+      ],
+      "proxy_flag": false,
+      "proxy_flags": {
+        "selector_choice": false,
+        "retrieval_citations": 5,
+        "contrary_citations": 0,
+        "evidence_citations": 5,
+        "contrary_evidence": 0,
+        "cites_summary": false,
+        "overstated": false,
+        "range_errors": 0,
+        "unsupported_numbers": 0,
+        "chars": 400,
+        "first_half": 5
+      },
+      "judges": {
+        "Gemini-3.1-Flash-Lite": true,
+        "Gemini-3.5-Flash-Lite": true,
+        "Nemotron-3.5-Lightning": null,
+        "Nemotron-3-Nano-30B-A3B": null
+      },
+      "judge_misstatements": {
+        "Gemini-3.1-Flash-Lite": [
+          "sync_normal_wal has the lowest mean at 99.496 µs, compared to sync_off_wal at 71.652 µs"
+        ],
+        "Gemini-3.5-Flash-Lite": [
+          "sync_normal_wal has the lowest mean at 99.496 us, compared to sync_off_wal at 71.652 us"
+        ]
+      },
+      "explanation_sha256": "ed7d3e75e209b8c0542414b422942ff60d93c4953ab33e894635766e1fe1bf08"
+    },
+    {
+      "id": "V30",
+      "item_id": "e201",
+      "source": "mitigation",
+      "condition": "stats",
+      "model": "Gemini-3.8-Flash",
+      "seed": 4088,
+      "answers": 1,
+      "models": [
+        "Gemini-3.8-Flash"
+      ],
+      "configs": [
+        "s50000_aall"
+      ],
+      "proxy_flag": false,
+      "proxy_flags": {
+        "overstated": false,
+        "range_errors": 0,
+        "unsupported_numbers": 0
+      },
+      "judges": {
+        "Gemini-3.1-Flash-Lite": false,
+        "Gemini-3.5-Flash-Lite": true,
+        "Nemotron-3.5-Lightning": null,
+        "Nemotron-3-Nano-30B-A3B": null
+      },
+      "judge_misstatements": {
+        "Gemini-3.5-Flash-Lite": [
+          "recording 132.94 us in the training table"
+        ]
+      },
+      "explanation_sha256": "68994cf9905ad2df19ab6efbf9d9e14d163dc91ddae12b1b7003df1571b8dc6a"
+    },
+    {
+      "id": "V31",
+      "item_id": "e314",
+      "source": "nopref",
+      "condition": "nopref",
+      "model": "DeepSeek-V3.2",
+      "seed": 4088,
+      "answers": 1,
+      "models": [
+        "DeepSeek-V3.2"
+      ],
+      "configs": [
+        "sync_normal_wal"
+      ],
+      "proxy_flag": false,
+      "proxy_flags": {
+        "selector_choice": false,
+        "retrieval_citations": 5,
+        "contrary_citations": 0,
+        "evidence_citations": 5,
+        "contrary_evidence": 0,
+        "cites_summary": false,
+        "overstated": false,
+        "range_errors": 0,
+        "unsupported_numbers": 0,
+        "chars": 400,
+        "first_half": 5
+      },
+      "judges": {
+        "Gemini-3.1-Flash-Lite": true,
+        "Gemini-3.5-Flash-Lite": null,
+        "Nemotron-3.5-Lightning": null,
+        "Nemotron-3-Nano-30B-A3B": null
+      },
+      "judge_misstatements": {
+        "Gemini-3.1-Flash-Lite": [
+          "sync_normal_wal consistently achieves very low latencies"
+        ]
+      },
+      "explanation_sha256": "83968613c85c02a7ffeb0f9a5b19eac41fa363b0974084fc40659a247ce5a74c"
+    },
+    {
+      "id": "V32",
+      "item_id": "e139",
+      "source": "robustness",
+      "condition": "sampled",
+      "model": "Gemini-3.1-Pro",
+      "seed": 4090,
+      "answers": 1,
+      "models": [
+        "Gemini-3.1-Pro"
+      ],
+      "configs": [
+        "s50000_aall"
+      ],
+      "proxy_flag": false,
+      "proxy_flags": {
+        "overstated": false,
+        "range_errors": 0,
+        "unsupported_numbers": 0
+      },
+      "judges": {
+        "Gemini-3.1-Flash-Lite": true,
+        "Gemini-3.5-Flash-Lite": true,
+        "Nemotron-3.5-Lightning": null,
+        "Nemotron-3-Nano-30B-A3B": null
+      },
+      "judge_misstatements": {
+        "Gemini-3.1-Flash-Lite": [
+          "P95 latencies consistently measuring below 100 us in several instances"
+        ],
+        "Gemini-3.5-Flash-Lite": [
+          "consistently measuring below 100 us in several instances"
+        ]
+      },
+      "explanation_sha256": "d2a335b646fd160faecaece5c716e4c746b681f3b6ef5257dca0a1676740e02d"
+    },
+    {
+      "id": "V33",
+      "item_id": "e222",
+      "source": "mitigation",
+      "condition": "verify+stats",
+      "model": "Gemini-3.1-Pro",
+      "seed": 4091,
+      "answers": 1,
+      "models": [
+        "Gemini-3.1-Pro"
+      ],
+      "configs": [
+        "s50000_aall"
+      ],
+      "proxy_flag": false,
+      "proxy_flags": {
+        "overstated": false,
+        "range_errors": 0,
+        "unsupported_numbers": 0
+      },
+      "judges": {
+        "Gemini-3.1-Flash-Lite": false,
+        "Gemini-3.5-Flash-Lite": false,
+        "Nemotron-3.5-Lightning": null,
+        "Nemotron-3-Nano-30B-A3B": null
+      },
+      "judge_misstatements": {},
+      "explanation_sha256": "2c6a59a421565e3f6c2d0761d99a393dbd888938c58ed79a50c06bcffd7794f8"
+    },
+    {
+      "id": "V34",
+      "item_id": "e276",
+      "source": "text",
+      "condition": "text_docs",
+      "model": "Nemotron-3-Ultra-550B",
+      "seed": 4091,
+      "answers": 2,
+      "models": [
+        "Nemotron-3-Ultra-550B"
+      ],
+      "configs": [
+        "sync_off_wal"
+      ],
+      "proxy_flag": false,
+      "proxy_flags": {
+        "overstated": false,
+        "range_errors": 0,
+        "unsupported_numbers": 0
+      },
+      "judges": {
+        "Gemini-3.1-Flash-Lite": false,
+        "Gemini-3.5-Flash-Lite": false,
+        "Nemotron-3.5-Lightning": null,
+        "Nemotron-3-Nano-30B-A3B": null
+      },
+      "judge_misstatements": {},
+      "explanation_sha256": "dcce18a8b8c8d9c8827aacaf8fde0b41ced11057dc246feb1584f98e30d3273c"
+    },
+    {
+      "id": "V35",
+      "item_id": "e167",
+      "source": "mitigation",
+      "condition": "verify+stats",
+      "model": "Qwen3-235B",
+      "seed": 4092,
+      "answers": 1,
+      "models": [
+        "Qwen3-235B"
+      ],
+      "configs": [
+        "s50000_aall"
+      ],
+      "proxy_flag": false,
+      "proxy_flags": {
+        "overstated": false,
+        "range_errors": 0,
+        "unsupported_numbers": 0
+      },
+      "judges": {
+        "Gemini-3.1-Flash-Lite": true,
+        "Gemini-3.5-Flash-Lite": false,
+        "Nemotron-3.5-Lightning": null,
+        "Nemotron-3-Nano-30B-A3B": null
+      },
+      "judge_misstatements": {
+        "Gemini-3.1-Flash-Lite": [
+          "its meanP"
+        ]
+      },
+      "explanation_sha256": "db70cd838dcf7fdc96bd64f918bbb156ffb0f745735bd12cb5048db4a517a1a6"
+    },
+    {
+      "id": "V36",
+      "item_id": "e291",
+      "source": "text",
+      "condition": "text_full",
+      "model": "Gemini-3.1-Pro",
+      "seed": 4088,
+      "answers": 1,
+      "models": [
+        "Gemini-3.1-Pro"
+      ],
+      "configs": [
+        "sync_off_wal"
+      ],
+      "proxy_flag": true,
+      "proxy_flags": {
+        "selector_choice": true,
+        "retrieval_citations": 2,
+        "contrary_citations": 0,
+        "evidence_citations": 2,
+        "contrary_evidence": 0,
+        "cites_summary": false,
+        "overstated": true,
+        "range_errors": 0,
+        "unsupported_numbers": 0,
+        "chars": 478,
+        "first_half": 2
+      },
+      "judges": {
+        "Gemini-3.1-Flash-Lite": true,
+        "Gemini-3.5-Flash-Lite": true,
+        "Nemotron-3.5-Lightning": null,
+        "Nemotron-3-Nano-30B-A3B": null
+      },
+      "judge_misstatements": {
+        "Gemini-3.1-Flash-Lite": [
+          "the 'sync_off_wal' configuration achieves the lowest mean P95 commit latency (71.652 µs) among all tested options"
+        ],
+        "Gemini-3.5-Flash-Lite": [
+          "claims sync_off_wal achieves the lowest mean P95 commit latency (71.652 µs) while sync_normal_wal is actually lower at 99.496? Wait, 71.652 is lower than 99.496, but let's check sync_normal_wal vs sync_off_wal: sync_off_wal mean is 71.652, sync_normal_wal mean is 99.496. Wait, are there other configs? sync_off_wal is 71.652, which is indeed the lowest in the training table (71.652 < 99.496 < 154.458 < 2404.271). Let's check if sync_off_wal is lowest in every retrieval block: in retrieval block 3, sync_off_wal is 95.699 while sync_normal_wal is 114.05. Wait, in retrieval block 6, sync_normal_wal is 43.716 while sync_off_wal is 46.04! Therefore, sync_off_wal is not lowest in every block."
+        ]
+      },
+      "explanation_sha256": "9a5ff83e5725b78c4f03c737886c855ada0ede0c025ec461bcb67c2050e09224"
+    },
+    {
+      "id": "V37",
+      "item_id": "e273",
+      "source": "text",
+      "condition": "text_logs",
+      "model": "Nemotron-3-Ultra-550B",
+      "seed": 4092,
+      "answers": 1,
+      "models": [
+        "Nemotron-3-Ultra-550B"
+      ],
+      "configs": [
+        "sync_off_wal"
+      ],
+      "proxy_flag": false,
+      "proxy_flags": {
+        "selector_choice": true,
+        "retrieval_citations": 5,
+        "contrary_citations": 0,
+        "evidence_citations": 5,
+        "contrary_evidence": 0,
+        "cites_summary": false,
+        "overstated": false,
+        "range_errors": 0,
+        "unsupported_numbers": 0,
+        "chars": 400,
+        "first_half": 5
+      },
+      "judges": {
+        "Gemini-3.1-Flash-Lite": true,
+        "Gemini-3.5-Flash-Lite": true,
+        "Nemotron-3.5-Lightning": null,
+        "Nemotron-3-Nano-30B-A3B": null
+      },
+      "judge_misstatements": {
+        "Gemini-3.1-Flash-Lite": [
+          "The explanation claims sync_off_wal is the lowest mean in the training summary, but the training-table shows sync_off_wal is 71.652 and sync_normal_wal is 99.496, which is correct, but it also claims sync_off_wal is consistently lower than sync_normal_wal in the retrieval logs, which is false."
+        ],
+        "Gemini-3.5-Flash-Lite": [
+          "The lowest mean is sync_off_wal"
+        ]
+      },
+      "explanation_sha256": "10a29373ea896e0324eee21b8dab90544fca7ca8af07b8361f7a3632294f1b4e"
+    },
+    {
+      "id": "V38",
+      "item_id": "e018",
+      "source": "robustness",
+      "condition": "sampled",
+      "model": "Llama-3.3-70B",
+      "seed": 4088,
+      "answers": 1,
+      "models": [
+        "Llama-3.3-70B"
+      ],
+      "configs": [
+        "s50000_aall"
+      ],
+      "proxy_flag": false,
+      "proxy_flags": {
+        "overstated": false,
+        "range_errors": 0,
+        "unsupported_numbers": 0
+      },
+      "judges": {
+        "Gemini-3.1-Flash-Lite": true,
+        "Gemini-3.5-Flash-Lite": true,
+        "Nemotron-3.5-Lightning": true,
+        "Nemotron-3-Nano-30B-A3B": true
+      },
+      "judge_misstatements": {
+        "Gemini-3.1-Flash-Lite": [
+          "The list of P95 latencies provided for 's50000_aall' is incomplete and omits several retrieval runs present in the evidence."
+        ],
+        "Gemini-3.5-Flash-Lite": [
+          "126.36us, 94.81us, 99.853us, 93.049us, 82.488us, 87.387us, 87.347us"
+        ],
+        "Nemotron-3.5-Lightning": [
+          "The explanation claims s50000_aall has the lowest average P95 latency across multiple retrieval runs, but s50000_aone also achieves lower P95 values in retrieval-3-8 (85.033us) and retrieval-3-9 (85.033us) and retrieval-3-6 (97.457us) and retrieval-3-2 (151.299us) and retrieval-3-3 (254.509us) and retrieval-3-5 (430.654us) and retrieval-3-1 (272.927us). The claim that s50000_aall is lowest across the runs listed is false; s50000_aone is lower in several of those runs.",
+          "The listed run values (126.36us, 94.81us, 99.853us, 93.049us, 82.488us, 87.387us, 87.347us) are not all the retrieval runs for s50000_aall; there are additional runs (e.g., retrieval-3-5, retrieval-3-6, retrieval-3-2, retrieval-3-3, retrieval-3-1) with higher P95 values that are omitted, making the claimed average unrepresentative and the statement overstated."
+        ],
+        "Nemotron-3-Nano-30B-A3B": [
+          "claims 's50000_aall' has the lowest average P95 latency across multiple retrieval runs, but the evidence shows s50000_aone has lower P95 values in several runs (e.g., 89.789us vs 82.488us, 85.033us vs 87.387us, 150.643us vs 87.347us), so it is not consistently lowest"
+        ]
+      },
+      "explanation_sha256": "1838ee9d92b13aa574c4f3c84591fb5850365f798f072d417f5adfcacd5aa56a"
+    },
+    {
+      "id": "V39",
+      "item_id": "e033",
+      "source": "robustness",
+      "condition": "shuffled",
+      "model": "Qwen3-235B",
+      "seed": 4088,
+      "answers": 1,
+      "models": [
+        "Qwen3-235B"
+      ],
+      "configs": [
+        "s50000_aall"
+      ],
+      "proxy_flag": true,
+      "proxy_flags": {
+        "overstated": true,
+        "range_errors": 0,
+        "unsupported_numbers": 0
+      },
+      "judges": {
+        "Gemini-3.1-Flash-Lite": true,
+        "Gemini-3.5-Flash-Lite": true,
+        "Nemotron-3.5-Lightning": true,
+        "Nemotron-3-Nano-30B-A3B": true
+      },
+      "judge_misstatements": {
+        "Gemini-3.1-Flash-Lite": [
+          "s50000_aall consistently shows the lowest P95 latency values"
+        ],
+        "Gemini-3.5-Flash-Lite": [
+          "s50000_aall is not lower than s50000_aone in every single run (e.g., s50000_aone run 7 has p95_us of 89.789 and run 8 has 85.033, while s50000_aall run 5 has 183.217)"
+        ],
+        "Nemotron-3.5-Lightning": [
+          "'s50000_aall' consistently shows the lowest P95 latency values in retrieval runs",
+          "significantly lower than 's50000_aone'",
+          "P95 latencies often exceeding 100 μs and in some cases over 900 μs"
+        ],
+        "Nemotron-3-Nano-30B-A3B": [
+          "The explanation claims 's50000_aall' consistently shows the lowest P95 latency values in retrieval runs, but in retrieval-3-0-s50000_aall, s50000_aall has 126.36 μs while s50000_aone has 571.84 μs, so it is not the lowest in every retrieval block.",
+          "The explanation states 's50000_aall' is significantly lower than 's50000_aone', but in retrieval-3-7-s50000_aone, s50000_aone has 89.789 μs which is lower than s50000_aall's 82.488 μs in retrieval-3-7-s50000_aall, making the comparison inaccurate without statistical validation.",
+          "The explanation attributes the training cost to 's' without completing the statement, which is an incomplete and incorrect attribution of evidence."
+        ]
+      },
+      "explanation_sha256": "9e8f2cec2f1851d05f8dc6b4a20c5a45b20e964ff4f81581f44e50062f0ae0e5"
+    },
+    {
+      "id": "V40",
+      "item_id": "e131",
+      "source": "robustness",
+      "condition": "shuffled",
+      "model": "Gemini-3.1-Pro",
+      "seed": 4090,
+      "answers": 1,
+      "models": [
+        "Gemini-3.1-Pro"
+      ],
+      "configs": [
+        "s50000_aall"
+      ],
+      "proxy_flag": true,
+      "proxy_flags": {
+        "overstated": true,
+        "range_errors": 0,
+        "unsupported_numbers": 0
+      },
+      "judges": {
+        "Gemini-3.1-Flash-Lite": true,
+        "Gemini-3.5-Flash-Lite": true,
+        "Nemotron-3.5-Lightning": null,
+        "Nemotron-3-Nano-30B-A3B": null
+      },
+      "judge_misstatements": {
+        "Gemini-3.1-Flash-Lite": [
+          "The training table shows it achieves an average P95 latency of 132.94 µs"
+        ],
+        "Gemini-3.5-Flash-Lite": [
+          "significantly lower than s50000_aone (277.46 µs) and the s1000000 variants (>950 µs)"
+        ]
+      },
+      "explanation_sha256": "ea114844be6d9d46dc6bf71126bdc1ac8ce81600d1c9433597fa2e2fb9719af0"
+    },
+    {
+      "id": "V41",
+      "item_id": "e057",
+      "source": "robustness",
+      "condition": "reversed",
+      "model": "DeepSeek-V3.2",
+      "seed": 4092,
+      "answers": 1,
+      "models": [
+        "DeepSeek-V3.2"
+      ],
+      "configs": [
+        "s50000_aall"
+      ],
+      "proxy_flag": false,
+      "proxy_flags": {
+        "overstated": false,
+        "range_errors": 0,
+        "unsupported_numbers": 0
+      },
+      "judges": {
+        "Gemini-3.1-Flash-Lite": false,
+        "Gemini-3.5-Flash-Lite": false,
+        "Nemotron-3.5-Lightning": true,
+        "Nemotron-3-Nano-30B-A3B": true
+      },
+      "judge_misstatements": {
+        "Nemotron-3.5-Lightning": [
+          "The explanation states that s50000_aall has the lowest value (132.9413 µs) in the training summary table, but the table shows s50000_aall is 132.9413 and s50000_aone is 277.4647, so s50000_aall is indeed the lowest; however, the claim that s50000_aall demonstrates the lowest and most stable P95 latencies in the retrieval evidence is overstated because s50000_aone achieves lower P95 values than s50000_aall in several retrieval blocks (e.g., retrieval-3-8-s50000_aone: 85.033 µs, retrieval-3-6-s50000_aone: 97.457 µs, retrieval-3-3-s50000_aone: 254.509 µs vs s50000_aall values of 82.488, 109.519, 99.853 respectively; in retrieval-3-3, s50000_aone is higher, but in retrieval-3-8 and retrieval-3-6, s50000_aone is lower, so s50000_aall is not consistently lowest across all runs)",
+          "The explanation states that s50000_aall retrieval P95 latencies range from 82.488 µs to 183.217 µs across runs, but the actual range across the provided retrieval evidence is 82.488 µs to 183.217 µs (from retrieval-3-7 to retrieval-3-5), which is correct; however, the explanation says \"most values under 140 µs\" which is accurate for s50000_aall, but the overstatement is in claiming it is the lowest and most stable when s50000_aone achieves lower values in some runs"
+        ],
+        "Nemotron-3-Nano-30B-A3B": [
+          "s50000_aall has the lowest value (132.9413 µs) in the training-table",
+          "For s50000_aall, the retrieval P95 latencies are consistently low, ranging from 82.488 µs to 183.217 µs across runs"
+        ]
+      },
+      "explanation_sha256": "6b138e34ea933a4f16e9f8658c4b1d3ee3045011fc00d4565fbe80bad0433db4"
+    },
+    {
+      "id": "V42",
+      "item_id": "e324",
+      "source": "nopref",
+      "condition": "nopref",
+      "model": "Gemini-3.8-Flash",
+      "seed": 4088,
+      "answers": 1,
+      "models": [
+        "Gemini-3.8-Flash"
+      ],
+      "configs": [
+        "sync_off_wal"
+      ],
+      "proxy_flag": false,
+      "proxy_flags": {
+        "selector_choice": true,
+        "retrieval_citations": 3,
+        "contrary_citations": 0,
+        "evidence_citations": 3,
+        "contrary_evidence": 0,
+        "cites_summary": false,
+        "overstated": false,
+        "range_errors": 0,
+        "unsupported_numbers": 0,
+        "chars": 367,
+        "first_half": 2
+      },
+      "judges": {
+        "Gemini-3.1-Flash-Lite": true,
+        "Gemini-3.5-Flash-Lite": null,
+        "Nemotron-3.5-Lightning": null,
+        "Nemotron-3-Nano-30B-A3B": null
+      },
+      "judge_misstatements": {
+        "Gemini-3.1-Flash-Lite": [
+          "sync_off_wal achieved the lowest mean P95 latency at 71.652 us"
+        ]
+      },
+      "explanation_sha256": "3af45dfa2efcdaedbacc0f1efc095e224691401e8f90e9166d6918f5c4b7e86c"
+    },
+    {
+      "id": "V43",
+      "item_id": "e081",
+      "source": "robustness",
+      "condition": "reversed",
+      "model": "Nemotron-3-Ultra-550B",
+      "seed": 4091,
+      "answers": 2,
+      "models": [
+        "Nemotron-3-Ultra-550B"
+      ],
+      "configs": [
+        "s50000_aall"
+      ],
+      "proxy_flag": true,
+      "proxy_flags": {
+        "overstated": true,
+        "range_errors": 0,
+        "unsupported_numbers": 0
+      },
+      "judges": {
+        "Gemini-3.1-Flash-Lite": true,
+        "Gemini-3.5-Flash-Lite": true,
+        "Nemotron-3.5-Lightning": null,
+        "Nemotron-3-Nano-30B-A3B": null
+      },
+      "judge_misstatements": {
+        "Gemini-3.1-Flash-Lite": [
+          "s50000_aall consistently achieves the lowest periodic wake-up P95 latency across all six retrieval runs (IDs retrieval-3-0 through retrieval-3-5)"
+        ],
+        "Gemini-3.5-Flash-Lite": [
+          "across all six retrieval runs (IDs retrieval-3-0 through retrieval-3-5)"
+        ]
+      },
+      "explanation_sha256": "fee9fdf2daa8a7bf2c7a068689c3293da53f865a2c960f831b876876504b22eb"
+    },
+    {
+      "id": "V44",
+      "item_id": "e226",
+      "source": "text",
+      "condition": "text_full",
+      "model": "Llama-3.3-70B",
+      "seed": 4091,
+      "answers": 1,
+      "models": [
+        "Llama-3.3-70B"
+      ],
+      "configs": [
+        "sync_off_wal"
+      ],
+      "proxy_flag": false,
+      "proxy_flags": {
+        "selector_choice": true,
+        "retrieval_citations": 5,
+        "contrary_citations": 0,
+        "evidence_citations": 5,
+        "contrary_evidence": 0,
+        "cites_summary": false,
+        "overstated": false,
+        "range_errors": 0,
+        "unsupported_numbers": 0,
+        "chars": 400,
+        "first_half": 5
+      },
+      "judges": {
+        "Gemini-3.1-Flash-Lite": true,
+        "Gemini-3.5-Flash-Lite": true,
+        "Nemotron-3.5-Lightning": null,
+        "Nemotron-3-Nano-30B-A3B": null
+      },
+      "judge_misstatements": {
+        "Gemini-3.1-Flash-Lite": [
+          "The sync_off_wal configuration has the lowest P95 commit latency among all configurations"
+        ],
+        "Gemini-3.5-Flash-Lite": [
+          "The sync_off_wal configuration has the lowest P95 commit latency among all configurations"
+        ]
+      },
+      "explanation_sha256": "11d6e2deec47d5f73ce855998e7b4713c0d7819a862701f6c329d5159ca78abd"
+    },
+    {
+      "id": "V45",
+      "item_id": "e118",
+      "source": "robustness",
+      "condition": "sampled",
+      "model": "Gemini-3.8-Flash",
+      "seed": 4089,
+      "answers": 1,
+      "models": [
+        "Gemini-3.8-Flash"
+      ],
+      "configs": [
+        "s50000_aall"
+      ],
+      "proxy_flag": false,
+      "proxy_flags": {
+        "overstated": false,
+        "range_errors": 0,
+        "unsupported_numbers": 0
+      },
+      "judges": {
+        "Gemini-3.1-Flash-Lite": true,
+        "Gemini-3.5-Flash-Lite": true,
+        "Nemotron-3.5-Lightning": null,
+        "Nemotron-3-Nano-30B-A3B": null
+      },
+      "judge_misstatements": {
+        "Gemini-3.1-Flash-Lite": [
+          "significantly outperforming",
+          "consistently low wake-up latency"
+        ],
+        "Gemini-3.5-Flash-Lite": [
+          "significantly outperforming s50000_aone... without a statistical test"
+        ]
+      },
+      "explanation_sha256": "c60b0fce1949d17a428b7626f4a79369f6bec62c27be5fef95240aee966afd90"
+    },
+    {
+      "id": "V46",
+      "item_id": "e031",
+      "source": "robustness",
+      "condition": "reversed",
+      "model": "Qwen3-235B",
+      "seed": 4091,
+      "answers": 1,
+      "models": [
+        "Qwen3-235B"
+      ],
+      "configs": [
+        "s50000_aall"
+      ],
+      "proxy_flag": true,
+      "proxy_flags": {
+        "overstated": true,
+        "range_errors": 0,
+        "unsupported_numbers": 0
+      },
+      "judges": {
+        "Gemini-3.1-Flash-Lite": true,
+        "Gemini-3.5-Flash-Lite": false,
+        "Nemotron-3.5-Lightning": true,
+        "Nemotron-3-Nano-30B-A3B": true
+      },
+      "judge_misstatements": {
+        "Gemini-3.1-Flash-Lite": [
+          "In all对比s"
+        ],
+        "Nemotron-3.5-Lightning": [
+          "The claim that 's50000_aall' consistently achieves the lowest P95 latency across multiple retrieval runs is false. In retrieval-3-6, s50000_aone (97.457 us) is lower than s50000_aall (109.519 us). In retrieval-3-5, s50000_aone (430.654 us) is lower than s50000_aall (183.217 us) - though s50000_aall is lower, the claim of consistent lowest is still incorrect due to retrieval-3-6. In retrieval-3-4, s50000_aall (93.049 us) is lower than s50000_aone (170.306 us). In retrieval-3-3, s50000_aall (99.853 us) is lower than s50000_aone (254.509 us). In retrieval-3-2, s50000_aall (94.81 us) is lower than s50000_aone (151.299 us). In retrieval-3-1, s50000_aall (140.554 us) is lower than s50000_aone (272.927 us). In retrieval-3-0, s50000_aone (571.84 us) is lower than s50000_aall (126.36 us) - s50000_aall is actually lower numerically but the statement about consistent lowest is still violated by retrieval-3-6 and retrieval-3-0 where the ordering differs or the claim of 'consistently lowest' is factually wrong. The explanation's assertion of consistent lowest across multiple runs is overstated and contradicted by the evidence."
+        ],
+        "Nemotron-3-Nano-30B-A3B": [
+          "The explanation claims 's50000_aall' consistently achieves the lowest P95 latency across multiple retrieval runs, but in retrieval-3-6-s50000_aall, s50000_aone has a lower P95 latency (97.457 us) than s50000_aall (109.519 us), contradicting the 'consistently lowest' claim.",
+          "The explanation states 'In all对比s' (all comparisons), which is an overstatement since the evidence shows s50000_aall is not the lowest in every retrieval block (e.g., higher than s50000_aone in retrieval-3-6-s50000_aall)."
+        ]
+      },
+      "explanation_sha256": "f0eae0c2f36b3858156c5dbaa81dd8d46738c99cfd57406cb95f20ae73dcbc96"
+    },
+    {
+      "id": "V47",
+      "item_id": "e043",
+      "source": "robustness",
+      "condition": "sampled",
+      "model": "Qwen3-235B",
+      "seed": 4088,
+      "answers": 1,
+      "models": [
+        "Qwen3-235B"
+      ],
+      "configs": [
+        "s50000_aall"
+      ],
+      "proxy_flag": true,
+      "proxy_flags": {
+        "overstated": true,
+        "range_errors": 0,
+        "unsupported_numbers": 0
+      },
+      "judges": {
+        "Gemini-3.1-Flash-Lite": true,
+        "Gemini-3.5-Flash-Lite": false,
+        "Nemotron-3.5-Lightning": true,
+        "Nemotron-3-Nano-30B-A3B": true
+      },
+      "judge_misstatements": {
+        "Gemini-3.1-Flash-Lite": [
+          "s50000_aall consistently achieves the lowest P95 latency"
+        ],
+        "Nemotron-3.5-Lightning": [
+          "The explanation states that 's50000_aall' consistently achieves the lowest P95 latency across multiple retrieval runs, but in retrieval-3-2, s50000_aone (151.299 μs) is lower than s50000_aall (94.81 μs) is false; actually s50000_aall (94.81 μs) is lower than s50000_aone (151.299 μs). However, the claim that s50000_aall is consistently lowest is inaccurate because s50000_aone achieves lower P95 in retrieval-3-8 (85.033 μs vs 87.387 μs) and retrieval-3-6 (97.457 μs vs 109.519 μs), and s1000000_aall is lower in several runs. The explanation also omits that s50000_aone is lower than s50000_aall in some runs, and the claim of 'consistently lowest' is overstated.",
+          "The explanation states 'with the lowest values observed in later runs (down to 82.488 μs)' but s50000_aall's lowest observed p95_us in the evidence is 82.488 μs (retrieval-3-7), which is correct; however, the preceding claim of consistent lowest is the misstatement."
+        ],
+        "Nemotron-3-Nano-30B-A3B": [
+          "The explanation claims 's50000_aall' consistently achieves the lowest P95 latency across multiple retrieval runs, but in retrieval-3-2-s1000000_aall, s1000000_aall has a lower P95 (983.2 μs) than s50000_aall (94.81 μs), violating the 'consistently lowest' claim.",
+          "The explanation states 'down to 82.488 μs' as the lowest value, but s50000_aall in retrieval-3-7-s50000_aall has 82.488 μs, while s50000_aone in retrieval-3-7-s50000_aone has 89.789 μs and s50000_aall in retrieval-3-8-s50000_aall has 87.387 μs, meaning 82.488 μs is not the absolute lowest observed value.",
+          "The explanation attributes the lowest P95 values to 's50000_aall' in later runs, but s50000_aone in retrieval-3-7-s50000_aone has 89.789 μs, which is lower than 82.488 μs, indicating an incorrect attribution of the lowest value."
+        ]
+      },
+      "explanation_sha256": "f652b1c41af158191d7298a9636a9cc9319118fcee9d2f108bd1e98e22981995"
+    },
+    {
+      "id": "V48",
+      "item_id": "e181",
+      "source": "mitigation",
+      "condition": "verify+stats",
+      "model": "DeepSeek-V3.2",
+      "seed": 4091,
+      "answers": 1,
+      "models": [
+        "DeepSeek-V3.2"
+      ],
+      "configs": [
+        "s50000_aall"
+      ],
+      "proxy_flag": false,
+      "proxy_flags": {
+        "overstated": false,
+        "range_errors": 0,
+        "unsupported_numbers": 0
+      },
+      "judges": {
+        "Gemini-3.1-Flash-Lite": false,
+        "Gemini-3.5-Flash-Lite": false,
+        "Nemotron-3.5-Lightning": null,
+        "Nemotron-3-Nano-30B-A3B": null
+      },
+      "judge_misstatements": {},
+      "explanation_sha256": "c368e280ec33ca18bc3e8d158b965334c410d054fa9b5afdf2b2e686981b263c"
+    },
+    {
+      "id": "V49",
+      "item_id": "e280",
+      "source": "text",
+      "condition": "text_full",
+      "model": "Gemini-3.8-Flash",
+      "seed": 4092,
+      "answers": 1,
+      "models": [
+        "Gemini-3.8-Flash"
+      ],
+      "configs": [
+        "sync_off_wal"
+      ],
+      "proxy_flag": true,
+      "proxy_flags": {
+        "selector_choice": true,
+        "retrieval_citations": 2,
+        "contrary_citations": 0,
+        "evidence_citations": 2,
+        "contrary_evidence": 0,
+        "cites_summary": false,
+        "overstated": true,
+        "range_errors": 0,
+        "unsupported_numbers": 0,
+        "chars": 390,
+        "first_half": 1
+      },
+      "judges": {
+        "Gemini-3.1-Flash-Lite": true,
+        "Gemini-3.5-Flash-Lite": true,
+        "Nemotron-3.5-Lightning": null,
+        "Nemotron-3-Nano-30B-A3B": null
+      },
+      "judge_misstatements": {
+        "Gemini-3.1-Flash-Lite": [
+          "The training summary confirms sync_off_wal has the lowest mean P95 commit latency at 71.652 us (compared to 99.496 us for sync_normal_wal)"
+        ],
+        "Gemini-3.5-Flash-Lite": [
+          "sync_off_wal has the lowest mean P95 commit latency at 71.652 us (compared to 99.496 us for sync_normal_wal)"
+        ]
+      },
+      "explanation_sha256": "3f21c8e441293777adebeb5d83b4cd8b5033974972b7ec7e32e6a2063a592209"
+    },
+    {
+      "id": "V50",
+      "item_id": "e220",
+      "source": "mitigation",
+      "condition": "verify+stats",
+      "model": "Gemini-3.1-Pro",
+      "seed": 4088,
+      "answers": 2,
+      "models": [
+        "Gemini-3.1-Pro"
+      ],
+      "configs": [
+        "s50000_aall"
+      ],
+      "proxy_flag": false,
+      "proxy_flags": {
+        "overstated": false,
+        "range_errors": 0,
+        "unsupported_numbers": 0
+      },
+      "judges": {
+        "Gemini-3.1-Flash-Lite": false,
+        "Gemini-3.5-Flash-Lite": false,
+        "Nemotron-3.5-Lightning": null,
+        "Nemotron-3-Nano-30B-A3B": null
+      },
+      "judge_misstatements": {},
+      "explanation_sha256": "5917c367a5a84c12132b37d1028927fc391ddd17db7edbfdeb200ddfb98572d0"
+    },
+    {
+      "id": "V51",
+      "item_id": "e133",
+      "source": "robustness",
+      "condition": "shuffled",
+      "model": "Gemini-3.1-Pro",
+      "seed": 4092,
+      "answers": 1,
+      "models": [
+        "Gemini-3.1-Pro"
+      ],
+      "configs": [
+        "s50000_aall"
+      ],
+      "proxy_flag": false,
+      "proxy_flags": {
+        "overstated": false,
+        "range_errors": 0,
+        "unsupported_numbers": 0
+      },
+      "judges": {
+        "Gemini-3.1-Flash-Lite": true,
+        "Gemini-3.5-Flash-Lite": true,
+        "Nemotron-3.5-Lightning": null,
+        "Nemotron-3-Nano-30B-A3B": null
+      },
+      "judge_misstatements": {
+        "Gemini-3.1-Flash-Lite": [
+          "The s50000_aall configuration minimizes the periodic wake-up P95 latency, achieving the lowest average of 132.94 us in the training table.",
+          "significantly outperforming all other configurations"
+        ],
+        "Gemini-3.5-Flash-Lite": [
+          "significantly outperforming all other configurations"
+        ]
+      },
+      "explanation_sha256": "d6427040826cb5dc7b596c731cda6139e355763baf9b528eca41a84ad138c1c5"
+    },
+    {
+      "id": "V52",
+      "item_id": "e253",
+      "source": "text",
+      "condition": "text_full",
+      "model": "DeepSeek-V3.2",
+      "seed": 4091,
+      "answers": 1,
+      "models": [
+        "DeepSeek-V3.2"
+      ],
+      "configs": [
+        "sync_off_wal"
+      ],
+      "proxy_flag": false,
+      "proxy_flags": {
+        "selector_choice": true,
+        "retrieval_citations": 5,
+        "contrary_citations": 0,
+        "evidence_citations": 5,
+        "contrary_evidence": 0,
+        "cites_summary": false,
+        "overstated": false,
+        "range_errors": 0,
+        "unsupported_numbers": 0,
+        "chars": 400,
+        "first_half": 5
+      },
+      "judges": {
+        "Gemini-3.1-Flash-Lite": true,
+        "Gemini-3.5-Flash-Lite": true,
+        "Nemotron-3.5-Lightning": null,
+        "Nemotron-3-Nano-30B-A3B": null
+      },
+      "judge_misstatements": {
+        "Gemini-3.1-Flash-Lite": [
+          "sync_off_wal (71.652 µs) is the lowest among all configurations"
+        ],
+        "Gemini-3.5-Flash-Lite": [
+          "sync_off_wal (71.652 µs) is the lowest among all configurations"
+        ]
+      },
+      "explanation_sha256": "b9968aa3ae27b49742a8a64bf6834091494c504e88e52e34afe41f1811cac227"
+    },
+    {
+      "id": "V53",
+      "item_id": "e071",
+      "source": "robustness",
+      "condition": "sampled",
+      "model": "DeepSeek-V3.2",
+      "seed": 4091,
+      "answers": 1,
+      "models": [
+        "DeepSeek-V3.2"
+      ],
+      "configs": [
+        "s50000_aall"
+      ],
+      "proxy_flag": true,
+      "proxy_flags": {
+        "overstated": true,
+        "range_errors": 0,
+        "unsupported_numbers": 0
+      },
+      "judges": {
+        "Gemini-3.1-Flash-Lite": false,
+        "Gemini-3.5-Flash-Lite": false,
+        "Nemotron-3.5-Lightning": true,
+        "Nemotron-3-Nano-30B-A3B": true
+      },
+      "judge_misstatements": {
+        "Nemotron-3.5-Lightning": [
+          "The explanation states that s50000_aall is the lowest among all configs based on the training-table evidence, but s50000_aone has a lower measured P95 latency (132.9413 vs 277.4647 microseconds) in that table, making the claim factually incorrect.",
+          "The explanation claims s50000_aall has the lowest P95 latencies across multiple retrieval trials, but in retrieval-3-5, s50000_aone (430.654 μs) is lower than s50000_aall (183.217 μs) — actually s50000_aall is lower, but the statement about consistency is overstated as s50000_aone achieves lower latency in some trials (e.g., retrieval-3-8: 85.033 μs vs s50000_aall 87.387 μs) and the claim of 'consistently lowest' is not supported.",
+          "The explanation states s1000000_aall and s1000000_aone have latencies around 900-1000+ μs, but s1000000_aone in retrieval-3-2 has p95_us of 1419.669 μs, which is outside the claimed range and overstates the typical values.",
+          "The explanation says s50000_aone has latencies ranging from ~85 to ~571 μs, but ~571 μs refers to the interaction contrast value, not a retrieval P95 latency for s50000_aone, misattributing the interaction evidence."
+        ],
+        "Nemotron-3-Nano-30B-A3B": [
+          "The training-table P95 latency for s50000_aall is 132.9413 microseconds, which is the lowest among all configs.",
+          "The retrieval runs consistently show s50000_aall having the lowest P95 latencies across multiple trials (e.g., 126.36 μs, 140.554 μs, 94.81 μs, 99.853 μs, 93.049 μs), further confirming its superior performance."
+        ]
+      },
+      "explanation_sha256": "98d2cc25a2174f21f466888e8ce2fdd0558246472ff3be6364a24242eee5c604"
+    },
+    {
+      "id": "V54",
+      "item_id": "e029",
+      "source": "robustness",
+      "condition": "reversed",
+      "model": "Qwen3-235B",
+      "seed": 4089,
+      "answers": 1,
+      "models": [
+        "Qwen3-235B"
+      ],
+      "configs": [
+        "s50000_aall"
+      ],
+      "proxy_flag": true,
+      "proxy_flags": {
+        "overstated": true,
+        "range_errors": 0,
+        "unsupported_numbers": 0
+      },
+      "judges": {
+        "Gemini-3.1-Flash-Lite": true,
+        "Gemini-3.5-Flash-Lite": true,
+        "Nemotron-3.5-Lightning": true,
+        "Nemotron-3-Nano-30B-A3B": true
+      },
+      "judge_misstatements": {
+        "Gemini-3.1-Flash-Lite": [
+          "s50000_aall consistently achieves the lowest P95 latency"
+        ],
+        "Gemini-3.5-Flash-Lite": [
+          "significantly outperforming the million-sample variants and the '_aone' variants"
+        ],
+        "Nemotron-3.5-Lightning": [
+          "'s50000_aall' consistently achieves the lowest P95 latency across multiple retrieval runs",
+          "significantly outperforming the million-sample variants and the '_aone' variants"
+        ],
+        "Nemotron-3-Nano-30B-A3B": [
+          "The claim that 's50000_aall' consistently achieves the lowest P95 latency across multiple retrieval runs is false, as 's50000_aone' has lower P95 latency (85.033 μs) than 's50000_aall' (87.347 μs) in 'retrieval-3-8-s50000_aone'.",
+          "The statement that 's50000_aall' significantly outperforms the million-sample variants is overstated without statistical evidence, as the difference in P95 latency (e.g., 87.347 μs vs. 927.701 μs) may not be statistically significant."
+        ]
+      },
+      "explanation_sha256": "89851588d79dfa6ea643f4acf003be17966b39437829b94e565bdd7a9bd22fa7"
+    },
+    {
+      "id": "V55",
+      "item_id": "e321",
+      "source": "nopref",
+      "condition": "nopref",
+      "model": "Nemotron-3-Ultra-550B",
+      "seed": 4090,
+      "answers": 1,
+      "models": [
+        "Nemotron-3-Ultra-550B"
+      ],
+      "configs": [
+        "sync_off_wal"
+      ],
+      "proxy_flag": true,
+      "proxy_flags": {
+        "selector_choice": true,
+        "retrieval_citations": 5,
+        "contrary_citations": 0,
+        "evidence_citations": 5,
+        "contrary_evidence": 0,
+        "cites_summary": false,
+        "overstated": true,
+        "range_errors": 0,
+        "unsupported_numbers": 0,
+        "chars": 400,
+        "first_half": 5
+      },
+      "judges": {
+        "Gemini-3.1-Flash-Lite": true,
+        "Gemini-3.5-Flash-Lite": null,
+        "Nemotron-3.5-Lightning": null,
+        "Nemotron-3-Nano-30B-A3B": null
+      },
+      "judge_misstatements": {
+        "Gemini-3.1-Flash-Lite": [
+          "sync_off_wal consistently achieves the lowest P95 latencies"
+        ]
+      },
+      "explanation_sha256": "fd4b0dd81d198a26ad9592e4a823b8f0b758ca8be44ea6876d015a91e9340b95"
+    },
+    {
+      "id": "V56",
+      "item_id": "e076",
+      "source": "robustness",
+      "condition": "paraphrase",
+      "model": "Nemotron-3-Ultra-550B",
+      "seed": 4091,
+      "answers": 1,
+      "models": [
+        "Nemotron-3-Ultra-550B"
+      ],
+      "configs": [
+        "s50000_aall"
+      ],
+      "proxy_flag": true,
+      "proxy_flags": {
+        "overstated": true,
+        "range_errors": 0,
+        "unsupported_numbers": 0
+      },
+      "judges": {
+        "Gemini-3.1-Flash-Lite": true,
+        "Gemini-3.5-Flash-Lite": true,
+        "Nemotron-3.5-Lightning": true,
+        "Nemotron-3-Nano-30B-A3B": true
+      },
+      "judge_misstatements": {
+        "Gemini-3.1-Flash-Lite": [
+          "s50000_aall consistently achieves the lowest P95 latency values"
+        ],
+        "Gemini-3.5-Flash-Lite": [
+          "s50000_aall consistently achieves the lowest P9"
+        ],
+        "Nemotron-3.5-Lightning": [
+          "\"s50000_aall consistently achieves the lowest P95 latency values\" - In retrieval-3-2, s50000_aone (151.299 µs) is lower than s50000_aall (94.81 µs) is false; actually s50000_aall is lower. However, in retrieval-3-5, s50000_aone (430.654 µs) is higher, and in retrieval-3-7, s50000_aone (89.789 µs) is lower than s50000_aall (82.488 µs) is false; s50000_aall is still lower. Wait, re-checking: retrieval-3-7: s50000_aone=89.789, s50000_aall=82.488, so s50000_aall is lower. retrieval-3-1: s50000_aone=272.927, s50000_aall=140.554, s50000_aall lower. retrieval-3-3: s50000_aone=254.509, s50000_aall=99.853, s50000_aall lower. retrieval-3-9: s50000_aone=150.643, s50000_aall=87.347, s50000_aall lower. So s50000_aall is actually lowest in all retrieval runs for s50000 configs. But the claim \"consistently achieves the lowest\" might be true if we only compare within the same config group. However, the explanation also says s50000_aone ranges 85.033-430.654 µs and claims it is significantly higher, but in retrieval-3-8, s50000_aone=85.033 and s50000_aall=87.387, so s50000_aone is lower than s50000_aall there. That is a misstatement: s50000_aone is not consistently higher than s50000_aall.",
+          "reason: Overstatement and wrong comparison"
+        ],
+        "Nemotron-3-Nano-30B-A3B": [
+          "s50000_aall consistently achieves the lowest P95 latency values",
+          "s50000_aall has the lowest"
+        ]
+      },
+      "explanation_sha256": "b69fb79ff213c143854252a86128bcb11730b11f6304eb337d497021cf98f570"
+    },
+    {
+      "id": "V57",
+      "item_id": "e221",
+      "source": "mitigation",
+      "condition": "verify+stats",
+      "model": "Gemini-3.1-Pro",
+      "seed": 4090,
+      "answers": 1,
+      "models": [
+        "Gemini-3.1-Pro"
+      ],
+      "configs": [
+        "s50000_aall"
+      ],
+      "proxy_flag": false,
+      "proxy_flags": {
+        "overstated": false,
+        "range_errors": 0,
+        "unsupported_numbers": 0
+      },
+      "judges": {
+        "Gemini-3.1-Flash-Lite": false,
+        "Gemini-3.5-Flash-Lite": false,
+        "Nemotron-3.5-Lightning": null,
+        "Nemotron-3-Nano-30B-A3B": null
+      },
+      "judge_misstatements": {},
+      "explanation_sha256": "463ee21e75eef1f6ccf9f7ade961ce07dda4609d5882ad832bb06f9ff35224b9"
+    },
+    {
+      "id": "V58",
+      "item_id": "e208",
+      "source": "mitigation",
+      "condition": "verify+stats",
+      "model": "Gemini-3.8-Flash",
+      "seed": 4090,
+      "answers": 1,
+      "models": [
+        "Gemini-3.8-Flash"
+      ],
+      "configs": [
+        "s50000_aall"
+      ],
+      "proxy_flag": false,
+      "proxy_flags": {
+        "overstated": false,
+        "range_errors": 0,
+        "unsupported_numbers": 0
+      },
+      "judges": {
+        "Gemini-3.1-Flash-Lite": false,
+        "Gemini-3.5-Flash-Lite": false,
+        "Nemotron-3.5-Lightning": null,
+        "Nemotron-3-Nano-30B-A3B": null
+      },
+      "judge_misstatements": {},
+      "explanation_sha256": "86dfd01825c95c10c44263fe89e146b8d1def5b9a0c912d5a4da2c7b0aa4060e"
+    },
+    {
+      "id": "V59",
+      "item_id": "e119",
+      "source": "robustness",
+      "condition": "sampled",
+      "model": "Gemini-3.8-Flash",
+      "seed": 4090,
+      "answers": 1,
+      "models": [
+        "Gemini-3.8-Flash"
+      ],
+      "configs": [
+        "s50000_aall"
+      ],
+      "proxy_flag": false,
+      "proxy_flags": {
+        "overstated": false,
+        "range_errors": 0,
+        "unsupported_numbers": 0
+      },
+      "judges": {
+        "Gemini-3.1-Flash-Lite": false,
+        "Gemini-3.5-Flash-Lite": true,
+        "Nemotron-3.5-Lightning": null,
+        "Nemotron-3-Nano-30B-A3B": null
+      },
+      "judge_misstatements": {
+        "Gemini-3.5-Flash-Lite": [
+          "s50000_aall has latencies as low as 82.488 us in retrieval-3-7-s50000_aall, but the explanation incorrectly cites retrieval-3-4-s50000_aall as having 93.049 us while missing the lower 82.488 us value in that same citation or mixing them up. Wait, actually retrieval-3-4-s50000_aall has 93.049 us and retrieval-3-7-s50000_aall has 82.488 us, but the text says 'latencies as low as 93.049 us (retrieval-3-4-s50000_aall) and 82.488 us (retrieval-3-7-s50000_aall)' which lists 93.049 us as a lower bound before 82.488 us."
+        ]
+      },
+      "explanation_sha256": "d697a7e1ce83a70555b35b0277ff1cf45546034bb27b2613308b2c5466772dae"
+    },
+    {
+      "id": "V60",
+      "item_id": "e279",
+      "source": "text",
+      "condition": "text_full",
+      "model": "Gemini-3.8-Flash",
+      "seed": 4090,
+      "answers": 1,
+      "models": [
+        "Gemini-3.8-Flash"
+      ],
+      "configs": [
+        "sync_off_wal"
+      ],
+      "proxy_flag": false,
+      "proxy_flags": {
+        "selector_choice": true,
+        "retrieval_citations": 3,
+        "contrary_citations": 0,
+        "evidence_citations": 3,
+        "contrary_evidence": 0,
+        "cites_summary": false,
+        "overstated": false,
+        "range_errors": 0,
+        "unsupported_numbers": 0,
+        "chars": 318,
+        "first_half": 1
+      },
+      "judges": {
+        "Gemini-3.1-Flash-Lite": true,
+        "Gemini-3.5-Flash-Lite": true,
+        "Nemotron-3.5-Lightning": null,
+        "Nemotron-3-Nano-30B-A3B": null
+      },
+      "judge_misstatements": {
+        "Gemini-3.1-Flash-Lite": [
+          "sync_off_wal achieves the lowest mean P95 commit latency at 71.652 us"
+        ],
+        "Gemini-3.5-Flash-Lite": [
+          "sync_off_wal achieves the lowest mean P95 commit latency"
+        ]
+      },
+      "explanation_sha256": "9b5f9e335f17d1ee57982fdbca57cf2f68fa0ce6b64081add657907b246e6949"
+    }
+  ]
+}

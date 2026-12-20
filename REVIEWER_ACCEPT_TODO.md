@@ -600,3 +600,64 @@ and OpenReview profiles); P1 new measurements (a task where the default is
 not best and the model's conflict-resolution rule can be tested against the
 selector on held-out loss; a published-tuner head-to-head; the pre-registered
 human reader study; a paid multi-family judge panel); P2 camera-ready.
+
+---
+
+## 2026-12-20 (second pass): success-boundary controlled contrast and blind variant-explanation sheet
+
+Two items from the latest review (83/100, Recommended) and the user roadmap:
+"blind human labels for 358 variant explanations (kappa against proxy/judge)"
+and "at least one condition where the default is not optimal and the LLM
+actually wins". No new API call, measurement or human label was made; both
+deliverables are deterministic analyses of committed data.
+
+1. **Blind human-annotation prep for the 358 variant explanations
+   (`prepare_variant_blind_sample.py`; `paper/annotation-variant-blind/`).**
+   From the 330 distinct explanations behind the 358 proxy-scored answers
+   (prompt-robustness 142, mitigation 82, text-evidence 82, no-preference 24),
+   a deterministic stratified sample of 60 was drawn: proportional across
+   families (26/15/15/4) and, within each, across the automatic-proxy flag
+   (18 flagged, 42 clean). The annotator sheet `variant-blind-60.csv` carries
+   only blinded IDs V01–V60, a neutral task statement, allowed configs, the
+   evidence JSON and the explanation, plus empty judgment columns
+   (`contains_misstatement`, `misstatement_quote`, `confidence`, `note`); no
+   model, condition, seed, proxy flag or judge label appears. The private key
+   `variant-blind-60-key.json` maps every V-ID to its source item and lists
+   the proxy flags and the four LLM judges' flags (coverage 60/54/12/12);
+   `GUIDELINES.md` gives the rules; `score --sheet ... --key ...` computes
+   Cohen's κ against the proxy and each judge once labeled. A copy for chat
+   attachment is at `downloads/semantos-variant-blind-60.csv`.
+
+2. **Success-boundary controlled contrast (Appendix T, Table 38;
+   `success_contrast.py` → `results/model-audit-summary/success-contrast.json`,
+   `paper/success-contrast.tex`).** In the committed settings where a naive
+   default rule or a restricted selector (one training block, ε>0) is not the
+   held-out optimum, reading the full evidence gives positive decision value,
+   and selective grounding still occurs:
+   - Kernel main: no-evidence LLM prior 6/50 optimal vs full-context LLM
+     45/50; one-block selector 4/10 windows wrong (s50000_aone: +145.0±125.2%
+     at 5 ms, +179.8±155.6% at 8 ms); ten-block selector and LLM both choose
+     the control (ties the selector); 46/50 one-sided, 32/77 claims misstated.
+   - SQLite: default journal DELETE rule (sync_off_delete) +200.2±61.4%;
+     sync_normal_delete +3922.8±499.8%; one-block selector 2/10 windows
+     normal_wal (+20.6±26.7%); runs-only selector same. Text logs +
+     documentation 28/28 choose test-best sync_off_wal (docs only 30/30, added
+     models docs 40/40) → positive value over the default rule; still 27/28
+     one-sided (101/101 chosen run citations) and 9/28 proxy flags. JSON 21/27
+     and prose logs 10/30 follow the runs.
+   - Kernel relabel I2: default-looking name s50000_aall is the true slowest
+     setting (+631.2±182.7% at 5 ms, +699.0±206.4% at 8 ms); LLM picks the
+     relabelled best 30/30 with 152/152 chosen-run citations, 18/30 proxy.
+
+3. **Verification:** 46 pages; Conclusion ends on page 8; Limitations starts
+   on page 9; 0 overfull boxes; no undefined references; `aclpubcheck`
+   `[final]` All Clear; anonymity clean; `reproduce_paper.py` 93 of 93 checks;
+   `pytest code/tests code/reproduce` 61 passed.
+
+**Still open (author/external):** blind human labels for the 60-item sheet
+(needs a non-author annotator; scoring is ready) and the remaining 270 items if
+full coverage is wanted; author sign-off of the new appendix wording in
+`paper/author-verification.md`; the other P1 items unchanged (a measured task
+whose held-out loss favors the non-table source / beats the selector; a
+published-tuner head-to-head; pre-registered reader study; paid judge panel);
+ARR form/checklist and account administration.

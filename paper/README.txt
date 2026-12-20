@@ -78,10 +78,10 @@ taskA-adjudication.csv) and read the 27 SQLite explanations
 (taskB-sqlite.csv; 26/27 agreement, kappa 0.926). No
 LLM-superiority, deployment-efficacy or production-safety result is claimed.
 
-Current PDF: 45 pages (body fills pages 1-8 and the Conclusion ends on page 8;
+Current PDF: 46 pages (body fills pages 1-8 and the Conclusion ends on page 8;
 Limitations starts on page 9 and the Ethical considerations on page 10;
 references start on page 11, with the appendix starting on page 16). Abstract:
-196 words (ACL limit: 200). reproduce_paper.py: 88 of 88 checks.
+196 words (ACL limit: 200). reproduce_paper.py: 93 of 93 checks.
 
 Originality, theory and 2025-2026 related work (2026-12-19)
 ----------------------------------------------------------
@@ -189,3 +189,42 @@ Review-driven depth pass (2026-12-19, second pass)
   Clear; anonymity clean; reproduce_paper.py 88 of 88 checks; pytest
   code/tests code/reproduce 53 passed; anonymous release builds and scans
   clean.
+
+Success-boundary contrast and blind variant-explanation sheet (2026-12-20, second pass)
+----------------------------------------------------------------------------------------
+- Appendix T (controlled contrast at the success boundary; Table 38;
+  success_contrast.py -> results/model-audit-summary/success-contrast.json,
+  success-contrast.tex): saved results only, no new call or measurement.
+  Kernel main task: naive prior (LLM without evidence) chooses the control
+  6/50 vs 45/50 for the full-context LLM; a selector given one training block
+  (4 runs, 10 single-block windows, estimation error eps > 0) picks
+  s50000_aone in 4/10 windows (+145.0 +/- 125.2% at 5 ms, +179.8 +/- 155.6% at
+  8 ms); the ten-block selector and the LLM both choose the control, and the
+  LLM is still one-sided (46/50) with 32/77 audited claims misstated.
+  SQLite: keeping the documented default journal DELETE loses +200.2 +/- 61.4%
+  P95 (sync_off_delete, best DELETE by the table; sync_normal_delete
+  +3922.8 +/- 499.8%); a one-block selector picks sync_normal_wal in 2/10
+  windows (+20.6 +/- 26.7%). With prose logs + documentation the LLM chooses
+  the test-best sync_off_wal 28/28 (docs only 30/30, added models docs 40/40)
+  -- positive decision value over the default rule -- yet 27/28 answers cite
+  only logs of the chosen configuration (101/101 run citations) and 9/28 carry
+  a quantifier-proxy flag; JSON 21/27 and prose logs 10/30 follow the runs.
+  Kernel relabel I2: the default-looking name s50000_aall is the true slowest
+  setting (+631.2 +/- 182.7% at 5 ms, +699.0 +/- 206.4% at 8 ms); the LLM
+  picks the relabelled best 30/30 with 152/152 chosen-run citations.
+- Blind human-annotation sheet for the 358 proxy-scored explanations
+  (prepare_variant_blind_sample.py export -> paper/annotation-variant-blind/):
+  deterministic stratified sample of 60 distinct explanations (prompt
+  robustness 26, mitigation 15, text evidence 15, no-preference 4; 18
+  proxy-flagged, 42 clean); annotator sheet variant-blind-60.csv has only
+  blinded IDs V01-V60, task, allowed configs, evidence JSON, explanation and
+  empty judgment columns (contains_misstatement, misstatement_quote,
+  confidence, note); private key variant-blind-60-key.json maps each V-ID to
+  item, model, condition, seed, proxy flags and the four LLM-judge flags;
+  GUIDELINES.md gives the annotation instructions; score computes Cohen's
+  kappa against the proxy and each judge once labeled. Copy for chat:
+  downloads/semantos-variant-blind-60.csv.
+- Verification: 46 pages; Conclusion ends on page 8; Limitations starts on
+  page 9; 0 overfull boxes; no undefined references; aclpubcheck [final] All
+  Clear; anonymity clean; reproduce_paper.py 93 of 93 checks; pytest
+  code/tests code/reproduce 61 passed.

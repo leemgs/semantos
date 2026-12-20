@@ -220,3 +220,19 @@ by `reproduce_paper.py` (88 of 88).
 - [X] Reporting checklist items 9-12 (Appendix P): evidence regime, claim-list
       boundary, judge-verdict caution with stratification, assigned-decision
       test.
+
+## Success-boundary contrast and blind variant sheet (2026-12-20, second pass)
+
+No new API call, measurement or human label; deterministic analyses of saved
+data checked by `reproduce_paper.py` (93 of 93) and `pytest` (61 passed).
+
+- [X] Appendix T controlled contrast (Table 38; `success_contrast.py`):
+      kernel naive prior 6/50 vs LLM full 45/50; one-training-block selector
+      wrong in 4/10 (kernel) and 2/10 (SQLite) windows; SQLite default journal
+      DELETE rule +200.2±61.4% (sync_off_delete) and sync_normal_delete
+      +3922.8±499.8% vs text+logs 28/28 choosing test-best sync_off_wal (still
+      27/28 one-sided, 101/101 chosen run citations, 9/28 proxy); relabel name
+      rule +631.2±182.7% / +699.0±206.4% vs LLM 30/30.
+- [ ] 60-item blind human-annotation sheet (`paper/annotation-variant-blind/`):
+      prepared for a non-author annotator (blinded V01–V60; private key with
+      proxy/judge flags; `score` computes Cohen's κ). Labels not yet collected.

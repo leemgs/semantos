@@ -486,6 +486,39 @@ def main():
                bdy['sqlite_selector_test_blocks']) ==
               (405, 410, [21, 27], [10, 30], [6, 30], True, True, [89, 89], [129, 139], [7, 10]), str(bdy))
 
+        # controlled contrast at the success boundary (2026-12-20)
+        run('success_contrast.py', '--results', res, '--out', tmp/'success-contrast.json',
+            '--tex', tmp/'success-contrast.tex')
+        same_file('Success-boundary contrast table', tmp/'success-contrast.tex', 'success-contrast.tex')
+        scc = json.loads((tmp/'success-contrast.json').read_text())
+        check('Success-contrast JSON regenerates',
+              scc == json.loads((res/'model-audit-summary/success-contrast.json').read_text()))
+        sm = scc['summary']
+        check('Success contrast: prior 6/50 vs LLM full 45/50; one-block selector 4/10 and 2/10 wrong; SQLite default DELETE +200.2 and +3922.8%; text+logs 28/28 test-best with 27/28 one-sided; relabel name rule +631/+699% vs LLM 30/30',
+              (sm['kernel_naive_prior_optimal'], sm['kernel_llm_full_optimal'],
+               sm['kernel_restricted_selector_optimal_windows'], sm['sqlite_restricted_wrong_windows'],
+               sm['sqlite_default_rule_loses_pct'], sm['sqlite_default_preserving_loses_pct'],
+               sm['sqlite_llm_text_full_best'], sm['sqlite_text_full_selective_grounding'],
+               sm['sqlite_json_follows_runs'], sm['sqlite_text_logs_follows_runs'],
+               sm['kernel_relabel_llm_best'], sm['kernel_relabel_name_default_loses_pct']) ==
+              ([6, 50], [45, 50], [6, 10], [2, 10], [200.2, 61.4], [3922.8, 499.8],
+               [28, 28], [27, 28, 101, 101, 9], [21, 27], [10, 30], [30, 30],
+               {'5ms': [631.2, 182.7], '8ms': [699.0, 206.4]}), str(sm))
+
+        # blind human-annotation sample of the 358 variant explanations (prepared 2026-12-20)
+        run('prepare_variant_blind_sample.py', 'export', '--results', res, '--out', tmp/'variant-blind')
+        vb_sheet = (tmp/'variant-blind/variant-blind-60.csv').read_text()
+        vb_key = (tmp/'variant-blind/variant-blind-60-key.json').read_text()
+        check('Variant blind sample regenerates byte-identically (60 items, 18 proxy-flagged, 4 families)',
+              vb_sheet == (PAPER/'annotation-variant-blind/variant-blind-60.csv').read_text()
+              and vb_key == (PAPER/'annotation-variant-blind/variant-blind-60-key.json').read_text())
+        vb_key_j = json.loads(vb_key)
+        check('Variant blind sample: 26/15/15/4 by family; 18 proxy-flagged; judges cover 60/54/12/12',
+              (vb_key_j['allocation']['by_source'], sum(x['proxy_flag'] for x in vb_key_j['items']),
+               [sum(1 for x in vb_key_j['items'] if x['judges'][j] is not None) for j in vb_key_j['judges']]) ==
+              ({'mitigation': 15, 'nopref': 4, 'robustness': 26, 'text': 15}, 18, [60, 54, 12, 12]),
+              str(vb_key_j['allocation']))
+
         if a.keep:
             if a.keep.exists():
                 shutil.rmtree(a.keep)
