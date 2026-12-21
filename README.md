@@ -1,10 +1,10 @@
 # SemantOS
 
 Code and data for *Cited but Not Correct: Auditing Decisions, Citations
-and Claims in Evidence-Grounded LLM Advice* (ACL 2027 submission,
-sources in [paper/](paper/)). The paper audits LLM recommendations that cite
-supplied evidence at four levels: the decision (against a non-LLM selector given
-the same frozen evidence), the citations, the quantitative claims in the
+and Claims in Evidence-Grounded LLM Advice* (ACL 2027 submission, anonymous
+review; sources in [paper/](paper/)). The paper audits LLM recommendations that
+cite supplied evidence at four levels: the decision (against a non-LLM selector
+given the same frozen evidence), the citations, the quantitative claims in the
 explanation, and the reliance of the decision on what is cited.
 
 SemantOS is the testbed: an evidence-grounded generation pipeline for Linux
@@ -19,19 +19,100 @@ per-process kernel experiment, and a prospective role-separated follow-up with
 tuning gain is claimed.
 
 **Reviewers and reusers:** see [ARTIFACTS.md](ARTIFACTS.md) for a one-command
-reproduction (`python3 code/evaluation/reproduce_paper.py`), a map from each
-result in the paper to its data and script, a data statement, and how to apply
-the audit to another advisor.
+reproduction, a map from each result in the paper to its data and script, a
+data statement, and how to apply the audit to another advisor.
+
+## Latest additions (2026-12-21)
+
+- **Formal account (Definition 1; Propositions 2–6).** Definition 1 models an
+  evidence-grounded advice pipeline as a tuple (E, A, ℓ, s, π) with the audit
+  vector (decision value, citation validity, claim error).
+  Proposition 2 gives the decision-value estimation-error bound and the
+  independence of the three promises, Proposition 3 the identification limit of
+  free choice, and Proposition 4 the invariance of per-citation scores to the
+  uncited remainder. Proposition 5 states the selective-grounding witness
+  (measured runs: m = 10 blocks, w = 2), the optimality of one-sided citing
+  under mean per-citation support, and an Ω(m) inspection lower bound without
+  aggregate summaries. Proposition 6 gives the residual-risk identity of a
+  sound rule gate (Appendix U; §4 and §5.6).
+- **Deterministic verify–repair–abstain gate (`code/evaluation/verifier_gate.py`).**
+  Reading the full evidence and the saved answer, the gate checks unsupported
+  numbers and units, ranges against the all-run or cited-run min–max, table
+  attribution, superlatives, significance words, universal quantifiers and
+  frequencies, false comparisons and one-sided citation lists. Each flag
+  carries an exact-span replacement (applied right to left and re-checked);
+  explanations with an ungroundable number are blocked instead. On the 60
+  blind human labels the gate agrees on 57/60 (TP 30, FP 3, FN 0, TN 27,
+  κ = 0.90), against 66.7% (κ = 0.33) for the automatic proxy and 80.0%
+  (κ = 0.60) for the Gemini-3.1-Flash-Lite judge. The 27 explanations it
+  passes carry 0 blind misstatements (95% Wilson upper bound 12.5%) against
+  50.0% overall. It flags exactly the 25 of 27 full-context explanations with
+  a verified misstated claim (κ = 1.00), flags 199 of 330 variant explanations
+  (197 repaired clean, 2 blocked; 245/245 one-sided citation lists cleared),
+  and in the 50 main answers repairs 47 explanations and 46 one-sided lists
+  without changing any decision (50/50; 330/330).
+  Results: [code/evaluation/results/verifier-gate/summary.json](code/evaluation/results/verifier-gate/summary.json).
+- **Blind human audit of variant explanations.** The 60-item stratified sample
+  of the 330 variant explanations was labeled blind: 30/60 explanations
+  misstated the evidence (50.0%, Wilson 37.7–62.3%; post-stratified 50.4%).
+  Agreement with the automatic proxy is 66.7% (κ = 0.33) and with
+  Gemini-3.1-Flash-Lite 80.0% (κ = 0.60). See
+  [paper/annotation-variant-blind/](paper/annotation-variant-blind/) and
+  `code/evaluation/results/model-audit-summary/variant-blind.json`.
+
+## Verification (latest revision)
+
+```bash
+cd code && python3 -m pytest -q                       # 81 passed
+python3 code/evaluation/reproduce_paper.py            # 112 of 112 checks passed
+python3 scripts/check_pdf_anonymity.py paper/main.pdf # text, metadata, links clean (50 pages)
+```
+
+The LaTeX build passes `make check` (0 overfull boxes, no undefined references,
+anonymity clean) and `make pubcheck` (official `aclpubcheck` on a `[final]`
+build: All Clear). The anonymous release builder scans every released text file
+(`python3 scripts/make_anonymous_release.py --out <new-dir>`: 371 files, no
+identifying content).
+
+## Quick start
+
+Python 3.10+ with `numpy`, `scipy` and `matplotlib`:
+
+```bash
+pip install numpy scipy matplotlib
+python3 code/evaluation/reproduce_paper.py    # 112 of 112 checks passed (~20 s, CPU, no API key)
+cd code && python3 -m pytest -q               # 81 passed
+```
+
+The reproduction script copies `code/evaluation/results/` to a temporary
+directory, reruns every analysis on the raw logs, and compares the regenerated
+LaTeX tables byte for byte with the files the paper includes.
+
+### Build the paper
+
+```bash
+cd paper
+make            # pdflatex + bibtex -> anonymous [review] main.pdf (UTC-stamped)
+make check      # overfull/undefined checks and scripts/check_pdf_anonymity.py
+make pubcheck   # aclpubcheck on a [final] build (requires: pip install aclpubcheck)
+make release    # anonymous supplementary release via scripts/make_anonymous_release.py
+```
 
 | Path | Contents |
 |---|---|
-| [paper/](paper/) | Manuscript sources and built PDFs |
+| [ARTIFACTS.md](ARTIFACTS.md) | Reviewer guide: one-command reproduction, result-to-data map, data statement, applying the audit to another advisor |
+| [paper/](paper/) | Manuscript sources (`main.tex`, section files, appendices) and built PDF; `paper/README.txt` describes the build and section map |
 | [code/](code/) | Prototype, regression tests and measurement tools |
+| [code/evaluation/](code/evaluation/) | Audit analyses, verifier gate and measurement tools; `code/evaluation/README.md` documents them |
 | [code/evaluation/results/local-2026-09-26/](code/evaluation/results/local-2026-09-26/) | 3,000 measured operations, environment, hashes and statistics |
 | [Kernel experiment](code/evaluation/results/kernel-local-2026-09-26/summary.md) | Per-process timer-slack/affinity interventions |
 | [Controlled follow-up](code/evaluation/results/controlled-2026-09-26/summary.md) | Frozen selectors, gate confusion counts, real restoration and source lineage |
 | [BO/RL baselines](code/evaluation/results/optimizer-baselines-2026-09-27/summary.md) | Matched-budget random search, epsilon-greedy, UCB1 and GP-EI BO replayed on the recorded training runs |
-| [Model audit](code/evaluation/results/model-audit-summary/summary.md) | Four local models (Qwen2.5-7B/14B, Llama-3.1-8B, Phi-4) and six hosted ones (Llama-3.3-70B, Qwen3-235B, DeepSeek-V3.2, Nemotron-3-Ultra-550B, Gemini 3.8 Flash, Gemini 3.1 Pro preview) on the frozen follow-up evidence, held-out replay, deletion controls and a claim check (labels drafted with an AI assistant, verified by an author; blind second annotator, kappa 0.92) |
+| [Model audit](code/evaluation/results/model-audit-summary/summary.md) | Four local models (Qwen2.5-7B/14B, Llama-3.1-8B, Phi-4) and six hosted ones (Llama-3.3-70B, Qwen3-235B, DeepSeek-V3.2, Nemotron-3-Ultra-550B, Gemini 3.8 Flash, Gemini 3.1 Pro preview) on the frozen follow-up evidence, held-out replay, deletion controls and a claim check (labels drafted with an AI assistant, verified by an author; three blind annotators, kappa 0.92, 0.86 and 0.885; Fleiss 0.859) |
+| [Verifier gate](code/evaluation/results/verifier-gate/summary.json) | Deterministic claim-to-evidence gate: blind-label agreement, repair and abstain counts on the 330 variants and the 50 main answers |
+| [Blind variant audit](paper/annotation-variant-blind/RESULTS.md) | 60-item blind human audit of variant explanations (sheet, key, guidelines and results) |
+| [Database task](code/evaluation/results/domain-sqlite/) | SQLite synchronous × journal mode task: measured runs, answers and explanations |
+| [scripts/](scripts/) | PDF anonymity check (`check_pdf_anonymity.py`), reference check and anonymous-release builder |
 | [Earlier audit attempt](code/evaluation/results/model-audit-2026-09-26/status.json) | Recorded backend failure (kept as history) |
 
 Training selected the baseline configuration in both kernel experiments; no
@@ -40,7 +121,8 @@ the same configuration (98-99% of seeds at 40 evaluations) and lose with fewer. 
 improve on the default either: all but Llama-3.1-8B chose it, Llama-3.1-8B chose
 a configuration that is worse on held-out replay, and many quantitative
 explanation claims misstate the evidence despite valid citations (16 of 28 for
-the local models, 25 of 69 for the hosted full-context explanations). Citations
+the local models, 25 of 69 for the hosted full-context explanations; 41 of 97
+audited claims overall). Citations
 are one-sided: 252 of 260 cited retrieval runs belong to the chosen
 configuration, and 209 come from the first half of the evidence list
 ([`citations.json`](code/evaluation/results/model-audit-summary/citations.json)).
