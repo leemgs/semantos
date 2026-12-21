@@ -253,3 +253,30 @@ Completed 60-item blind variant-explanation audit (2026-12-20, third pass)
   page 9; 0 overfull boxes; no undefined references; aclpubcheck [final] All
   Clear; anonymity clean; reproduce_paper.py 103 of 103 checks; pytest
   code/tests code/reproduce 68 passed.
+
+Second blind reading, unseen sample and reader evaluation (2026-12-22, fourth pass)
+------------------------------------------------------------------------------------
+- Appendix U subsection + Tables 46-47 (score_human_blind_extension.py ->
+  results/blind-extension/summary.json, blind-extension.tex, reader-eval.tex,
+  annotation-blind-extension/RESULTS.md; completed sheets
+  paper/annotation-blind-extension/sheet1_oos_and_iaa_completed.csv and
+  sheet2_reader_eval_completed.csv, key extension_key.json): an author, blind
+  to key/gate flags/earlier labels, labeled 65 rows (27 Task B + 38 unseen) and
+  rated 28 repaired/original pairs. Task B: first vs second reading agree on
+  18/27 (66.7%, kappa 0.32, bootstrap -0.02..0.64; 12 both yes, 7+2 discordant,
+  6 both no; identical explanations received mixed labels), gate 26/27 vs the
+  first reading and 17/27 vs the second (63.0%, kappa 0.22). Unseen 38 (26
+  human positives): gate TP22 FP2 FN4 TN10, accuracy 32/38 = 84.2% (Wilson
+  69.6-92.6%, CP 68.8-94.0%), kappa 0.65, TPR 84.6% (22/26), FPR 16.7% (2/12),
+  precision 91.7% (22/24), F1 0.88; automatic proxy 26/38 = 68.4% (kappa 0.40),
+  exact McNemar p = 0.070; post-stratified to the 106 items, accuracy 85.2%,
+  human misstatement rate 71.0%. Reader pairs: faithful 16/12/0 (p 0.57),
+  readable 15/13/0 (p 0.85), decision 16/12/0 (p 0.57); issue repaired 12,
+  original 15, neither 1; clean repairs 10/14, awkward 3/5, natural
+  over-corrections 2/3 (readable 0/3), benchmark over-corrections 1/6.
+  No ties occurred. Body 5.6, Abstract, Introduction, Discussion, Limitations,
+  Ethics and Appendix U report the new results, including the lower
+  out-of-sample and rater-dependent agreement and the reader limits.
+- Verification: 55 pages; Conclusion ends on page 8; Limitations starts on
+  page 9; 0 overfull boxes; no undefined references; anonymity clean;
+  reproduce_paper.py 149 of 149 checks; pytest code/tests 106 passed.

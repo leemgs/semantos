@@ -102,7 +102,7 @@ class BoundaryAnalysesTests(unittest.TestCase):
         results = (PAPER/'050-results.tex').read_text()
         appendix = (PAPER/'110-appendix.tex').read_text()
         self.assertIn('47/118', results)
-        self.assertIn('96 of the 98 proxy-flagged', results)
+        self.assertIn('96 of 98 flags', results)
         self.assertIn('app:boundary', results)
         self.assertIn('app:strata', results)
         self.assertIn('app:boundary', appendix)

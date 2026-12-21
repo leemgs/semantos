@@ -767,6 +767,50 @@ def main():
         check('Paper quotes the new stress, consistency and interval results: 88.9%, 5.1%, kappa 0.84, 1,285, 0/683, 96/96',
               all(t in body_new for t in ('88.9', '5.1', '0.84', '1,285', '0/683', '96/96')))
 
+        # second blind reading, unseen 106 sample and reader evaluation (new)
+        run('score_human_blind_extension.py',
+            '--sheet1', PAPER/'annotation-blind-extension/sheet1_oos_and_iaa_completed.csv',
+            '--sheet2', PAPER/'annotation-blind-extension/sheet2_reader_eval_completed.csv',
+            '--key', PAPER/'annotation-blind-extension/extension_key.json',
+            '--out', tmp/'blind-extension.json', '--tex', tmp/'blind-extension.tex',
+            '--tex-reader', tmp/'reader-eval.tex', '--md', tmp/'blind-extension-results.md',
+            '--results', res, '--paper', PAPER)
+        same_file('Blind extension table', tmp/'blind-extension.tex', 'blind-extension.tex')
+        same_file('Reader evaluation table', tmp/'reader-eval.tex', 'reader-eval.tex')
+        same_file('Blind extension summary', tmp/'blind-extension-results.md',
+                  'annotation-blind-extension/RESULTS.md')
+        bej = json.loads((tmp/'blind-extension.json').read_text())
+        check('Blind extension JSON regenerates from the returned sheets and key',
+              bej == json.loads((res/'blind-extension/summary.json').read_text()))
+        tb = bej['taskb']; un = bej['unseen']; rd = bej['reader_eval']
+        check('Second blind reading: Task B agreement 18/27 (66.7%, kappa 0.32), gate vs first 26/27 (0.93) and vs second 17/27 (63.0%, kappa 0.22)',
+              (tb['iaa_first_vs_second']['agree_count'], tb['iaa_first_vs_second']['agreement'],
+               tb['iaa_first_vs_second']['kappa'], tb['gate_vs_first']['accuracy'],
+               tb['gate_vs_second']['accuracy_count'], tb['gate_vs_second']['kappa']) ==
+              (18, 0.6667, 0.3231, 0.963, 17, 0.2241), str(tb['iaa_first_vs_second']['kappa']))
+        check('Unseen 38: gate TP22 FP2 FN4 TN10, acc 32/38 84.2% (kappa 0.65), TPR 84.6%, FPR 16.7%, precision 91.7%, F1 0.88; proxy 68.4%, McNemar p=0.070',
+              (un['confusion'], un['accuracy_count'], un['accuracy'], un['kappa'], un['tpr'],
+               un['fpr'], un['ppv'], un['f1'], un['proxy']['accuracy'],
+               un['mcnemar_vs_proxy']['exact_p']) ==
+              ({'tp': 22, 'fp': 2, 'fn': 4, 'tn': 10}, 32, 0.8421, 0.6503, 0.8462, 0.1667,
+               0.9167, 0.88, 0.6842, 0.070312), str(un['confusion']))
+        check('Reader eval 28 pairs: faithful 16/12/0, readable 15/13/0, decision 16/12/0, issue 12/15/0/1; clean 10/4, benchmark over-correction 1/5',
+              (rd['overall']['more_faithful']['repaired'], rd['overall']['more_faithful']['original'],
+               rd['overall']['more_faithful']['tie'], rd['overall']['more_readable']['repaired'],
+               rd['overall']['better_for_decision']['repaired'],
+               rd['overall']['any_awkward_or_false_claim']['repaired'],
+               rd['overall']['any_awkward_or_false_claim']['original'],
+               rd['overall']['any_awkward_or_false_claim']['none'],
+               rd['by_category']['natural_clean_repair']['more_faithful']['repaired'],
+               rd['by_category']['benchmark_overcorrection']['more_faithful']['original']) ==
+              (16, 12, 0, 15, 16, 12, 15, 1, 10, 5), str(rd['overall']['more_faithful']))
+        body_be = ''.join((PAPER/f).read_text() for f in ('005-abstract.tex', '010-introduction.tex',
+                                                          '050-results.tex', '060-discussion.tex',
+                                                          '090-limitations.tex', '110-appendix.tex'))
+        check('Paper quotes the second reading, unseen sample and reader evaluation: 32 of 38, 0.65, 16 of 28, 10/14 clean, 12 repairs, 0.32, 0.22, app:blindext',
+              all(t in body_be for t in ('32 of 38', '0.65', '16 of 28', '10/14 clean',
+                                         '12 repairs', '0.32', '0.22', 'app:blindext')))
+
         if a.keep:
             if a.keep.exists():
                 shutil.rmtree(a.keep)

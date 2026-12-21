@@ -264,3 +264,36 @@ anonymity clean).
 - [ ] Author sign-off of the new appendix wording and of the annotator
       description ("one blind annotator"; no non-author or consent claim was
       added for this sheet).
+
+## Second blind reading, unseen 106 sample and reader evaluation (2026-12-22, fourth pass)
+
+The returned sheets `paper/annotation-blind-extension/sheet1_oos_and_iaa_completed.csv`
+(65 rows) and `sheet2_reader_eval_completed.csv` (28 pairs) were scored by
+`score_human_blind_extension.py` against `extension_key.json`
+(`reproduce_paper.py` 149 of 149; `pytest` code/tests 106 passed; 55 pages;
+Conclusion ends on page 8; Limitations starts on page 9; anonymity clean).
+
+- [X] Validation: sheet 1 65/65 labeled (Y 45, N 20, Unclear 0), error types
+      valid, explanation SHA-256 match, Task B existing labels match
+      `taskB-sqlite.csv`; sheet 2 28/28 filled, no ties, one None. Two groups
+      of three byte-identical Task B explanations received mixed labels
+      (B10/B33/B56 = Y/N/Y; B44/B59/B65 = Y/N/N).
+- [X] Task B IAA: first independent annotator (14 yes) vs second blind rater
+      (19 yes): 18/27 = 66.7% (Wilson 47.8-81.4%), kappa 0.32 (bootstrap
+      -0.02..0.64); 12 both yes, 7 first-no/second-yes, 2 first-yes/second-no,
+      6 both no; gate vs first 26/27 (kappa 0.93), gate vs second 17/27
+      (63.0%, kappa 0.22; TP 12 FP 3 FN 7 TN 5).
+- [X] Unseen 38 (from the 106): human positives 26/38 (68.4%); gate TP22 FP2
+      FN4 TN10, accuracy 84.2% (Wilson 69.6-92.6%, CP 68.8-94.0%), kappa 0.65,
+      TPR 84.6%, FPR 16.7%, precision 91.7%, F1 0.88; proxy 68.4% (kappa 0.40),
+      exact McNemar p 0.070; post-stratified 106: human 71.0%, accuracy 85.2%.
+- [X] Reader evaluation: faithful 16/12, readable 15/13, decision 16/12 (no
+      ties; sign p 0.57/0.85/0.57); issue repaired 12 / original 15 / neither
+      1 (p 0.70); categories clean 10/14, awkward 3/5, natural over-correction
+      2/3 (readable 0/3), benchmark over-correction 1/6 (issue repaired 5/6).
+- [X] Provenance recorded honestly: the rater is an author blind to the key,
+      gate flags and earlier labels, not an independent non-author annotator;
+      the paper and Limits state the lower out-of-sample and rater-dependent
+      agreement and the reader limits.
+- [ ] Author sign-off of the new appendix wording and of the rater
+      description.

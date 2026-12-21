@@ -536,3 +536,18 @@ and `variant_claim_audit.py` performs the atomic-claim and repair audit of the
 270 non-blind variant explanations; both are covered by
 `code/tests/test_gate_heldout_audit.py`.
 
+## Second blind reading, unseen sample and reader evaluation
+
+`score_human_blind_extension.py` scores the two returned blinded sheets in
+`paper/annotation-blind-extension/` against their key: the 27 SQLite Task B
+explanations (second reading, for agreement with the independent annotator),
+38 stratified items from the 106 unseen held-out explanations (gate vs human,
+automatic proxy and exact McNemar, post-stratified to 106), and 28 A/B
+repaired-original pairs (faithfulness, readability, decision usefulness, and
+whether either side carries an awkward or false claim, with exact sign tests).
+It recomputes the frozen gate and the automatic proxy on the 106 unseen items
+from the saved records.  Outputs: `results/blind-extension/summary.json`,
+`../paper/blind-extension.tex`, `../paper/reader-eval.tex` and
+`../paper/annotation-blind-extension/RESULTS.md`.
+
+    python3 evaluation/score_human_blind_extension.py

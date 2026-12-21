@@ -125,6 +125,7 @@ make release    # anonymous supplementary release via scripts/make_anonymous_rel
 | [Held-out gate](code/evaluation/results/verifier-gate-heldout/summary.json) | Frozen-rule out-of-sample evaluation: SQLite Task B independent blind labels (26/27), kernel instances, added hosts, controls and assigned-decision template (431 answers) |
 | [270-variant audit](code/evaluation/results/verifier-gate-audit/summary.json) | Atomic-claim audit of the 270 non-blind explanations: rule flags, decimal checks, repair fidelity and outside-grammar candidates |
 | [Blind variant audit](paper/annotation-variant-blind/RESULTS.md) | 60-item blind human audit of variant explanations (sheet, key, guidelines and results) |
+| [Blind extension audit](paper/annotation-blind-extension/RESULTS.md) | Second blind reading (27 Task B + 38 unseen items, IAA) and 28-pair reader evaluation of repaired explanations (sheets, key, results) |
 | [Database task](code/evaluation/results/domain-sqlite/) | SQLite synchronous × journal mode task: measured runs, answers and explanations |
 | [scripts/](scripts/) | PDF anonymity check (`check_pdf_anonymity.py`), reference check and anonymous-release builder |
 | [Earlier audit attempt](code/evaluation/results/model-audit-2026-09-26/status.json) | Recorded backend failure (kept as history) |
