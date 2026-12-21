@@ -115,7 +115,7 @@
       "quantifier_overstatement": 23,
       "range_error": 5,
       "comparison_error": 1,
-      "superlative_error": 6,
+      "superlative_error": 3,
       "table_attribution": 1
     },
     "accepted": {
@@ -321,8 +321,7 @@
         "human": true,
         "gate_flag": true,
         "rules": [
-          "quantifier_overstatement",
-          "superlative_error"
+          "quantifier_overstatement"
         ],
         "proxy_flag": false
       },
@@ -442,8 +441,7 @@
         "human": true,
         "gate_flag": true,
         "rules": [
-          "quantifier_overstatement",
-          "superlative_error"
+          "quantifier_overstatement"
         ],
         "proxy_flag": false
       },
@@ -568,8 +566,7 @@
         "human": true,
         "gate_flag": true,
         "rules": [
-          "quantifier_overstatement",
-          "superlative_error"
+          "quantifier_overstatement"
         ],
         "proxy_flag": false
       },
@@ -901,8 +898,7 @@
         "model": "Gemini-3.8-Flash",
         "config": "s50000_aall",
         "flags": [
-          "quantifier_overstatement",
-          "table_attribution"
+          "quantifier_overstatement"
         ],
         "remaining": [],
         "coverage": true
@@ -953,9 +949,9 @@
   "all330": {
     "total": 330,
     "evaluated": 330,
-    "passed": 131,
-    "flagged": 199,
-    "clean_after_repair": 197,
+    "passed": 149,
+    "flagged": 181,
+    "clean_after_repair": 179,
     "blocked_after_repair": 2,
     "blocked_ids": [
       {
@@ -976,10 +972,10 @@
       "significance_claim": 74,
       "unsupported_number": 2,
       "quantifier_overstatement": 119,
-      "table_attribution": 10,
+      "table_attribution": 8,
       "wrong_unit": 1,
-      "superlative_error": 49,
-      "comparison_error": 2
+      "comparison_error": 2,
+      "superlative_error": 16
     },
     "coverage_flagged_items": 245,
     "coverage_repaired_items": 245,

@@ -603,10 +603,10 @@ def main():
                vgf['gate']['kappa'], vgf['claims_full'], vgf['claims_misstated']) ==
               (27, 25, 25, 0, 0, 2, 1.0, 77, 32), str(vgf))
         vga = vgj['all330']
-        check('Verifier gate on 330 explanations: 131 pass, 199 flagged, 197 repaired clean, 2 blocked (unsupported numbers); decisions unchanged 330/330; one-sided citations 245/245 repaired',
+        check('Verifier gate on 330 explanations: 149 pass, 181 flagged, 179 repaired clean, 2 blocked (unsupported numbers); decisions unchanged 330/330; one-sided citations 245/245 repaired',
               (vga['evaluated'], vga['passed'], vga['flagged'], vga['clean_after_repair'],
                vga['blocked_after_repair'], vga['decision_unchanged'], vga['coverage_flagged_items'],
-               vga['coverage_repaired_items']) == (330, 131, 199, 197, 2, 330, 245, 245), str(vga))
+               vga['coverage_repaired_items']) == (330, 149, 181, 179, 2, 330, 245, 245), str(vga))
         vgm = vgj['main50']
         check('Verifier gate on 50 main answers: 47 explanations flagged and repaired, 25/27 distinct; 46/50 one-sided citations repaired; decisions unchanged 50/50',
               (vgm['answers'], vgm['explanation_flagged'], vgm['explanation_clean_after_repair'],
@@ -616,8 +616,74 @@ def main():
         body_vg = ''.join((PAPER/f).read_text() for f in
                           ('005-abstract.tex', '010-introduction.tex', '040-protocol.tex',
                            '050-results.tex', '060-discussion.tex', '100-conclusion.tex', '110-appendix.tex'))
-        check('Paper quotes the verifier gate: 57 of 60, kappa 0.90, 12.5% upper bound, 197 of 199 repaired, blocks 2',
-              all(t in body_vg for t in ('57 of 60', '0.90', '12.5\\%', '197 of 199', 'blocks 2')))
+        check('Paper quotes the verifier gate: 57 of 60, kappa 0.90, 12.5% upper bound, 179 of 181 repaired, blocks 2',
+              all(t in body_vg for t in ('57 of 60', '0.90', '12.5\\%', '179 of 181', 'blocks 2')))
+
+        # out-of-sample and cross-domain evaluation of the frozen gate (new)
+        run('verifier_gate_heldout.py', 'evaluate', '--results', res, '--paper', PAPER,
+            '--out', tmp/'verifier-gate-heldout', '--tex', tmp/'gate-heldout.tex')
+        same_file('Held-out gate table', tmp/'gate-heldout.tex', 'gate-heldout.tex')
+        vgh = json.loads((tmp/'verifier-gate-heldout/summary.json').read_text())
+        check('Held-out gate JSON regenerates',
+              vgh == json.loads((res/'verifier-gate-heldout/summary.json').read_text()))
+        tb = vgh['sqlite_taskb']
+        check('Held-out SQLite Task B (independent blind labels): 26/27 agreement, kappa 0.93, TP14 FP1 FN0 TN12; 15/15 flagged repaired; 15 abstain; 27/27 decisions same; 9/9 training-table misreports flagged',
+              (tb['gate']['confusion'], tb['gate']['agreement'], tb['gate']['kappa'],
+               tb['repaired_clean'], tb['blocked'], tb['abstain_incomplete'], tb['decision_unchanged'],
+               tb['training_table_subset'], tb['training_table_flagged']) ==
+              ({'tp': 14, 'fp': 1, 'fn': 0, 'tn': 12}, 0.963, 0.9256, 15, 0, 15, 27, 9, 9), str(tb['gate']))
+        check('Held-out Task B proxy comparison: automatic proxy TP11 FP0 FN3 TN13, agreement 0.89, kappa 0.78; complete 12 (TP4 FP1 TN7), incomplete 15 (TP10 TN5)',
+              (tb['proxy']['confusion'], round(tb['proxy']['agreement'], 4), round(tb['proxy']['kappa'], 4),
+               tb['by_completeness']['complete']['confusion'],
+               tb['by_completeness']['incomplete_abstain']['confusion']) ==
+              ({'tp': 11, 'fp': 0, 'fn': 3, 'tn': 13}, 0.8889, 0.7793,
+               {'tp': 4, 'fp': 1, 'fn': 0, 'tn': 7}, {'tp': 10, 'fp': 0, 'fn': 0, 'tn': 5}), str(tb['proxy']))
+        ht = vgh['heldout_total']
+        check('Held-out total 431 (27 labelled + 404 unlabelled): 269 flagged, 262 repaired, 7 blocked, 214 abstain, 325/325 one-sided lists repaired, 431/431 decisions unchanged',
+              (ht['n'], ht['flagged'], ht['repaired_clean'], ht['blocked'], ht['abstain_incomplete'],
+               ht['coverage_flagged'], ht['coverage_repaired'], ht['decision_unchanged']) ==
+              (431, 269, 262, 7, 214, 325, 325, 431), str(ht))
+        check('Held-out sets: kernel instances 90 (64 flagged, 59 repaired, 5 blocked); text added hosts 139 (70/68/2); controls 86 (54/54/0); assigned 89 (66/66/0)',
+              (vgh['kernel_instances']['n'], vgh['kernel_instances']['flagged'],
+               vgh['kernel_instances']['repaired_clean'], vgh['kernel_instances']['blocked'],
+               vgh['text_matrix_added_hosts']['n'], vgh['text_matrix_added_hosts']['flagged'],
+               vgh['text_matrix_added_hosts']['repaired_clean'], vgh['text_matrix_added_hosts']['blocked'],
+               vgh['text_controls']['n'], vgh['text_controls']['flagged'],
+               vgh['text_controls']['repaired_clean'], vgh['text_controls']['blocked'],
+               vgh['assigned_decision']['n'], vgh['assigned_decision']['flagged'],
+               vgh['assigned_decision']['repaired_clean'], vgh['assigned_decision']['blocked']) ==
+              (90, 64, 59, 5, 139, 70, 68, 2, 86, 54, 54, 0, 89, 66, 66, 0),
+              str(vgh['heldout_total']))
+
+        # systematic atomic-claim audit of the 270 variants outside the blind sheet (new)
+        run('variant_claim_audit.py', 'evaluate', '--results', res, '--paper', PAPER,
+            '--out', tmp/'verifier-gate-audit', '--tex', tmp/'gate-audit.tex')
+        same_file('Variant claim-audit table', tmp/'gate-audit.tex', 'gate-audit.tex')
+        vcv = json.loads((tmp/'verifier-gate-audit/summary.json').read_text())
+        check('Variant claim-audit JSON regenerates',
+              vcv == json.loads((res/'verifier-gate-audit/summary.json').read_text()))
+        nb = vcv['nonblind270']; nbs = nb['stats']
+        check('270 non-blind audit: 148 flagged, 146 repaired clean, 2 blocked, 122 passed; 142 incomplete; 200/200 one-sided lists repaired; 270/270 decisions unchanged',
+              (nbs['n'], nbs['flagged'], nbs['passed'], nbs['repaired_clean'], nbs['blocked'],
+               nbs['incomplete'], nbs['coverage_flagged'], nbs['coverage_repaired'],
+               nbs['decision_unchanged']) == (270, 148, 122, 146, 2, 142, 200, 200, 270), str(nbs))
+        check('270 atomic claims: 1,015 decimal tokens (3 unsupported); 20 range flags, 113 quantifier, 61 significance, 13 superlative, 7 table, 1 unit, 1 comparison; all numeric repairs evidence-derived (42/42)',
+              (nb['atomic_checks']['decimal_tokens'], nb['atomic_checks']['decimal_tokens_unsupported'],
+               nb['atomic_checks']['range_flags'], nb['atomic_checks']['quantifier_flags'],
+               nb['atomic_checks']['significance_flags'], nb['atomic_checks']['superlative_flags'],
+               nb['atomic_checks']['table_flags'], nb['atomic_checks']['unit_flags'],
+               nb['atomic_checks']['comparison_flags'],
+               nb['atomic_checks']['numeric_repairs_checked'],
+               nb['atomic_checks']['numeric_repairs_ok']) ==
+              (1015, 3, 20, 113, 61, 13, 7, 1, 1, 42, 42), str(nb['atomic_checks']))
+        check('Repair fidelity: sentences preserved 148/148, config entities 147/148, chars changed 2,566/57,344 (4.5%); blind human quotes touched 25/30, absent after repair 21/30',
+              (nbs['sentences_preserved'], nbs['entities_preserved'], nbs['changed_chars'],
+               nbs['original_chars'], vcv['blind60']['atomic_checks']['blind_quotes_touched'],
+               vcv['blind60']['atomic_checks']['blind_quotes_remaining_after']) ==
+              (148, 147, 2566, 57344, 25, 9), str((nbs['sentences_preserved'], vcv['blind60']['atomic_checks'])))
+        body_vg2 = ''.join((PAPER/f).read_text() for f in ('050-results.tex', '110-appendix.tex'))
+        check('Paper quotes the held-out evaluation and 270 audit: 26 of 27, kappa 0.93, 431, 270/269, 148, 179 of 181, 146',
+              all(t in body_vg2 for t in ('26 of 27', '0.93', '431', '269', '148', '179 of 181', '146')))
 
         if a.keep:
             if a.keep.exists():

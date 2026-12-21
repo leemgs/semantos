@@ -51,11 +51,19 @@ data statement, and how to apply the audit to another advisor.
   (κ = 0.60) for the Gemini-3.1-Flash-Lite judge. The 27 explanations it
   passes carry 0 blind misstatements (95% Wilson upper bound 12.5%) against
   50.0% overall. It flags exactly the 25 of 27 full-context explanations with
-  a verified misstated claim (κ = 1.00), flags 199 of 330 variant explanations
-  (197 repaired clean, 2 blocked; 245/245 one-sided citation lists cleared),
+  a verified misstated claim (κ = 1.00), flags 181 of 330 variant explanations
+  (179 repaired clean, 2 blocked; 245/245 one-sided citation lists cleared),
   and in the 50 main answers repairs 47 explanations and 46 one-sided lists
-  without changing any decision (50/50; 330/330).
-  Results: [code/evaluation/results/verifier-gate/summary.json](code/evaluation/results/verifier-gate/summary.json).
+  without changing any decision (50/50; 330/330). On held-out data and sheets
+  not used to fit the rules (SQLite Task B, kernel instances, added hosts,
+  controls, assigned-decision template; 431 explanations) it agrees with 26 of
+  27 independent blind SQLite labels (κ = 0.93), flags 269, repairs 262 clean,
+  blocks 7 and changes no decision; an atomic audit of the 270 non-blind
+  variants splits 1,015 decimal tokens (3 unsupported) and 219 rule flags, with
+  146 of 148 repairs clean, 2 blocked and 270/270 decisions unchanged.
+  Results: [code/evaluation/results/verifier-gate/summary.json](code/evaluation/results/verifier-gate/summary.json),
+  [held-out](code/evaluation/results/verifier-gate-heldout/summary.json),
+  [270-variant audit](code/evaluation/results/verifier-gate-audit/summary.json).
 - **Blind human audit of variant explanations.** The 60-item stratified sample
   of the 330 variant explanations was labeled blind: 30/60 explanations
   misstated the evidence (50.0%, Wilson 37.7–62.3%; post-stratified 50.4%).
@@ -67,15 +75,15 @@ data statement, and how to apply the audit to another advisor.
 ## Verification (latest revision)
 
 ```bash
-cd code && python3 -m pytest -q                       # 81 passed
-python3 code/evaluation/reproduce_paper.py            # 112 of 112 checks passed
-python3 scripts/check_pdf_anonymity.py paper/main.pdf # text, metadata, links clean (50 pages)
+cd code && python3 -m pytest -q                       # 90 passed
+python3 code/evaluation/reproduce_paper.py            # 124 of 124 checks passed
+python3 scripts/check_pdf_anonymity.py paper/main.pdf # text, metadata, links clean (52 pages)
 ```
 
 The LaTeX build passes `make check` (0 overfull boxes, no undefined references,
 anonymity clean) and `make pubcheck` (official `aclpubcheck` on a `[final]`
 build: All Clear). The anonymous release builder scans every released text file
-(`python3 scripts/make_anonymous_release.py --out <new-dir>`: 371 files, no
+(`python3 scripts/make_anonymous_release.py --out <new-dir>`: 372 files, no
 identifying content).
 
 ## Quick start
@@ -84,8 +92,8 @@ Python 3.10+ with `numpy`, `scipy` and `matplotlib`:
 
 ```bash
 pip install numpy scipy matplotlib
-python3 code/evaluation/reproduce_paper.py    # 112 of 112 checks passed (~20 s, CPU, no API key)
-cd code && python3 -m pytest -q               # 81 passed
+python3 code/evaluation/reproduce_paper.py    # 124 of 124 checks passed (~25 s, CPU, no API key)
+cd code && python3 -m pytest -q               # 90 passed
 ```
 
 The reproduction script copies `code/evaluation/results/` to a temporary
@@ -114,6 +122,8 @@ make release    # anonymous supplementary release via scripts/make_anonymous_rel
 | [BO/RL baselines](code/evaluation/results/optimizer-baselines-2026-09-27/summary.md) | Matched-budget random search, epsilon-greedy, UCB1 and GP-EI BO replayed on the recorded training runs |
 | [Model audit](code/evaluation/results/model-audit-summary/summary.md) | Four local models (Qwen2.5-7B/14B, Llama-3.1-8B, Phi-4) and six hosted ones (Llama-3.3-70B, Qwen3-235B, DeepSeek-V3.2, Nemotron-3-Ultra-550B, Gemini 3.8 Flash, Gemini 3.1 Pro preview) on the frozen follow-up evidence, held-out replay, deletion controls and a claim check (labels drafted with an AI assistant, verified by an author; three blind annotators, kappa 0.92, 0.86 and 0.885; Fleiss 0.859) |
 | [Verifier gate](code/evaluation/results/verifier-gate/summary.json) | Deterministic claim-to-evidence gate: blind-label agreement, repair and abstain counts on the 330 variants and the 50 main answers |
+| [Held-out gate](code/evaluation/results/verifier-gate-heldout/summary.json) | Frozen-rule out-of-sample evaluation: SQLite Task B independent blind labels (26/27), kernel instances, added hosts, controls and assigned-decision template (431 answers) |
+| [270-variant audit](code/evaluation/results/verifier-gate-audit/summary.json) | Atomic-claim audit of the 270 non-blind explanations: rule flags, decimal checks, repair fidelity and outside-grammar candidates |
 | [Blind variant audit](paper/annotation-variant-blind/RESULTS.md) | 60-item blind human audit of variant explanations (sheet, key, guidelines and results) |
 | [Database task](code/evaluation/results/domain-sqlite/) | SQLite synchronous × journal mode task: measured runs, answers and explanations |
 | [scripts/](scripts/) | PDF anonymity check (`check_pdf_anonymity.py`), reference check and anonymous-release builder |

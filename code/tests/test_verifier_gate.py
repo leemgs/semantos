@@ -144,6 +144,26 @@ class GateRuleTests(unittest.TestCase):
         self.assertTrue(g['incomplete'])
         self.assertFalse(g['flags'])
 
+    def test_superlative_scope_qualifiers_and_training_table(self):
+        # qualified/local statistics are not global extremum claims
+        for text in ('s50000_aone has the second-lowest mean P95 latency of 227.446 us.',
+                     'The next lowest is s50000_aone at 227.446 us.',
+                     's50000_aall has the lowest maximum P95 latency of 183.217 us.',
+                     'In the training table, s50000_aall has the lowest latency at 132.9413 us.',
+                     'The evidence says s50000_aall has a minimum of 82.488 us.'):
+            flags = vg.run_checks(text, self.kfacts, [], 's50000_aall')
+            self.assertNotIn('superlative_error', [f['rule'] for f in flags], text)
+        # a false training-table superlative is still flagged
+        flags = vg.run_checks('The training summary shows that s50000_aone has the lowest mean at 277.4647 us.',
+                              self.kfacts, [], 's50000_aone')
+        self.assertIn('superlative_error', [f['rule'] for f in flags])
+
+    def test_table_attribution_does_not_cross_into_retrieval_clause(self):
+        text = ('Across the measured data, s50000_aall averages 132.94 us in the training table '
+                'and reaches down to 82.49 us in retrieval runs.')
+        flags = vg.run_checks(text, self.kfacts, [], 's50000_aall')
+        self.assertNotIn('table_attribution', [f['rule'] for f in flags])
+
 
 class GateEvaluationTests(unittest.TestCase):
     @classmethod
@@ -182,12 +202,13 @@ class GateEvaluationTests(unittest.TestCase):
 
     def test_all_330_items_and_repair(self):
         a = self.res['all330']
-        self.assertEqual((a['total'], a['evaluated'], a['passed'], a['flagged']), (330, 330, 131, 199))
-        self.assertEqual((a['clean_after_repair'], a['blocked_after_repair']), (197, 2))
+        self.assertEqual((a['total'], a['evaluated'], a['passed'], a['flagged']), (330, 330, 149, 181))
+        self.assertEqual((a['clean_after_repair'], a['blocked_after_repair']), (179, 2))
         self.assertEqual(a['blocked_ids'], [{'id': 'e009', 'rules': ['unsupported_number']},
                                             {'id': 'e093', 'rules': ['unsupported_number']}])
         self.assertEqual(a['decision_unchanged'], 330)
         self.assertEqual((a['coverage_flagged_items'], a['coverage_repaired_items']), (245, 245))
+        self.assertEqual(a['rules']['superlative_error'], 16)
 
     def test_main_fifty_answers(self):
         m = self.res['main50']

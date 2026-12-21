@@ -526,8 +526,13 @@ be grounded are blocked instead.  `evaluate` reports agreement with the 60
 blind human labels (33 flagged, TP 30 / FP 3 / FN 0 / TN 27, kappa 0.90; the
 27 passed items carry 0 human misstatements, 95% Wilson upper bound 12.5%),
 exactness on the 27 full-context explanations (25/25 flagged), the 330 variant
-explanations (199 flagged, 197 repaired clean, 2 blocked; 245 one-sided
+explanations (181 flagged, 179 repaired clean, 2 blocked; 245 one-sided
 citation lists repaired) and the 50 main answers (47 flagged explanations
 repaired, 46 one-sided lists cleared, all 50 decisions unchanged).  The
-regression suite is `code/tests/test_verifier_gate.py`.
+regression suite is `code/tests/test_verifier_gate.py`.  `verifier_gate_heldout.py`
+scores the frozen rules on held-out data (SQLite Task B independent blind labels,
+kernel instances, added hosts, controls, assigned-decision template; 431 answers),
+and `variant_claim_audit.py` performs the atomic-claim and repair audit of the
+270 non-blind variant explanations; both are covered by
+`code/tests/test_gate_heldout_audit.py`.
 

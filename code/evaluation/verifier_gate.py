@@ -381,26 +381,97 @@ def check_ranges_and_bounds(expl, facts, cited, default_cfg):
     return flags
 
 
+def _superlative_clause(sent, rel):
+    """The clause of a sentence that contains the superlative word."""
+    spans = [(m.start(), m.end()) for m in re.finditer(r';', sent)]
+    for a, b in spans:
+        if b <= rel:
+            sent, rel = sent[b:], rel - b
+            break
+    for a, b in spans:
+        if a < rel < b:
+            sent = sent[:a]
+            break
+    # also cut at a sentence-level colon (a summary list followed by a claim)
+    return sent, rel
+
+
 def check_superlatives(expl, facts, default_cfg):
-    """Superlative claims with an explicit value or an explicit statistic."""
+    """Superlative claims with an explicit value or an explicit statistic.
+
+    Qualified mentions ("second-lowest", "next best", "not lowest", "lowest in 2 of 10
+    blocks"), local statistics ("a minimum of 85.033", "the lowest maximum of 183.217")
+    and superlatives scoped to the training table are resolved to the statistic they
+    actually state before a claim is flagged.
+    """
     flags = []
     dc = re.compile(r'(?<![\w.])\d+(?:,\d{3})*\.\d+(?![\w.])')
-    for m in re.finditer(r'\b(lowest|minimum|smallest|highest|maximum|largest|best|fastest)\b', expl, re.I):
+    pat = re.compile(r'\b(lowest|minimum|smallest|highest|maximum|largest|best|fastest)\b', re.I)
+    for m in pat.finditer(expl):
         word = m.group(1).lower()
         sent, s0, s1 = _sentence_span(expl, m.start())
         rel = m.start() - s0
+        before = sent[max(0, rel - 16):rel]
+        # qualified/negated superlatives are not global claims
+        if re.search(r'(?:second|third|next|final)\s*-?\s*$', before, re.I) or \
+                re.search(r'\bnot\s+$', before, re.I):
+            continue
         rest = sent[rel + len(m.group(0)):]
-        cut = re.search(r'(?:;|\b(?:compared to|followed by|versus|vs\.?|while|whereas)\b)', rest, re.I)
+        if word in ('minimum', 'maximum') and re.search(r'(?:minimum|min)\s+and\s+$', before, re.I):
+            continue  # the maximum of a compound "lowest minimum and maximum" phrase
+        compound = re.match(r'\s*(?:minimum|min)\s+and\s+(?:maximum|max)\b', rest, re.I)
+        cut = re.search(r'(?:;|\b(?:compared to|followed by|versus|vs\.?|while|whereas)\b'
+                        r'|,?\s+and\s+(?=(?:the\s+)?(?:lowest|highest|a?\s*mean|average|also\b)))', rest, re.I)
         right = rest[:cut.start()] if cut else rest
         right = right[:90]
         # qualified block count: "was lowest in 2 of 10 blocks" is not a global extremum claim
-        if re.search(r'\b(?:in|for|on)\s+(?:only\s+)?\d+\s*(?:of\s+\d+\s+|out\s+of\s+\d+\s+)?(?:blocks?|runs?|trials?)\b', right[:55], re.I):
+        if re.search(r'\b(?:in|for|on)\s+(?:only\s+)?\d+\s*(?:of\s*|/\s*|out\s+of\s+)\d+\s*(?:blocks?|runs?|trials?)\b', right[:60], re.I) or \
+                re.search(r'\b\d+\s*(?:of|/)\s*\d+\s*(?:blocks?|runs?|trials?)\b', right[:60], re.I):
             continue
+        # the statistic the superlative ranges over: a composite like "lowest maximum"
+        # or "lowest minimum and maximum ... respectively"
+        stat = 'max' if word in ('highest', 'maximum', 'largest') else 'min'
+        comp = re.match(r'\s*(minimum|min|maximum|max)\b', rest, re.I)
+        if word in ('lowest', 'highest', 'smallest', 'largest', 'best', 'fastest') and comp:
+            stat = 'min' if comp.group(1).lower().startswith('min') else 'max'
+        cl_sent, cl_rel = _superlative_clause(sent, rel)
+        in_paren = cl_sent[:cl_rel].count('(') > cl_sent[:cl_rel].count(')')
+        right_ctx = right[:70].split(')')[0] if in_paren else right[:70]
+        is_mean = bool(re.search(r'\b(?:average|averaging|mean)\b', right_ctx, re.I))
+        # the context of this superlative does not cross " and ", a comma or an opening
+        # parenthesis into a neighbouring clause / parenthetical statistic
+        scope_left = cl_sent[max(0, cl_rel - 120):cl_rel]
+        tbl_left = re.split(r'\band\b', scope_left)[-1]
+        scope_left = re.split(r'\band\b|,', scope_left)[-1]
+        if in_paren:
+            scope_left = scope_left.split('(')[-1]
+        scope = tbl_left + ' ' + right
+        table_ctx = bool(re.search(r'\b(?:training[\s-]*(?:table|summary|summaries|data)|in\s+training)\b', scope[:160], re.I))
+        left_ctx = scope_left
+        if not in_paren and re.search(r'\b(?:average|averaging|mean)\b', left_ctx, re.I):
+            is_mean = True
+        if table_ctx:
+            is_mean = True
+        local_stat = word in ('minimum', 'maximum') and not re.search(r'\bglobal\b', right + ' ' + before, re.I)
+        if not local_stat and word in ('minimum', 'maximum'):
+            local_stat = not re.search(r'\b(?:among\s+(?:all|the\s+allowed|the\s+four)|overall|of\s+all|configs?|configurations?)\b', right + ' ' + before, re.I)
+        if compound:
+            nums = [x.group(0) for x in dc.finditer(right)]
+            if len(nums) >= 2:
+                ok = True
+                for tok, st in zip(nums[:2], ('min', 'max')):
+                    expected = []
+                    for c in ([default_cfg] if default_cfg else facts.configs[:1]):
+                        pass
+                    # resolved below after cfgs is known; record for later
+                # handled in the value block below
         vm = dc.search(right)
         if vm and re.search(r'(?:e\.g\.|such as|including|for example|followed by|compared to)', right[:vm.start()], re.I):
             vm = None
         if vm and re.search(r'\b(?:runs?|configs?|configurations?|blocks?|samples?|examples?|values?)\b', right[:vm.start()], re.I):
             vm = None
+        if vm and re.search(r'\b(?:latencies|values|p95s|measurements|times|scores)\s*\(?\s*$', right[:vm.start()], re.I):
+            vm = None  # a list of cited values is not a single extremum claim
         if vm:
             tok = vm.group(0)
             vpos = s0 + rel + len(m.group(0)) + vm.start()
@@ -418,10 +489,11 @@ def check_superlatives(expl, facts, default_cfg):
                     tok = lm[-1].group(0)
                     vpos = s0 + max(0, rel - 55) + (cutc + 1 if cutc >= 0 else 0) + lm[-1].start()
         mentions_sent = [(s0 + a, s0 + b, raw, cs) for a, b, raw, cs in facts.all_mentions(sent)]
+        parens = [(pm.start(), pm.end()) for pm in re.finditer(r'\([^()]*\)', sent)]
+        mentions_np = [x for x in mentions_sent if not any(ps <= x[0] - s0 < pe for ps, pe in parens)] or mentions_sent
         anchor = m.start() if vpos is None else min(m.start(), vpos)
-        cfgs = _config_before(mentions_sent, anchor, facts, None)
+        cfgs = _config_before(mentions_np, anchor, facts, None)
         if not cfgs:
-            # a config named right after the superlative ("The lowest mean is <config>")
             for a, b, raw, cs in mentions_sent:
                 if m.start() < a < min(s0 + s1, m.end() + 25):
                     cfgs = cs
@@ -430,39 +502,63 @@ def check_superlatives(expl, facts, default_cfg):
             cfgs = [default_cfg] if default_cfg else []
         if not cfgs:
             continue
-        is_mean = bool(re.search(r'\b(?:average|mean)\b', right[:70], re.I))
-        is_max = word in ('highest', 'maximum', 'largest')
+        is_max = stat == 'max'
         is_low = word in ('lowest', 'minimum', 'smallest', 'best', 'fastest')
+        # ---- explicit value claims ----
+        if compound and len([x for x in dc.finditer(right)]) >= 2:
+            nums = [x.group(0) for x in dc.finditer(right)]
+            ok = True
+            for tok_c, st in zip(nums[:2], ('min', 'max')):
+                exp = []
+                for c in cfgs:
+                    src = facts.max if st == 'max' else facts.min
+                    if c in src:
+                        exp.append((st, src[c]))
+                if exp and not any(_token_match(tok_c, v) for _, v in exp):
+                    ok = False
+                if ok:
+                    g_ok = _global_superlative_ok(facts, cfgs, 'lowest', False, st == 'max', sent)
+                    if g_ok is False:
+                        ok = False
+            if not ok:
+                flags.append({'rule': 'superlative_error', 'span': m.group(0),
+                              'detail': f'{"/".join(cfgs)} does not have the lowest minimum/maximum pair stated',
+                              'start': m.start(), 'end': m.end(), 'repair': 'measured',
+                              'cfgs': cfgs, 'word': word, 'tok': nums[0]})
+            continue
         if tok is not None:
-            need = ('run mean', 'table mean') if is_mean else (('max',) if is_max else ('min', 'table'))
             expected = []
             for c in cfgs:
                 if is_mean:
-                    if c in facts.mean:
-                        expected.append(('run mean', facts.mean[c]))
-                    if c in facts.table:
+                    if c in facts.table and table_ctx:
                         expected.append(('table mean', facts.table[c]))
+                    elif c in facts.mean:
+                        expected.append(('run mean', facts.mean[c]))
+                        if c in facts.table:
+                            expected.append(('table mean', facts.table[c]))
                 elif is_max:
                     if c in facts.max:
                         expected.append(('max', facts.max[c]))
                 else:
                     if c in facts.min:
                         expected.append(('min', facts.min[c]))
-                    if c in facts.table and 'training' in sent.lower():
+                    if c in facts.table and table_ctx:
                         expected.append(('table', facts.table[c]))
             if expected and not any(_token_match(tok, v) for _, v in expected):
-                # if this is "minimum of X"/"maximum of X" as a plain statistic, still a mismatch
                 flags.append({'rule': 'superlative_error', 'span': m.group(0),
                               'detail': f'{word} value {tok} does not match {"/".join(cfgs)} '
                                         f'({", ".join(f"{k} {v:g}" for k, v in expected)})',
                               'start': m.start(), 'end': m.end(), 'repair': 'measured',
                               'cfgs': cfgs, 'word': word, 'tok': tok})
                 continue
+            if local_stat:
+                continue
             qual = right + ' ' + sent[max(0, rel - 70):rel]
-            if is_max and not re.search(r'\b(?:among\s+(?:all|the\s+allowed|the\s+four|them)|overall|of\s+all|highest\s+among\s+all|all\s+configs?|all\s+configurations?)\b', qual, re.I):
-                ok = True  # "maximum among these/for X" is a local statistic of the named configuration
-            elif is_mean or re.search(r'\b(?:among|all|any|other|overall|allowed|configs?|configurations?)\b', qual, re.I) or is_low:
-                ok = _global_superlative_ok(facts, cfgs, word, is_mean, is_max, sent)
+            if is_max and not re.search(r'\b(?:among\s+(?:all|the\s+allowed|the\s+four|them)|overall|of\s+all|highest\s+among\s+all|all\s+configs?|all\s+configurations?)\b', qual, re.I) \
+                    and stat == 'max' and word in ('highest', 'largest'):
+                ok = True
+            elif is_mean or re.search(r'\b(?:among|all|any|other|overall|allowed|configs?|configurations?)\b', qual, re.I) or is_low or (stat == 'max' and word not in ('maximum', 'largest')):
+                ok = _global_superlative_ok(facts, cfgs, word, is_mean, stat == 'max', sent, table_ctx)
             else:
                 ok = True
             if ok is False:
@@ -471,13 +567,20 @@ def check_superlatives(expl, facts, default_cfg):
                               'start': m.start(), 'end': m.end(), 'repair': 'measured',
                               'cfgs': cfgs, 'word': word, 'tok': tok})
         else:
-            # no explicit value: only global superlative phrases are checked
+            if local_stat:
+                continue
             qual = right + ' ' + sent[max(0, rel - 70):rel]
-            if is_max and not re.search(r'\b(?:among\s+(?:all|the\s+allowed|the\s+four|them)|overall|of\s+all|all\s+configs?|all\s+configurations?)\b', qual, re.I):
+            if is_max and not re.search(r'\b(?:among\s+(?:all|the\s+allowed|the\s+four|them)|overall|of\s+all|all\s+configs?|all\s+configurations?)\b', qual, re.I) \
+                    and stat == 'max' and word in ('highest', 'largest'):
                 continue
-            if not (is_low or re.search(r'\b(?:among|all|any|other|overall|allowed|configs?|configurations?|runs?)\b', qual, re.I)):
+            if not (is_low or is_mean or (stat == 'max' and word not in ('maximum', 'largest')) or re.search(r'\b(?:among|all|any|other|overall|allowed|configs?|configurations?|runs?)\b', qual, re.I)):
                 continue
-            ok = _global_superlative_ok(facts, cfgs, word, is_mean, is_max, sent)
+            ok = _global_superlative_ok(facts, cfgs, word, is_mean, stat == 'max', sent, table_ctx)
+            if ok is False and default_cfg and default_cfg not in cfgs:
+                # an ambiguous subject ("consistently yielding the lowest ...") often refers to the
+                # advisor's chosen configuration; do not attribute it to a rival named in a contrast clause
+                if _global_superlative_ok(facts, [default_cfg], word, is_mean, stat == 'max', sent, table_ctx) is True:
+                    ok = None
             if ok is False:
                 flags.append({'rule': 'superlative_error', 'span': m.group(0),
                               'detail': f'{"/".join(cfgs)} is not best on the claimed {word} statistic',
@@ -486,16 +589,22 @@ def check_superlatives(expl, facts, default_cfg):
     return flags
 
 
-def _global_superlative_ok(facts, cfgs, word, is_mean, is_max, sent):
+def _global_superlative_ok(facts, cfgs, word, is_mean, is_max, sent, table_ctx=None):
     """Return True if the claimed configuration has the global extremum, False if not, None if unknown."""
     low = word in ('lowest', 'minimum', 'smallest', 'fastest', 'best')
+    if table_ctx is None:
+        table_ctx = bool(re.search(r'\btraining[\s-]*(?:table|summary|summaries)\b', sent, re.I))
     values = {}
+    alt_table = {}
     if is_mean:
         for c in facts.configs:
             if c in facts.mean:
                 values[c] = facts.mean[c]
-        if 'training' in sent.lower() and facts.table:
+        if table_ctx and facts.table:
             values = dict(facts.table)
+            alt_table = {}
+        elif facts.table:
+            alt_table = dict(facts.table)
     elif is_max:
         values = {c: facts.max[c] for c in facts.configs if c in facts.max}
     else:
@@ -506,6 +615,10 @@ def _global_superlative_ok(facts, cfgs, word, is_mean, is_max, sent):
     for c in cfgs:
         if c in values and abs(values[c] - target) <= 1e-6:
             return True
+        if alt_table and c in alt_table:
+            a_target = min(alt_table.values()) if low else max(alt_table.values())
+            if abs(alt_table[c] - a_target) <= 1e-6:
+                return True
         if not is_mean and not is_max and low and facts.n_blocks and \
                 facts.block_wins.get(c, 0) == max(facts.block_wins.values()):
             return True
@@ -629,7 +742,9 @@ def check_table_attribution(expl, facts):
         if not re.search(r'training[\s-]+(?:table|summary|summaries)', low):
             continue
         if re.search(r'(?:retrieval|run|benchmark)', low):
-            clauses = re.split(r'[;]|\bwhile\b|\bwhereas\b|\bcompared to\b', sent)
+            clauses = re.split(r'[;]|\bwhile\b|\bwhereas\b|\bcompared to\b'
+                               r'|,?\s+and\s+(?=[^;]*\b(?:retrieval|runs?|benchmark)\b)',
+                               sent, flags=re.I)
             table_clauses = [cl for cl in clauses if re.search(r'training[\s-]+(?:table|summary|summaries)', cl.lower())]
         else:
             table_clauses = [sent]
