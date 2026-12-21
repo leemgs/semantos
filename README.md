@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/semantos-logo.png" alt="SemantOS logo" width="900">
+</p>
+
 # SemantOS
 
 Code and data for *Cited but Not Correct: Auditing Decisions, Citations

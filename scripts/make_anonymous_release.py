@@ -46,6 +46,7 @@ EXCLUDE = [
     'scripts/check_references.py',         # internal bibliography checker
     'scripts/check_pdf_anonymity.py',      # lists the identifying terms itself
     'code/semantos_logo01.png',            # logo shows the public project name
+    'assets/semantos-logo.png',            # README banner shows the public project name
     'paper/best-paper-analysis.md',        # internal analysis of award papers
     'REVIEWER_ACCEPT_TODO.md',             # internal reviewer-risk list for the authors
     'scripts/make_anonymous_release.py',   # lists the identifying terms itself
@@ -54,6 +55,11 @@ EXCLUDE = [
 # The public project name is searchable and leads to the authors' repository, so
 # the release uses the paper's system name instead (in file contents and paths).
 RENAME = [('SemantOS', 'GroundKern'), ('SEMANTOS', 'GROUNDKERN'), ('semantos', 'groundkern')]
+
+# The README banner image is excluded above, so its markup is dropped from the copy.
+SCRUB = [
+    (re.compile(r'<p align="center">\s*<img src="assets/semantos-logo\.png"[^>]*>\s*</p>\n*'), ''),
+]
 
 # Patterns that must not appear in any released text file (case-insensitive).
 FORBIDDEN = [r'semantos',
@@ -97,6 +103,8 @@ def main():
             out_rel = out_rel.replace(old, new)
         if is_text(data):
             text = data.decode('utf-8', errors='replace')
+            for pat, repl in SCRUB:
+                text = pat.sub(repl, text)
             for old, new in RENAME:
                 text = text.replace(old, new)
             data = text.encode('utf-8')
