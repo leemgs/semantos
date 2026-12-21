@@ -685,6 +685,88 @@ def main():
         check('Paper quotes the held-out evaluation and 270 audit: 26 of 27, kappa 0.93, 431, 270/269, 148, 179 of 181, 146',
               all(t in body_vg2 for t in ('26 of 27', '0.93', '431', '269', '148', '179 of 181', '146')))
 
+        # code-frozen stress benchmark, extended unseen sets and exact statistics (new)
+        run('gate_stress_audit.py', 'evaluate', '--results', res, '--paper', PAPER,
+            '--out', tmp/'gate-stress', '--tex', tmp/'gate-stress.tex',
+            '--stats-tex', tmp/'gate-stats.tex')
+        same_file('Code-frozen stress benchmark table', tmp/'gate-stress.tex', 'gate-stress.tex')
+        same_file('Human-labelled gate statistics table', tmp/'gate-stats.tex', 'gate-stats.tex')
+        gsv = json.loads((tmp/'gate-stress/summary.json').read_text())
+        check('Gate stress JSON regenerates',
+              gsv == json.loads((res/'gate-stress/summary.json').read_text()))
+        check('Frozen verifier_gate.py unchanged at baseline hash',
+              gsv['frozen']['unchanged'] is True
+              and gsv['frozen']['verifier_gate_sha256'] == gsv['frozen']['verifier_gate_sha256_after'])
+        sb = gsv['benchmark']
+        check('Stress benchmark 432 (216 violations, 216 clean): TP192 FP11 FN24 TN205, TPR 88.9%, FPR 5.1%, kappa 0.84; 168 repaired, 24 blocked; decisions unchanged 432/432',
+              (sb['n'], sb['positives'], sb['negatives'], sb['confusion'], sb['tpr'], sb['fpr'],
+               sb['kappa'], sb['repair'], sb['decision_unchanged']) ==
+              (432, 216, 216, {'tp': 192, 'fp': 11, 'fn': 24, 'tn': 205}, 0.8889, 0.0509,
+               0.838, {'flagged': 192, 'repaired_clean': 168, 'blocked': 24}, 432), str(sb['confusion']))
+        check('Stress benchmark per family: eight literal families 24/24, paraphrase 0/24, 11 clean false flags (qualified 5, highest aggregate 6)',
+              all(sb['per_family'][f]['target_hit'] == 24 and sb['per_family'][f]['any_flag'] == 24 for f in
+                  ('unsupported_number', 'wrong_unit', 'range_error', 'table_attribution', 'superlative_error',
+                   'significance_claim', 'quantifier_overstatement', 'comparison_error'))
+              and sb['per_family']['comparison_paraphrase']['target_hit'] == 0
+              and sb['per_family']['clean']['any_flag'] == 11
+              and sb['clean_template_false_flags'] == {'qualified_superlative': 5, 'highest_aggregate': 6},
+              str(sb['clean_template_false_flags']))
+        cov = gsv['coverage_channel']
+        check('Stress coverage channel 96 one-sided / 192 balanced: TP96 FP0 FN0 TN192, all 96 repaired, decisions unchanged 288/288',
+              (cov['confusion'], cov['tpr'], cov['fpr'], cov['repaired'], cov['decision_unchanged']) ==
+              ({'tp': 96, 'fp': 0, 'fn': 0, 'tn': 192}, 1.0, 0.0, 96, 288), str(cov['confusion']))
+        eu = gsv['extended_unseen']
+        nt = eu['new_unseen_total']
+        check('Extended unseen 106 (86 main-audit ablations/deletions + 20 reasoning toggles): 68 flagged, 66 repaired, 2 blocked, 32 abstain, 80/80 lists repaired, 106/106 decisions unchanged',
+              (nt['n'], nt['flagged'], nt['repaired_clean'], nt['blocked'], nt['abstain_incomplete'],
+               nt['coverage_repaired'], nt['decision_unchanged']) == (106, 68, 66, 2, 32, 80, 106), str(nt))
+        st60 = gsv['statistics']['blind60']; stb = gsv['statistics']['taskb27']
+        check('Blind 60 stats: Wilson acc [86.3,98.3], TPR [88.7,100], FPR [3.5,25.6]; McNemar vs proxy p=1.5e-5 (17 vs 0), vs judge p=0.012; strata kappa 0.88/0.91; permutation p<1e-4',
+              (st60['accuracy_wilson'], st60['tpr_wilson'], st60['fpr_wilson'],
+               st60['mcnemar_vs_proxy']['exact_p'], st60['mcnemar_vs_judge_gemini_3_1_flash_lite']['exact_p'],
+               st60['strata']['complete']['kappa'], st60['strata']['incomplete_abstain']['kappa'],
+               st60['permutation']['p_kappa']) ==
+              ([0.95, 0.863, 0.9829], [1.0, 0.8865, 1.0], [0.1, 0.0346, 0.2562], 1.5e-05, 0.011719,
+               0.879, 0.9128, 5e-05), str(st60['mcnemar_vs_proxy']))
+        check('Task B stats: 26/27 96.3% Wilson [81.7,99.3] exact [81.0,99.9] kappa 0.93; TPR 100% [78.5,100], FPR 7.7% [1.4,33.3]; McNemar vs proxy p=0.62; strata kappa 0.82/1.00',
+              (stb['accuracy'], stb['accuracy_wilson'], stb['accuracy_cp'], stb['kappa'],
+               stb['tpr_wilson'], stb['fpr_wilson'], stb['mcnemar_vs_proxy']['exact_p'],
+               stb['strata']['complete']['kappa'], stb['strata']['incomplete_abstain']['kappa']) ==
+              (0.963, [0.963, 0.8172, 0.9934], [0.8103, 0.9991], 0.9256, [1.0, 0.7847, 1.0],
+               [0.0769, 0.0137, 0.3331], 0.625, 0.8235, 1.0), str(stb['mcnemar_vs_proxy']))
+        check('Quantifier threshold relaxation by two blocks: blind TP30 FP3 -> TP25 FP0 (kappa 0.83); Task B TP14 -> TP10 (kappa 0.63)',
+              (st60['quantifier_threshold']['2']['tp'], st60['quantifier_threshold']['2']['fp'],
+               st60['quantifier_threshold']['2']['kappa'], stb['quantifier_threshold']['2']['tp'],
+               stb['quantifier_threshold']['2']['kappa']) == (25, 0, 0.8333, 10, 0.6322),
+              str((st60['quantifier_threshold']['2'], stb['quantifier_threshold']['2'])))
+
+        # independent consistency audit of the gate's repaired explanations (new)
+        run('repair_consistency_audit.py', 'evaluate', '--results', res, '--paper', PAPER,
+            '--out', tmp/'repair-consistency', '--tex', tmp/'repair-consistency.tex')
+        same_file('Repair-consistency audit table', tmp/'repair-consistency.tex', 'repair-consistency.tex')
+        rcs = json.loads((tmp/'repair-consistency/summary.json').read_text())
+        check('Repair-consistency JSON regenerates',
+              rcs == json.loads((res/'repair-consistency/summary.json').read_text()))
+        u = rcs['unique_natural']; aw = rcs['all_with_benchmark']
+        check('Independent audit: 853 unique natural explanations, 512 flagged, 504 repaired clean, 8 blocked; 0 residual among attended repairs',
+              (u['n'], u['flagged'], u['clean_pairs'], u['blocked_pairs'], u['clean_post_any'],
+               u['blocked_post_any'], u['introduced_inconsistency'], u['decision_unchanged']) ==
+              (853, 512, 504, 8, 0, 8, 0, 853), str(u['clean_post_any']))
+        check('Independent audit with benchmark: 1,285 items, 715 flagged, 683 gate-cleaned with 0 residual, 32 blocked retain their error, 0 introduced; decisions 1,285/1,285; sentences 715/715, configs 708/715',
+              (aw['n'], aw['flagged'], aw['clean_pairs'], aw['blocked_pairs'], aw['clean_post_any'],
+               aw['blocked_post_any'], aw['introduced_inconsistency'], aw['decision_unchanged'],
+               aw['sentences_preserved'], aw['config_mentions_preserved']) ==
+              (1285, 715, 683, 32, 0, 32, 0, 1285, 715, 708), str(rcs['recheck_vs_independent']))
+        oc = rcs['over_correction']
+        check('Over-correction: 4 of 39 human-labelled negatives (3 blind + 1 Task B) and 11 of 216 constructed clean statements flagged and edited; 0 introduced inconsistency',
+              (oc['human_labeled_negatives_flagged'], oc['human_labeled_negatives'],
+               oc['benchmark_clean_flagged'], oc['benchmark_clean'],
+               oc['introduced_inconsistency']) == (4, 39, 11, 216, 0), str(oc))
+        body_new = ''.join((PAPER/f).read_text() for f in ('050-results.tex', '060-discussion.tex',
+                                                           '090-limitations.tex', '110-appendix.tex'))
+        check('Paper quotes the new stress, consistency and interval results: 88.9%, 5.1%, kappa 0.84, 1,285, 0/683, 96/96',
+              all(t in body_new for t in ('88.9', '5.1', '0.84', '1,285', '0/683', '96/96')))
+
         if a.keep:
             if a.keep.exists():
                 shutil.rmtree(a.keep)
