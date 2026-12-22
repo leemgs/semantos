@@ -28,7 +28,7 @@ control of Appendix M, Appendix N: independent-model cross-check (multi-LLM,
 not human annotation) with the task-contrast table of judge_failure.py and the
 judge-flag envelope table, Appendix O: answer-level decomposition of the three promises, exact tests,
 formal definitions, Propositions 2-4 and the failure-mechanism table of
-failure_taxonomy.py, Appendix P: reporting checklist, Appendix Q: assigned
+failure_taxonomy.py, Appendix P: reporting recommendations, Appendix Q: assigned
 decision). The body introduces
 the three promises, the formal view and Proposition 2 (with its proof and the
 formal definitions in Appendix O), and names the pattern selective grounding.
