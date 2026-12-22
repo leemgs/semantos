@@ -177,11 +177,11 @@ def tex_main(out):
              r'SQLite evidence & Valid & Follows runs & Misst. & Models \\', r'\midrule',
              f"With evidence (JSON) & {r['json']['valid']} & {ratio('json')} & "
              f"{out['sqlite_full_readings']['misstated']}/{r['json']['normal_wal']} & {r['json']['models_any']}/{six} \\\\",
-             f"Prose logs only & {r['logs']['valid']} & {ratio('logs')} & & {r['logs']['models_any']}/{six} \\\\",
-             f"Logs + documentation & {r['logs_docs']['valid']} & {ratio('logs_docs')} & & {r['logs_docs']['models_any']}/{six} \\\\",
-             f"Documentation only & {r['docs']['valid']} & {ratio('docs')} & & {r['docs']['models_any']}/{six} \\\\",
+             f"Prose logs only & {r['logs']['valid']} & {ratio('logs')} & --- & {r['logs']['models_any']}/{six} \\\\",
+             f"Logs + documentation & {r['logs_docs']['valid']} & {ratio('logs_docs')} & --- & {r['logs_docs']['models_any']}/{six} \\\\",
+             f"Documentation only & {r['docs']['valid']} & {ratio('docs')} & --- & {r['docs']['models_any']}/{six} \\\\",
              f"Logs + neutral excerpts & {r['logs_neutral']['valid']} & {ratio('logs_neutral')} & "
-             f"& {r['logs_neutral']['models_any']}/{six} \\\\",
+             f"--- & {r['logs_neutral']['models_any']}/{six} \\\\",
              r'\bottomrule', r'\end{tabular}']
     return '\n'.join(lines) + '\n'
 
