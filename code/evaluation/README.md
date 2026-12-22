@@ -576,3 +576,23 @@ clusters, source sentences) for 41/97, the three blind annotators (37, 38, 35),
 the expanded 118-statement set (47, 43, 44, 41) and the distinct model-claim
 count (25/67).  Outputs: `results/claim-rate-ci/summary.json` and
 `../paper/claim-rate-ci.tex`; tests in `code/tests/test_claim_rate_cis.py`.
+
+## Reliance matched-deletion power
+
+`claim_reliance_power.py` reads only the saved model-audit records to explain
+why matched deletion is non-estimable for 5 of 10 models (the frozen kernel
+evidence has one table item, cited by every full-context answer of those five
+models, so no same-kind uncited table control exists; 25 of 49 seeds), reports
+the observed discordant counts among the 24 estimable seeds (5 cited-only,
+0 uncited-only; exact two-sided p = 0.0625), and computes the minimum paired
+matched-deletion counts per model for 80% power at two-sided alpha = 0.05
+under an exact McNemar test across reliance effects of 5--30 points with 0% or
+10% background uncited change.  With 5 seeds the exact two-sided test has 0%
+power because its smallest attainable p is 2/32 = 0.0625.  Outputs:
+`results/reliance-power/summary.json` and `../paper/reliance-power.tex`; tests
+in `code/tests/test_claim_reliance_power.py`.
+
+`evidence_format.py --tex-main` also emits `../paper/sqlite-conflict.tex`, the
+compact conflict-regime table promoted to §5.5 (21/27 follow the runs, 13/21
+misstate, prose logs 10/30, logs with documentation 0/28, documentation only
+0/30, neutral excerpts 15/30; six hosted models).

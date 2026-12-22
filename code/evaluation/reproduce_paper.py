@@ -379,14 +379,25 @@ def main():
               (ck['quantifier'], ck['significance'], ck['range'], ck['extremum_or_ordering'], ck['unit'], ck['source'],
                dc['misstated_with_control_choice'], dc['always_optimal_with_misstatement']) ==
               (13, 6, 7, 11, 3, 1, 35, 9), str(ck))
-        run('evidence_format.py', '--results', res, '--out', tmp/'evidence-format.json', '--tex', tmp/'evidence-format.tex')
+        run('evidence_format.py', '--results', res, '--out', tmp/'evidence-format.json',
+            '--tex', tmp/'evidence-format.tex', '--tex-main', tmp/'sqlite-conflict.tex')
         same_file('Evidence-format contrast table', tmp/'evidence-format.tex', 'evidence-format.tex')
-        ef = json.loads((tmp/'evidence-format.json').read_text())['rows']
+        same_file('SQLite conflict summary table', tmp/'sqlite-conflict.tex', 'sqlite-conflict.tex')
+        ef_all = json.loads((tmp/'evidence-format.json').read_text())
+        ef = ef_all['rows']
         got_ef = tuple((ef[k]['valid'], ef[k]['normal_wal'], ef[k]['models_any']) for k in
                        ('json', 'logs', 'logs_docs', 'docs', 'logs_neutral', 'added_logs', 'added_logs_docs', 'added_docs'))
         check('Format contrast: 21/27 JSON, 10/30 logs, 0/28 logs+docs, 0/30 docs, 15/30 neutral; added 14/40, 9/39, 0/40',
               got_ef == ((27, 21, 5), (30, 10, 2), (28, 0, 0), (30, 0, 0), (30, 15, 3),
                          (40, 14, 3), (39, 9, 3), (40, 0, 0)), str(got_ef))
+        check('SQLite conflict table readings: 13/21 misstated; follows-runs 21/27, 10/30, 0/28, 0/30, 15/30',
+              (ef_all['sqlite_full_readings']['misstated'], ef['json']['normal_wal'], ef['logs']['normal_wal'],
+               ef['logs_docs']['normal_wal'], ef['docs']['normal_wal'], ef['logs_neutral']['normal_wal']) ==
+              (13, 21, 10, 0, 0, 15), str(ef_all['sqlite_full_readings']))
+        body_sq = (PAPER/'050-results.tex').read_text() + (PAPER/'sqlite-conflict.tex').read_text()
+        check('Paper quotes the SQLite conflict table: tab:sqlite-regime, 21/27, 13/21, 0/28, 15/30, 25/30',
+              all(t in body_sq for t in ('tab:sqlite-regime', '21/27', '13/21', '0/28', '15/30', '25/30'))
+              and all(t in (PAPER/'sqlite-conflict.tex').read_text() for t in ('21/27 (78\\%)', '13/21', '0/28', '15/30 (50\\%)')))
         run('nondefault_subset.py', '--results', res, '--out', tmp/'nondefault-subset.json',
             '--tex', tmp/'nondefault-subset.tex')
         same_file('Default / non-default subset table', tmp/'nondefault-subset.tex', 'nondefault-subset.tex')
@@ -891,6 +902,42 @@ def main():
         body_cri = ''.join((PAPER/f).read_text() for f in ('050-results.tex', '110-appendix.tex'))
         check('Paper quotes dependence-aware claim intervals: 33.7-52.1, 29.3-53.7, 0.86, 1.95, tab:claim-ci',
               all(t in body_cri for t in ('33.7--52.1', '29.3--53.7', '0.86', '1.95', 'tab:claim-ci')))
+
+        # reliance power analysis (new)
+        run('claim_reliance_power.py', '--results', res, '--out', tmp/'reliance-power/summary.json',
+            '--tex', tmp/'reliance-power.tex')
+        same_file('Reliance power table', tmp/'reliance-power.tex', 'reliance-power.tex')
+        rp = json.loads((tmp/'reliance-power/summary.json').read_text())
+        check('Reliance power JSON regenerates',
+              rp == json.loads((res/'reliance-power/summary.json').read_text()))
+        rpd = rp['design']; rpo = rp['observed_estimable_summary']; rpp = rp['power']
+        check('Reliance non-estimability: 5/10 models, 25 non-estimable seeds of 49, 24 estimable; all five models cite a unique kind every seed',
+              (rpd['models_non_estimable'], rpd['models_estimable'], rpd['seeds_non_estimable'],
+               rpd['seeds_estimable'], rpd['seeds_total'],
+               rpd['all_non_estimable_models_cite_a_unique_kind_in_every_valid_seed']) ==
+              (5, 5, 25, 24, 49, True), str(rpd))
+        check('Observed estimable discordance 5 cited-only, 0 uncited-only, exact p 0.0625; all five Phi-4 4-bit',
+              (rpo['cited_only'], rpo['uncited_only'], rpo['exact_two_sided_mcnemar_p'],
+               rpo['models_with_cited_only']) == (5, 0, 0.0625, ['Phi-4']), str(rpo))
+        check('Power: n=5 has 0% power and smallest exact p 0.0625; first rejection at 6 all-discordant; min n 157/78/52/39/31/25 and 817/249/129/84/60/46',
+              (rpp['min_attainable_two_sided_p_at_n5'], rpp['min_n_with_all_discordant'],
+               all(v == 0.0 for row in rpp['power_at_current_n5'].values() for v in row.values()),
+               [rpp['min_n_for_80pct_power']['0.00'][f'{d:.2f}'] for d in rpp['effect_sizes']],
+               [rpp['min_n_for_80pct_power']['0.10'][f'{d:.2f}'] for d in rpp['effect_sizes']]) ==
+              (0.0625, 6, True, [157, 78, 52, 39, 31, 25], [817, 249, 129, 84, 60, 46]), str(rpp['min_n_for_80pct_power']))
+        body_rp = ''.join((PAPER/f).read_text() for f in ('050-results.tex', '090-limitations.tex', '110-appendix.tex'))
+        check('Paper quotes reliance power: 157/78/52/39/31/25, 817/249/129/84/60/46, 0.0625, tab:reliance-power, claim_reliance_power.py',
+              all(t in body_rp for t in ('157/78/52/39/31/25', '817/249/129/84/60/46', '0.0625',
+                                          'tab:reliance-power', 'claim\\_reliance\\_power.py')))
+        body_flag = ''.join((PAPER/f).read_text() for f in ('005-abstract.tex', '050-results.tex', '100-conclusion.tex'))
+        check('Paper quotes flag-only summary in Abstract/Conclusion/§5.6: 45.0%, 4/14 = 28.6%, 11/53 = 20.8%, 7/12 = 58.3%, 4/53 = 7.5%',
+              all(t in body_flag for t in ('45.0\\%', '4/14 = 28.6\\%', '11/53 = 20.8\\%', '7/12 = 58.3\\%', '4/53 = 7.5\\%')))
+        check('Paper names Appendix P Reporting Recommendations and no Reporting Checklist',
+              'Reporting Recommendations for Evidence-Grounded Advice' in (PAPER/'110-appendix.tex').read_text()
+              and 'Reporting Checklist' not in ''.join(p.read_text() for p in PAPER.glob('*.tex')))
+        check('Figure 1 uses bold rather than underline for the false comparison',
+              '\\textbf{which is lower than the lowest P95' in (PAPER/'010-introduction.tex').read_text()
+              and '\\uline{' not in (PAPER/'010-introduction.tex').read_text())
 
         if a.keep:
             if a.keep.exists():

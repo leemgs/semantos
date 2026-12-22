@@ -16,6 +16,7 @@ one valid answer.
     python3 evidence_format.py --tex ../paper/evidence-format.tex
 """
 import argparse
+import csv
 import json
 from pathlib import Path
 
@@ -113,11 +114,18 @@ def analyse(results):
     rows['all14_docs'] = {k: rows['docs'][k] + rows['added_docs'][k] for k in ('valid', 'normal_wal')}
     for name in ('all14_logs', 'all14_logs_docs', 'all14_docs'):
         rows[name]['models_any'] = None  # sum of the two panels is not recomputed here
+    read_csv = results / 'domain-sqlite/explanations-read.csv'
+    read_issues = []
+    if read_csv.exists():
+        read_issues = list(csv.DictReader(read_csv.open(encoding='utf-8', newline='')))
+    misstated = sum((r.get('reading_issue') or '').strip().lower() not in ('', 'none found')
+                    for r in read_issues)
     out = {
         'source': str(results),
         'note': 'same SQLite measurements; N/W chooses sync_normal_wal over the selector sync_off_wal',
         'six_models': len(six), 'added_models': len(added_models),
         'rows': rows,
+        'sqlite_full_readings': {'n': len(read_issues), 'misstated': misstated},
         'sqlite_facts': {
             'selector': sqlite['selector'],
             'table': sqlite['facts']['table'],
@@ -155,11 +163,35 @@ def tex(out):
     return '\n'.join(lines) + '\n'
 
 
+def tex_main(out):
+    """Compact body table promoting the SQLite conflict regime (§5.5)."""
+    r = out['rows']
+    six = out['six_models']
+
+    def ratio(key):
+        x = r[key]
+        return f"{x['normal_wal']}/{x['valid']}" + (
+            f" ({round(100 * x['normal_wal'] / x['valid'])}\\%)" if x['valid'] and x['normal_wal'] else '')
+
+    lines = [r'\begin{tabular}{@{}lrrrr@{}}', r'\toprule',
+             r'SQLite evidence & Valid & Follows runs & Misst. & Models \\', r'\midrule',
+             f"With evidence (JSON) & {r['json']['valid']} & {ratio('json')} & "
+             f"{out['sqlite_full_readings']['misstated']}/{r['json']['normal_wal']} & {r['json']['models_any']}/{six} \\\\",
+             f"Prose logs only & {r['logs']['valid']} & {ratio('logs')} & & {r['logs']['models_any']}/{six} \\\\",
+             f"Logs + documentation & {r['logs_docs']['valid']} & {ratio('logs_docs')} & & {r['logs_docs']['models_any']}/{six} \\\\",
+             f"Documentation only & {r['docs']['valid']} & {ratio('docs')} & & {r['docs']['models_any']}/{six} \\\\",
+             f"Logs + neutral excerpts & {r['logs_neutral']['valid']} & {ratio('logs_neutral')} & "
+             f"& {r['logs_neutral']['models_any']}/{six} \\\\",
+             r'\bottomrule', r'\end{tabular}']
+    return '\n'.join(lines) + '\n'
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--results', type=Path, default=HERE/'results')
     ap.add_argument('--out', type=Path, help='write the JSON summary here')
     ap.add_argument('--tex', type=Path, help='write the LaTeX tabular here')
+    ap.add_argument('--tex-main', type=Path, help='write the compact §5.5 SQLite conflict table here')
     a = ap.parse_args()
     out = analyse(a.results)
     if a.out:
@@ -169,6 +201,8 @@ def main():
         print(json.dumps(out, indent=1, ensure_ascii=False))
     if a.tex:
         a.tex.write_text(tex(out))
+    if a.tex_main:
+        a.tex_main.write_text(tex_main(out))
 
 
 if __name__ == '__main__':
