@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Frozen non-author human-evaluation protocol (3 sheets, 86 items, 0 responses).
 
-The Semantos paper reports independent blind annotators on the 97-claim sheet
+This paper reports independent blind annotators on the 97-claim sheet
 and on the 27 SQLite Task B explanations, plus an author's blind reading of 38
 unseen items and of the same 27 Task B items and a 28-pair reader evaluation.
 This module supports the separate, pre-registered *non-author* blind kit that

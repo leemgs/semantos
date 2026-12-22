@@ -31,7 +31,8 @@ data statement, and how to apply the audit to another advisor.
 - **Frozen non-author human-evaluation protocol (2026-12-22).** A three-sheet,
   86-item non-author blind kit (`A_unseen38` 38 + `B_taskB27` 27 + `C_extra21`
   21; shuffle seed 20261223, empty response columns, SHA-256 checksums in
-  Appendix V, Table 54) is prepared and frozen; 0 independent non-author
+  Appendix V, Table 54) is prepared and frozen locally (the kit files and
+  manifest are not bundled in this anonymous repository); 0 independent non-author
   responses have been collected to date, and the author's blind readings are
   not substituted as independent non-author validation. The leak-free
   schema/return-sheet validators and the analytical precision/power numbers
