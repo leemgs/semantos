@@ -551,3 +551,28 @@ from the saved records.  Outputs: `results/blind-extension/summary.json`,
 `../paper/annotation-blind-extension/RESULTS.md`.
 
     python3 evaluation/score_human_blind_extension.py
+
+## Gate deployment modes: repair versus abstain/flag-only
+
+`gate_mode_evaluation.py` compares the two deployment policies of the same
+frozen rule module (`verifier_gate.py`, SHA-256 checked unchanged; no model
+call): repair mode edits flagged rationales, re-checks them and blocks the
+unrepairable ones, while abstain/flag-only mode serves only the gate-passed
+rationales unedited and withholds flagged ones for review.  It reports the
+shared detection operating point (recall, PPV, false-flag rate, F1, with Wilson
+and Clopper-Pearson 95% intervals), coverage and served-item risk with exact
+risk bounds on the blind 60, SQLite Task B (first and second blind readings),
+unseen 38, the 27 verified full-context explanations and the 432-statement
+stress benchmark, plus operational coverage on 853 unique natural explanations
+and 432 constructed statements.  Outputs: `results/gate-modes/summary.json`,
+`../paper/gate-modes.tex`, `../paper/gate-modes-deploy.tex` and
+`../paper/gate-modes-corpus.tex`; tests in `code/tests/test_gate_mode_evaluation.py`.
+
+## Dependence-aware claim-error-rate intervals
+
+`claim_rate_cis.py` recomputes Wilson / Clopper-Pearson intervals, CR1
+cluster-robust intervals and cluster bootstrap intervals (models, explanation
+clusters, source sentences) for 41/97, the three blind annotators (37, 38, 35),
+the expanded 118-statement set (47, 43, 44, 41) and the distinct model-claim
+count (25/67).  Outputs: `results/claim-rate-ci/summary.json` and
+`../paper/claim-rate-ci.tex`; tests in `code/tests/test_claim_rate_cis.py`.

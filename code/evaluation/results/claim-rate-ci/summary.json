@@ -1,0 +1,774 @@
+{
+  "provenance": {
+    "labels": "97 author-verified (AI-drafted) + 3 blind annotator sheets; 21 unlisted statements are programmatic rule checks (claim-boundary.json)",
+    "extra_verdicts": {
+      "supported": 15,
+      "overstated": 6
+    },
+    "n_extra": 21,
+    "bootstrap_reps": 20000,
+    "bootstrap_seed": 20261222,
+    "cluster_levels": {
+      "model": "the 10 LLMs",
+      "explanation": "connected components of the explanation-to-claim mapping (full context) plus (model, variant) groups for variant claims",
+      "sentence": "full-context claims sharing the exact source sentence; variant claims separate"
+    }
+  },
+  "sets": {
+    "n97": {
+      "verified": {
+        "label": "AI-drafted, author-verified",
+        "k": 41,
+        "n": 97,
+        "rate": 0.4227,
+        "wilson95": [
+          0.4227,
+          0.3292,
+          0.5221
+        ],
+        "cp95": [
+          0.323,
+          0.5272
+        ],
+        "clusters": {
+          "model": {
+            "cr1": {
+              "p": 0.4227,
+              "se": 0.0466,
+              "ci95": [
+                0.3313,
+                0.514
+              ],
+              "groups": 10,
+              "avg_cluster_size": 9.7,
+              "deff": 0.8634,
+              "icc": -0.0157
+            },
+            "bootstrap": {
+              "reps": 20000,
+              "seed": 20261222,
+              "groups": 10,
+              "ci95": [
+                0.3367,
+                0.5213
+              ],
+              "median": 0.4245
+            },
+            "g": 10
+          },
+          "explanation": {
+            "cr1": {
+              "p": 0.4227,
+              "se": 0.045,
+              "ci95": [
+                0.3346,
+                0.5108
+              ],
+              "groups": 26,
+              "avg_cluster_size": 3.7308,
+              "deff": 0.8032,
+              "icc": -0.0721
+            },
+            "bootstrap": {
+              "reps": 20000,
+              "seed": 20261222,
+              "groups": 26,
+              "ci95": [
+                0.3385,
+                0.5352
+              ],
+              "median": 0.4247
+            },
+            "g": 26
+          },
+          "sentence": {
+            "cr1": {
+              "p": 0.4227,
+              "se": 0.0683,
+              "ci95": [
+                0.2887,
+                0.5566
+              ],
+              "groups": 54,
+              "avg_cluster_size": 1.7963,
+              "deff": 1.857,
+              "icc": 1.0762
+            },
+            "bootstrap": {
+              "reps": 20000,
+              "seed": 20261222,
+              "groups": 54,
+              "ci95": [
+                0.2935,
+                0.5591
+              ],
+              "median": 0.4211
+            },
+            "g": 54
+          }
+        }
+      },
+      "annotator2": {
+        "label": "blind annotator 2",
+        "k": 37,
+        "n": 97,
+        "rate": 0.3814,
+        "wilson95": [
+          0.3814,
+          0.291,
+          0.4809
+        ],
+        "cp95": [
+          0.2847,
+          0.4857
+        ],
+        "clusters": {
+          "model": {
+            "cr1": {
+              "p": 0.3814,
+              "se": 0.0585,
+              "ci95": [
+                0.2669,
+                0.496
+              ],
+              "groups": 10,
+              "avg_cluster_size": 9.7,
+              "deff": 1.4047,
+              "icc": 0.0465
+            },
+            "bootstrap": {
+              "reps": 20000,
+              "seed": 20261222,
+              "groups": 10,
+              "ci95": [
+                0.2673,
+                0.5
+              ],
+              "median": 0.3832
+            },
+            "g": 10
+          },
+          "explanation": {
+            "cr1": {
+              "p": 0.3814,
+              "se": 0.048,
+              "ci95": [
+                0.2874,
+                0.4755
+              ],
+              "groups": 26,
+              "avg_cluster_size": 3.7308,
+              "deff": 0.9472,
+              "icc": -0.0194
+            },
+            "bootstrap": {
+              "reps": 20000,
+              "seed": 20261222,
+              "groups": 26,
+              "ci95": [
+                0.2826,
+                0.4878
+              ],
+              "median": 0.3818
+            },
+            "g": 26
+          },
+          "sentence": {
+            "cr1": {
+              "p": 0.3814,
+              "se": 0.0686,
+              "ci95": [
+                0.2469,
+                0.516
+              ],
+              "groups": 54,
+              "avg_cluster_size": 1.7963,
+              "deff": 1.9366,
+              "icc": 1.1761
+            },
+            "bootstrap": {
+              "reps": 20000,
+              "seed": 20261222,
+              "groups": 54,
+              "ci95": [
+                0.25,
+                0.5167
+              ],
+              "median": 0.3796
+            },
+            "g": 54
+          }
+        }
+      },
+      "annotator3": {
+        "label": "blind annotator 3",
+        "k": 38,
+        "n": 97,
+        "rate": 0.3918,
+        "wilson95": [
+          0.3918,
+          0.3005,
+          0.4912
+        ],
+        "cp95": [
+          0.2942,
+          0.4961
+        ],
+        "clusters": {
+          "model": {
+            "cr1": {
+              "p": 0.3918,
+              "se": 0.0596,
+              "ci95": [
+                0.2749,
+                0.5086
+              ],
+              "groups": 10,
+              "avg_cluster_size": 9.7,
+              "deff": 1.4458,
+              "icc": 0.0512
+            },
+            "bootstrap": {
+              "reps": 20000,
+              "seed": 20261222,
+              "groups": 10,
+              "ci95": [
+                0.2959,
+                0.5231
+              ],
+              "median": 0.3939
+            },
+            "g": 10
+          },
+          "explanation": {
+            "cr1": {
+              "p": 0.3918,
+              "se": 0.0561,
+              "ci95": [
+                0.2818,
+                0.5018
+              ],
+              "groups": 26,
+              "avg_cluster_size": 3.7308,
+              "deff": 1.2822,
+              "icc": 0.1034
+            },
+            "bootstrap": {
+              "reps": 20000,
+              "seed": 20261222,
+              "groups": 26,
+              "ci95": [
+                0.3,
+                0.5294
+              ],
+              "median": 0.3939
+            },
+            "g": 26
+          },
+          "sentence": {
+            "cr1": {
+              "p": 0.3918,
+              "se": 0.0653,
+              "ci95": [
+                0.2638,
+                0.5197
+              ],
+              "groups": 54,
+              "avg_cluster_size": 1.7963,
+              "deff": 1.7344,
+              "icc": 0.9222
+            },
+            "bootstrap": {
+              "reps": 20000,
+              "seed": 20261222,
+              "groups": 54,
+              "ci95": [
+                0.2717,
+                0.5256
+              ],
+              "median": 0.3922
+            },
+            "g": 54
+          }
+        }
+      },
+      "annotator4": {
+        "label": "blind annotator 4",
+        "k": 35,
+        "n": 97,
+        "rate": 0.3608,
+        "wilson95": [
+          0.3608,
+          0.2722,
+          0.46
+        ],
+        "cp95": [
+          0.2658,
+          0.4646
+        ],
+        "clusters": {
+          "model": {
+            "cr1": {
+              "p": 0.3608,
+              "se": 0.0585,
+              "ci95": [
+                0.2461,
+                0.4755
+              ],
+              "groups": 10,
+              "avg_cluster_size": 9.7,
+              "deff": 1.4401,
+              "icc": 0.0506
+            },
+            "bootstrap": {
+              "reps": 20000,
+              "seed": 20261222,
+              "groups": 10,
+              "ci95": [
+                0.2727,
+                0.5
+              ],
+              "median": 0.3627
+            },
+            "g": 10
+          },
+          "explanation": {
+            "cr1": {
+              "p": 0.3608,
+              "se": 0.0538,
+              "ci95": [
+                0.2554,
+                0.4662
+              ],
+              "groups": 26,
+              "avg_cluster_size": 3.7308,
+              "deff": 1.2164,
+              "icc": 0.0792
+            },
+            "bootstrap": {
+              "reps": 20000,
+              "seed": 20261222,
+              "groups": 26,
+              "ci95": [
+                0.2815,
+                0.5172
+              ],
+              "median": 0.3636
+            },
+            "g": 26
+          },
+          "sentence": {
+            "cr1": {
+              "p": 0.3608,
+              "se": 0.064,
+              "ci95": [
+                0.2354,
+                0.4862
+              ],
+              "groups": 54,
+              "avg_cluster_size": 1.7963,
+              "deff": 1.722,
+              "icc": 0.9067
+            },
+            "bootstrap": {
+              "reps": 20000,
+              "seed": 20261222,
+              "groups": 54,
+              "ci95": [
+                0.2442,
+                0.4941
+              ],
+              "median": 0.36
+            },
+            "g": 54
+          }
+        }
+      }
+    },
+    "n118": {
+      "verified": {
+        "label": "AI-drafted, author-verified",
+        "k": 47,
+        "n": 118,
+        "rate": 0.3983,
+        "wilson95": [
+          0.3983,
+          0.3145,
+          0.4885
+        ],
+        "cp95": [
+          0.3093,
+          0.4925
+        ],
+        "clusters": {
+          "model": {
+            "cr1": {
+              "p": 0.3983,
+              "se": 0.0629,
+              "ci95": [
+                0.2751,
+                0.5215
+              ],
+              "groups": 10,
+              "avg_cluster_size": 11.8,
+              "deff": 1.9458,
+              "icc": 0.0876
+            },
+            "bootstrap": {
+              "reps": 20000,
+              "seed": 20261222,
+              "groups": 10,
+              "ci95": [
+                0.2931,
+                0.537
+              ],
+              "median": 0.4015
+            },
+            "g": 10
+          },
+          "explanation": {
+            "cr1": {
+              "p": 0.3983,
+              "se": 0.0596,
+              "ci95": [
+                0.2815,
+                0.5152
+              ],
+              "groups": 26,
+              "avg_cluster_size": 4.5385,
+              "deff": 1.7499,
+              "icc": 0.2119
+            },
+            "bootstrap": {
+              "reps": 20000,
+              "seed": 20261222,
+              "groups": 26,
+              "ci95": [
+                0.2991,
+                0.5517
+              ],
+              "median": 0.4
+            },
+            "g": 26
+          },
+          "sentence": {
+            "cr1": {
+              "p": 0.3983,
+              "se": 0.059,
+              "ci95": [
+                0.2826,
+                0.514
+              ],
+              "groups": 75,
+              "avg_cluster_size": 1.5733,
+              "deff": 1.7166,
+              "icc": 1.2499
+            },
+            "bootstrap": {
+              "reps": 20000,
+              "seed": 20261222,
+              "groups": 75,
+              "ci95": [
+                0.2867,
+                0.5152
+              ],
+              "median": 0.3967
+            },
+            "g": 75
+          }
+        }
+      },
+      "annotator2": {
+        "label": "blind annotator 2",
+        "k": 43,
+        "n": 118,
+        "rate": 0.3644,
+        "wilson95": [
+          0.3644,
+          0.2831,
+          0.4542
+        ],
+        "cp95": [
+          0.2778,
+          0.458
+        ],
+        "clusters": {
+          "model": {
+            "cr1": {
+              "p": 0.3644,
+              "se": 0.065,
+              "ci95": [
+                0.237,
+                0.4918
+              ],
+              "groups": 10,
+              "avg_cluster_size": 11.8,
+              "deff": 2.1515,
+              "icc": 0.1066
+            },
+            "bootstrap": {
+              "reps": 20000,
+              "seed": 20261222,
+              "groups": 10,
+              "ci95": [
+                0.2526,
+                0.5093
+              ],
+              "median": 0.3651
+            },
+            "g": 10
+          },
+          "explanation": {
+            "cr1": {
+              "p": 0.3644,
+              "se": 0.0585,
+              "ci95": [
+                0.2498,
+                0.479
+              ],
+              "groups": 26,
+              "avg_cluster_size": 4.5385,
+              "deff": 1.7421,
+              "icc": 0.2097
+            },
+            "bootstrap": {
+              "reps": 20000,
+              "seed": 20261222,
+              "groups": 26,
+              "ci95": [
+                0.2621,
+                0.5063
+              ],
+              "median": 0.3644
+            },
+            "g": 26
+          },
+          "sentence": {
+            "cr1": {
+              "p": 0.3644,
+              "se": 0.0593,
+              "ci95": [
+                0.2482,
+                0.4806
+              ],
+              "groups": 75,
+              "avg_cluster_size": 1.5733,
+              "deff": 1.7895,
+              "icc": 1.377
+            },
+            "bootstrap": {
+              "reps": 20000,
+              "seed": 20261222,
+              "groups": 75,
+              "ci95": [
+                0.2521,
+                0.48
+              ],
+              "median": 0.3622
+            },
+            "g": 75
+          }
+        }
+      },
+      "annotator3": {
+        "label": "blind annotator 3",
+        "k": 44,
+        "n": 118,
+        "rate": 0.3729,
+        "wilson95": [
+          0.3729,
+          0.2909,
+          0.4628
+        ],
+        "cp95": [
+          0.2856,
+          0.4667
+        ],
+        "clusters": {
+          "model": {
+            "cr1": {
+              "p": 0.3729,
+              "se": 0.0549,
+              "ci95": [
+                0.2654,
+                0.4804
+              ],
+              "groups": 10,
+              "avg_cluster_size": 11.8,
+              "deff": 1.5182,
+              "icc": 0.048
+            },
+            "bootstrap": {
+              "reps": 20000,
+              "seed": 20261222,
+              "groups": 10,
+              "ci95": [
+                0.2885,
+                0.5109
+              ],
+              "median": 0.373
+            },
+            "g": 10
+          },
+          "explanation": {
+            "cr1": {
+              "p": 0.3729,
+              "se": 0.0514,
+              "ci95": [
+                0.2721,
+                0.4737
+              ],
+              "groups": 26,
+              "avg_cluster_size": 4.5385,
+              "deff": 1.3345,
+              "icc": 0.0945
+            },
+            "bootstrap": {
+              "reps": 20000,
+              "seed": 20261222,
+              "groups": 26,
+              "ci95": [
+                0.2924,
+                0.5211
+              ],
+              "median": 0.3731
+            },
+            "g": 26
+          },
+          "sentence": {
+            "cr1": {
+              "p": 0.3729,
+              "se": 0.0563,
+              "ci95": [
+                0.2625,
+                0.4832
+              ],
+              "groups": 75,
+              "avg_cluster_size": 1.5733,
+              "deff": 1.5991,
+              "icc": 1.045
+            },
+            "bootstrap": {
+              "reps": 20000,
+              "seed": 20261222,
+              "groups": 75,
+              "ci95": [
+                0.2667,
+                0.4867
+              ],
+              "median": 0.3724
+            },
+            "g": 75
+          }
+        }
+      },
+      "annotator4": {
+        "label": "blind annotator 4",
+        "k": 41,
+        "n": 118,
+        "rate": 0.3475,
+        "wilson95": [
+          0.3475,
+          0.2676,
+          0.437
+        ],
+        "cp95": [
+          0.2622,
+          0.4406
+        ],
+        "clusters": {
+          "model": {
+            "cr1": {
+              "p": 0.3475,
+              "se": 0.0664,
+              "ci95": [
+                0.2173,
+                0.4776
+              ],
+              "groups": 10,
+              "avg_cluster_size": 11.8,
+              "deff": 2.2959,
+              "icc": 0.12
+            },
+            "bootstrap": {
+              "reps": 20000,
+              "seed": 20261222,
+              "groups": 10,
+              "ci95": [
+                0.25,
+                0.5143
+              ],
+              "median": 0.349
+            },
+            "g": 10
+          },
+          "explanation": {
+            "cr1": {
+              "p": 0.3475,
+              "se": 0.061,
+              "ci95": [
+                0.2279,
+                0.467
+              ],
+              "groups": 26,
+              "avg_cluster_size": 4.5385,
+              "deff": 1.9355,
+              "icc": 0.2644
+            },
+            "bootstrap": {
+              "reps": 20000,
+              "seed": 20261222,
+              "groups": 26,
+              "ci95": [
+                0.2602,
+                0.5312
+              ],
+              "median": 0.3491
+            },
+            "g": 26
+          },
+          "sentence": {
+            "cr1": {
+              "p": 0.3475,
+              "se": 0.0553,
+              "ci95": [
+                0.2391,
+                0.4558
+              ],
+              "groups": 75,
+              "avg_cluster_size": 1.5733,
+              "deff": 1.591,
+              "icc": 1.0307
+            },
+            "bootstrap": {
+              "reps": 20000,
+              "seed": 20261222,
+              "groups": 75,
+              "ci95": [
+                0.2441,
+                0.4602
+              ],
+              "median": 0.3468
+            },
+            "g": 75
+          }
+        }
+      }
+    }
+  },
+  "distinct_model_claim": {
+    "k": 25,
+    "n": 67,
+    "rate": 0.3731,
+    "wilson95": [
+      0.3731,
+      0.2672,
+      0.4928
+    ],
+    "cp95": [
+      0.258,
+      0.4999
+    ]
+  },
+  "frozen_gate_unchanged": true
+}

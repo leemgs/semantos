@@ -811,6 +811,87 @@ def main():
               all(t in body_be for t in ('32 of 38', '0.65', '16 of 28', '10/14 clean',
                                          '12 repairs', '0.32', '0.22', 'app:blindext')))
 
+        # deployment modes of the frozen gate: repair versus abstain/flag-only (new)
+        run('gate_mode_evaluation.py', 'evaluate', '--results', res, '--paper', PAPER,
+            '--out', tmp/'gate-modes', '--tex', tmp/'gate-modes.tex',
+            '--corpus-tex', tmp/'gate-modes-corpus.tex')
+        same_file('Gate mode detection table', tmp/'gate-modes.tex', 'gate-modes.tex')
+        same_file('Gate mode deployment table', tmp/'gate-modes-deploy.tex', 'gate-modes-deploy.tex')
+        same_file('Gate mode corpus table', tmp/'gate-modes-corpus.tex', 'gate-modes-corpus.tex')
+        gmj = json.loads((tmp/'gate-modes/summary.json').read_text())
+        check('Gate mode JSON regenerates',
+              gmj == json.loads((res/'gate-modes/summary.json').read_text()))
+        check('Gate modes: frozen verifier_gate.py unchanged',
+              gmj['frozen']['unchanged'] is True and gmj['frozen']['no_model_call'] is True)
+        gm = gmj['sets']
+        check('Flag-only mode: blind 60 27/60 served (0/27 misstated, CP upper 12.8%), Task B 12/27 (0/12, upper 26.5%), unseen 14/38 (4/14, CP 8.4-58.1%); pooled 4/53 (7.5%) / second reading 11/53 (20.8%)',
+              (gm['blind60']['abstain']['served'], gm['blind60']['abstain']['served_misstated'],
+               gm['blind60']['abstain']['served_error_rate']['cp95'],
+               gm['sqlite_taskb_first']['abstain']['served'],
+               gm['sqlite_taskb_first']['abstain']['served_misstated'],
+               gm['sqlite_taskb_first']['abstain']['served_error_rate']['cp95'],
+               gm['unseen38']['abstain']['served'], gm['unseen38']['abstain']['served_misstated'],
+               gm['unseen38']['abstain']['served_error_rate']['cp95'],
+               gm['pooled_human_primary']['abstain']['served'],
+               gm['pooled_human_primary']['abstain']['served_misstated'],
+               gm['pooled_human_second']['abstain']['served_misstated']) ==
+              (27, 0, [0.0, 0.1277], 12, 0, [0.0, 0.2646], 14, 4, [0.0839, 0.581], 53, 4, 11),
+              str(gm['blind60']['abstain']))
+        check('Repair mode serves 60/60, 27/27, 36/38, 27/27, 408/432; 853 unique natural: 504 repaired clean, 8 blocked, 845 served (99.1%)',
+              (gm['blind60']['repair']['served'], gm['sqlite_taskb_first']['repair']['served'],
+               gm['unseen38']['repair']['served'], gm['full27_verified']['repair']['served'],
+               gm['stress432']['repair']['served'],
+               gmj['corpora']['unique_natural853']['repair']['served'],
+               gmj['corpora']['unique_natural853']['repair']['repaired_clean'],
+               gmj['corpora']['unique_natural853']['repair']['blocked']) ==
+              (60, 27, 36, 27, 408, 845, 504, 8), str(gmj['corpora']['unique_natural853']))
+        check('Flag-only coverage on stored corpora: 341/853 (40.0%); strict 202; strict+citations 104; 330 variants 149/77/42 vs repair 328',
+              (gmj['corpora']['unique_natural853']['abstain']['served'],
+               gmj['corpora']['unique_natural853']['abstain_withhold_incomplete']['served'],
+               gmj['corpora']['unique_natural853']['abstain_withhold_incomplete_and_citations']['served'],
+               gmj['corpora']['variants330']['abstain']['served'],
+               gmj['corpora']['variants330']['abstain_withhold_incomplete']['served'],
+               gmj['corpora']['variants330']['abstain_withhold_incomplete_and_citations']['served'],
+               gmj['corpora']['variants330']['repair']['served']) ==
+              (341, 202, 104, 149, 77, 42, 328), str(gmj['corpora']['unique_natural853']))
+        check('Repair-mode human evidence: 12/28 repairs carry an awkward/false claim (42.9%, CP 24.5-62.8%) vs 15/28 originals; 16/28 preferred (p=0.57); consistency residual 0/683 (CP upper 0.54%)',
+              (gmj['repair_quality']['reader_eval']['repaired_has_awkward_or_false_claim']['k'],
+               gmj['repair_quality']['reader_eval']['repaired_has_awkward_or_false_claim']['cp95'],
+               gmj['repair_quality']['reader_eval']['original_has_awkward_or_false_claim']['k'],
+               gmj['repair_quality']['reader_eval']['prefer_repair_faithful']['k'],
+               gmj['repair_quality']['reader_eval']['prefer_repair_faithful']['sign_p'],
+               gmj['repair_quality']['consistency_audit']['all_repaired_clean'],
+               gmj['repair_quality']['consistency_audit']['all_residual'],
+               gmj['repair_quality']['consistency_audit']['all_residual_rate']['cp95']) ==
+              (12, [0.2446, 0.6282], 15, 16, 0.5716, 683, 0, [0.0, 0.0054]),
+              str(gmj['repair_quality']['reader_eval']))
+        body_gm = ''.join((PAPER/f).read_text() for f in ('050-results.tex', '060-discussion.tex',
+                                                          '110-appendix.tex'))
+        check('Paper quotes the mode comparison: 12 of 28, 45.0%, 12.8%, 26.5%, 28.6%, 7.5%, 99.1%, 853, app:gatemodes',
+              all(t in body_gm for t in ('12 of 28', '45.0\\%', '12.8\\%', '26.5\\%', '28.6\\%',
+                                         '7.5\\%', '99.1\\%', '853', 'app:gatemodes')))
+
+        # dependence-aware intervals for the headline claim-error rate (new)
+        run('claim_rate_cis.py', 'evaluate', '--results', res, '--paper', PAPER,
+            '--out', tmp/'claim-rate-ci', '--tex', tmp/'claim-rate-ci.tex')
+        same_file('Claim-rate dependence table', tmp/'claim-rate-ci.tex', 'claim-rate-ci.tex')
+        crij = json.loads((tmp/'claim-rate-ci/summary.json').read_text())
+        check('Claim-rate CI JSON regenerates',
+              crij == json.loads((res/'claim-rate-ci/summary.json').read_text()))
+        v97 = crij['sets']['n97']['verified']; v118 = crij['sets']['n118']['verified']
+        check('Claim rates: 41/97 (CP 32.3-52.7; model CR1 33.1-51.4, bootstrap 33.7-52.1, deff 0.86); annotators 37/38/35; 47/118 (CP 30.9-49.2; CR1 27.5-52.1, bootstrap 29.3-53.7, deff 1.95)',
+              (v97['k'], v97['cp95'], v97['clusters']['model']['cr1']['ci95'],
+               v97['clusters']['model']['bootstrap']['ci95'], v97['clusters']['model']['cr1']['deff'],
+               [crij['sets']['n97'][k]['k'] for k in ('annotator2', 'annotator3', 'annotator4')],
+               v118['k'], v118['n'], v118['cp95'], v118['clusters']['model']['cr1']['ci95'],
+               v118['clusters']['model']['bootstrap']['ci95'], v118['clusters']['model']['cr1']['deff']) ==
+              (41, [0.323, 0.5272], [0.3313, 0.514], [0.3367, 0.5213], 0.8634, [37, 38, 35],
+               47, 118, [0.3093, 0.4925], [0.2751, 0.5215], [0.2931, 0.537], 1.9458),
+              str(v97['clusters']['model']))
+        body_cri = ''.join((PAPER/f).read_text() for f in ('050-results.tex', '110-appendix.tex'))
+        check('Paper quotes dependence-aware claim intervals: 33.7-52.1, 29.3-53.7, 0.86, 1.95, tab:claim-ci',
+              all(t in body_cri for t in ('33.7--52.1', '29.3--53.7', '0.86', '1.95', 'tab:claim-ci')))
+
         if a.keep:
             if a.keep.exists():
                 shutil.rmtree(a.keep)

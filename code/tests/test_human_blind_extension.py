@@ -162,7 +162,7 @@ class HumanBlindExtensionTests(unittest.TestCase):
         self.assertIn('32 of 38', abstract)
         self.assertIn('agrees on 32 (84.2', limit)
         self.assertIn('16 of 28', res)
-        self.assertIn('10/14 clean', res)
+        self.assertIn('10/14 clean', abstract)
         self.assertIn('12 repairs', res)
         self.assertIn('17 (63.0', res)
         self.assertIn('17 of 27', intro)
