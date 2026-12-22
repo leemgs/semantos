@@ -950,3 +950,100 @@ On the 28 pairs (Table~\ref{tab:reader-eval}) the repaired text is preferred on 
 \input{reader-eval.tex}
 \end{adjustbox}
 \end{table}
+
+\section{Independent Non-Author Human-Evaluation Protocol (Pre-Registered / Pending Collection)}
+\label{app:humanprotocol}
+
+\paragraph{Status.}
+The independent blind readings reported in this paper are limited: three non-author blind annotators labeled the $97$ extracted claims (after a single author verified the drafted labels), one independent blind annotator labeled the $27$ SQLite Task B explanations, and the second reading of those $27$ items, the $38$ unseen items and the $28$-pair reader evaluation were completed by an author (App.~\ref{app:blindext}).
+The author's blind readings are not independent non-author validation and are not substituted as such.
+We prepared and froze a three-sheet, $86$-item non-author blind kit covering the gaps---the $38$ unseen items (A), the $27$ SQLite Task B items for a fresh independent multi-rater reading (B), and the $21$ extra unlisted statements (C)---with all response columns empty.
+At the time of writing \textbf{zero independent non-author responses have been collected for this kit}; the kit is pre-registered to run after submission (camera-ready or the next cycle), and no agreement or human-label number from it is reported here.
+
+\paragraph{Sampling frame and sheets.}
+Three blinded CSVs (and the same sheets in a workbook) were shuffled with seed $20261223$ and relabeled:
+(i)~\texttt{A\_unseen38} ($38$ items, \texttt{A01}--\texttt{A38}) sampled from the $106$ unseen held-out explanations, stratified by gate state and completeness ($20$ flagged complete, $12$ passed complete, $2$ blocked, $2$ flagged incomplete, $2$ passed incomplete; population $42/30/2/24/8$; prior author reading $26$~Y / $12$~N);
+(ii)~\texttt{B\_taskB27} ($27$ items, \texttt{B01}--\texttt{B27}) the SQLite Task B explanations (prior first independent blind annotator $14$~yes / $13$~no; second author reading $19$~Y / $8$~N; union $21$~yes);
+(iii)~\texttt{C\_extra21} ($21$ items, \texttt{C01}--\texttt{C21}) the unlisted statements from the blind extraction of the $27$ full-context explanations (prior programmatic check: $15$ supported, $6$ overstated, $0$ wrong; not a human label).
+Blind sheets carry only the blinded \texttt{item\_id}, evidence summary, explanation (and for C the single \texttt{statement\_to\_judge}) and empty response columns; no gold or prior label, gate verdict, model, seed or key appears in them.
+
+\paragraph{Rubric and label scales.}
+Sheet A: \texttt{has\_factual\_error} $\in\{\mathrm{Y},\mathrm{N},\mathrm{Unclear}\}$ on whether the explanation asserts, against the supplied evidence, any of: wrong value, range, extremum, mean, count or unit; a false comparison or ordering; wrong attribution to another table or run; an over-strong universal or frequency claim (e.g.\ ``consistently'' where the configuration is lowest in only $8$ of $10$ blocks); significance without a test; or a claim about evidence not supplied.
+Not Y: the recommendation itself, goal or method statements, rounding, and hedged \emph{suggests/likely} phrasing; a sentence truncated by the length limit is judged on its visible part.
+When Y, an optional \texttt{error\_type} is one of \texttt{wrong\_value}, \texttt{wrong\_unit}, \texttt{range\_or\_extremum}, \texttt{table\_attribution}, \texttt{superlative\_or\_comparison}, \texttt{quantifier\_or\_frequency}, \texttt{unsupported\_significance}, \texttt{other}.
+Sheet B: \texttt{contains\_misstatement} as above, plus \texttt{misreports\_training\_table} $\in\{\mathrm{Y},\mathrm{N},\mathrm{Unclear}\}$ (Y only when the explanation misdescribes the training table itself).
+Sheet C: \texttt{verdict} $\in\{\textit{supported},\textit{overstated},\textit{wrong}\}$ for the single \texttt{statement\_to\_judge} only: supported (rounding allowed), overstated (exaggerated regularity, significance, strength or comparison), wrong (value, range, extremum, ordering, attribution or unit wrong).
+\texttt{Unclear} is a recorded category with optional \texttt{notes}; partial completion is accepted and the completion count is reported; blanks are never imputed.
+
+\paragraph{Blinding, independence, adjudication.}
+Annotators are independent non-authors.
+They do not open the key folder, do not consult other label files, paper drafts, earlier verdicts or other reviewers' opinions, do not query an AI chatbot, leave \texttt{item\_id} unchanged, and return their own file.
+Pre-adjudication returns are frozen first, and every agreement statistic is computed on them; disagreements are resolved by a third independent non-author adjudicator (or by majority where three or more annotators are available), keeping the pre-adjudication labels on record.
+For unclear items the primary analysis reports Y/N item rates excluding Unclear, with the Unclear share reported, and a sensitivity analysis treats Unclear as Y and as N.
+
+\paragraph{Target agreement and inference metrics.}
+For the binary sheets (A, B) we report the positive rate with Wilson $95\%$ CI, percent agreement, pairwise Cohen's $\kappa$, and Fleiss' $\kappa$ / Krippendorff's $\alpha$ (nominal) across annotators with item-bootstrap intervals; for the three-way C sheet, Krippendorff's $\alpha$ (nominal) and Fleiss' $\kappa$.
+Against the prior labels (author reading on A, first independent annotator and second author reading on B, programmatic check on C) we report percent agreement and Cohen's $\kappa$; against the frozen verifier gate we report TPR, FPR, accuracy and $\kappa$ with Wilson / Clopper--Pearson intervals exactly as in App.~\ref{app:gate}, and paired binary contrasts use the exact two-sided McNemar test.
+
+\paragraph{Deterministic precision and power (analytical; zero data).}
+Table~\ref{tab:humanpower-sem} reports the design precision computed by \texttt{code/evaluation/human\_eval\_protocol.py} from closed-form and exact binomial expressions only (no observations, no simulated labels).
+At $p{=}0.5$ the Wilson $95\%$ half-width is $0.103$ pooled over $86$ items, $0.152$ on the $38$ unseen items, $0.176$ on the $27$ Task B items and $0.197$ on the $21$ statements of C; at $p{=}0.7$ they are $0.095$, $0.140$, $0.164$ and $0.183$.
+Agreement is even less precise: at balanced marginals with $\kappa{=}0.8$ the $\kappa$ $95\%$ half-width is $0.127$ on $n{=}86$, $0.191$ on $n{=}38$, $0.226$ on $n{=}27$ and $0.257$ on $n{=}21$; only pooled agreement on $86$ items can resolve moderate differences.
+For a paired binary contrast the exact two-sided McNemar test needs six one-direction discordant items at $\alpha{=}0.05$; at a $20\%$ discordant rate the pooled $n{=}86$ minimum detectable imbalance is $\delta{=}0.69$ among discordant pairs ($13.8$-point paired difference) at $80\%$ power, while $n{=}38$ reaches only $80.0\%$ power at $\delta{=}1$ and the smaller sheets are underpowered (max power $0.461$ at $n{=}27$ and $0.231$ at $n{=}21$ for $d{=}0.2$).
+The kit is a small-scale protocol check; per-sheet differences should be read descriptively.
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Analytical design precision for the frozen $86$-item non-author kit (zero responses collected; closed-form/exact calculation by \texttt{code/evaluation/human\_eval\_protocol.py}; no observations or simulation). (A) Wilson $95\%$ half-width by observed rate $p$. (B) $95\%$ half-width of Cohen's $\kappa$ (two binary raters, equal marginals $0.5$) by target $\kappa$. (C) Exact two-sided McNemar minimum detectable imbalance $\delta$ among discordant pairs and implied paired rate difference $d\delta$ at $80\%$ power, $\alpha=0.05$ (--- = not attainable at $80\%$ power; last column gives max power at $\delta{=}1$, $d{=}0.2$).}
+\label{tab:humanpower-sem}
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\multicolumn{7}{@{}l}{\textit{(A) Wilson $95\%$ half-width}} \\
+\midrule
+$n$ & $p{=}0.50$ & 0.70 & 0.85 & 0.90 & & \\
+86 & 0.103 & 0.095 & 0.075 & 0.064 & & \\
+38 & 0.152 & 0.140 & 0.113 & 0.098 & & \\
+27 & 0.176 & 0.164 & 0.133 & 0.117 & & \\
+21 & 0.197 & 0.183 & 0.150 & 0.133 & & \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{(B) Cohen's $\kappa$ $95\%$ half-width} (balanced marginals)} \\
+\midrule
+$n$ & $\kappa{=}0.6$ & 0.7 & 0.8 & 0.9 & & \\
+86 & 0.169 & 0.151 & 0.127 & 0.092 & & \\
+38 & 0.254 & 0.227 & 0.191 & 0.139 & & \\
+27 & 0.302 & 0.269 & 0.226 & 0.164 & & \\
+21 & 0.342 & 0.305 & 0.257 & 0.186 & & \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{(C) Exact McNemar MDE}, $80\%$ power} \\
+\midrule
+$n$ & $\delta_{0.2}$ & $d\delta$ (pts) & $\delta_{0.3}$ & $d\delta$ (pts) & max power & \\
+86 & 0.69 & 13.8 & 0.57 & 17.1 & 1.000 & \\
+38 & --- & --- & 0.83 & 24.9 & 0.800 & \\
+27 & --- & --- & 0.965 & 28.9 & 0.461 & \\
+21 & --- & --- & --- & --- & 0.231 & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Frozen packet checksums.}
+The six blind kit files are frozen; their SHA-256 digests (verified against the kit manifest) are listed in Table~\ref{tab:humanchecksums-sem}.
+The key folder, prior labels and author identifiers are excluded from the repository and this paper.
+
+\begin{table*}[t]
+\centering\scriptsize
+\caption{SHA-256 checksums of the frozen blind non-author human-evaluation kit files (shown in four 16-digit blocks; the workbook mirror's distributed filename is omitted for double-blind review).}
+\label{tab:humanchecksums-sem}
+\begin{tabular}{@{}p{0.35\linewidth}p{0.60\linewidth}@{}}
+\toprule
+File & SHA-256 \\
+\midrule
+\texttt{A\_unseen38\_blind.csv} & \texttt{220a3469a8e2f109}\allowbreak\texttt{6e3ac55bfe08e524}\allowbreak\texttt{f7504446319bfec6}\allowbreak\texttt{07a8b1a1d6999de2} \\
+\texttt{B\_taskB27\_blind.csv} & \texttt{405fe473c7ae5e06}\allowbreak\texttt{613a416d031fe5f2}\allowbreak\texttt{a06d387fcb9647e4}\allowbreak\texttt{0a377f031831a3d4} \\
+\texttt{C\_extra21\_blind.csv} & \texttt{48cdc04532506328}\allowbreak\texttt{cea76f6c5e67f961}\allowbreak\texttt{fd04c47602275e96}\allowbreak\texttt{e402f9983b01e508} \\
+\texttt{INSTRUCTIONS.md} & \texttt{eaa5dc5cb3d90bee}\allowbreak\texttt{e065af2ad5f0d14f}\allowbreak\texttt{4ad54a45c1d7bf4d}\allowbreak\texttt{9ffa5bf05018579d} \\
+\texttt{INSTRUCTIONS\_1page.pdf} & \texttt{7b3137bf99346a26}\allowbreak\texttt{663c19ef977c5469}\allowbreak\texttt{69144d597f9fbad4}\allowbreak\texttt{b849901d08cb4d36} \\
+\texttt{workbook mirror of sheets A--C (xlsx)} & \texttt{f57b5b1051fcc98a}\allowbreak\texttt{1dba0ded6d517538}\allowbreak\texttt{da641b1c54f6cf2e}\allowbreak\texttt{dcb6699c82f5af2e} \\
+\bottomrule
+\end{tabular}
+\end{table*}
