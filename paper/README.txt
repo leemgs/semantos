@@ -79,10 +79,10 @@ taskA-adjudication.csv) and read the 27 SQLite explanations
 LLM-superiority, deployment-efficacy or production-safety result is claimed.
 
 Current PDF: 60 pages (body fills pages 1-8 and the Conclusion ends on page 8;
-the shorter abstract lets Limitations start at the bottom of
-page 8 and continue on page 9; the Ethical considerations start on page 10;
-references start on page 11, with the appendix starting on page 16).
-Abstract: 198 whitespace-separated words (limit 200), synced word for word
+Limitations starts on page 9 and ends on page 11; Ethical considerations start
+on page 11; Use of AI assistants on page 12; references from page 12; the
+appendix starts on page 16).
+Abstract: 199 whitespace-separated words (limit 200), synced word for word
 with the plain-text field in paper/arr-submission-form.md.
 reproduce_paper.py: 175 of 175 checks; pytest 141 passed.
 
@@ -333,4 +333,36 @@ Abstract compressed to the ACLPUB 200-word guideline (2026-12-23, sixth pass)
   boxes; no undefined references or citations; aclpubcheck [final] All Clear;
   anonymity clean; reproduce_paper.py 175 of 175 checks; pytest 141 passed;
   audit_semantos_data.py --check OK; anonymous release 419 files, 0
+  identifying hits.
+
+SBPA strict-review hardening (2026-12-23, seventh pass)
+-------------------------------------------------------
+- Paper text only; no new data, experiment, human response or model call.
+  Hardened the four SBPA deduction areas across Abstract/Introduction/
+  Results/Discussion/Conclusion/Limitations/Appendix: (1) scope separated
+  into methodology (protocol, gate) vs. the single-host, four-label,
+  default-best instance, with explicit no-multi-host/no-large-scale external
+  validity wording and the pipeline formalism no longer stated as an
+  empirical generality claim; (2) label and rater provenance made explicit
+  throughout (AI-drafted single-author-verified claim labels; three
+  independent non-author blind annotators 37/38/35 of 97; blind extraction
+  21 statements = deterministic rule verdicts, not human labels; 86-item
+  kit 0 independent non-author responses; 32/38 unseen and Task B kappa
+  0.32/0.22 = an author's blind reading; 60-item sample annotator status
+  unrecorded; no independent non-author reader evaluation of repairs);
+  (3) reliance power tied to the result (0% power at n=5, smallest attainable
+  p=0.0625, 25--157 paired deletions/model for 80% power; a non-rejection is
+  insufficient evidence, not a null) in Results, Limitations, Conclusion,
+  Appendix power paragraph and a new reporting-checklist item; (4) gate
+  framed as a checkable-error detector for flag-for-human review, not
+  autonomous repair (author-constructed balanced 432-statement benchmark,
+  11/216 true statements over-flagged, 0/24 paraphrase recall, 12/28 repairs
+  judged awkward/false by one author). No number changed; the abstract is
+  199 words and synced word for word with paper/arr-submission-form.md.
+- Verification: 60 pages; Conclusion ends on page 8; Limitations starts on
+  page 9; Ethical considerations on page 11; Use of AI on page 12; references
+  from page 12; appendix from page 16; 0 overfull boxes; no undefined
+  references or citations; aclpubcheck [final] All Clear; anonymity clean;
+  reproduce_paper.py 175 of 175 checks; pytest 141 passed;
+  audit_semantos_data.py --check OK; anonymous release regenerated with 0
   identifying hits.

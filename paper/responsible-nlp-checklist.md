@@ -291,11 +291,11 @@ check.
   byte for byte to acl-org/acl-style-files); review mode with line numbers; A4
   (595.3 x 841.9 pt).
 - Body ends on page 8 (the Conclusion ends on page 8); the unnumbered
-  Limitations (required) begins at the bottom of page 8 and continues on
-  page 9; Ethical considerations on page 10 (Use of AI assistants on page 11);
-  references on pages 11–15; appendix from page 16; 60 pages in total
-  (Appendix V is on the last page).
-- Abstract: 198 whitespace-separated words in the current source; the ARR form
+  Limitations (required) begins on page 9 and ends on page 11; Ethical
+  considerations on page 11 (Use of AI assistants on page 12); references from
+  page 12 (ending on page 16 where the appendix begins); appendix from page
+  16; 60 pages in total (Appendix V is on the last page).
+- Abstract: 199 whitespace-separated words in the current source; the ARR form
   plain-text abstract field in `paper/arr-submission-form.md` is synced word
   for word with it (both within the 200-word limit).
 - No undefined references or citations, no overfull boxes; cross-references

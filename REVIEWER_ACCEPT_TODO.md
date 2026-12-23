@@ -50,7 +50,7 @@ was invented; every figure quoted here comes from the saved logs under
       `paper/acl-review-todo.md`).
 - [ ] **ARR form + Responsible NLP checklist** from
       `paper/arr-submission-form.md` and `paper/responsible-nlp-checklist.md`
-      (abstract now 198 words; hosted-call total now 1,065).
+      (abstract now 199 words; hosted-call total now 1,065).
 - [ ] **Repository visibility during review** (public is permitted; the paper
       and supplement do not link to it, and the release renames the system).
 - [ ] **Confirm the appendix-content judgment**: ARR warns that material needed
