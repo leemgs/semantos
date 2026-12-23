@@ -24,9 +24,26 @@ tuning gain is claimed.
 
 **Reviewers and reusers:** see [ARTIFACTS.md](ARTIFACTS.md) for a one-command
 reproduction, a map from each result in the paper to its data and script, a
-data statement, and how to apply the audit to another advisor.
+data statement, and how to apply the audit to another advisor. See
+[DATA_CARD.md](DATA_CARD.md) for the Data & Artifact Card (manifest, hygiene,
+provenance, 0 independent non-author responses to the 86-item kit).
 
-## Latest additions (2026-12-21)
+## Latest additions (2026-12-23)
+
+- **Data & Artifact Card and offline dataset audit (2026-12-23).**
+  [DATA_CARD.md](DATA_CARD.md) documents every released data file (197 files,
+  24,504 rows, 23,138,544 bytes) with a SHA-256 manifest
+  (`data/MANIFEST_SHA256.csv`), a machine-readable audit
+  (`data/dataset_audit.json`), hygiene checks (0 JSONL/JSON parse errors,
+  0 NaN/Infinity tokens, 0 ragged CSV rows), exact corpus counts (8,000
+  controlled wake-up events, 9,600 kernel events, 3,000 local operations,
+  250 main-audit LLM calls / 249 valid, 97 claims / 41 misstated, reliance
+  power 5 of 10 non-estimable and 0% power at five seeds), the 86-item
+  non-author kit status (0 responses; kit files not in the repository) and
+  honest model/snapshot provenance (local GGUF weight SHA-256; no immutable
+  provider snapshot for hosted calls). Verify offline with
+  `python3 scripts/audit_semantos_data.py --check`; tests are in
+  `code/tests/test_data_audit.py`.
 
 - **Frozen non-author human-evaluation protocol (2026-12-22).** A three-sheet,
   86-item non-author blind kit (`A_unseen38` 38 + `B_taskB27` 27 + `C_extra21`
@@ -86,15 +103,16 @@ data statement, and how to apply the audit to another advisor.
 ## Verification (latest revision)
 
 ```bash
-cd code && python3 -m pytest -q                       # 90 passed
-python3 code/evaluation/reproduce_paper.py            # 124 of 124 checks passed
-python3 scripts/check_pdf_anonymity.py paper/main.pdf # text, metadata, links clean (52 pages)
+python3 scripts/audit_semantos_data.py --check        # manifest, hygiene, 0 kit responses
+cd code && python3 -m pytest -q                       # 141 passed
+python3 code/evaluation/reproduce_paper.py            # 175 of 175 checks passed
+python3 scripts/check_pdf_anonymity.py paper/main.pdf # text, metadata, links clean (60 pages)
 ```
 
 The LaTeX build passes `make check` (0 overfull boxes, no undefined references,
 anonymity clean) and `make pubcheck` (official `aclpubcheck` on a `[final]`
 build: All Clear). The anonymous release builder scans every released text file
-(`python3 scripts/make_anonymous_release.py --out <new-dir>`: 372 files, no
+(`python3 scripts/make_anonymous_release.py --out <new-dir>`: 419 files, no
 identifying content).
 
 ## Quick start
@@ -103,8 +121,9 @@ Python 3.10+ with `numpy`, `scipy` and `matplotlib`:
 
 ```bash
 pip install numpy scipy matplotlib
-python3 code/evaluation/reproduce_paper.py    # 124 of 124 checks passed (~25 s, CPU, no API key)
-cd code && python3 -m pytest -q               # 90 passed
+python3 scripts/audit_semantos_data.py --check   # 197 files, hygiene clean, 0 kit responses
+python3 code/evaluation/reproduce_paper.py    # 175 of 175 checks passed (~25 s, CPU, no API key)
+cd code && python3 -m pytest -q               # 141 passed
 ```
 
 The reproduction script copies `code/evaluation/results/` to a temporary
@@ -124,6 +143,8 @@ make release    # anonymous supplementary release via scripts/make_anonymous_rel
 | Path | Contents |
 |---|---|
 | [ARTIFACTS.md](ARTIFACTS.md) | Reviewer guide: one-command reproduction, result-to-data map, data statement, applying the audit to another advisor |
+| [DATA_CARD.md](DATA_CARD.md) | Data & Artifact Card: 197 released data files (SHA-256 manifest, row counts, hygiene), 86-item kit status (0 responses), model/snapshot provenance |
+| [data/](data/) | `MANIFEST_SHA256.csv` (per-file path, group, format, rows, bytes, SHA-256) and `dataset_audit.json` (machine-readable audit) |
 | [paper/](paper/) | Manuscript sources (`main.tex`, section files, appendices) and built PDF; `paper/README.txt` describes the build and section map |
 | [code/](code/) | Prototype, regression tests and measurement tools |
 | [code/evaluation/](code/evaluation/) | Audit analyses, verifier gate and measurement tools; `code/evaluation/README.md` documents them |
@@ -138,7 +159,7 @@ make release    # anonymous supplementary release via scripts/make_anonymous_rel
 | [Blind variant audit](paper/annotation-variant-blind/RESULTS.md) | 60-item blind human audit of variant explanations (sheet, key, guidelines and results) |
 | [Blind extension audit](paper/annotation-blind-extension/RESULTS.md) | Second blind reading (27 Task B + 38 unseen items, IAA) and 28-pair reader evaluation of repaired explanations (sheets, key, results) |
 | [Database task](code/evaluation/results/domain-sqlite/) | SQLite synchronous × journal mode task: measured runs, answers and explanations |
-| [scripts/](scripts/) | PDF anonymity check (`check_pdf_anonymity.py`), reference check and anonymous-release builder |
+| [scripts/](scripts/) | Dataset audit (`audit_semantos_data.py`), PDF anonymity check (`check_pdf_anonymity.py`), reference check and anonymous-release builder |
 | [Earlier audit attempt](code/evaluation/results/model-audit-2026-09-26/status.json) | Recorded backend failure (kept as history) |
 
 Training selected the baseline configuration in both kernel experiments; no

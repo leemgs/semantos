@@ -14,8 +14,15 @@ python3 code/evaluation/reproduce_paper.py
 The script copies `code/evaluation/results/` to a temporary directory, reruns
 every analysis on the raw logs, and compares the regenerated LaTeX tables
 byte for byte with the files the paper includes. It also recomputes the
-numbers quoted in the text. Expected output: `124 of 124 checks passed`
+numbers quoted in the text. Expected output: `175 of 175 checks passed`
 (about 20 seconds on a laptop CPU; no GPU, no API key, no network).
+
+The released data files are documented in [`DATA_CARD.md`](DATA_CARD.md) and
+verified offline by `python3 scripts/audit_semantos_data.py --check` (SHA-256
+manifest `data/MANIFEST_SHA256.csv`, audit `data/dataset_audit.json`, tests
+`code/tests/test_data_audit.py`): 197 files, 24,504 rows, zero JSONL/JSON
+parse errors, zero NaN/Infinity tokens, zero ragged CSV rows, and 0 independent
+non-author responses to the 86-item kit.
 
 ## 2. Where each claim in the paper comes from
 

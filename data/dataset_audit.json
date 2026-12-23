@@ -1,0 +1,596 @@
+{
+  "schema": "semantos-dataset-audit/1",
+  "generated_by": "scripts/audit_semantos_data.py --write",
+  "scope": {
+    "data_roots": [
+      "code/evaluation/results",
+      "paper/annotation-blind-extension",
+      "paper/annotation-round3",
+      "paper/annotation-variant-blind",
+      "paper/human-study"
+    ],
+    "extra_files": [
+      "paper/second-annotator-labels.csv",
+      "paper/third-annotator-labels.csv",
+      "paper/fourth-annotator-labels.csv"
+    ],
+    "private_excluded": [
+      "paper/annotation-round3/taskB-key.json",
+      "paper/claim-label-review.csv",
+      "paper/second-annotator-blind.csv"
+    ],
+    "note": "Sums and checks over the released data files only. The earlier prototype under code/legacy/, archive/, ppt/ and internal review worksheets are excluded from the anonymous release and from this audit."
+  },
+  "summary": {
+    "files": 197,
+    "total_rows": 24504,
+    "total_bytes": 23138544,
+    "groups": {
+      "blind-sheets": {
+        "files": 16,
+        "rows": 868,
+        "bytes": 1445139
+      },
+      "gate-analysis": {
+        "files": 6,
+        "rows": 0,
+        "bytes": 324619
+      },
+      "human-analysis": {
+        "files": 3,
+        "rows": 0,
+        "bytes": 90361
+      },
+      "human-study": {
+        "files": 1,
+        "rows": 0,
+        "bytes": 11690
+      },
+      "kernel-measurements": {
+        "files": 18,
+        "rows": 3488,
+        "bytes": 2252763
+      },
+      "llm-audit": {
+        "files": 89,
+        "rows": 1084,
+        "bytes": 3655237
+      },
+      "llm-crosscheck": {
+        "files": 10,
+        "rows": 1315,
+        "bytes": 1673226
+      },
+      "llm-reruns": {
+        "files": 42,
+        "rows": 1494,
+        "bytes": 9521894
+      },
+      "optimizer-baselines": {
+        "files": 3,
+        "rows": 16016,
+        "bytes": 3549349
+      },
+      "sqlite-measurements": {
+        "files": 9,
+        "rows": 239,
+        "bytes": 614266
+      }
+    }
+  },
+  "hygiene": {
+    "files_scanned": 197,
+    "jsonl_parse_errors": 0,
+    "json_parse_errors": 0,
+    "nan_or_infinity_tokens": 0,
+    "nan_or_infinity_values": 0,
+    "ragged_csv_rows": 0,
+    "csv_decode_errors": 0,
+    "jsonl_rows": 2882,
+    "csv_rows": 4514,
+    "json_array_rows": 17108
+  },
+  "corpora": {
+    "kernel_controlled": {
+      "runs_file": "code/evaluation/results/controlled-2026-09-26/runs.jsonl",
+      "runs_total": 280,
+      "grid_runs": 200,
+      "staged_runs": 80,
+      "wake_up_events": 8000,
+      "runs_by_role": {
+        "calibration": 40,
+        "retrieval": 40,
+        "staged": 80,
+        "test": 80,
+        "train": 40
+      },
+      "events_by_role": {
+        "calibration": 1600,
+        "retrieval": 1600,
+        "staged": 0,
+        "test": 3200,
+        "train": 1600
+      }
+    },
+    "kernel_local": {
+      "runs_file": "code/evaluation/results/kernel-local-2026-09-26/runs.jsonl",
+      "runs_total": 120,
+      "wake_up_events": 9600,
+      "runs_by_role": {
+        "test": 80,
+        "train": 40
+      },
+      "events_by_role": {
+        "test": 6400,
+        "train": 3200
+      }
+    },
+    "local_baseline": {
+      "operations_file": "code/evaluation/results/local-2026-09-26/operations.csv",
+      "operations": 3000
+    },
+    "sqlite_domain": {
+      "runs": 120,
+      "runs_by_role": {
+        "retrieval": 40,
+        "test": 40,
+        "train": 40
+      },
+      "records": 65,
+      "record_status": {
+        "failed": 8,
+        "valid": 57
+      },
+      "valid_records": 57
+    },
+    "optimizer_baselines": {
+      "runs_json_rows": 16000
+    },
+    "main_audit": {
+      "model_directories": [
+        "model-audit-qwen2.5-7b",
+        "model-audit-qwen2.5-14b",
+        "model-audit-llama3.1-8b",
+        "model-audit-phi-4",
+        "model-audit-api-llama3.3-70b",
+        "model-audit-api-qwen3-235b",
+        "model-audit-api-deepseek-v3.2",
+        "model-audit-api-nemotron3-ultra-550b",
+        "model-audit-api-gemini-3.8-flash",
+        "model-audit-api-gemini-3.1-pro"
+      ],
+      "models": 10,
+      "calls": 250,
+      "valid_calls": 249,
+      "records_total": 299,
+      "record_status": {
+        "failed": 1,
+        "not_estimable": 25,
+        "valid": 273
+      },
+      "record_variants": {
+        "delete_cited": 25,
+        "delete_uncited": 25,
+        "faithfulness": 49,
+        "full": 50,
+        "model_only": 50,
+        "no_graph": 50,
+        "no_retrieval": 50
+      }
+    },
+    "claim_labels": {
+      "claims": 97,
+      "by_verdict": {
+        "correct": 51,
+        "overstated": 19,
+        "partly wrong": 1,
+        "unsupported prior": 4,
+        "wrong": 18,
+        "wrong attribution": 1,
+        "wrong unit": 3
+      },
+      "misstated_definition": [
+        "overstated",
+        "wrong",
+        "wrong attribution",
+        "wrong unit"
+      ],
+      "misstated": 41,
+      "label_provenance": "AI-drafted, verified by one author (no label changed)",
+      "blind_annotators": {
+        "second": {
+          "rows": 97,
+          "misstated": 37
+        },
+        "third": {
+          "rows": 97,
+          "misstated": 38
+        },
+        "fourth": {
+          "rows": 97,
+          "misstated": 35
+        }
+      }
+    },
+    "blind_sheets": {
+      "variant_blind_60": {
+        "rows": 60,
+        "yes": 30
+      },
+      "blind_extension_sheet1_taskB_and_unseen": {
+        "rows": 65
+      },
+      "blind_extension_sheet2_reader_pairs": {
+        "rows": 28
+      },
+      "round3_taskB_sqlite": {
+        "rows": 27
+      },
+      "round3_taskA_claims_spans": {
+        "rows": 119
+      },
+      "round3_taskA_explanations": {
+        "rows": 27
+      },
+      "round3_taskA_adjudication": {
+        "rows": 119
+      }
+    },
+    "human_eval_kit": {
+      "items": 86,
+      "sheets": {
+        "A_unseen38": 38,
+        "B_taskB27": 27,
+        "C_extra21": 21
+      },
+      "shuffle_seed": 20261223,
+      "kit_files_in_repository": 0,
+      "kit_file_paths_in_repository": [],
+      "responses_collected": 0,
+      "paper_appendix_states_zero": true,
+      "note": "The frozen 86-item three-sheet blind kit is stored locally by the authors and is not bundled in this repository; Table 54 of the paper lists its archival SHA-256 checksums. 0 independent non-author responses have been collected."
+    },
+    "reliance_power": {
+      "models": 10,
+      "models_non_estimable": 5,
+      "models_estimable": 5,
+      "seeds_total": 49,
+      "seeds_non_estimable": 25,
+      "seeds_estimable": 24,
+      "power_at_n5_all_zero": true,
+      "min_attainable_two_sided_p_at_n5": 0.0625,
+      "min_n_for_80pct_power": {
+        "0.00": {
+          "0.05": 157,
+          "0.10": 78,
+          "0.15": 52,
+          "0.20": 39,
+          "0.25": 31,
+          "0.30": 25
+        },
+        "0.10": {
+          "0.05": 817,
+          "0.10": 249,
+          "0.15": 129,
+          "0.20": 84,
+          "0.25": 60,
+          "0.30": 46
+        }
+      },
+      "observed_estimable_summary": {
+        "n": 24,
+        "cited_only": 5,
+        "uncited_only": 0,
+        "both": 5,
+        "neither": 14,
+        "exact_two_sided_mcnemar_p": 0.0625
+      }
+    },
+    "provenance": {
+      "main_audit_runs": [
+        {
+          "run": "model-audit-qwen2.5-7b",
+          "model": "Qwen2.5-7B-Instruct-Q4_K_M",
+          "backend": "local-gguf",
+          "provider": "llamacpp",
+          "weight_sha256": "dfce12e3862a5283ccfb88221b48480e58745165de856439950d0f22590580db",
+          "n_shards": 2,
+          "runtime": "llama-cpp-python 0.3.35",
+          "reported_models": [],
+          "routed_providers": [],
+          "system_fingerprints": [],
+          "immutable_weight_hash_recorded": true,
+          "immutable_provider_snapshot_recorded": false
+        },
+        {
+          "run": "model-audit-llama3.1-8b",
+          "model": "Meta-Llama-3.1-8B-Instruct-Q4_K_M",
+          "backend": "local-gguf",
+          "provider": "llamacpp",
+          "weight_sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c",
+          "n_shards": 1,
+          "runtime": "llama-cpp-python 0.3.35",
+          "reported_models": [],
+          "routed_providers": [],
+          "system_fingerprints": [],
+          "immutable_weight_hash_recorded": true,
+          "immutable_provider_snapshot_recorded": false
+        },
+        {
+          "run": "model-audit-qwen2.5-14b",
+          "model": "Qwen2.5-14B-Instruct-Q4_K_M",
+          "backend": "local-gguf",
+          "provider": "llamacpp",
+          "weight_sha256": "a09ea5e7b1eafb1b30b241726c3cc3c905c96f14ad41e246ffa5f44e53904f68",
+          "n_shards": 3,
+          "runtime": "llama-cpp-python 0.3.35",
+          "reported_models": [],
+          "routed_providers": [],
+          "system_fingerprints": [],
+          "immutable_weight_hash_recorded": true,
+          "immutable_provider_snapshot_recorded": false
+        },
+        {
+          "run": "model-audit-phi-4",
+          "model": "phi-4-Q4_K",
+          "backend": "local-gguf",
+          "provider": "llamacpp",
+          "weight_sha256": "5652b9be0ea4ae2842130d04fe31bc869fcb99a2b7106c53b4e754a343fd688f",
+          "n_shards": 1,
+          "runtime": "llama-cpp-python 0.3.35",
+          "reported_models": [],
+          "routed_providers": [],
+          "system_fingerprints": [],
+          "immutable_weight_hash_recorded": true,
+          "immutable_provider_snapshot_recorded": false
+        },
+        {
+          "run": "model-audit-api-llama3.3-70b",
+          "model": "meta-llama/llama-3.3-70b-instruct",
+          "backend": "hosted-api",
+          "provider": "openrouter",
+          "weight_sha256": null,
+          "n_shards": 0,
+          "runtime": null,
+          "reported_models": [
+            "meta-llama/llama-3.3-70b-instruct"
+          ],
+          "routed_providers": [
+            "AkashML",
+            "DeepInfra",
+            "Parasail"
+          ],
+          "system_fingerprints": [
+            "None"
+          ],
+          "immutable_weight_hash_recorded": false,
+          "immutable_provider_snapshot_recorded": false
+        },
+        {
+          "run": "model-audit-api-qwen3-235b",
+          "model": "qwen/qwen3-235b-a22b-2507",
+          "backend": "hosted-api",
+          "provider": "openrouter",
+          "weight_sha256": null,
+          "n_shards": 0,
+          "runtime": null,
+          "reported_models": [
+            "qwen/qwen3-235b-a22b-2507"
+          ],
+          "routed_providers": [
+            "DeepInfra",
+            "GMICloud",
+            "Nebius",
+            "Novita"
+          ],
+          "system_fingerprints": [
+            "None",
+            "vllm-v0.22.0-tp4-8006095a"
+          ],
+          "immutable_weight_hash_recorded": false,
+          "immutable_provider_snapshot_recorded": false
+        },
+        {
+          "run": "model-audit-api-deepseek-v3.2",
+          "model": "deepseek/deepseek-v3.2",
+          "backend": "hosted-api",
+          "provider": "openrouter",
+          "weight_sha256": null,
+          "n_shards": 0,
+          "runtime": null,
+          "reported_models": [
+            "deepseek/deepseek-v3.2"
+          ],
+          "routed_providers": [
+            "Alibaba",
+            "AtlasCloud",
+            "Baidu",
+            "DeepInfra"
+          ],
+          "system_fingerprints": [
+            "None"
+          ],
+          "immutable_weight_hash_recorded": false,
+          "immutable_provider_snapshot_recorded": false
+        },
+        {
+          "run": "model-audit-api-nemotron3-ultra-550b",
+          "model": "nvidia/nemotron-3-ultra-550b-a55b",
+          "backend": "hosted-api",
+          "provider": "openrouter",
+          "weight_sha256": null,
+          "n_shards": 0,
+          "runtime": null,
+          "reported_models": [
+            "nvidia/nemotron-3-ultra-550b-a55b"
+          ],
+          "routed_providers": [
+            "DeepInfra"
+          ],
+          "system_fingerprints": [
+            "None"
+          ],
+          "immutable_weight_hash_recorded": false,
+          "immutable_provider_snapshot_recorded": false
+        },
+        {
+          "run": "model-audit-api-gemini-3.8-flash",
+          "model": "google/gemini-3.8-flash",
+          "backend": "hosted-api",
+          "provider": "openrouter",
+          "weight_sha256": null,
+          "n_shards": 0,
+          "runtime": null,
+          "reported_models": [
+            "google/gemini-3.8-flash"
+          ],
+          "routed_providers": [
+            "Google AI Studio"
+          ],
+          "system_fingerprints": [
+            "None"
+          ],
+          "immutable_weight_hash_recorded": false,
+          "immutable_provider_snapshot_recorded": false
+        },
+        {
+          "run": "model-audit-api-gemini-3.1-pro",
+          "model": "google/gemini-3.1-pro-preview",
+          "backend": "hosted-api",
+          "provider": "openrouter",
+          "weight_sha256": null,
+          "n_shards": 0,
+          "runtime": null,
+          "reported_models": [
+            "google/gemini-3.1-pro-preview"
+          ],
+          "routed_providers": [
+            "Google"
+          ],
+          "system_fingerprints": [
+            "None"
+          ],
+          "immutable_weight_hash_recorded": false,
+          "immutable_provider_snapshot_recorded": false
+        }
+      ],
+      "local_plan_dirs": [
+        "code/evaluation/results/model-audit-llama3.1-8b",
+        "code/evaluation/results/model-audit-phi-4",
+        "code/evaluation/results/model-audit-q8-qwen2.5-7b",
+        "code/evaluation/results/model-audit-qwen2.5-14b",
+        "code/evaluation/results/model-audit-qwen2.5-7b"
+      ],
+      "hosted_plan_dirs": [
+        "code/evaluation/results/model-audit-api-deepseek-v3.2",
+        "code/evaluation/results/model-audit-api-gemini-3.1-pro",
+        "code/evaluation/results/model-audit-api-gemini-3.8-flash",
+        "code/evaluation/results/model-audit-api-llama3.3-70b",
+        "code/evaluation/results/model-audit-api-nemotron3-ultra-550b",
+        "code/evaluation/results/model-audit-api-qwen3-235b",
+        "code/evaluation/results/model-audit-fp-llama3.1-8b",
+        "code/evaluation/results/model-audit-fp-phi-4"
+      ],
+      "local_plan_count": 5,
+      "hosted_plan_count": 8,
+      "multi_shard_gguf_models": [
+        "Qwen2.5-7B-Instruct-Q8_0",
+        "Qwen2.5-14B-Instruct-Q4_K_M",
+        "Qwen2.5-7B-Instruct-Q4_K_M"
+      ],
+      "multi_shard_first_shard_is_manifest_sha256": true,
+      "gguf_manifest_note": "For multi-shard GGUF files, plan.json manifest.sha256 equals the SHA-256 of the first shard; each shard carries its own SHA-256 and byte size, and manifest.bytes is the sum of the shards.",
+      "rerun_plan_model_ids": {
+        "assigned-choice": [
+          "meta-llama/llama-3.3-70b-instruct",
+          "qwen/qwen3-235b-a22b-2507",
+          "deepseek/deepseek-v3.2",
+          "nvidia/nemotron-3-ultra-550b-a55b",
+          "google/gemini-3.8-flash",
+          "google/gemini-3.1-pro-preview"
+        ],
+        "evidence-instances": [
+          "meta-llama/llama-3.3-70b-instruct",
+          "qwen/qwen3-235b-a22b-2507",
+          "deepseek/deepseek-v3.2",
+          "nvidia/nemotron-3-ultra-550b-a55b",
+          "google/gemini-3.8-flash",
+          "google/gemini-3.1-pro-preview"
+        ],
+        "mitigation-baseline": [
+          "meta-llama/llama-3.3-70b-instruct",
+          "qwen/qwen3-235b-a22b-2507",
+          "deepseek/deepseek-v3.2",
+          "nvidia/nemotron-3-ultra-550b-a55b",
+          "google/gemini-3.8-flash",
+          "google/gemini-3.1-pro-preview"
+        ],
+        "prompt-robustness": [
+          "meta-llama/llama-3.3-70b-instruct",
+          "qwen/qwen3-235b-a22b-2507",
+          "deepseek/deepseek-v3.2",
+          "nvidia/nemotron-3-ultra-550b-a55b",
+          "google/gemini-3.8-flash",
+          "google/gemini-3.1-pro-preview"
+        ],
+        "reliance-redesign": [
+          "meta-llama/llama-3.3-70b-instruct",
+          "qwen/qwen3-235b-a22b-2507",
+          "deepseek/deepseek-v3.2",
+          "nvidia/nemotron-3-ultra-550b-a55b",
+          "google/gemini-3.8-flash",
+          "google/gemini-3.1-pro-preview",
+          "meta-llama/llama-3.1-8b-instruct",
+          "microsoft/phi-4"
+        ],
+        "text-evidence": [
+          "meta-llama/llama-3.3-70b-instruct",
+          "qwen/qwen3-235b-a22b-2507",
+          "deepseek/deepseek-v3.2",
+          "nvidia/nemotron-3-ultra-550b-a55b",
+          "google/gemini-3.8-flash",
+          "google/gemini-3.1-pro-preview"
+        ],
+        "text-evidence-controls": [
+          "meta-llama/llama-3.3-70b-instruct",
+          "qwen/qwen3-235b-a22b-2507",
+          "deepseek/deepseek-v3.2",
+          "nvidia/nemotron-3-ultra-550b-a55b",
+          "google/gemini-3.8-flash",
+          "google/gemini-3.1-pro-preview"
+        ],
+        "text-evidence-nopref": [
+          "meta-llama/llama-3.3-70b-instruct",
+          "qwen/qwen3-235b-a22b-2507",
+          "deepseek/deepseek-v3.2",
+          "nvidia/nemotron-3-ultra-550b-a55b",
+          "google/gemini-3.8-flash",
+          "google/gemini-3.1-pro-preview"
+        ]
+      },
+      "crosscheck_judges": [
+        "Gemini-3.5-Flash-Lite",
+        "Gemini-3.1-Flash-Lite",
+        "Nemotron-3.5-Lightning",
+        "Nemotron-3-Nano-30B-A3B"
+      ],
+      "hosted_snapshot_note": "Hosted models are identified by the requested model-id string, the reported model and the per-call routed provider; no immutable provider snapshot ID or weights hash is recorded. system_fingerprint is recorded when the provider returned it and is null otherwise.",
+      "records_with_non_null_system_fingerprint": 83,
+      "attribution_judges_with_pinned_revision": {
+        "judges": 8,
+        "all_have_revision": true
+      },
+      "text_evidence_model_expansion": {
+        "configured_models": 9,
+        "providers": [
+          "gemini",
+          "groq",
+          "openrouter"
+        ],
+        "excluded_models": {
+          "Qwen3.8-27B": "no valid text_full answer within the token cap (hidden reasoning); Groq daily quota exhausted"
+        }
+      }
+    }
+  }
+}

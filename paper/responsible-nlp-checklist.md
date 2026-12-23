@@ -224,7 +224,14 @@ claim-extraction and SQLite-reading tasks (77/77 audited claims recovered in
 reconciliation; 26/27 SQLite agreement, kappa 0.926). A further blind reading
 of a stratified 60-item sample of the variant explanations was also completed
 (30 of 60 misstated; Cohen's kappa 0.33 against the automatic proxy and 0.60
-against Gemini-3.1-Flash-Lite; Appendix S). No crowdworkers were involved.
+against Gemini-3.1-Flash-Lite; Appendix S). Two further blinded sheets were
+completed by an author of this paper: a second reading of the 27 SQLite Task B
+explanations and 38 unseen explanations (kappa 0.32 on Task B; gate 17/27,
+kappa 0.22) and 28 repaired/original pairs (16/28 preferred; 12/28 repairs
+carry an awkward or false claim); these are not independent non-author
+validation. A frozen three-sheet 86-item non-author blind kit is pre-registered
+with **0 independent non-author responses** collected to date (Appendix V).
+No crowdworkers were involved.
 
 **D1.** Yes. The labeling rules are in §4; the annotators received the
 written guidelines (`paper/second-annotator-guidelines.md`, Round-3
@@ -278,16 +285,17 @@ check.
    the remaining, small risk that reviewers find it through other wording.
 4. Fill in the ARR form from `paper/arr-submission-form.md`.
 
-## Final format check (2026-12-18, rebuilt with TeX Live 2026)
+## Final format check (re-verified 2026-12-23, TeX Live 2026)
 
 - Official ACL style files, unmodified (`acl.sty`, `acl_natbib.bst` identical
   byte for byte to acl-org/acl-style-files); review mode with line numbers; A4
   (595.3 x 841.9 pt).
 - Body ends on page 8; the unnumbered Limitations (required) starts on page 9
-  and Ethical considerations on page 10; references on pages 11-14; appendix
-  from page 14; 29 pages in total (the body still ends on page 8; Appendix M
+  and Ethical considerations on page 11; references on pages 12–16; appendix
+  from page 16; 60 pages in total (the body still ends on page 8; Appendix V
   is on the last page).
-- Abstract 196 words (ACL limit: no more than 200).
+- Abstract: 414 whitespace-separated words in the current source (the ARR form
+  plain-text abstract field is prepared separately in `paper/arr-submission-form.md`).
 - No undefined references or citations, no overfull boxes; cross-references
   stable after two pdflatex passes; all fonts embedded and no Type 3: the text
   fonts are Type 1 (Nimbus Roman/Sans, Inconsolata, Computer Modern), and the
@@ -298,7 +306,7 @@ check.
   `scripts/check_pdf_anonymity.py` (text, metadata and links) in `make check`.
 - Anonymity: no author name, e-mail, earlier venue, old project name, self-
   citation or acknowledgments in the PDF text; system named GroundKern.
-  `scripts/make_anonymous_release.py` builds the 288-file release with no
+  `scripts/make_anonymous_release.py` builds the 419-file release with no
   identifying match.
 - aclpubcheck (final-mode build of the same sources): "All Clear!".
 - Widths: no table, figure or text extends beyond the text block or a column

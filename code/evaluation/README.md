@@ -502,7 +502,21 @@ python3 nondefault_subset.py --results results --out results/model-audit-summary
   verified claims), the I1 4 ms / I2 relabel / I3 session instances and the
   assigned-decision rows, plus the default-optimal reruns (Appendix K, Table 18).
 
-All four scripts are rerun and checked by `reproduce_paper.py` (74 of 74).
+All four scripts are rerun and checked by `reproduce_paper.py` (175 of 175
+checks in the current suite).
+
+## Offline dataset audit
+
+`../scripts/audit_semantos_data.py` verifies the released data files against
+`../data/MANIFEST_SHA256.csv` and `../data/dataset_audit.json` (path, group,
+format, rows, bytes, SHA-256; hygiene counters; corpus counts; 86-item kit
+status 0 responses; model provenance):
+
+```bash
+python3 ../scripts/audit_semantos_data.py --check
+```
+
+See `../DATA_CARD.md` and `code/tests/test_data_audit.py`.
 
 ## Claim-to-evidence verifier and repair gate
 

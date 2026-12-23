@@ -78,10 +78,10 @@ taskA-adjudication.csv) and read the 27 SQLite explanations
 (taskB-sqlite.csv; 26/27 agreement, kappa 0.926). No
 LLM-superiority, deployment-efficacy or production-safety result is claimed.
 
-Current PDF: 48 pages (body fills pages 1-8 and the Conclusion ends on page 8;
-Limitations starts on page 9 and the Ethical considerations on page 10;
-references start on page 11, with the appendix starting on page 16). Abstract:
-196 words (ACL limit: 200). reproduce_paper.py: 103 of 103 checks.
+Current PDF: 60 pages (body fills pages 1-8 and the Conclusion ends on page 8;
+Limitations starts on page 9 and the Ethical considerations on page 11;
+references start on page 12, with the appendix starting on page 16).
+reproduce_paper.py: 175 of 175 checks; pytest 141 passed.
 
 Originality, theory and 2025-2026 related work (2026-12-19)
 ----------------------------------------------------------
@@ -280,3 +280,24 @@ Second blind reading, unseen sample and reader evaluation (2026-12-22, fourth pa
 - Verification: 55 pages; Conclusion ends on page 8; Limitations starts on
   page 9; 0 overfull boxes; no undefined references; anonymity clean;
   reproduce_paper.py 149 of 149 checks; pytest code/tests 106 passed.
+
+Data & artifact card and offline dataset audit (2026-12-23, fifth pass)
+----------------------------------------------------------------------
+- No paper source change: the v6 wording hardening is unchanged and the build
+  stays at 60 pages, Conclusion on page 8, Limitations on page 9, Ethical
+  considerations and Use of AI assistants on page 11, references from page 12,
+  appendix from page 16; 0 overfull boxes and 0 undefined references.
+- DATA_CARD.md documents every released data file (197 files, 24,504 rows,
+  23,138,544 bytes): the 8,000 controlled wake-up events (200 grid runs + 80
+  staged), 9,600 kernel events (120 runs), 3,000 local operations, 120 SQLite
+  runs and 65 LLM records, 250 main-audit calls / 249 valid, 97 claims / 41
+  misstated, the blind sheets, the reliance-power summary (5 of 10
+  non-estimable; 0% power at five seeds) and the 86-item non-author kit
+  (0 responses; kit files not in the repository). data/MANIFEST_SHA256.csv +
+  data/dataset_audit.json are generated and checked offline by
+  scripts/audit_semantos_data.py (code/tests/test_data_audit.py).
+- Verification: 60 pages; Conclusion ends on page 8; Limitations starts on
+  page 9; 0 overfull boxes; no undefined references; aclpubcheck [final] All
+  Clear; anonymity clean; reproduce_paper.py 175 of 175 checks; pytest 141
+  passed; anonymous release 419 files, 0 identifying hits; audit hygiene 0
+  parse errors, 0 NaN/Infinity tokens, 0 ragged CSV rows, 0 kit responses.
