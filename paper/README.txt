@@ -10,7 +10,7 @@ identifies the authors (scripts/check_pdf_anonymity.py: text, metadata, links);
 `make pubcheck` runs the official aclpubcheck on a `[final]` build of the same
 sources. The build is stamped in UTC from SOURCE_DATE_EPOCH, so no time-zone
 offset reaches the metadata and a rebuild is byte-identical; the tracked
-main.pdf was built with SOURCE_DATE_EPOCH=1797693000 (set it explicitly when
+main.pdf was built with SOURCE_DATE_EPOCH=1797995322 (set it explicitly when
 rebuilding to reproduce the tracked bytes).
 
 Framing: the paper is an NLP audit of evidence-grounded LLM configuration
@@ -79,8 +79,11 @@ taskA-adjudication.csv) and read the 27 SQLite explanations
 LLM-superiority, deployment-efficacy or production-safety result is claimed.
 
 Current PDF: 60 pages (body fills pages 1-8 and the Conclusion ends on page 8;
-Limitations starts on page 9 and the Ethical considerations on page 11;
-references start on page 12, with the appendix starting on page 16).
+the shorter abstract lets Limitations start at the bottom of
+page 8 and continue on page 9; the Ethical considerations start on page 10;
+references start on page 11, with the appendix starting on page 16).
+Abstract: 198 whitespace-separated words (limit 200), synced word for word
+with the plain-text field in paper/arr-submission-form.md.
 reproduce_paper.py: 175 of 175 checks; pytest 141 passed.
 
 Originality, theory and 2025-2026 related work (2026-12-19)
@@ -301,3 +304,33 @@ Data & artifact card and offline dataset audit (2026-12-23, fifth pass)
   Clear; anonymity clean; reproduce_paper.py 175 of 175 checks; pytest 141
   passed; anonymous release 419 files, 0 identifying hits; audit hygiene 0
   parse errors, 0 NaN/Infinity tokens, 0 ragged CSV rows, 0 kit responses.
+
+Abstract compressed to the ACLPUB 200-word guideline (2026-12-23, sixth pass)
+----------------------------------------------------------------------------
+- paper/005-abstract.tex: 414 -> 198 whitespace-separated words (LaTeX
+  command-stripped count also 198; <= 200). Kept the audited scope (single
+  host, four-label task, default best on the test grid), the headline numbers
+  (10 models, 252/260 one-sided cited runs, 41/97 misstated, 35--38/97 blind
+  annotators, 21 rule-checked extra statements / 47/118, 39.8%), the SQLite
+  conflict numbers (21/27, 10/30 prose logs, 13/21), reliance (5/10
+  non-estimable, 0% power at n=5, 25--157 pairs per model), the gate's
+  in-sample 57/60 (kappa 0.90) and 32/38 unseen agreement (kappa 0.65; an
+  author's blind reading, 0 independent non-author responses to the 86-item
+  kit), the 0/24 paraphrase miss, and flag-for-human review. Removed the
+  earlier "fail independently" wording (now "the promises come apart") and
+  secondary details that remain in 050-results/100-conclusion (structural
+  propositions, second-reader kappas, repair preferences, flag-only rates).
+- paper/arr-submission-form.md: abstract field replaced with the new 198-word
+  text (word-for-word the same after plain-text expansion: \sysname ->
+  GroundKern, \% -> %, -- -> en dash, \kappa -> kappa); heading updated from
+  196 to 198 words. responsible-nlp-checklist.md, REVIEWER_ACCEPT_TODO.md and
+  acl-review-todo.md updated to 198 words; code/tests/
+  test_human_blind_extension.py checks the revised abstract wording (32/38;
+  author's blind reading) and reads 10/14 clean from the Conclusion.
+- Verification: 60 pages; Conclusion ends on page 8; Limitations starts on
+  page 8 (continuing on page 9); Ethical considerations on page 10; Use of AI
+  on page 11; references from page 11; appendix from page 16; 0 overfull
+  boxes; no undefined references or citations; aclpubcheck [final] All Clear;
+  anonymity clean; reproduce_paper.py 175 of 175 checks; pytest 141 passed;
+  audit_semantos_data.py --check OK; anonymous release 419 files, 0
+  identifying hits.

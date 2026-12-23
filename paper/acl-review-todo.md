@@ -62,7 +62,7 @@ Checks after the edits: body still ends on page 8 (Limitations starts on page
       repository with the same content is permitted (ACL has no anonymity
       period), but the paper and supplement must not link to it; the
       checklist already recommends making it private during review.
-- [ ] Final ARR form: abstract copy (now 197 words) and the Responsible NLP
+- [ ] Final ARR form: abstract copy (now 198 words) and the Responsible NLP
       checklist answers.
 
 ### P1 - strengthens acceptance, needs new experiments or annotation

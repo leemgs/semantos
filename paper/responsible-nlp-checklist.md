@@ -290,12 +290,14 @@ check.
 - Official ACL style files, unmodified (`acl.sty`, `acl_natbib.bst` identical
   byte for byte to acl-org/acl-style-files); review mode with line numbers; A4
   (595.3 x 841.9 pt).
-- Body ends on page 8; the unnumbered Limitations (required) starts on page 9
-  and Ethical considerations on page 11; references on pages 12–16; appendix
-  from page 16; 60 pages in total (the body still ends on page 8; Appendix V
-  is on the last page).
-- Abstract: 414 whitespace-separated words in the current source (the ARR form
-  plain-text abstract field is prepared separately in `paper/arr-submission-form.md`).
+- Body ends on page 8 (the Conclusion ends on page 8); the unnumbered
+  Limitations (required) begins at the bottom of page 8 and continues on
+  page 9; Ethical considerations on page 10 (Use of AI assistants on page 11);
+  references on pages 11–15; appendix from page 16; 60 pages in total
+  (Appendix V is on the last page).
+- Abstract: 198 whitespace-separated words in the current source; the ARR form
+  plain-text abstract field in `paper/arr-submission-form.md` is synced word
+  for word with it (both within the 200-word limit).
 - No undefined references or citations, no overfull boxes; cross-references
   stable after two pdflatex passes; all fonts embedded and no Type 3: the text
   fonts are Type 1 (Nimbus Roman/Sans, Inconsolata, Computer Modern), and the
