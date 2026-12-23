@@ -78,13 +78,13 @@ taskA-adjudication.csv) and read the 27 SQLite explanations
 (taskB-sqlite.csv; 26/27 agreement, kappa 0.926). No
 LLM-superiority, deployment-efficacy or production-safety result is claimed.
 
-Current PDF: 60 pages (body fills pages 1-8 and the Conclusion ends on page 8;
+Current PDF: 61 pages (body fills pages 1-8 and the Conclusion ends on page 8;
 Limitations starts on page 9 and ends on page 11; Ethical considerations start
 on page 11; Use of AI assistants on page 12; references from page 12; the
 appendix starts on page 16).
-Abstract: 199 whitespace-separated words (limit 200), synced word for word
+Abstract: 198 whitespace-separated words (limit 200), synced word for word
 with the plain-text field in paper/arr-submission-form.md.
-reproduce_paper.py: 175 of 175 checks; pytest 141 passed.
+reproduce_paper.py: 181 of 181 checks; pytest 149 passed.
 
 Originality, theory and 2025-2026 related work (2026-12-19)
 ----------------------------------------------------------
@@ -366,3 +366,26 @@ SBPA strict-review hardening (2026-12-23, seventh pass)
   reproduce_paper.py 175 of 175 checks; pytest 141 passed;
   audit_semantos_data.py --check OK; anonymous release regenerated with 0
   identifying hits.
+ARR weaknesses/questions hardening (2026-12-23, eighth pass)
+------------------------------------------------------------
+- Paper text, one new offline analysis script and its test; no new model call,
+  experiment, human response or label. Added multiplicity adjustment of every
+  quoted p value: multiple_comparison_audit.py recomputes 39 tests from the
+  committed counts (15 primary, 4 calibration, 4 gate permutation, 16 reader
+  category) with Holm-Bonferroni and Benjamini-Hochberg (Appendix W, Tables
+  56-57; body "Multiplicity" paragraph; Limitations and Appendix D updated;
+  the scale trend is exploratory and not preregistered).
+- Added Table 4 (provenance audit of every reading, including the 97-claim
+  guidelines file excluded from the anonymous supplement with the second
+  annotator's blind sheet, and the unrecorded status of the 60-item annotator);
+  explicit primary-label vs sensitivity-bound wording in Abstract, Results and
+  Conclusion; reliance Wilson CI (5/24, 20.8%, 9.2-40.5%) and "powered design
+  not run" answer; transfer-conditions paragraph (W1/Q5); gate deployment
+  scope (Q4); 86-item kit has no fixed collection date (Q2); Table 49/50 pool
+  sentence; SQLite one-line summary; Table 2 header "Evidence (3 variants)".
+- Verification: 61 pages; Conclusion ends on page 8; Limitations starts on
+  page 9; Ethical considerations on page 11; Use of AI on page 12; references
+  from page 12; appendix from page 16; 0 overfull boxes; no undefined
+  references or citations; anonymity clean; reproduce_paper.py 181 of 181
+  checks; pytest 149 passed; audit_semantos_data.py --check OK (198 files,
+  manifest regenerated with results/multiple-comparison/summary.json).

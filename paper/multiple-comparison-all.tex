@@ -1,0 +1,62 @@
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\textbf{Quoted test (all 39)} & $p$ & Holm & BH (FDR) \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Citations}} \\
+Citation: chosen run (252/260 vs.\ 25\%) & $9.0\times10^{-139}$ & $3.5\times10^{-137}$ & $3.5\times10^{-137}$ \\
+Citation: first half (209/260 vs.\ 50\%) & $7.0\times10^{-24}$ & $2.6\times10^{-22}$ & $1.4\times10^{-22}$ \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Decision sign tests}} \\
+Decision: block sign, 5\,ms (9/10) & 0.021 & 0.616 & 0.070 \\
+Decision: block sign, 8\,ms (8/10) & 0.109 & 1.000 & 0.237 \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Gate (McNemar)}} \\
+Gate vs.\ proxy, blind 60 (McNemar) & $1.5\times10^{-5}$ & 0.00056 & 0.0002 \\
+Gate vs.\ LLM judge, blind 60 (McNemar) & 0.012 & 0.363 & 0.051 \\
+Gate vs.\ proxy, unseen 38 (McNemar) & 0.070 & 1.000 & 0.171 \\
+Gate vs.\ proxy, Task B 27 (McNemar) & 0.625 & 1.000 & 0.786 \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Gate (permutation)}} \\
+Gate permutation, Task B 27 (acc) & $5.0\times10^{-5}$ & 0.002 & 0.00028 \\
+Gate permutation, Task B 27 (kappa) & $5.0\times10^{-5}$ & 0.002 & 0.00028 \\
+Gate permutation, blind 60 (acc) & $5.0\times10^{-5}$ & 0.002 & 0.00028 \\
+Gate permutation, blind 60 (kappa) & $5.0\times10^{-5}$ & 0.002 & 0.00028 \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Reliance}} \\
+Reliance: pooled estimable seeds (McNemar) & 0.062 & 1.000 & 0.163 \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Reader evaluation (overall)}} \\
+Reader: decision (28 pairs) & 0.572 & 1.000 & 0.743 \\
+Reader: faithful (28 pairs) & 0.572 & 1.000 & 0.743 \\
+Reader: awkward/false claim & 0.701 & 1.000 & 0.854 \\
+Reader: readable (28 pairs) & 0.851 & 1.000 & 1.000 \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Reader evaluation (by category)}} \\
+benchmark over-correction: awkward/false claim & 0.062 & 1.000 & 0.163 \\
+clean natural repair: awkward/false claim & 0.180 & 1.000 & 0.318 \\
+clean natural repair: decision & 0.180 & 1.000 & 0.318 \\
+clean natural repair: faithful & 0.180 & 1.000 & 0.318 \\
+clean natural repair: readable & 0.180 & 1.000 & 0.318 \\
+benchmark over-correction: decision & 0.219 & 1.000 & 0.328 \\
+benchmark over-correction: faithful & 0.219 & 1.000 & 0.328 \\
+benchmark over-correction: readable & 0.219 & 1.000 & 0.328 \\
+natural over-correction: readable & 0.250 & 1.000 & 0.361 \\
+natural awkward repair: readable & 0.375 & 1.000 & 0.522 \\
+natural awkward repair: awkward/false claim & 1.000 & 1.000 & 1.000 \\
+natural awkward repair: decision & 1.000 & 1.000 & 1.000 \\
+natural awkward repair: faithful & 1.000 & 1.000 & 1.000 \\
+natural over-correction: awkward/false claim & 1.000 & 1.000 & 1.000 \\
+natural over-correction: decision & 1.000 & 1.000 & 1.000 \\
+natural over-correction: faithful & 1.000 & 1.000 & 1.000 \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Scale re-analyses}} \\
+Scale: Fisher exact (local vs.\ hosted open) & 0.020 & 0.604 & 0.070 \\
+Scale: Spearman $\rho$ (8 open-weight models) & 0.021 & 0.616 & 0.070 \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Calibration (one-sided)}} \\
+Calibration 5\,ms: 5/25 vs.\ 5\% (one-sided) & 0.007 & 0.229 & 0.035 \\
+Calibration 8\,ms: 4/24 vs.\ 5\% (one-sided) & 0.030 & 0.804 & 0.089 \\
+Calibration 5\,ms: 5/25 vs.\ 10\% (one-sided) & 0.098 & 1.000 & 0.225 \\
+Calibration 8\,ms: 4/24 vs.\ 10\% (one-sided) & 0.214 & 1.000 & 0.328 \\
+\bottomrule
+\end{tabular}

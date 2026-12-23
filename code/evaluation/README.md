@@ -610,3 +610,20 @@ in `code/tests/test_claim_reliance_power.py`.
 compact conflict-regime table promoted to §5.5 (21/27 follow the runs, 13/21
 misstate, prose logs 10/30, logs with documentation 0/28, documentation only
 0/30, neutral excerpts 15/30; six hosted models).
+
+## Multiplicity adjustment of the quoted tests
+
+`multiple_comparison_audit.py` recomputes every hypothesis-test p value quoted
+in the paper from the committed result summaries only (no new model call,
+label or observation) and applies Holm-Bonferroni and Benjamini-Hochberg (FDR)
+at alpha = 0.05 to four blocks and their union (39 tests): 15 primary tests
+(two citation binomials, two block sign tests, four gate McNemar tests, the
+pooled reliance McNemar, four reader sign tests, two scale re-analyses), four
+one-sided calibration binomials (Appendix A), four gate label-permutation tests
+(one-sided Monte-Carlo floor 1/(B+1) = 5e-5, B = 20,000) and 16 reader sign
+tests by repair category.  Outputs: `results/multiple-comparison/summary.json`,
+`../paper/multiple-comparison-main.tex` and `../paper/multiple-comparison-all.tex`;
+tests in `code/tests/test_multiple_comparison_audit.py`.  In the primary family
+(m = 15) Holm rejects 3 tests and BH 7; in the 39-test family Holm rejects 7
+and BH 8, and the exploratory scale tests do not survive (Holm 0.60--0.62,
+BH q = 0.070).

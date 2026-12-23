@@ -30,9 +30,20 @@ provenance, 0 independent non-author responses to the 86-item kit).
 
 ## Latest additions (2026-12-23)
 
+- **AR block W/Q hardening: multiplicity, provenance audit, transfer conditions
+  (2026-12-23, eighth pass).** `code/evaluation/multiple_comparison_audit.py`
+  recomputes every quoted p value from the committed counts and reports
+  Holm-Bonferroni and Benjamini-Hochberg adjusted values for the 15 primary
+  tests and all 39 quoted tests (Appendix W, Tables 56-57); the body adds the
+  multiplicity paragraph, a provenance-audit table (Table 4), reliance CI/Wilson
+  text, transfer conditions, and direct answers to the reviewer's questions on
+  primary labels, the 86-item kit, the powered reliance design, the gate's
+  deployment scope and the non-preregistered scale trend. No new model call,
+  experiment, human response or label was created.
+
 - **Data & Artifact Card and offline dataset audit (2026-12-23).**
-  [DATA_CARD.md](DATA_CARD.md) documents every released data file (197 files,
-  24,504 rows, 23,138,544 bytes) with a SHA-256 manifest
+  [DATA_CARD.md](DATA_CARD.md) documents every released data file (198 files,
+  24,504 rows, 23,185,543 bytes) with a SHA-256 manifest
   (`data/MANIFEST_SHA256.csv`), a machine-readable audit
   (`data/dataset_audit.json`), hygiene checks (0 JSONL/JSON parse errors,
   0 NaN/Infinity tokens, 0 ragged CSV rows), exact corpus counts (8,000
@@ -104,9 +115,9 @@ provenance, 0 independent non-author responses to the 86-item kit).
 
 ```bash
 python3 scripts/audit_semantos_data.py --check        # manifest, hygiene, 0 kit responses
-cd code && python3 -m pytest -q                       # 141 passed
-python3 code/evaluation/reproduce_paper.py            # 175 of 175 checks passed
-python3 scripts/check_pdf_anonymity.py paper/main.pdf # text, metadata, links clean (60 pages)
+cd code && python3 -m pytest -q                       # 149 passed
+python3 code/evaluation/reproduce_paper.py            # 181 of 181 checks passed
+python3 scripts/check_pdf_anonymity.py paper/main.pdf # text, metadata, links clean (61 pages)
 ```
 
 The LaTeX build passes `make check` (0 overfull boxes, no undefined references,
@@ -121,9 +132,9 @@ Python 3.10+ with `numpy`, `scipy` and `matplotlib`:
 
 ```bash
 pip install numpy scipy matplotlib
-python3 scripts/audit_semantos_data.py --check   # 197 files, hygiene clean, 0 kit responses
-python3 code/evaluation/reproduce_paper.py    # 175 of 175 checks passed (~25 s, CPU, no API key)
-cd code && python3 -m pytest -q               # 141 passed
+python3 scripts/audit_semantos_data.py --check   # 198 files, hygiene clean, 0 kit responses
+python3 code/evaluation/reproduce_paper.py    # 181 of 181 checks passed (~25 s, CPU, no API key)
+cd code && python3 -m pytest -q               # 149 passed
 ```
 
 The reproduction script copies `code/evaluation/results/` to a temporary
@@ -143,7 +154,7 @@ make release    # anonymous supplementary release via scripts/make_anonymous_rel
 | Path | Contents |
 |---|---|
 | [ARTIFACTS.md](ARTIFACTS.md) | Reviewer guide: one-command reproduction, result-to-data map, data statement, applying the audit to another advisor |
-| [DATA_CARD.md](DATA_CARD.md) | Data & Artifact Card: 197 released data files (SHA-256 manifest, row counts, hygiene), 86-item kit status (0 responses), model/snapshot provenance |
+| [DATA_CARD.md](DATA_CARD.md) | Data & Artifact Card: 198 released data files (SHA-256 manifest, row counts, hygiene), 86-item kit status (0 responses), model/snapshot provenance |
 | [data/](data/) | `MANIFEST_SHA256.csv` (per-file path, group, format, rows, bytes, SHA-256) and `dataset_audit.json` (machine-readable audit) |
 | [paper/](paper/) | Manuscript sources (`main.tex`, section files, appendices) and built PDF; `paper/README.txt` describes the build and section map |
 | [code/](code/) | Prototype, regression tests and measurement tools |

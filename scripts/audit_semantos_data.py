@@ -123,6 +123,7 @@ GROUP_BY_DIR = {
     "blind-extension": "human-analysis",
     "claim-rate-ci": "human-analysis",
     "reliance-power": "human-analysis",
+    "multiple-comparison": "human-analysis",
 }
 
 

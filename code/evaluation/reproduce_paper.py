@@ -932,6 +932,59 @@ def main():
         body_flag = ''.join((PAPER/f).read_text() for f in ('005-abstract.tex', '050-results.tex', '100-conclusion.tex'))
         check('Paper quotes flag-only summary in Abstract/Conclusion/§5.6: 45.0%, 4/14 = 28.6%, 11/53 = 20.8%, 7/12 = 58.3%, 4/53 = 7.5%',
               all(t in body_flag for t in ('45.0\\%', '4/14 = 28.6\\%', '11/53 = 20.8\\%', '7/12 = 58.3\\%', '4/53 = 7.5\\%')))
+        # multiplicity adjustment of the quoted tests (new)
+        run('multiple_comparison_audit.py', 'evaluate', '--results', res,
+            '--out', tmp/'multiple-comparison',
+            '--tex-main', tmp/'multiple-comparison-main.tex',
+            '--tex-all', tmp/'multiple-comparison-all.tex')
+        same_file('Multiplicity table (primary)', tmp/'multiple-comparison-main.tex',
+                  'multiple-comparison-main.tex')
+        same_file('Multiplicity table (all quoted)', tmp/'multiple-comparison-all.tex',
+                  'multiple-comparison-all.tex')
+        mcj = json.loads((tmp/'multiple-comparison/summary.json').read_text())
+        check('Multiplicity JSON regenerates from committed counts',
+              mcj == json.loads((res/'multiple-comparison/summary.json').read_text()))
+        mf = mcj['families']
+        check('Multiplicity families: primary m=15 (Holm 3, BH 7); calibration m=4 (Holm 1); gate_permutation m=4 (Holm 4); reader_categories m=16 (Holm 0); all_quoted m=39 (Holm 7, BH 8)',
+              (mf['primary']['m'], len(mf['primary']['holm_rejected']), len(mf['primary']['bh_rejected']),
+               mf['calibration']['m'], len(mf['calibration']['holm_rejected']),
+               mf['gate_permutation']['m'], len(mf['gate_permutation']['holm_rejected']),
+               mf['reader_categories']['m'], len(mf['reader_categories']['holm_rejected']),
+               mf['all_quoted']['m'], len(mf['all_quoted']['holm_rejected']),
+               len(mf['all_quoted']['bh_rejected'])) == (15, 3, 7, 4, 1, 4, 4, 16, 0, 39, 7, 8),
+              str({k: v['m'] for k, v in mf.items()}))
+        p_rows = {r['id']: r for r in mf['primary']['rows']}
+        a_rows = {r['id']: r for r in mf['all_quoted']['rows']}
+        check('Multiplicity rejections and values: primary Holm = 2 citation binomials + blind-60 gate-proxy McNemar; BH adds judge (0.044), 2 scale tests and 5 ms sign (0.046); all-quoted Holm adds 4 permutation tests, BH adds calibration 5/25 vs 5%; scale fails all-quoted (Holm 0.60-0.62, BH 0.070)',
+              sorted(mf['primary']['holm_rejected']) == ['citation_chosen_binomial',
+                                                         'citation_first_half_binomial',
+                                                         'gate_mcnemar_proxy_blind60']
+              and len(mf['primary']['bh_rejected']) == 7
+              and 'scale_spearman' in mf['primary']['bh_rejected']
+              and 'scale_fisher' in mf['primary']['bh_rejected']
+              and 'gate_mcnemar_judge_blind60' in mf['primary']['bh_rejected']
+              and 'block_sign_5ms' in mf['primary']['bh_rejected']
+              and sorted(mf['all_quoted']['holm_rejected']) ==
+                  ['citation_chosen_binomial', 'citation_first_half_binomial',
+                   'gate_mcnemar_proxy_blind60', 'gate_permutation_blind60_acc',
+                   'gate_permutation_blind60_kappa', 'gate_permutation_taskb27_acc',
+                   'gate_permutation_taskb27_kappa']
+              and sorted(mf['all_quoted']['bh_rejected']) ==
+                  sorted(mf['all_quoted']['holm_rejected'] + ['calibration_5ms_p5'])
+              and abs(a_rows['scale_spearman']['holm'] - 0.6159) < 0.002
+              and abs(a_rows['scale_spearman']['bh'] - 0.06982) < 0.002
+              and abs(a_rows['scale_fisher']['holm'] - 0.604) < 0.002
+              and abs(p_rows['scale_spearman']['bh'] - 0.04604) < 0.002
+              and abs(p_rows['gate_mcnemar_judge_blind60']['bh'] - 0.04395) < 0.002
+              and abs(p_rows['gate_mcnemar_proxy_blind60']['holm'] - 0.000198) < 0.00001)
+        body_mc = ''.join((PAPER/f).read_text() for f in ('050-results.tex', '060-discussion.tex',
+                                                           '090-limitations.tex', '110-appendix.tex'))
+        check('Paper quotes multiplicity and the new provenance/transfer/reliance text: 15 primary, 39 quoted, 0.60--0.62, q=0.070, 0.0002, q=0.044, q=0.046, app:multiplicity, tab:multiplicity-main/all, tab:annotation-audit, 20.8--40.5, Transfer conditions',
+              all(t in body_mc for t in ('15 primary', '39 quoted', '0.60--0.62', 'q=0.070', '0.0002',
+                                         'q=0.044', 'q=0.046', 'app:multiplicity', 'tab:multiplicity-main',
+                                         'tab:multiplicity-all', 'tab:annotation-audit',
+                                         '20.8\\%, Wilson 9.2--40.5\\%', 'Transfer conditions',
+                                         'exploratory and not preregistered')))
         check('Paper names Appendix P Reporting Recommendations and no Reporting Checklist',
               'Reporting Recommendations for Evidence-Grounded Advice' in (PAPER/'110-appendix.tex').read_text()
               and 'Reporting Checklist' not in ''.join(p.read_text() for p in PAPER.glob('*.tex')))

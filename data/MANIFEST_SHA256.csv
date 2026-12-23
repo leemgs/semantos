@@ -142,6 +142,7 @@ code/evaluation/results/model-crosscheck/proxy-judge-strata.json,llm-crosscheck,
 code/evaluation/results/model-crosscheck/records-abandoned-openrouter.jsonl,llm-crosscheck,jsonl,58,57772,151afda2fe0f8a8568128d4b1bb07da3d1ec80d400af24b1f632e03613bb65b5
 code/evaluation/results/model-crosscheck/records.jsonl,llm-crosscheck,jsonl,1257,1424787,5e2267cf896a3fec675df7c57093fa3d5b9afe0c5ee5d15842c9ef697f4dee39
 code/evaluation/results/model-crosscheck/summary.json,llm-crosscheck,json-object,,121942,4bfefab23369f3f53102982db3ab4b4df12a6b6189482d51d1d40f7b81b3d331
+code/evaluation/results/multiple-comparison/summary.json,human-analysis,json-object,,46999,32c6c0067a85ff6a0a773136a78b4c700cc3b0c3aa3a929704f9d8b7e3aef489
 code/evaluation/results/optimizer-baselines-2026-09-27/plan.json,optimizer-baselines,json-object,,797,b9b2a26f07d7d7c15859b43e8e59ef8a98c24ff13272e0f7568ade3b06ec7e57
 code/evaluation/results/optimizer-baselines-2026-09-27/runs.json,optimizer-baselines,json-array,16000,3542426,3bb5baccf93ad632da962608f06b160d8fe4eca271b01e1fa6f6ccc9b8f92f36
 code/evaluation/results/optimizer-baselines-2026-09-27/summary.json,optimizer-baselines,json-array,16,6126,b2807534ea859c994d83b6719602dcfba94189f1c4558ca2d0ea4c67bfe4aa7b

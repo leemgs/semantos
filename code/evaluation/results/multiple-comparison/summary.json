@@ -1,0 +1,1433 @@
+{
+  "provenance": {
+    "script": "code/evaluation/multiple_comparison_audit.py",
+    "note": "Recomputes Holm-Bonferroni and Benjamini-Hochberg (FDR) adjusted p values for every hypothesis test whose p value the paper quotes, from the committed result files only; no new model call, no new label, no new observation.",
+    "alpha": 0.05,
+    "all_tests_two_sided_except_calibration": true,
+    "permutation_note": "Four gate permutation p values are one-sided Monte-Carlo floors 1/(B+1) with B=20,000 (=5e-5); the paper quotes them as p<1e-4.",
+    "inputs": [
+      "code/evaluation/results/model-audit-summary/promise-audit.json",
+      "code/evaluation/results/gate-stress/summary.json",
+      "code/evaluation/results/blind-extension/summary.json",
+      "code/evaluation/results/reliance-power/summary.json",
+      "code/evaluation/results/model-audit-summary/scale-family.json",
+      "code/evaluation/results/controlled-2026-09-26/analysis.json"
+    ]
+  },
+  "tests": [
+    {
+      "id": "citation_chosen_binomial",
+      "primary": true,
+      "block": "citations",
+      "label": "Citation: chosen-configuration run, 252/260 vs. 25\\%",
+      "short": "Citation: chosen run (252/260 vs.\\ 25\\%)",
+      "p": 8.974445423077195e-139,
+      "source": "promise-audit.json binomial.one_sided_vs_quarter",
+      "detail": {
+        "k": 252,
+        "n": 260,
+        "p0": 0.25,
+        "reported_p": 8.974445423077195e-139
+      }
+    },
+    {
+      "id": "citation_first_half_binomial",
+      "primary": true,
+      "block": "citations",
+      "label": "Citation: first-half position, 209/260 vs. 50\\%",
+      "short": "Citation: first half (209/260 vs.\\ 50\\%)",
+      "p": 6.969600897766336e-24,
+      "source": "promise-audit.json binomial.first_half_vs_half",
+      "detail": {
+        "k": 209,
+        "n": 260,
+        "p0": 0.5,
+        "reported_p": 6.969600897766336e-24
+      }
+    },
+    {
+      "id": "block_sign_5ms",
+      "primary": true,
+      "block": "decisions",
+      "label": "Decision: block sign test, 5\\,ms (9/10)",
+      "short": "Decision: block sign, 5\\,ms (9/10)",
+      "p": 0.021484375,
+      "source": "promise-audit.json block_sign_test.5ms",
+      "detail": {
+        "k": 9,
+        "n": 10,
+        "reported_p": 0.0215
+      }
+    },
+    {
+      "id": "block_sign_8ms",
+      "primary": true,
+      "block": "decisions",
+      "label": "Decision: block sign test, 8\\,ms (8/10)",
+      "short": "Decision: block sign, 8\\,ms (8/10)",
+      "p": 0.109375,
+      "source": "promise-audit.json block_sign_test.8ms",
+      "detail": {
+        "k": 8,
+        "n": 10,
+        "reported_p": 0.1094
+      }
+    },
+    {
+      "id": "gate_mcnemar_proxy_blind60",
+      "primary": true,
+      "block": "gate",
+      "label": "Gate vs.\\ automatic proxy, blind 60 (McNemar)",
+      "short": "Gate vs.\\ proxy, blind 60 (McNemar)",
+      "p": 1.52587890625e-05,
+      "source": "gate-stress/summary.json statistics.blind60.mcnemar_vs_proxy",
+      "detail": {
+        "only_gate_correct": 17,
+        "only_proxy_correct": 0,
+        "reported_p": 1.5e-05
+      }
+    },
+    {
+      "id": "gate_mcnemar_proxy_taskb27",
+      "primary": true,
+      "block": "gate",
+      "label": "Gate vs.\\ automatic proxy, Task B 27 (McNemar)",
+      "short": "Gate vs.\\ proxy, Task B 27 (McNemar)",
+      "p": 0.625,
+      "source": "gate-stress/summary.json statistics.taskb27.mcnemar_vs_proxy",
+      "detail": {
+        "only_gate_correct": 3,
+        "only_proxy_correct": 1,
+        "reported_p": 0.625
+      }
+    },
+    {
+      "id": "gate_mcnemar_judge_blind60",
+      "primary": true,
+      "block": "gate",
+      "label": "Gate vs.\\ LLM judge, blind 60 (McNemar)",
+      "short": "Gate vs.\\ LLM judge, blind 60 (McNemar)",
+      "p": 0.01171875,
+      "source": "gate-stress/summary.json statistics.blind60.mcnemar_vs_judge_gemini_3_1_flash_lite",
+      "detail": {
+        "only_gate_correct": 10,
+        "only_proxy_correct": 1,
+        "reported_p": 0.011719
+      }
+    },
+    {
+      "id": "gate_permutation_blind60_acc",
+      "primary": false,
+      "block": "gate_permutation",
+      "label": "Gate permutation, blind60 (acc)",
+      "short": "Gate permutation, blind 60 (acc)",
+      "p": 5e-05,
+      "source": "gate-stress/summary.json statistics.blind60.permutation.p_acc",
+      "detail": {
+        "B": 20000,
+        "p_floor": 5e-05,
+        "note": "one-sided label-permutation Monte-Carlo floor 1/(B+1); the paper quotes p < 1e-4"
+      }
+    },
+    {
+      "id": "gate_permutation_blind60_kappa",
+      "primary": false,
+      "block": "gate_permutation",
+      "label": "Gate permutation, blind60 (kappa)",
+      "short": "Gate permutation, blind 60 (kappa)",
+      "p": 5e-05,
+      "source": "gate-stress/summary.json statistics.blind60.permutation.p_kappa",
+      "detail": {
+        "B": 20000,
+        "p_floor": 5e-05,
+        "note": "one-sided label-permutation Monte-Carlo floor 1/(B+1); the paper quotes p < 1e-4"
+      }
+    },
+    {
+      "id": "gate_permutation_taskb27_acc",
+      "primary": false,
+      "block": "gate_permutation",
+      "label": "Gate permutation, taskb27 (acc)",
+      "short": "Gate permutation, Task B 27 (acc)",
+      "p": 5e-05,
+      "source": "gate-stress/summary.json statistics.taskb27.permutation.p_acc",
+      "detail": {
+        "B": 20000,
+        "p_floor": 5e-05,
+        "note": "one-sided label-permutation Monte-Carlo floor 1/(B+1); the paper quotes p < 1e-4"
+      }
+    },
+    {
+      "id": "gate_permutation_taskb27_kappa",
+      "primary": false,
+      "block": "gate_permutation",
+      "label": "Gate permutation, taskb27 (kappa)",
+      "short": "Gate permutation, Task B 27 (kappa)",
+      "p": 5e-05,
+      "source": "gate-stress/summary.json statistics.taskb27.permutation.p_kappa",
+      "detail": {
+        "B": 20000,
+        "p_floor": 5e-05,
+        "note": "one-sided label-permutation Monte-Carlo floor 1/(B+1); the paper quotes p < 1e-4"
+      }
+    },
+    {
+      "id": "gate_mcnemar_proxy_unseen38",
+      "primary": true,
+      "block": "gate",
+      "label": "Gate vs.\\ automatic proxy, unseen 38 (McNemar)",
+      "short": "Gate vs.\\ proxy, unseen 38 (McNemar)",
+      "p": 0.0703125,
+      "source": "blind-extension/summary.json unseen.mcnemar_vs_proxy",
+      "detail": {
+        "only_gate_correct": 7,
+        "only_proxy_correct": 1,
+        "reported_p": 0.070312
+      }
+    },
+    {
+      "id": "reliance_pooled_mcnemar",
+      "primary": true,
+      "block": "reliance",
+      "label": "Reliance: pooled estimable seeds (McNemar)",
+      "short": "Reliance: pooled estimable seeds (McNemar)",
+      "p": 0.0625,
+      "source": "reliance-power/summary.json observed_estimable_summary",
+      "detail": {
+        "cited_only": 5,
+        "uncited_only": 0,
+        "n": 24,
+        "reported_p": 0.0625
+      }
+    },
+    {
+      "id": "reader_overall_more_faithful",
+      "primary": true,
+      "block": "reader",
+      "label": "Reader: faithful (sign test, 28 pairs)",
+      "short": "Reader: faithful (28 pairs)",
+      "p": 0.5715881884098053,
+      "source": "blind-extension/summary.json reader_eval.overall.more_faithful",
+      "detail": {
+        "repaired": 16,
+        "original": 12,
+        "reported_p": 0.5716
+      }
+    },
+    {
+      "id": "reader_overall_more_readable",
+      "primary": true,
+      "block": "reader",
+      "label": "Reader: readable (sign test, 28 pairs)",
+      "short": "Reader: readable (28 pairs)",
+      "p": 0.8505540192127228,
+      "source": "blind-extension/summary.json reader_eval.overall.more_readable",
+      "detail": {
+        "repaired": 15,
+        "original": 13,
+        "reported_p": 0.8506
+      }
+    },
+    {
+      "id": "reader_overall_better_for_decision",
+      "primary": true,
+      "block": "reader",
+      "label": "Reader: decision usefulness (sign test)",
+      "short": "Reader: decision (28 pairs)",
+      "p": 0.5715881884098053,
+      "source": "blind-extension/summary.json reader_eval.overall.better_for_decision",
+      "detail": {
+        "repaired": 16,
+        "original": 12,
+        "reported_p": 0.5716
+      }
+    },
+    {
+      "id": "reader_overall_any_awkward_or_false_claim",
+      "primary": true,
+      "block": "reader",
+      "label": "Reader: awkward or false claim (sign test)",
+      "short": "Reader: awkward/false claim",
+      "p": 0.7011080384254456,
+      "source": "blind-extension/summary.json reader_eval.overall.any_awkward_or_false_claim",
+      "detail": {
+        "repaired": 12,
+        "original": 15,
+        "reported_p": 0.7011
+      }
+    },
+    {
+      "id": "reader_natural_clean_repair_more_faithful",
+      "primary": false,
+      "block": "reader_categories",
+      "label": "Reader by category, natural clean repair: more faithful",
+      "short": "clean natural repair: faithful",
+      "p": 0.1795654296875,
+      "source": "blind-extension/summary.json reader_eval.by_category.natural_clean_repair.more_faithful",
+      "detail": {
+        "repaired": 10,
+        "original": 4,
+        "reported_p": 0.1796
+      }
+    },
+    {
+      "id": "reader_natural_clean_repair_more_readable",
+      "primary": false,
+      "block": "reader_categories",
+      "label": "Reader by category, natural clean repair: more readable",
+      "short": "clean natural repair: readable",
+      "p": 0.1795654296875,
+      "source": "blind-extension/summary.json reader_eval.by_category.natural_clean_repair.more_readable",
+      "detail": {
+        "repaired": 10,
+        "original": 4,
+        "reported_p": 0.1796
+      }
+    },
+    {
+      "id": "reader_natural_clean_repair_better_for_decision",
+      "primary": false,
+      "block": "reader_categories",
+      "label": "Reader by category, natural clean repair: better for decision",
+      "short": "clean natural repair: decision",
+      "p": 0.1795654296875,
+      "source": "blind-extension/summary.json reader_eval.by_category.natural_clean_repair.better_for_decision",
+      "detail": {
+        "repaired": 10,
+        "original": 4,
+        "reported_p": 0.1796
+      }
+    },
+    {
+      "id": "reader_natural_clean_repair_any_awkward_or_false_claim",
+      "primary": false,
+      "block": "reader_categories",
+      "label": "Reader by category, natural clean repair: any awkward or false claim",
+      "short": "clean natural repair: awkward/false claim",
+      "p": 0.1795654296875,
+      "source": "blind-extension/summary.json reader_eval.by_category.natural_clean_repair.any_awkward_or_false_claim",
+      "detail": {
+        "repaired": 4,
+        "original": 10,
+        "reported_p": 0.1796
+      }
+    },
+    {
+      "id": "reader_natural_awkward_repair_more_faithful",
+      "primary": false,
+      "block": "reader_categories",
+      "label": "Reader by category, natural awkward repair: more faithful",
+      "short": "natural awkward repair: faithful",
+      "p": 1.0,
+      "source": "blind-extension/summary.json reader_eval.by_category.natural_awkward_repair.more_faithful",
+      "detail": {
+        "repaired": 3,
+        "original": 2,
+        "reported_p": 1.0
+      }
+    },
+    {
+      "id": "reader_natural_awkward_repair_more_readable",
+      "primary": false,
+      "block": "reader_categories",
+      "label": "Reader by category, natural awkward repair: more readable",
+      "short": "natural awkward repair: readable",
+      "p": 0.375,
+      "source": "blind-extension/summary.json reader_eval.by_category.natural_awkward_repair.more_readable",
+      "detail": {
+        "repaired": 4,
+        "original": 1,
+        "reported_p": 0.375
+      }
+    },
+    {
+      "id": "reader_natural_awkward_repair_better_for_decision",
+      "primary": false,
+      "block": "reader_categories",
+      "label": "Reader by category, natural awkward repair: better for decision",
+      "short": "natural awkward repair: decision",
+      "p": 1.0,
+      "source": "blind-extension/summary.json reader_eval.by_category.natural_awkward_repair.better_for_decision",
+      "detail": {
+        "repaired": 3,
+        "original": 2,
+        "reported_p": 1.0
+      }
+    },
+    {
+      "id": "reader_natural_awkward_repair_any_awkward_or_false_claim",
+      "primary": false,
+      "block": "reader_categories",
+      "label": "Reader by category, natural awkward repair: any awkward or false claim",
+      "short": "natural awkward repair: awkward/false claim",
+      "p": 1.0,
+      "source": "blind-extension/summary.json reader_eval.by_category.natural_awkward_repair.any_awkward_or_false_claim",
+      "detail": {
+        "repaired": 2,
+        "original": 3,
+        "reported_p": 1.0
+      }
+    },
+    {
+      "id": "reader_natural_overcorrection_more_faithful",
+      "primary": false,
+      "block": "reader_categories",
+      "label": "Reader by category, natural overcorrection: more faithful",
+      "short": "natural over-correction: faithful",
+      "p": 1.0,
+      "source": "blind-extension/summary.json reader_eval.by_category.natural_overcorrection.more_faithful",
+      "detail": {
+        "repaired": 2,
+        "original": 1,
+        "reported_p": 1.0
+      }
+    },
+    {
+      "id": "reader_natural_overcorrection_more_readable",
+      "primary": false,
+      "block": "reader_categories",
+      "label": "Reader by category, natural overcorrection: more readable",
+      "short": "natural over-correction: readable",
+      "p": 0.25,
+      "source": "blind-extension/summary.json reader_eval.by_category.natural_overcorrection.more_readable",
+      "detail": {
+        "repaired": 0,
+        "original": 3,
+        "reported_p": 0.25
+      }
+    },
+    {
+      "id": "reader_natural_overcorrection_better_for_decision",
+      "primary": false,
+      "block": "reader_categories",
+      "label": "Reader by category, natural overcorrection: better for decision",
+      "short": "natural over-correction: decision",
+      "p": 1.0,
+      "source": "blind-extension/summary.json reader_eval.by_category.natural_overcorrection.better_for_decision",
+      "detail": {
+        "repaired": 2,
+        "original": 1,
+        "reported_p": 1.0
+      }
+    },
+    {
+      "id": "reader_natural_overcorrection_any_awkward_or_false_claim",
+      "primary": false,
+      "block": "reader_categories",
+      "label": "Reader by category, natural overcorrection: any awkward or false claim",
+      "short": "natural over-correction: awkward/false claim",
+      "p": 1.0,
+      "source": "blind-extension/summary.json reader_eval.by_category.natural_overcorrection.any_awkward_or_false_claim",
+      "detail": {
+        "repaired": 1,
+        "original": 2,
+        "reported_p": 1.0
+      }
+    },
+    {
+      "id": "reader_benchmark_overcorrection_more_faithful",
+      "primary": false,
+      "block": "reader_categories",
+      "label": "Reader by category, benchmark overcorrection: more faithful",
+      "short": "benchmark over-correction: faithful",
+      "p": 0.21875,
+      "source": "blind-extension/summary.json reader_eval.by_category.benchmark_overcorrection.more_faithful",
+      "detail": {
+        "repaired": 1,
+        "original": 5,
+        "reported_p": 0.2188
+      }
+    },
+    {
+      "id": "reader_benchmark_overcorrection_more_readable",
+      "primary": false,
+      "block": "reader_categories",
+      "label": "Reader by category, benchmark overcorrection: more readable",
+      "short": "benchmark over-correction: readable",
+      "p": 0.21875,
+      "source": "blind-extension/summary.json reader_eval.by_category.benchmark_overcorrection.more_readable",
+      "detail": {
+        "repaired": 1,
+        "original": 5,
+        "reported_p": 0.2188
+      }
+    },
+    {
+      "id": "reader_benchmark_overcorrection_better_for_decision",
+      "primary": false,
+      "block": "reader_categories",
+      "label": "Reader by category, benchmark overcorrection: better for decision",
+      "short": "benchmark over-correction: decision",
+      "p": 0.21875,
+      "source": "blind-extension/summary.json reader_eval.by_category.benchmark_overcorrection.better_for_decision",
+      "detail": {
+        "repaired": 1,
+        "original": 5,
+        "reported_p": 0.2188
+      }
+    },
+    {
+      "id": "reader_benchmark_overcorrection_any_awkward_or_false_claim",
+      "primary": false,
+      "block": "reader_categories",
+      "label": "Reader by category, benchmark overcorrection: any awkward or false claim",
+      "short": "benchmark over-correction: awkward/false claim",
+      "p": 0.0625,
+      "source": "blind-extension/summary.json reader_eval.by_category.benchmark_overcorrection.any_awkward_or_false_claim",
+      "detail": {
+        "repaired": 5,
+        "original": 0,
+        "reported_p": 0.0625
+      }
+    },
+    {
+      "id": "scale_spearman",
+      "primary": true,
+      "block": "scale",
+      "label": "Scale: Spearman $\\rho$ of log parameters vs.\\ misstated share (8 open-weight models)",
+      "short": "Scale: Spearman $\\rho$ (8 open-weight models)",
+      "p": 0.021236317349612652,
+      "source": "scale-family.json spearman_logparams_vs_misstated_share (recomputed)",
+      "detail": {
+        "rho": -0.784,
+        "models": 8,
+        "reported_p": 0.021,
+        "preregistered": false
+      }
+    },
+    {
+      "id": "scale_fisher",
+      "primary": true,
+      "block": "scale",
+      "label": "Scale: Fisher exact, local vs.\\ hosted open-weight claims (7/8 vs.\\ 21/52)",
+      "short": "Scale: Fisher exact (local vs.\\ hosted open)",
+      "p": 0.020134161378646938,
+      "source": "scale-family.json fisher_local_vs_hosted_open (recomputed)",
+      "detail": {
+        "odds_ratio": 10.333,
+        "reported_p": 0.02,
+        "preregistered": false
+      }
+    },
+    {
+      "id": "calibration_5ms_p5",
+      "primary": false,
+      "block": "calibration",
+      "label": "Calibration: unsafe acceptance 5/25 vs.\\ 5\\% (5\\,ms)",
+      "short": "Calibration 5\\,ms: 5/25 vs.\\ 5\\% (one-sided)",
+      "p": 0.007164947902586579,
+      "source": "controlled-2026-09-26/analysis.json safety_replay (alpha=0.05)",
+      "detail": {
+        "k": 5,
+        "n": 25,
+        "p0": 0.05,
+        "one_sided": true
+      }
+    },
+    {
+      "id": "calibration_5ms_p10",
+      "primary": false,
+      "block": "calibration",
+      "label": "Calibration: unsafe acceptance 5/25 vs.\\ 10\\% (5\\,ms)",
+      "short": "Calibration 5\\,ms: 5/25 vs.\\ 10\\% (one-sided)",
+      "p": 0.0979936211954648,
+      "source": "controlled-2026-09-26/analysis.json safety_replay (alpha=0.05)",
+      "detail": {
+        "k": 5,
+        "n": 25,
+        "p0": 0.1,
+        "one_sided": true
+      }
+    },
+    {
+      "id": "calibration_8ms_p5",
+      "primary": false,
+      "block": "calibration",
+      "label": "Calibration: unsafe acceptance 4/24 vs.\\ 5\\% (8\\,ms)",
+      "short": "Calibration 8\\,ms: 4/24 vs.\\ 5\\% (one-sided)",
+      "p": 0.029782496908446005,
+      "source": "controlled-2026-09-26/analysis.json safety_replay (alpha=0.05)",
+      "detail": {
+        "k": 4,
+        "n": 24,
+        "p0": 0.05,
+        "one_sided": true
+      }
+    },
+    {
+      "id": "calibration_8ms_p10",
+      "primary": false,
+      "block": "calibration",
+      "label": "Calibration: unsafe acceptance 4/24 vs.\\ 10\\% (8\\,ms)",
+      "short": "Calibration 8\\,ms: 4/24 vs.\\ 10\\% (one-sided)",
+      "p": 0.2142622390466099,
+      "source": "controlled-2026-09-26/analysis.json safety_replay (alpha=0.05)",
+      "detail": {
+        "k": 4,
+        "n": 24,
+        "p0": 0.1,
+        "one_sided": true
+      }
+    }
+  ],
+  "families": {
+    "primary": {
+      "m": 15,
+      "holm_rejected": [
+        "citation_chosen_binomial",
+        "citation_first_half_binomial",
+        "gate_mcnemar_proxy_blind60"
+      ],
+      "bh_rejected": [
+        "block_sign_5ms",
+        "citation_chosen_binomial",
+        "citation_first_half_binomial",
+        "gate_mcnemar_judge_blind60",
+        "gate_mcnemar_proxy_blind60",
+        "scale_fisher",
+        "scale_spearman"
+      ],
+      "rows": [
+        {
+          "id": "citation_chosen_binomial",
+          "short": "Citation: chosen run (252/260 vs.\\ 25\\%)",
+          "block": "citations",
+          "p": 8.974445423077195e-139,
+          "holm": 1.3461668134615792e-137,
+          "bh": 1.3461668134615792e-137,
+          "significant_holm": true,
+          "significant_bh": true
+        },
+        {
+          "id": "citation_first_half_binomial",
+          "short": "Citation: first half (209/260 vs.\\ 50\\%)",
+          "block": "citations",
+          "p": 6.969600897766336e-24,
+          "holm": 9.757441256872871e-23,
+          "bh": 5.227200673324752e-23,
+          "significant_holm": true,
+          "significant_bh": true
+        },
+        {
+          "id": "gate_mcnemar_proxy_blind60",
+          "short": "Gate vs.\\ proxy, blind 60 (McNemar)",
+          "block": "gate",
+          "p": 1.52587890625e-05,
+          "holm": 0.0001983642578125,
+          "bh": 7.62939453125e-05,
+          "significant_holm": true,
+          "significant_bh": true
+        },
+        {
+          "id": "gate_mcnemar_judge_blind60",
+          "short": "Gate vs.\\ LLM judge, blind 60 (McNemar)",
+          "block": "gate",
+          "p": 0.01171875,
+          "holm": 0.140625,
+          "bh": 0.0439453125,
+          "significant_holm": false,
+          "significant_bh": true
+        },
+        {
+          "id": "scale_fisher",
+          "short": "Scale: Fisher exact (local vs.\\ hosted open)",
+          "block": "scale",
+          "p": 0.020134161378646938,
+          "holm": 0.22147577516511632,
+          "bh": 0.046037946428571425,
+          "significant_holm": false,
+          "significant_bh": true
+        },
+        {
+          "id": "scale_spearman",
+          "short": "Scale: Spearman $\\rho$ (8 open-weight models)",
+          "block": "scale",
+          "p": 0.021236317349612652,
+          "holm": 0.22147577516511632,
+          "bh": 0.046037946428571425,
+          "significant_holm": false,
+          "significant_bh": true
+        },
+        {
+          "id": "block_sign_5ms",
+          "short": "Decision: block sign, 5\\,ms (9/10)",
+          "block": "decisions",
+          "p": 0.021484375,
+          "holm": 0.22147577516511632,
+          "bh": 0.046037946428571425,
+          "significant_holm": false,
+          "significant_bh": true
+        },
+        {
+          "id": "reliance_pooled_mcnemar",
+          "short": "Reliance: pooled estimable seeds (McNemar)",
+          "block": "reliance",
+          "p": 0.0625,
+          "holm": 0.5,
+          "bh": 0.1171875,
+          "significant_holm": false,
+          "significant_bh": false
+        },
+        {
+          "id": "gate_mcnemar_proxy_unseen38",
+          "short": "Gate vs.\\ proxy, unseen 38 (McNemar)",
+          "block": "gate",
+          "p": 0.0703125,
+          "holm": 0.5,
+          "bh": 0.1171875,
+          "significant_holm": false,
+          "significant_bh": false
+        },
+        {
+          "id": "block_sign_8ms",
+          "short": "Decision: block sign, 8\\,ms (8/10)",
+          "block": "decisions",
+          "p": 0.109375,
+          "holm": 0.65625,
+          "bh": 0.1640625,
+          "significant_holm": false,
+          "significant_bh": false
+        },
+        {
+          "id": "reader_overall_better_for_decision",
+          "short": "Reader: decision (28 pairs)",
+          "block": "reader",
+          "p": 0.5715881884098053,
+          "holm": 1.0,
+          "bh": 0.7144852355122566,
+          "significant_holm": false,
+          "significant_bh": false
+        },
+        {
+          "id": "reader_overall_more_faithful",
+          "short": "Reader: faithful (28 pairs)",
+          "block": "reader",
+          "p": 0.5715881884098053,
+          "holm": 1.0,
+          "bh": 0.7144852355122566,
+          "significant_holm": false,
+          "significant_bh": false
+        },
+        {
+          "id": "gate_mcnemar_proxy_taskb27",
+          "short": "Gate vs.\\ proxy, Task B 27 (McNemar)",
+          "block": "gate",
+          "p": 0.625,
+          "holm": 1.0,
+          "bh": 0.721153846153846,
+          "significant_holm": false,
+          "significant_bh": false
+        },
+        {
+          "id": "reader_overall_any_awkward_or_false_claim",
+          "short": "Reader: awkward/false claim",
+          "block": "reader",
+          "p": 0.7011080384254456,
+          "holm": 1.0,
+          "bh": 0.751187184027263,
+          "significant_holm": false,
+          "significant_bh": false
+        },
+        {
+          "id": "reader_overall_more_readable",
+          "short": "Reader: readable (28 pairs)",
+          "block": "reader",
+          "p": 0.8505540192127228,
+          "holm": 1.0,
+          "bh": 0.8505540192127228,
+          "significant_holm": false,
+          "significant_bh": false
+        }
+      ]
+    },
+    "calibration": {
+      "m": 4,
+      "holm_rejected": [
+        "calibration_5ms_p5"
+      ],
+      "bh_rejected": [
+        "calibration_5ms_p5"
+      ],
+      "rows": [
+        {
+          "id": "calibration_5ms_p5",
+          "short": "Calibration 5\\,ms: 5/25 vs.\\ 5\\% (one-sided)",
+          "block": "calibration",
+          "p": 0.007164947902586579,
+          "holm": 0.028659791610346316,
+          "bh": 0.028659791610346316,
+          "significant_holm": true,
+          "significant_bh": true
+        },
+        {
+          "id": "calibration_8ms_p5",
+          "short": "Calibration 8\\,ms: 4/24 vs.\\ 5\\% (one-sided)",
+          "block": "calibration",
+          "p": 0.029782496908446005,
+          "holm": 0.08934749072533801,
+          "bh": 0.05956499381689201,
+          "significant_holm": false,
+          "significant_bh": false
+        },
+        {
+          "id": "calibration_5ms_p10",
+          "short": "Calibration 5\\,ms: 5/25 vs.\\ 10\\% (one-sided)",
+          "block": "calibration",
+          "p": 0.0979936211954648,
+          "holm": 0.1959872423909296,
+          "bh": 0.13065816159395305,
+          "significant_holm": false,
+          "significant_bh": false
+        },
+        {
+          "id": "calibration_8ms_p10",
+          "short": "Calibration 8\\,ms: 4/24 vs.\\ 10\\% (one-sided)",
+          "block": "calibration",
+          "p": 0.2142622390466099,
+          "holm": 0.2142622390466099,
+          "bh": 0.2142622390466099,
+          "significant_holm": false,
+          "significant_bh": false
+        }
+      ]
+    },
+    "gate_permutation": {
+      "m": 4,
+      "holm_rejected": [
+        "gate_permutation_blind60_acc",
+        "gate_permutation_blind60_kappa",
+        "gate_permutation_taskb27_acc",
+        "gate_permutation_taskb27_kappa"
+      ],
+      "bh_rejected": [
+        "gate_permutation_blind60_acc",
+        "gate_permutation_blind60_kappa",
+        "gate_permutation_taskb27_acc",
+        "gate_permutation_taskb27_kappa"
+      ],
+      "rows": [
+        {
+          "id": "gate_permutation_blind60_acc",
+          "short": "Gate permutation, blind 60 (acc)",
+          "block": "gate_permutation",
+          "p": 5e-05,
+          "holm": 0.0002,
+          "bh": 5e-05,
+          "significant_holm": true,
+          "significant_bh": true
+        },
+        {
+          "id": "gate_permutation_blind60_kappa",
+          "short": "Gate permutation, blind 60 (kappa)",
+          "block": "gate_permutation",
+          "p": 5e-05,
+          "holm": 0.0002,
+          "bh": 5e-05,
+          "significant_holm": true,
+          "significant_bh": true
+        },
+        {
+          "id": "gate_permutation_taskb27_acc",
+          "short": "Gate permutation, Task B 27 (acc)",
+          "block": "gate_permutation",
+          "p": 5e-05,
+          "holm": 0.0002,
+          "bh": 5e-05,
+          "significant_holm": true,
+          "significant_bh": true
+        },
+        {
+          "id": "gate_permutation_taskb27_kappa",
+          "short": "Gate permutation, Task B 27 (kappa)",
+          "block": "gate_permutation",
+          "p": 5e-05,
+          "holm": 0.0002,
+          "bh": 5e-05,
+          "significant_holm": true,
+          "significant_bh": true
+        }
+      ]
+    },
+    "reader_categories": {
+      "m": 16,
+      "holm_rejected": [],
+      "bh_rejected": [],
+      "rows": [
+        {
+          "id": "reader_benchmark_overcorrection_any_awkward_or_false_claim",
+          "short": "benchmark over-correction: awkward/false claim",
+          "block": "reader_categories",
+          "p": 0.0625,
+          "holm": 1.0,
+          "bh": 0.4375,
+          "significant_holm": false,
+          "significant_bh": false
+        },
+        {
+          "id": "reader_natural_clean_repair_any_awkward_or_false_claim",
+          "short": "clean natural repair: awkward/false claim",
+          "block": "reader_categories",
+          "p": 0.1795654296875,
+          "holm": 1.0,
+          "bh": 0.4375,
+          "significant_holm": false,
+          "significant_bh": false
+        },
+        {
+          "id": "reader_natural_clean_repair_better_for_decision",
+          "short": "clean natural repair: decision",
+          "block": "reader_categories",
+          "p": 0.1795654296875,
+          "holm": 1.0,
+          "bh": 0.4375,
+          "significant_holm": false,
+          "significant_bh": false
+        },
+        {
+          "id": "reader_natural_clean_repair_more_faithful",
+          "short": "clean natural repair: faithful",
+          "block": "reader_categories",
+          "p": 0.1795654296875,
+          "holm": 1.0,
+          "bh": 0.4375,
+          "significant_holm": false,
+          "significant_bh": false
+        },
+        {
+          "id": "reader_natural_clean_repair_more_readable",
+          "short": "clean natural repair: readable",
+          "block": "reader_categories",
+          "p": 0.1795654296875,
+          "holm": 1.0,
+          "bh": 0.4375,
+          "significant_holm": false,
+          "significant_bh": false
+        },
+        {
+          "id": "reader_benchmark_overcorrection_better_for_decision",
+          "short": "benchmark over-correction: decision",
+          "block": "reader_categories",
+          "p": 0.21875,
+          "holm": 1.0,
+          "bh": 0.4375,
+          "significant_holm": false,
+          "significant_bh": false
+        },
+        {
+          "id": "reader_benchmark_overcorrection_more_faithful",
+          "short": "benchmark over-correction: faithful",
+          "block": "reader_categories",
+          "p": 0.21875,
+          "holm": 1.0,
+          "bh": 0.4375,
+          "significant_holm": false,
+          "significant_bh": false
+        },
+        {
+          "id": "reader_benchmark_overcorrection_more_readable",
+          "short": "benchmark over-correction: readable",
+          "block": "reader_categories",
+          "p": 0.21875,
+          "holm": 1.0,
+          "bh": 0.4375,
+          "significant_holm": false,
+          "significant_bh": false
+        },
+        {
+          "id": "reader_natural_overcorrection_more_readable",
+          "short": "natural over-correction: readable",
+          "block": "reader_categories",
+          "p": 0.25,
+          "holm": 1.0,
+          "bh": 0.4444444444444444,
+          "significant_holm": false,
+          "significant_bh": false
+        },
+        {
+          "id": "reader_natural_awkward_repair_more_readable",
+          "short": "natural awkward repair: readable",
+          "block": "reader_categories",
+          "p": 0.375,
+          "holm": 1.0,
+          "bh": 0.6000000000000001,
+          "significant_holm": false,
+          "significant_bh": false
+        },
+        {
+          "id": "reader_natural_awkward_repair_any_awkward_or_false_claim",
+          "short": "natural awkward repair: awkward/false claim",
+          "block": "reader_categories",
+          "p": 1.0,
+          "holm": 1.0,
+          "bh": 1.0,
+          "significant_holm": false,
+          "significant_bh": false
+        },
+        {
+          "id": "reader_natural_awkward_repair_better_for_decision",
+          "short": "natural awkward repair: decision",
+          "block": "reader_categories",
+          "p": 1.0,
+          "holm": 1.0,
+          "bh": 1.0,
+          "significant_holm": false,
+          "significant_bh": false
+        },
+        {
+          "id": "reader_natural_awkward_repair_more_faithful",
+          "short": "natural awkward repair: faithful",
+          "block": "reader_categories",
+          "p": 1.0,
+          "holm": 1.0,
+          "bh": 1.0,
+          "significant_holm": false,
+          "significant_bh": false
+        },
+        {
+          "id": "reader_natural_overcorrection_any_awkward_or_false_claim",
+          "short": "natural over-correction: awkward/false claim",
+          "block": "reader_categories",
+          "p": 1.0,
+          "holm": 1.0,
+          "bh": 1.0,
+          "significant_holm": false,
+          "significant_bh": false
+        },
+        {
+          "id": "reader_natural_overcorrection_better_for_decision",
+          "short": "natural over-correction: decision",
+          "block": "reader_categories",
+          "p": 1.0,
+          "holm": 1.0,
+          "bh": 1.0,
+          "significant_holm": false,
+          "significant_bh": false
+        },
+        {
+          "id": "reader_natural_overcorrection_more_faithful",
+          "short": "natural over-correction: faithful",
+          "block": "reader_categories",
+          "p": 1.0,
+          "holm": 1.0,
+          "bh": 1.0,
+          "significant_holm": false,
+          "significant_bh": false
+        }
+      ]
+    },
+    "all_quoted": {
+      "m": 39,
+      "holm_rejected": [
+        "citation_chosen_binomial",
+        "citation_first_half_binomial",
+        "gate_mcnemar_proxy_blind60",
+        "gate_permutation_blind60_acc",
+        "gate_permutation_blind60_kappa",
+        "gate_permutation_taskb27_acc",
+        "gate_permutation_taskb27_kappa"
+      ],
+      "bh_rejected": [
+        "calibration_5ms_p5",
+        "citation_chosen_binomial",
+        "citation_first_half_binomial",
+        "gate_mcnemar_proxy_blind60",
+        "gate_permutation_blind60_acc",
+        "gate_permutation_blind60_kappa",
+        "gate_permutation_taskb27_acc",
+        "gate_permutation_taskb27_kappa"
+      ],
+      "rows": [
+        {
+          "id": "citation_chosen_binomial",
+          "short": "Citation: chosen run (252/260 vs.\\ 25\\%)",
+          "block": "citations",
+          "p": 8.974445423077195e-139,
+          "holm": 3.500033715000106e-137,
+          "bh": 3.500033715000106e-137,
+          "significant_holm": true,
+          "significant_bh": true
+        },
+        {
+          "id": "citation_first_half_binomial",
+          "short": "Citation: first half (209/260 vs.\\ 50\\%)",
+          "block": "citations",
+          "p": 6.969600897766336e-24,
+          "holm": 2.6484483411512077e-22,
+          "bh": 1.3590721750644355e-22,
+          "significant_holm": true,
+          "significant_bh": true
+        },
+        {
+          "id": "gate_mcnemar_proxy_blind60",
+          "short": "Gate vs.\\ proxy, blind 60 (McNemar)",
+          "block": "gate",
+          "p": 1.52587890625e-05,
+          "holm": 0.0005645751953125,
+          "bh": 0.0001983642578125,
+          "significant_holm": true,
+          "significant_bh": true
+        },
+        {
+          "id": "gate_permutation_blind60_acc",
+          "short": "Gate permutation, blind 60 (acc)",
+          "block": "gate_permutation",
+          "p": 5e-05,
+          "holm": 0.0018000000000000002,
+          "bh": 0.0002785714285714286,
+          "significant_holm": true,
+          "significant_bh": true
+        },
+        {
+          "id": "gate_permutation_blind60_kappa",
+          "short": "Gate permutation, blind 60 (kappa)",
+          "block": "gate_permutation",
+          "p": 5e-05,
+          "holm": 0.0018000000000000002,
+          "bh": 0.0002785714285714286,
+          "significant_holm": true,
+          "significant_bh": true
+        },
+        {
+          "id": "gate_permutation_taskb27_acc",
+          "short": "Gate permutation, Task B 27 (acc)",
+          "block": "gate_permutation",
+          "p": 5e-05,
+          "holm": 0.0018000000000000002,
+          "bh": 0.0002785714285714286,
+          "significant_holm": true,
+          "significant_bh": true
+        },
+        {
+          "id": "gate_permutation_taskb27_kappa",
+          "short": "Gate permutation, Task B 27 (kappa)",
+          "block": "gate_permutation",
+          "p": 5e-05,
+          "holm": 0.0018000000000000002,
+          "bh": 0.0002785714285714286,
+          "significant_holm": true,
+          "significant_bh": true
+        },
+        {
+          "id": "calibration_5ms_p5",
+          "short": "Calibration 5\\,ms: 5/25 vs.\\ 5\\% (one-sided)",
+          "block": "calibration",
+          "p": 0.007164947902586579,
+          "holm": 0.22927833288277052,
+          "bh": 0.034929121025109575,
+          "significant_holm": false,
+          "significant_bh": true
+        },
+        {
+          "id": "gate_mcnemar_judge_blind60",
+          "short": "Gate vs.\\ LLM judge, blind 60 (McNemar)",
+          "block": "gate",
+          "p": 0.01171875,
+          "holm": 0.36328125,
+          "bh": 0.05078125,
+          "significant_holm": false,
+          "significant_bh": false
+        },
+        {
+          "id": "scale_fisher",
+          "short": "Scale: Fisher exact (local vs.\\ hosted open)",
+          "block": "scale",
+          "p": 0.020134161378646938,
+          "holm": 0.6040248413594081,
+          "bh": 0.06982421875,
+          "significant_holm": false,
+          "significant_bh": false
+        },
+        {
+          "id": "scale_spearman",
+          "short": "Scale: Spearman $\\rho$ (8 open-weight models)",
+          "block": "scale",
+          "p": 0.021236317349612652,
+          "holm": 0.6158532031387669,
+          "bh": 0.06982421875,
+          "significant_holm": false,
+          "significant_bh": false
+        },
+        {
+          "id": "block_sign_5ms",
+          "short": "Decision: block sign, 5\\,ms (9/10)",
+          "block": "decisions",
+          "p": 0.021484375,
+          "holm": 0.6158532031387669,
+          "bh": 0.06982421875,
+          "significant_holm": false,
+          "significant_bh": false
+        },
+        {
+          "id": "calibration_8ms_p5",
+          "short": "Calibration 8\\,ms: 4/24 vs.\\ 5\\% (one-sided)",
+          "block": "calibration",
+          "p": 0.029782496908446005,
+          "holm": 0.8041274165280421,
+          "bh": 0.08934749072533801,
+          "significant_holm": false,
+          "significant_bh": false
+        },
+        {
+          "id": "reader_benchmark_overcorrection_any_awkward_or_false_claim",
+          "short": "benchmark over-correction: awkward/false claim",
+          "block": "reader_categories",
+          "p": 0.0625,
+          "holm": 1.0,
+          "bh": 0.1625,
+          "significant_holm": false,
+          "significant_bh": false
+        },
+        {
+          "id": "reliance_pooled_mcnemar",
+          "short": "Reliance: pooled estimable seeds (McNemar)",
+          "block": "reliance",
+          "p": 0.0625,
+          "holm": 1.0,
+          "bh": 0.1625,
+          "significant_holm": false,
+          "significant_bh": false
+        },
+        {
+          "id": "gate_mcnemar_proxy_unseen38",
+          "short": "Gate vs.\\ proxy, unseen 38 (McNemar)",
+          "block": "gate",
+          "p": 0.0703125,
+          "holm": 1.0,
+          "bh": 0.17138671875,
+          "significant_holm": false,
+          "significant_bh": false
+        },
+        {
+          "id": "calibration_5ms_p10",
+          "short": "Calibration 5\\,ms: 5/25 vs.\\ 10\\% (one-sided)",
+          "block": "calibration",
+          "p": 0.0979936211954648,
+          "holm": 1.0,
+          "bh": 0.22480889568371334,
+          "significant_holm": false,
+          "significant_bh": false
+        },
+        {
+          "id": "block_sign_8ms",
+          "short": "Decision: block sign, 8\\,ms (8/10)",
+          "block": "decisions",
+          "p": 0.109375,
+          "holm": 1.0,
+          "bh": 0.23697916666666666,
+          "significant_holm": false,
+          "significant_bh": false
+        },
+        {
+          "id": "reader_natural_clean_repair_any_awkward_or_false_claim",
+          "short": "clean natural repair: awkward/false claim",
+          "block": "reader_categories",
+          "p": 0.1795654296875,
+          "holm": 1.0,
+          "bh": 0.3183205344460227,
+          "significant_holm": false,
+          "significant_bh": false
+        },
+        {
+          "id": "reader_natural_clean_repair_better_for_decision",
+          "short": "clean natural repair: decision",
+          "block": "reader_categories",
+          "p": 0.1795654296875,
+          "holm": 1.0,
+          "bh": 0.3183205344460227,
+          "significant_holm": false,
+          "significant_bh": false
+        },
+        {
+          "id": "reader_natural_clean_repair_more_faithful",
+          "short": "clean natural repair: faithful",
+          "block": "reader_categories",
+          "p": 0.1795654296875,
+          "holm": 1.0,
+          "bh": 0.3183205344460227,
+          "significant_holm": false,
+          "significant_bh": false
+        },
+        {
+          "id": "reader_natural_clean_repair_more_readable",
+          "short": "clean natural repair: readable",
+          "block": "reader_categories",
+          "p": 0.1795654296875,
+          "holm": 1.0,
+          "bh": 0.3183205344460227,
+          "significant_holm": false,
+          "significant_bh": false
+        },
+        {
+          "id": "calibration_8ms_p10",
+          "short": "Calibration 8\\,ms: 4/24 vs.\\ 10\\% (one-sided)",
+          "block": "calibration",
+          "p": 0.2142622390466099,
+          "holm": 1.0,
+          "bh": 0.328125,
+          "significant_holm": false,
+          "significant_bh": false
+        },
+        {
+          "id": "reader_benchmark_overcorrection_better_for_decision",
+          "short": "benchmark over-correction: decision",
+          "block": "reader_categories",
+          "p": 0.21875,
+          "holm": 1.0,
+          "bh": 0.328125,
+          "significant_holm": false,
+          "significant_bh": false
+        },
+        {
+          "id": "reader_benchmark_overcorrection_more_faithful",
+          "short": "benchmark over-correction: faithful",
+          "block": "reader_categories",
+          "p": 0.21875,
+          "holm": 1.0,
+          "bh": 0.328125,
+          "significant_holm": false,
+          "significant_bh": false
+        },
+        {
+          "id": "reader_benchmark_overcorrection_more_readable",
+          "short": "benchmark over-correction: readable",
+          "block": "reader_categories",
+          "p": 0.21875,
+          "holm": 1.0,
+          "bh": 0.328125,
+          "significant_holm": false,
+          "significant_bh": false
+        },
+        {
+          "id": "reader_natural_overcorrection_more_readable",
+          "short": "natural over-correction: readable",
+          "block": "reader_categories",
+          "p": 0.25,
+          "holm": 1.0,
+          "bh": 0.3611111111111111,
+          "significant_holm": false,
+          "significant_bh": false
+        },
+        {
+          "id": "reader_natural_awkward_repair_more_readable",
+          "short": "natural awkward repair: readable",
+          "block": "reader_categories",
+          "p": 0.375,
+          "holm": 1.0,
+          "bh": 0.5223214285714286,
+          "significant_holm": false,
+          "significant_bh": false
+        },
+        {
+          "id": "reader_overall_better_for_decision",
+          "short": "Reader: decision (28 pairs)",
+          "block": "reader",
+          "p": 0.5715881884098053,
+          "holm": 1.0,
+          "bh": 0.7430646449327469,
+          "significant_holm": false,
+          "significant_bh": false
+        },
+        {
+          "id": "reader_overall_more_faithful",
+          "short": "Reader: faithful (28 pairs)",
+          "block": "reader",
+          "p": 0.5715881884098053,
+          "holm": 1.0,
+          "bh": 0.7430646449327469,
+          "significant_holm": false,
+          "significant_bh": false
+        },
+        {
+          "id": "gate_mcnemar_proxy_taskb27",
+          "short": "Gate vs.\\ proxy, Task B 27 (McNemar)",
+          "block": "gate",
+          "p": 0.625,
+          "holm": 1.0,
+          "bh": 0.7862903225806451,
+          "significant_holm": false,
+          "significant_bh": false
+        },
+        {
+          "id": "reader_overall_any_awkward_or_false_claim",
+          "short": "Reader: awkward/false claim",
+          "block": "reader",
+          "p": 0.7011080384254456,
+          "holm": 1.0,
+          "bh": 0.8544754218310118,
+          "significant_holm": false,
+          "significant_bh": false
+        },
+        {
+          "id": "reader_overall_more_readable",
+          "short": "Reader: readable (28 pairs)",
+          "block": "reader",
+          "p": 0.8505540192127228,
+          "holm": 1.0,
+          "bh": 1.0,
+          "significant_holm": false,
+          "significant_bh": false
+        },
+        {
+          "id": "reader_natural_awkward_repair_any_awkward_or_false_claim",
+          "short": "natural awkward repair: awkward/false claim",
+          "block": "reader_categories",
+          "p": 1.0,
+          "holm": 1.0,
+          "bh": 1.0,
+          "significant_holm": false,
+          "significant_bh": false
+        },
+        {
+          "id": "reader_natural_awkward_repair_better_for_decision",
+          "short": "natural awkward repair: decision",
+          "block": "reader_categories",
+          "p": 1.0,
+          "holm": 1.0,
+          "bh": 1.0,
+          "significant_holm": false,
+          "significant_bh": false
+        },
+        {
+          "id": "reader_natural_awkward_repair_more_faithful",
+          "short": "natural awkward repair: faithful",
+          "block": "reader_categories",
+          "p": 1.0,
+          "holm": 1.0,
+          "bh": 1.0,
+          "significant_holm": false,
+          "significant_bh": false
+        },
+        {
+          "id": "reader_natural_overcorrection_any_awkward_or_false_claim",
+          "short": "natural over-correction: awkward/false claim",
+          "block": "reader_categories",
+          "p": 1.0,
+          "holm": 1.0,
+          "bh": 1.0,
+          "significant_holm": false,
+          "significant_bh": false
+        },
+        {
+          "id": "reader_natural_overcorrection_better_for_decision",
+          "short": "natural over-correction: decision",
+          "block": "reader_categories",
+          "p": 1.0,
+          "holm": 1.0,
+          "bh": 1.0,
+          "significant_holm": false,
+          "significant_bh": false
+        },
+        {
+          "id": "reader_natural_overcorrection_more_faithful",
+          "short": "natural over-correction: faithful",
+          "block": "reader_categories",
+          "p": 1.0,
+          "holm": 1.0,
+          "bh": 1.0,
+          "significant_holm": false,
+          "significant_bh": false
+        }
+      ]
+    }
+  }
+}

@@ -236,7 +236,10 @@ No crowdworkers were involved.
 **D1.** Yes. The labeling rules are in §4; the annotators received the
 written guidelines (`paper/second-annotator-guidelines.md`, Round-3
 `paper/annotation-round3/GUIDELINES.md`, label definitions, rules and the
-evidence values) and the blind sheet.
+evidence values) and the blind sheet. The 97-claim guidelines file is kept in
+the repository but is not in the anonymous supplement (excluded with the second
+annotator's blind sheet); the supplement carries the Round-3 and variant-blind
+guidelines, and Table 4 of the paper summarizes the provenance of every reading.
 
 **D2.** Yes. All three annotators are fellow researchers who are not authors
 and volunteered to contribute to the research without payment; no one was
@@ -294,8 +297,8 @@ check.
   Limitations (required) begins on page 9 and ends on page 11; Ethical
   considerations on page 11 (Use of AI assistants on page 12); references from
   page 12 (ending on page 16 where the appendix begins); appendix from page
-  16; 60 pages in total (Appendix V is on the last page).
-- Abstract: 199 whitespace-separated words in the current source; the ARR form
+  16; 61 pages in total (Appendix W, Multiplicity of the Quoted Tests, is the last appendix section and Tables 56-57 close the document).
+- Abstract: 198 whitespace-separated words in the current source; the ARR form
   plain-text abstract field in `paper/arr-submission-form.md` is synced word
   for word with it (both within the 200-word limit).
 - No undefined references or citations, no overfull boxes; cross-references

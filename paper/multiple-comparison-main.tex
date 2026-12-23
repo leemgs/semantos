@@ -1,0 +1,21 @@
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\textbf{Primary test ($m=15$)} & $p$ & Holm & BH (FDR) \\
+\midrule
+Citation: chosen run (252/260 vs.\ 25\%) & $9.0\times10^{-139}$ & $1.3\times10^{-137}$ & $1.3\times10^{-137}$ \\
+Citation: first half (209/260 vs.\ 50\%) & $7.0\times10^{-24}$ & $9.8\times10^{-23}$ & $5.2\times10^{-23}$ \\
+Gate vs.\ proxy, blind 60 (McNemar) & $1.5\times10^{-5}$ & 0.0002 & $7.6\times10^{-5}$ \\
+Gate vs.\ LLM judge, blind 60 (McNemar) & 0.012 & 0.141 & 0.044 \\
+Scale: Fisher exact (local vs.\ hosted open) & 0.020 & 0.221 & 0.046 \\
+Scale: Spearman $\rho$ (8 open-weight models) & 0.021 & 0.221 & 0.046 \\
+Decision: block sign, 5\,ms (9/10) & 0.021 & 0.221 & 0.046 \\
+Reliance: pooled estimable seeds (McNemar) & 0.062 & 0.500 & 0.117 \\
+Gate vs.\ proxy, unseen 38 (McNemar) & 0.070 & 0.500 & 0.117 \\
+Decision: block sign, 8\,ms (8/10) & 0.109 & 0.656 & 0.164 \\
+Reader: decision (28 pairs) & 0.572 & 1.000 & 0.714 \\
+Reader: faithful (28 pairs) & 0.572 & 1.000 & 0.714 \\
+Gate vs.\ proxy, Task B 27 (McNemar) & 0.625 & 1.000 & 0.721 \\
+Reader: awkward/false claim & 0.701 & 1.000 & 0.751 \\
+Reader: readable (28 pairs) & 0.851 & 1.000 & 0.851 \\
+\bottomrule
+\end{tabular}

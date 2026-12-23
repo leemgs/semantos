@@ -150,7 +150,7 @@ def latex(summaries):
         rows.append(' & '.join([name, cell(['full', 'no_graph', 'no_retrieval'], s), cell(['model_only'], s),
                                 cell(['delete_cited'], s), cell(['delete_uncited'], s)]) + ' \\\\')
     table = ('\\begin{tabular}{@{}lcccc@{}}\n\\toprule\n'
-             'Model & Evidence & None & Del.\\ cited & Del.\\ unc. \\\\\n\\midrule\n'
+             'Model & Evidence (3 variants) & None & Del.\\ cited & Del.\\ unc. \\\\\n\\midrule\n'
              + '\n'.join(rows) + '\n\\bottomrule\n\\end{tabular}\n')
     parts = []
     for c in CODE:
