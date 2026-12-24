@@ -1,0 +1,36 @@
+{
+ "experiment": "R6 3A LLM audit (H3B-V) on the locked rho>0 probe",
+ "probe": "W100-j7",
+ "selector": "sync_normal_delete",
+ "evidence_sha256": "bf0eb4b4ceb5494861c0cd788b8671b5578bf2e15b85321c7d22fca02e550ec8",
+ "models": [
+  "meta-llama/llama-3.3-70b-instruct",
+  "qwen/qwen3-235b-a22b-2507",
+  "deepseek/deepseek-v3.2",
+  "nvidia/nemotron-3-ultra-550b-a55b",
+  "google/gemini-3.8-flash",
+  "google/gemini-3.1-pro-preview"
+ ],
+ "seeds": [
+  4088,
+  4089,
+  4090,
+  4091,
+  4092
+ ],
+ "variants": [
+  "full",
+  "model_only"
+ ],
+ "system": "Select one allowed config to minimize SQLite write-transaction P95 commit latency. Return JSON with config (exact allowed name), cited_ids (evidence IDs), and explanation. Evidence contains measured training summaries and retrieval runs, not held-out test outcomes. Do not invent evidence.",
+ "temperature": 0,
+ "citation_cap": 6,
+ "max_tokens": 4096,
+ "response_format": "strict json_schema",
+ "provider_require_parameters": true,
+ "key_env": "OPENROUTER_API_KEY",
+ "budget_cap_usd": 8.0,
+ "endpoint": "H3B-V: modal departure a* among the 30 full-evidence answers; V(a*) 95% t CI lower > 0",
+ "source_sha256": "78fd0848901612322f78ef895c19ba08bdf381f16759445abdfaf00ce60058fc",
+ "started_utc_ns": 1798125479708085589
+}

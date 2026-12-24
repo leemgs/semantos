@@ -134,6 +134,11 @@ GROUP_BY_DIR = {
     "rule-ablation": "gate-analysis",
     "proxy-calibration": "human-analysis",
     "structural-robustness": "gate-analysis",
+    "r6-conflict-h2-explore": "sqlite-measurements",
+    "r6-conflict-phase1": "r6-conflict-regime",
+    "r6-conflict-phase2": "r6-conflict-regime",
+    "r6-conflict-models": "r6-conflict-regime",
+    "r6-reliance-family": "r6-reliance-family",
 }
 
 

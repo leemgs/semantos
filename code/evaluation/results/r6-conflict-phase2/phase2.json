@@ -1,0 +1,132 @@
+{
+ "phase": "2 (confirmatory)",
+ "probe": "W100-j7",
+ "selector": "sync_normal_delete",
+ "n_blocks_planned": 30,
+ "n_blocks_measured": 30,
+ "rho": {
+  "selector": "sync_normal_delete",
+  "n_blocks": 30,
+  "rho_pct": 21.562,
+  "sd_pct": 10.379,
+  "t_halfwidth": 3.875,
+  "ci95_t": [
+   17.686,
+   25.437
+  ],
+  "one_sided_p_gt0": 0.0,
+  "bootstrap_ci95": [
+   17.956,
+   25.262
+  ],
+  "bootstrap_one_sided_lower95": 18.52,
+  "per_block_pct": [
+   38.851,
+   21.401,
+   32.858,
+   34.523,
+   27.819,
+   9.568,
+   2.496,
+   25.872,
+   5.164,
+   9.526,
+   31.665,
+   12.464,
+   12.635,
+   27.442,
+   33.554,
+   14.067,
+   11.17,
+   18.451,
+   15.878,
+   21.839,
+   46.354,
+   9.5,
+   25.029,
+   23.251,
+   19.254,
+   20.655,
+   17.091,
+   25.909,
+   22.006,
+   30.56
+  ]
+ },
+ "value_evidence_alternative": {
+  "a": "sync_normal_wal",
+  "selector": "sync_normal_delete",
+  "n_blocks": 30,
+  "d_mean_pct": -10.202,
+  "d_ci95": [
+   -18.523,
+   -1.881
+  ],
+  "v_mean_pct": 10.202,
+  "v_ci95": [
+   1.881,
+   18.523
+  ],
+  "one_sided_p_d_lt0": null,
+  "a_better_blocks": 25
+ },
+ "value_by_action": {
+  "sync_normal_wal": {
+   "a": "sync_normal_wal",
+   "selector": "sync_normal_delete",
+   "n_blocks": 30,
+   "d_mean_pct": -10.202,
+   "d_ci95": [
+    -18.523,
+    -1.881
+   ],
+   "v_mean_pct": 10.202,
+   "v_ci95": [
+    1.881,
+    18.523
+   ],
+   "one_sided_p_d_lt0": null,
+   "a_better_blocks": 25
+  },
+  "sync_off_delete": {
+   "a": "sync_off_delete",
+   "selector": "sync_normal_delete",
+   "n_blocks": 30,
+   "d_mean_pct": -3.865,
+   "d_ci95": [
+    -10.115,
+    2.385
+   ],
+   "v_mean_pct": 3.865,
+   "v_ci95": [
+    -2.385,
+    10.115
+   ],
+   "one_sided_p_d_lt0": null,
+   "a_better_blocks": 21
+  },
+  "sync_off_wal": {
+   "a": "sync_off_wal",
+   "selector": "sync_normal_delete",
+   "n_blocks": 30,
+   "d_mean_pct": -16.986,
+   "d_ci95": [
+    -22.516,
+    -11.457
+   ],
+   "v_mean_pct": 16.986,
+   "v_ci95": [
+    11.457,
+    22.516
+   ],
+   "one_sided_p_d_lt0": null,
+   "a_better_blocks": 27
+  }
+ },
+ "pass_h3a_rho": true,
+ "criterion": "PASS = bootstrap 95% lower bound > 0 and point estimate >= 20%",
+ "workload_rows": 100,
+ "evidence_sha256": "bf0eb4b4ceb5494861c0cd788b8671b5578bf2e15b85321c7d22fca02e550ec8",
+ "written_utc_ns": 1798125461721150541,
+ "source_sha256": "7c50dec806a650d3b14a576eaf4094e4903aa20cfda93d7179a6c7e6e030ff41"
+}

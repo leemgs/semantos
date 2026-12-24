@@ -93,7 +93,7 @@ class ParaphraseGateTests(unittest.TestCase):
         res = (PAPER / '050-results.tex').read_text()
         for t in ('24/24', '11/216', '0/24 to 24/24', 'tab:gate-boundary', '54/60', '0.80'):
             self.assertIn(t, res)
-        self.assertIn('\\input{gate-boundary.tex}', res)
+        self.assertIn('\\input{gate-boundary.tex}', (PAPER / '110-appendix.tex').read_text())  # table moved to Appendix Y in R6
         self.assertIn('\\input{regime-map.tex}', res)
 
 

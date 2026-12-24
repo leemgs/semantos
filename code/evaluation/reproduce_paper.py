@@ -1264,8 +1264,8 @@ def main():
         abs_txt = abs_src.replace('\\begin{abstract}', '').replace('\\end{abstract}', '')
         abs_txt = abs_txt.replace('$\\varepsilon>0$', 'ε>0').replace('\\%', '%').replace('$\\rho>0$', 'ρ>0').replace('--', '–').replace('$\\kappa=0.90$', 'κ=0.90').replace('~', ' ').replace('\\', '')
         abs_words = len(abs_txt.split())
-        check('Abstract stays within 200 words and states the C1-C3 fixes: 198 words, nine of ten, 41/97 (full-context 32/77), matches the literal gate',
-              abs_words <= 200 and all(t in abs_src for t in ('nine of ten models reproduce', '41/97 audited claims (full-context 32/77)', 'nine of ten models reproduce the selector', 'matches the literal gate')), f'{abs_words} words')
+        check('Abstract stays within 200 words and states the C1-C3 and R6 fixes: nine of ten, 41/97 (full-context 32/77), matches the literal gate, second-host rho=21.6%',
+              abs_words <= 200 and all(t in abs_src for t in ('nine of ten models reproduce', '41/97 audited claims (full-context 32/77)', 'nine of ten models reproduce the selector', 'matches the literal gate', '\\rho=21.6\\%', '18.0--25.3', '+17.0\\%')), f'{abs_words} words')
         check('Body quotes the R3 fixes: 22/97, at least one judge accepts 28, app:ablation, app:proxycal, app:epsilon, 32/77, 28.6% unseen; no wrong Appendix X on 0/24',
               all(t in body_r3 for t in ('22/97', 'at least one judge accepts 28', 'app:ablation', 'app:proxycal', 'app:epsilon',
                                           '32/77', 'Appendices~\\ref{app:gate}, \\ref{app:para}', 'second (author) reading',
@@ -1284,6 +1284,47 @@ def main():
             lim_txt = lim_txt.replace(allowed, '')
         check('ARR 2.c: Limitations introduces no numeric result tokens (no %, kappa or result digits; counts live in the appendix)',
               _re.search(r'\d', lim_txt) is None and '\\%' not in lim_src and '\\kappa' not in lim_src)
+
+        # R6: second-host positive-regret conflict regime and the R6-reliance evidence family (no model call)
+        p1 = json.loads((res/'r6-conflict-phase1/phase1.json').read_text())
+        p1v2 = json.loads((res/'r6-conflict-phase1/phase1_v2.json').read_text())
+        p2 = json.loads((res/'r6-conflict-phase2/phase2.json').read_text())
+        lock = json.loads((res/'r6-conflict-phase1/probe_lock.json').read_text())
+        fam = [json.loads(x) for x in (res/'r6-reliance-family/templates.jsonl').read_text().splitlines() if x.strip()]
+        fam_runs = sum(1 for x in (res/'r6-reliance-family/runs.jsonl').read_text().splitlines() if x.strip())
+        c1max = max(c['rho']['rho_pct'] for c in p1['candidates'].values())
+        check('R6 Phase 1 (v1): 6 pre-registered probes, none qualifies, max rho 7.48% (C1/C2a), 3 conflict probes',
+              (len(p1['candidates']), p1['selected'], round(c1max, 2), sum(c['conflict'] for c in p1['candidates'].values()))
+              == (6, None, 7.48, 3))
+        v2sel = [c for c in p1v2['candidates'] if c['name'] == p1v2['selected']][0]
+        check('R6 amendment v2: 24 C1-wide candidates, 14 conflicts, one qualifier W100-j7 (rho 22.23%, boot [17.20, 27.59], SD 12.4)',
+              (p1v2['selected'], sum(c['conflict'] for c in p1v2['candidates']), round(v2sel['rho']['rho_pct'], 2),
+               round(v2sel['rho']['bootstrap_ci95'][0], 2), round(v2sel['rho']['bootstrap_ci95'][1], 2)) ==
+              ('W100-j7', 14, 22.23, 17.2, 27.59) and lock['selector'] == 'sync_normal_delete' and lock['n2'] == 30
+              and lock['amendment'].startswith('v2'))
+        check('R6 Phase 2: rho 21.56% bootstrap CI [17.96, 25.26], 30 fresh blocks, PASS; V(O/W) 16.99 [11.46, 22.52], V(N/W) 10.20 [1.88, 18.52], V(O/D) 3.87',
+              p2['pass_h3a_rho'] and p2['rho']['n_blocks'] == 30 and round(p2['rho']['rho_pct'], 2) == 21.56
+              and [round(x, 2) for x in p2['rho']['bootstrap_ci95']] == [17.96, 25.26]
+              and [round(x, 2) for x in p2['rho']['ci95_t']] == [17.69, 25.44]
+              and round(p2['value_by_action']['sync_off_wal']['v_mean_pct'], 2) == 16.99
+              and [round(x, 2) for x in p2['value_by_action']['sync_off_wal']['v_ci95']] == [11.46, 22.52]
+              and round(p2['value_by_action']['sync_normal_wal']['v_mean_pct'], 2) == 10.2
+              and round(p2['value_by_action']['sync_off_delete']['v_mean_pct'], 2) == 3.87,
+              str(p2['rho']['bootstrap_ci95']))
+        kinds = fam[0]['items']
+        check('R6-reliance family: 84 templates x 48 items (4 table, 4 graph, 40 retrieval) from 10,080 runs on the second host',
+              len(fam) == 84 and fam_runs == 10080 and len(kinds) == 48
+              and sum(i['kind'] == 'table' for i in kinds) == 4 and sum(i['kind'] == 'graph' for i in kinds) == 4
+              and sum(i['kind'] == 'retrieval' for i in kinds) == 40)
+        (tmp/'r6').mkdir(parents=True, exist_ok=True)
+        run('r6_tables.py', '--results', res, '--out', tmp/'r6')
+        for name in ('r6-conflict-phase1.tex', 'r6-conflict-phase2.tex', 'r6-reliance-family.tex'):
+            same_file('R6 table', tmp/'r6'/name, name)
+        check('Paper quotes the R6 regime: app:r6, tab:r6-phase1, tab:r6-phase2, tab:r6-family, 21.56%, 17.96--25.26, 16.99%, 21.6%, 18.0--25.3, +17.0%',
+              all(t in read3 for t in ('app:r6', 'tab:r6-phase1', 'tab:r6-phase2', 'tab:r6-family', '21.56\\%', '17.96--25.26',
+                                       '16.99\\%', 'r6\\_sqlite\\_measure.py', 'r6\\_tables.py'))
+              and all(t in body_r3 for t in ('app:r6', '21.6\\%', '18.0--25.3', '+17.0\\%'))
+              and all(t in abs_src for t in ('\\rho=21.6\\%', '18.0--25.3', '+17.0\\%')))
 
         if a.keep:
             if a.keep.exists():

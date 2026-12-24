@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Shared helpers for the R6 pre-registered runs of Semantos (#410).
+"""Shared helpers for the R6 pre-registered runs of SemantOS (#410).
 
 Used by r6_sqlite_measure.py, r6_conflict_probe.py, r6_conflict_models.py,
 r6_reliance_run.py.  No helper here invents or imputes a measurement: every

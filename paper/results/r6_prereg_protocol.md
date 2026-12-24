@@ -1,9 +1,9 @@
-# R6 pre-registration — Semantos (#410): a positive-regret conflict regime (3A) and a powered reliance deletion run (3B)
+# R6 pre-registration — SemantOS (#410): a positive-regret conflict regime (3A) and a powered reliance deletion run (3B)
 
 - **Locked (KST)**: 2026-12-25, before any R6 measurement and before any R6 API call.
-- **Base commit**: `leemgs/semantos` `main` at `250c49f` (R5).
+- **Base commit**: the repository `main` at `250c49f` (R5).
 - **Scope**: Experiment 3 of `external-experiments-prereg-and-budget-20261224.md` (§4): 3A (multi-host + `ρ > 0` conflict regime) and 3B (powered reliance deletion run). Nothing else is changed in the paper's claims unless these endpoints support it.
-- **Budget**: hard cap **$8.00 USD** total on OpenRouter through the vault named secret `OPENROUTER_API_KEY` (never written, printed or committed). Every hosted call's provider-reported `usage.cost` is added to `code/evaluation/results/r6-api-spend/ledger.json`; every script refuses a call whose projected cost would take the total above the cap (`r6_common.budget_guard`). OpenReview, Kaggle and other vault secrets are not touched.
+- **Budget**: hard cap **$8.00 USD** total on OpenRouter through the vault named secret `OPENROUTER_API_KEY` (never written, printed or committed). Every hosted call's provider-reported `usage.cost` is added to `code/evaluation/results/r6-api-spend/ledger.json`; every script refuses a call whose projected cost would take the total above the cap (`r6_common.budget_guard`). the review portal, Kaggle and other vault secrets are not touched.
 - **No new human labels, no fabricated numbers, no imputed results**: every number is a measured block (local SQLite), an API response, or a recomputation from committed records. Failed or non-estimable cells are reported as such.
 - **Single look**: each endpoint is analysed once after all of its calls complete; prompts and analysis rules below are frozen by `paper/results/r6_prereg_LOCK.sha256`.
 

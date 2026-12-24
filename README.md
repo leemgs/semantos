@@ -28,6 +28,33 @@ data statement, and how to apply the audit to another advisor. See
 [DATA_CARD.md](DATA_CARD.md) for the Data & Artifact Card (manifest, hygiene,
 provenance, 0 independent non-author responses to the 86-item kit).
 
+## Latest additions (2026-12-25)
+
+- **R6 second-host positive-regret regime and R6-reliance evidence family
+  (2026-12-25, thirteenth pass).** Pre-registered and run with local `$0`
+  computation only (no paid or hosted model call: the hosted arm returned
+  HTTP 401 and was abandoned; API spend USD 0.0000). 3A: six pre-registered
+  conflict probes (scarce-evidence, host-mismatch, 100-row workload) reach at
+  most rho = 7.48%; amendment v2 (C1-wide: 24 candidates, 14 conflict probes)
+  locks W100-j7 (selector `sync_normal_delete` from a two-block training
+  table) and 30 fresh held-out blocks confirm rho = 21.56% (bootstrap 95% CI
+  17.96-25.26; paired t 17.69-25.44; one-sided p = 1.6e-12), with
+  V(sync_off_wal) = +16.99% [+11.46, +22.52], V(sync_normal_wal) = +10.20%
+  [+1.88, +18.52], V(sync_off_delete) = +3.87% [-2.39, +10.12] -- the first
+  measured rho > 0 regime (Proposition 7 applies); no model was audited on it
+  (H3B-V not run). 3B: 84 fresh independent SQLite templates measured (10,080
+  runs; 4 table + 4 graph + 40 retrieval items each) for the pre-registered
+  84-pair deletion design; the deletion calls were not executed. New:
+  `code/evaluation/r6_common.py`, `r6_sqlite_measure.py`,
+  `r6_conflict_probe.py`, `r6_conflict_probe_v2.py`, `r6_conflict_models.py`,
+  `r6_reliance_run.py`, `r6_tables.py`, `r6_local_models.py` (free-GPU
+  runner) and `r6_free_gpu.ipynb`; `paper/results/r6_prereg_*` (protocol v1,
+  amendment v2, locks, deviations); Appendix Z (Tables 71-73); tables
+  `r6-conflict-phase1.tex`, `r6-conflict-phase2.tex`,
+  `r6-reliance-family.tex`; `code/tests/test_r6_audit.py`. 76 pages, body ends
+  on page 8 (line 661); 236/236 reproduce checks; 200 tests; dataset manifest
+  226 files (35,168 rows, 27,362,492 bytes); abstract 200 words.
+
 ## Latest additions (2026-12-24)
 
 - **ARR R5 FIXABLE-gap pass: Limitations policy (2.c), three numeric fixes,
@@ -146,8 +173,8 @@ provenance, 0 independent non-author responses to the 86-item kit).
   experiment, human response or label was created.
 
 - **Data & Artifact Card and offline dataset audit (2026-12-23).**
-  [DATA_CARD.md](DATA_CARD.md) documents every released data file (207 files,
-  24,504 rows, 23,334,435 bytes) with a SHA-256 manifest
+  [DATA_CARD.md](DATA_CARD.md) documents every released data file (226 files,
+  35,168 rows, 27,362,492 bytes) with a SHA-256 manifest
   (`data/MANIFEST_SHA256.csv`), a machine-readable audit
   (`data/dataset_audit.json`), hygiene checks (0 JSONL/JSON parse errors,
   0 NaN/Infinity tokens, 0 ragged CSV rows), exact corpus counts (8,000
@@ -219,9 +246,9 @@ provenance, 0 independent non-author responses to the 86-item kit).
 
 ```bash
 python3 scripts/audit_semantos_data.py --check        # manifest, hygiene, 0 kit responses
-cd code && python3 -m pytest -q                       # 185 passed
-python3 code/evaluation/reproduce_paper.py            # 228 of 228 checks passed
-python3 scripts/check_pdf_anonymity.py paper/main.pdf # text, metadata, links clean (75 pages)
+cd code && python3 -m pytest -q                       # 200 passed
+python3 code/evaluation/reproduce_paper.py            # 236 of 236 checks passed
+python3 scripts/check_pdf_anonymity.py paper/main.pdf # text, metadata, links clean (76 pages)
 ```
 
 The LaTeX build passes `make check` (0 overfull boxes, no undefined references,
@@ -236,9 +263,9 @@ Python 3.10+ with `numpy`, `scipy` and `matplotlib`:
 
 ```bash
 pip install numpy scipy matplotlib
-python3 scripts/audit_semantos_data.py --check   # 207 files, hygiene clean, 0 kit responses
-python3 code/evaluation/reproduce_paper.py    # 228 of 228 checks passed (~35 s, CPU, no API key)
-cd code && python3 -m pytest -q               # 185 passed
+python3 scripts/audit_semantos_data.py --check   # 226 files, hygiene clean, 0 kit responses
+python3 code/evaluation/reproduce_paper.py    # 236 of 236 checks passed (~35 s, CPU, no API key)
+cd code && python3 -m pytest -q               # 200 passed
 ```
 
 The reproduction script copies `code/evaluation/results/` to a temporary

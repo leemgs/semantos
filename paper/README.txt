@@ -78,14 +78,14 @@ taskA-adjudication.csv) and read the 27 SQLite explanations
 (taskB-sqlite.csv; 26/27 agreement, kappa 0.926). No
 LLM-superiority, deployment-efficacy or production-safety result is claimed.
 
-Current PDF: 75 pages (body fills pages 1-8 and the Conclusion ends on page 8;
+Current PDF: 76 pages (body fills pages 1-8 and the Conclusion ends on page 8;
 Limitations starts on page 9; Ethical considerations on page 11; Use of AI
 assistants and references from page 12; the appendix starts on page 17;
-Appendix Y, Paraphrase-Robust Structural Layer (with the R3 surface-perturbation
-and re-reading-anatomy analyses), is the last section).
-Abstract: 198 whitespace-separated words (limit 200), synced word for word
+Appendix Z, Second Host: A Positive-Regret Conflict Regime and the R6 Reliance
+Evidence Family, is the last section).
+Abstract: 200 whitespace-separated words (limit 200), synced word for word
 with the plain-text field in paper/arr-submission-form.md.
-reproduce_paper.py: 227 of 227 checks; pytest 184 passed.
+reproduce_paper.py: 236 of 236 checks; pytest 200 passed.
 
 Originality, theory and 2025-2026 related work (2026-12-19)
 ----------------------------------------------------------
@@ -580,3 +580,37 @@ ACL 2027 ARR R5 FIXABLE-gap pass: Limitations policy, numeric consistency, rule 
   page 9; 0 overfull boxes; no undefined references; abstract 199 words;
   aclpubcheck [final] All Clear; anonymity clean; reproduce_paper.py 228 of
   228 checks; pytest 185 passed; audit_semantos_data.py --check OK.
+
+ACL 2027 ARR R6 pass: second-host positive-regret regime and R6-reliance evidence family (2026-12-25, thirteenth pass)
+---------------------------------------------------------------------------------------------------------------------
+- Pre-registration locked in paper/results/r6_prereg_protocol.md (v1) and
+  r6_prereg_protocol_v2.md (amendment), hashes in r6_prereg_LOCK.sha256 /
+  r6_prereg_LOCK_v2.sha256, deviations in r6_prereg_DEVIATIONS.md. No hosted
+  or paid model call was made: the pre-registered hosted arm returned HTTP 401
+  and the work continued on free local computation only (API spend USD
+  0.0000).
+- 3A: r6_sqlite_measure.py measures fresh SQLite blocks on a second host (a
+  four-vCPU container) for workload W10 (10-row commits) and W100 (100-row
+  commits); r6_conflict_probe.py evaluates the six pre-registered conflict
+  probes (none qualifies; max rho 7.48%) and r6_conflict_probe_v2.py the
+  24-candidate C1-wide family (14 conflict probes; one qualifier W100-j7,
+  locked in probe_lock.json). Phase 2 on 30 fresh W100 blocks: rho = 21.56%
+  (bootstrap 95% CI 17.96-25.26; t 17.69-25.44; p = 1.6e-12), V(sync_off_wal)
+  = +16.99% [+11.46, +22.52], V(sync_normal_wal) = +10.20% [+1.88, +18.52],
+  V(sync_off_delete) = +3.87% [-2.39, +10.12]: the first measured rho > 0
+  regime (H3A-rho PASS). H3B-V (modal departure of the hosted models) was
+  not run; r6_local_models.py and r6_free_gpu.ipynb run it and the 3B
+  deletion calls on a free GPU session.
+- 3B: r6_sqlite_measure.py templates measures 84 independent templates on the
+  second host (10,080 runs; 4 table + 4 graph + 40 retrieval items each);
+  r6_reliance_run.py holds the pre-registered 84-pair deletion design (random
+  half of cited items vs content-matched uncited controls; exact McNemar;
+  Holm/BH). The deletion calls were not executed.
+- Paper: new Appendix Z (app:r6; Tables 71-73 via r6_tables.py; the
+  gate-boundary table moved to Appendix Y), new sentences in Sections 5.4/5.5,
+  the abstract (200 words) and the conclusion; Limitations stays numeric-free;
+  body ends on page 8 (line 661).
+- Verification: 76 pages; 0 overfull boxes; no undefined references; abstract
+  200 words; aclpubcheck [final] All Clear; anonymity clean; reproduce_paper.py
+  236 of 236 checks; pytest 200 passed; audit_semantos_data.py --check OK
+  (226 files, 35,168 rows, 27,362,492 bytes).

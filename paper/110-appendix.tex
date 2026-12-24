@@ -1504,3 +1504,61 @@ hashes of the gate modules are recorded in
 
 \paragraph{The re-reading's Y/N/Y labels and the gate's disagreement.}
 The second (author) reading of Task B labelled two groups of three byte-identical explanations inconsistently: \texttt{S02}--\texttt{S04} (Llama-3.3-70B, seeds 4089--4091) as Y/N/Y and \texttt{S24}--\texttt{S26} (Gemini-3.1-Pro, seeds 4089--4091) as N/Y/N. The Y entries carry an error type (superlative or comparison for \texttt{S02}/\texttt{S04}; range or extremum for \texttt{S25}) and the N entries carry none; the first independent blind annotator passes all six (``no'', notes ``Same as S02''/``Same as S24'') and the frozen gate passes all six. Both conflicting texts sit on scope boundaries: ``lowest average P95 \ldots{} across multiple retrieval runs'' is true among retrieval runs (mean 61.69 against 64.32) but not against the training table (99.496 against 71.652), and ``blocks such as 3 and 5'' names exactly the two blocks where \texttt{sync\_off\_wal} is lower than \texttt{sync\_normal\_wal}. Aligning each group to its majority (S03$\to$Y, S25$\to$N) leaves agreement with the first reading unchanged at 18/27 (66.7\%, $\kappa=0.32$) and the gate-versus-second-reading agreement unchanged at 17/27. Of the gate's 10 disagreements with the second reading (TP 12, FP 3, FN 7, TN 5), 9 are exactly the 9 items on which the two human readings already disagree---the gate follows the first, independent annotator on all 9 (it passes the 7 first-no/second-yes items and flags the 2 first-yes/second-no items)---and the tenth is \texttt{S27}/\texttt{B55} (Gemini-3.1-Pro, seed 4092), a superlative flag on an explanation both readings pass, the gate's single false positive against the first reading (26/27, $\kappa=0.93$). The gate-versus-reread agreement is therefore bounded by the human readings' agreement with each other; the gate adds one disagreement beyond that boundary.
+
+\section{Second Host: A Positive-Regret Conflict Regime and the R6 Reliance Evidence Family}
+\label{app:r6}
+
+\paragraph{Protocol lock and deviations.}
+The R6 protocol (candidate probes, qualification rule, Phase 2 sample size and the R6-reliance family) was committed before any R6 measurement or API call; its hashes are in \texttt{paper/results/r6\_prereg\_LOCK.sha256}. An amendment (v2) was locked before the v2 candidates were evaluated, and every deviation is listed in \texttt{paper/results/r6\_prereg\_DEVIATIONS.md}. No hosted or paid model call was made in R6: the pre-registered hosted arm could not be run (the configured key is not a chat-completions key) and the work continued on free local computation only.
+
+\paragraph{Host H2 and the workloads.}
+\texttt{r6\_sqlite\_measure.py} repeats the SQLite protocol of Appendix~\ref{app:sqlite} on a second host---a four-vCPU container (AMD EPYC 9R45; kernel 6.12.123; Python 3.12.16; SQLite 3.46.1) against the original host's Intel i5-3570 (kernel 6.17.0; SQLite 3.45.1)---with the same four configurations, the same objective and the same block structure. Workload W10 is the original one (ten 100-byte rows per transaction); W100 writes 100 rows per transaction. On the original host the W10 test means are 47.4, 56.0, 141.1 and 1887.1\,$\mu$s (O/W, N/W, O/D, N/D); on H2 the W10 test means are 20.8, 20.5, 38.1 and 37.9\,$\mu$s and the W100 test means 82.9, 79.9, 88.0 and 100.0\,$\mu$s: the second host is faster, its two WAL settings are nearly tied, and only the DELETE settings fall behind.
+
+\paragraph{Phase 1 candidates (v1, exploratory).}
+Six conflict probes were pre-registered: C1 (the training table built from $k=2$ of ten training blocks, retrieval items from the other eight), C2a and C2b (host mismatch: original-host evidence evaluated on H2, or H2 evidence on the original host's committed test blocks) and C3a, C3b, C3c (the W100 workload family and cross-workload pairs). Table~\ref{tab:r6-phase1} reports each candidate's selector and per-block selector regret $\rho$ on its exploratory held-out blocks (20 blocks; 10 for C2b). None reached the pre-registered qualification ($\rho \ge 20\%$ with bootstrap 95\% lower bound $>0$): the largest is 7.48\% (C1 and C2a), where the selector is not held-out optimal but loses only a few percent per block.
+
+\paragraph{Amendment v2: the C1-wide family.}
+Because v1 sampled C1 on one workload and one block pair, amendment v2 applied the same $k=2$ construction to both exploratory workloads and twelve pre-drawn block pairs (24 candidates; 14 conflict probes). One candidate qualifies: on W100, the two-block table of training blocks 7 and 8 favours \texttt{sync\_normal\_delete} (86.4\,$\mu$s against 88.9, 89.4 and 110.5\,$\mu$s for O/W, O/D, N/W), while the 32 retrieval runs of the other eight blocks favour \texttt{sync\_normal\_wal} (mean 87.3 against 98.1\,$\mu$s for O/W); its exploratory $\rho$ is 22.23\% (bootstrap 95\% CI 17.20--27.59; SD 12.4\%). The evidence (one table item and 32 retrieval runs), the selector and $n_2=30$ were frozen in \texttt{probe\_lock.json} before Phase 2 was measured; the runner-up conflict probe reaches $\rho=13.5\%$.
+
+\paragraph{Phase 2: confirmation (H3A-$\rho$).}
+Thirty fresh W100 held-out blocks were measured on H2 after the lock (seed 20261226; no block used before). The selector's per-block regret is $\rho = 21.56\%$ (bootstrap 95\% CI 17.96--25.26; paired $t$ 95\% CI 17.69--25.44; one-sided $p = 1.6\times10^{-12}$), meeting the pre-registered criterion ($\rho \ge 20\%$, 95\% lower bound $>0$): it is the first measured regime with selector regret of the designed size. Table~\ref{tab:r6-phase2} gives the held-out value $V(a)$ of every action on the same 30 blocks. The selector \texttt{sync\_normal\_delete} is the block winner in none of the 30 blocks; departing to \texttt{sync\_off\_wal} is worth $V=+16.99\%$ (95\% CI $+11.46$ to $+22.52$), to \texttt{sync\_normal\_wal} $+10.20\%$ ($+1.88$ to $+18.52$) and to \texttt{sync\_off\_delete} $+3.87\%$ (CI includes zero). Proposition~\ref{prop:epsilon} now applies with measured $\rho>0$: in this regime a departure can add positive held-out value. Whether a model departs---endpoint H3B-V (modal departure $a^*$ of the six hosted models on the locked evidence and its $V(a^*)$)---was not measured: the hosted calls were abandoned under a free-compute-only constraint, and the container's local CPU and 4\,GB memory admit only sub-1B weights, which failed the audit prompt. \texttt{r6\_local\_models.py} and \texttt{r6\_free\_gpu.ipynb} run the same 3A audit and the 3B deletion calls on a free GPU session with the 7B-class local roster.
+
+\paragraph{The R6-reliance evidence family.}
+\texttt{r6\_sqlite\_measure.py templates} measured 84 independent SQLite templates on H2 (W10, 120 runs each; 10,080 runs): four table items (mean P95 over four training groups of five blocks), four interaction-contrast items (the saturated two-factor contrast of each group's table; a reparameterization with no edges) and forty retrieval runs (ten blocks $\times$ four configurations). Table~\ref{tab:r6-family} summarizes the family. The pre-registered deletion design extends Appendix~\ref{app:reliance}: for each template's full answer, a random half of the cited items is deleted in the cited arm and the same number of content-matched uncited controls (same kind, nearest measured value; same configuration preferred for runs) in the control arm; 84 independent templates per model give 80\% power at a 20-point effect with a 10\% uncited-change rate (Table~\ref{tab:reliance-power}). The $3\times84\times3$ deletion calls were not executed in R6 under the same free-compute constraint; the family, the assignment rule and the scorer are released, and the notebook runs them unchanged.
+
+\begin{table}[h]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{R6 Phase 1 (v1, exploratory): the six pre-registered conflict probes, their selector (O/W: \texttt{sync\_off\_wal}; N/W: \texttt{sync\_normal\_wal}) and per-block selector regret $\rho$ on the exploratory held-out blocks with its bootstrap 95\% interval; Conflict: the retrieval-run argmin differs from the selector. None qualifies. Generated by \texttt{r6\_tables.py} from \texttt{results/r6-conflict-phase1/phase1.json}.}
+\label{tab:r6-phase1}
+\begin{adjustbox}{max width=\columnwidth}
+\input{r6-conflict-phase1.tex}
+\end{adjustbox}
+\end{table}
+
+\begin{table}[h]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{R6 Phase 2 (confirmatory): held-out decision value $V(a)=\ell(s)-\ell(a)$ in percent of the selector's P95 on 30 fresh W100 blocks for the locked probe (selector \texttt{sync\_normal\_delete}; $N$: \texttt{sync\_normal}; $O$: \texttt{sync\_off}; $D$: DELETE; $W$: WAL) with its 95\% $t$ interval and the number of blocks in which the action is the block minimum. Selector regret $\rho=21.56\%$ (bootstrap 95\% CI 17.96--25.26). Generated by \texttt{r6\_tables.py}.}
+\label{tab:r6-phase2}
+\begin{adjustbox}{max width=\columnwidth}
+\input{r6-conflict-phase2.tex}
+\end{adjustbox}
+\end{table}
+
+\begin{table}[h]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{The R6-reliance evidence family: 84 independent SQLite templates measured on the second host (10,080 runs; 4 table, 4 graph and 40 retrieval items per template). Generated by \texttt{r6\_tables.py}.}
+\label{tab:r6-family}
+\begin{adjustbox}{max width=\columnwidth}
+\input{r6-reliance-family.tex}
+\end{adjustbox}
+\end{table}
+
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{2.5pt}
+\caption{Literal gate vs.\ structural layer and two-tier router: TPR/FPR (\%) on the constructed 432-statement benchmark and agreement on human-labelled sets ($\kappa$ in parentheses; $^\dagger$3 abstentions; unseen 38 is an author's reading). \texttt{gate\_paraphrase\_audit.py}.}
+\label{tab:gate-boundary}
+\begin{adjustbox}{max width=\columnwidth}
+\input{gate-boundary.tex}
+\end{adjustbox}
+\end{table}
+
