@@ -14,7 +14,7 @@ python3 code/evaluation/reproduce_paper.py
 The script copies `code/evaluation/results/` to a temporary directory, reruns
 every analysis on the raw logs, and compares the regenerated LaTeX tables
 byte for byte with the files the paper includes. It also recomputes the
-numbers quoted in the text. Expected output: `227 of 227 checks passed`
+numbers quoted in the text. Expected output: `228 of 228 checks passed`
 (about 20 seconds on a laptop CPU; no GPU, no API key, no network).
 
 The released data files are documented in [`DATA_CARD.md`](DATA_CARD.md) and

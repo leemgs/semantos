@@ -21,9 +21,9 @@ Auditing ten LLMs (7B to frontier) on a Linux timer-slack and CPU-affinity task:
 \paragraph{Contributions.}
 (i)~An audit protocol separating decision value against a non-LLM selector, claim correctness and citation-specific reliance by matched deletion (\S\ref{sec:protocol}).
 (ii)~An audit of ten LLMs: promise decomposition, claim taxonomy, judges, robustness, mitigations, reasoning and \emph{selective grounding} (\S\ref{sec:results}).
-(iii)~Scope probes: three kernel instances and a SQLite domain (\S\ref{subsec:generality}) plus the \sysname testbed (\S\ref{sec:testbed}).
+(iii)~Scope probes (three kernel instances, SQLite) and the \sysname testbed (\S\ref{sec:testbed}).
 (iv)~A structural account of selective grounding (Proposition~\ref{prop:selective}), a decision-value proposition for selector error $\varepsilon>0$ (Proposition~\ref{prop:epsilon}) with a seven-regime map, and a deterministic gate with a structural claim-graph layer (\S\ref{subsec:verifier}).
 
-Two results explain the pattern: citing only supporting items is weakly optimal under mean per-citation support (Proposition~\ref{prop:selective}), and a deterministic gate flags checkable errors without touching the decision (57/60 in-sample; 32 of 38 unseen, an author's blind reading, $\kappa=0.65$). A structural claim-graph layer closes the literal gate's paraphrase miss (0/24 to 24/24) and over-flags (11/216 to 0) on the constructed benchmark out-of-fold, and is non-inferior on human-labelled rationales (Appendix~\ref{app:para}).
+Two results explain the pattern: citing only supporting items is weakly optimal under mean per-citation support (Proposition~\ref{prop:selective}), and a deterministic gate flags checkable errors without touching the decision (57/60 in-sample; 32 of 38 unseen, an author's blind reading, $\kappa=0.65$). A structural claim-graph layer closes the literal gate's paraphrase miss (0/24 to 24/24) and over-flags (11/216 to 0) out-of-fold on the constructed benchmark, and is non-inferior on human-labelled rationales (Appendix~\ref{app:para}).
 \paragraph{Scope.}
 One shared host, one kernel workload family, four opaque labels and a small numeric evidence list (default best), plus one SQLite workload in one container; stated generally, validated only here (Limitations).

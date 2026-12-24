@@ -102,7 +102,9 @@ class VariantBlindAuditTests(unittest.TestCase):
         self.assertIn('16 of 42 proxy-clean', body)
         self.assertIn('\\label{app:variantblind}', appendix)
         self.assertIn('\\label{tab:variant-blind}', appendix)
-        self.assertIn('30 of 60 (50.0\\%, 95\\% CI 37.7--62.3\\%)', limits)
+        # ARR 2.c: the count lives in the appendix; Limitations refers to it without repeating results
+        self.assertIn('app:variantblind', limits)
+        self.assertNotIn('30 of 60', limits)
 
 
 if __name__ == '__main__':

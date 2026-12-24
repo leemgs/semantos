@@ -396,7 +396,7 @@ claims = json.load(open("code/evaluation/results/model-audit-summary/claim-audit
 ```bash
 python3 scripts/audit_semantos_data.py --check          # manifest, hygiene, 0 kit responses
 cd code && python3 -m pytest -q tests/test_data_audit.py
-python3 code/evaluation/reproduce_paper.py              # 227 of 227 checks
+python3 code/evaluation/reproduce_paper.py              # 228 of 228 checks
 (cd code && python3 -m pytest -q)                       # full test suite
 python3 scripts/make_anonymous_release.py --out <new-dir> --zip
 ```

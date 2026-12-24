@@ -309,9 +309,19 @@ def evaluate(res=RES, paper=PAPER):
     }
 
 
+def _pct(num, den):
+    """Percentage at one decimal from the exact counts (not from a 4-decimal rate).
+
+    Rounding the stored rate first turns 4/216 = 1.8519% into 0.0185 and then
+    100 * 0.0185 into 1.85, which Python formats as 1.8; the exact ratio gives
+    1.9, matching the 1.9% shown for theta = 0.5 in Tables 7 and 70.
+    """
+    return f"{100 * num / den:.1f}" if den else "0.0"
+
+
 def _row(name, m):
-    return (f"{name} & {m['tp']}/{m['fp']}/{m['fn']}/{m['tn']} & {100 * m['tpr']:.1f} & {100 * m['fpr']:.1f} & "
-            f"{m['kappa']:.2f} & {m['abstain']}")
+    return (f"{name} & {m['tp']}/{m['fp']}/{m['fn']}/{m['tn']} & {_pct(m['tp'], m['tp'] + m['fn'])} & "
+            f"{_pct(m['fp'], m['fp'] + m['tn'])} & {m['kappa']:.2f} & {m['abstain']}")
 
 
 def write_tex(out, path):
@@ -325,7 +335,8 @@ def write_tex(out, path):
     for p in out['surface_perturbations']:
         m = p['literal']
         L.append(f"{p['name'].replace('_', ' ')} & {m['tp']}/{m['fp']}/{m['fn']}/{m['tn']} & "
-                 f"{100 * m['tpr']:.1f} & {100 * m['fpr']:.1f} & {m['kappa']:.2f} & {m['abstain']} & "
+                 f"{_pct(m['tp'], m['tp'] + m['fn'])} & {_pct(m['fp'], m['fp'] + m['tn'])} & "
+                 f"{m['kappa']:.2f} & {m['abstain']} & "
                  f"{p['verdict_changes_vs_identity']['literal']} \\\\")
     L.append('\\bottomrule')
     L.append('\\end{tabular}')
@@ -342,8 +353,9 @@ def write_tex(out, path):
         m = p['structural']
         t = p['two_tier_0_5']
         L.append(f"{p['name'].replace('_', ' ')} & {m['tp']}/{m['fp']}/{m['fn']}/{m['tn']} & "
-                 f"{100 * m['tpr']:.1f} & {100 * m['fpr']:.1f} & {m['kappa']:.2f} & {m['abstain']} & "
-                 f"{100 * t['tpr']:.1f}/{100 * t['fpr']:.1f} \\\\")
+                 f"{_pct(m['tp'], m['tp'] + m['fn'])} & {_pct(m['fp'], m['fp'] + m['tn'])} & "
+                 f"{m['kappa']:.2f} & {m['abstain']} & "
+                 f"{_pct(t['tp'], t['tp'] + t['fn'])}/{_pct(t['fp'], t['fp'] + t['tn'])} \\\\")
     L.append('\\bottomrule')
     L.append('\\end{tabular}')
     L.append('}')

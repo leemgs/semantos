@@ -1276,6 +1276,15 @@ def main():
                                        'tab:regime-detail-b', 'Rogan--Gladen', 'S03$\\to$Y, S25$\\to$N', 'S27', 'B55',
                                        'scope\\_power\\_analysis.py', 'rule\\_ablation.py', 'proxy\\_calibration.py', 'structural\\_robustness.py')))
 
+        # R5 (ARR 2.c): Limitations interprets and cross-refers; it introduces no numeric results.
+        lim_src = (PAPER/'090-limitations.tex').read_text()
+        lim_txt = _re.sub(r'\\(?:ref|label)\{[^}]*\}', '', lim_src)
+        for allowed in ('Phi-4', 'Qwen2.5-14B', 'bf16/8-bit', '4-bit', 'SHA-256',
+                        '$\\varepsilon>0$', '$\\rho>0$', 'temperature~0'):
+            lim_txt = lim_txt.replace(allowed, '')
+        check('ARR 2.c: Limitations introduces no numeric result tokens (no %, kappa or result digits; counts live in the appendix)',
+              _re.search(r'\d', lim_txt) is None and '\\%' not in lim_src and '\\kappa' not in lim_src)
+
         if a.keep:
             if a.keep.exists():
                 shutil.rmtree(a.keep)

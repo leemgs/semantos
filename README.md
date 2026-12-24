@@ -30,6 +30,22 @@ provenance, 0 independent non-author responses to the 86-item kit).
 
 ## Latest additions (2026-12-24)
 
+- **ARR R5 FIXABLE-gap pass: Limitations policy (2.c), three numeric fixes,
+  rule sensitivity and sign/statistics clarity (2026-12-24, twelfth pass).**
+  No new call, label or experiment. (i) Limitations now interprets only and
+  cross-refers: every numeric result moved to the appendix that reports it, so
+  no percentage, kappa or result digit remains in `paper/090-limitations.tex`.
+  (ii) `assigned worse` keeps 59/59 (89/89 includes the 30 best-assigned);
+  nine SQLite explanations misreport the training table (two call it
+  "significantly lower"); Table 71 two-tier FPR regenerated at 1.9% from
+  4/216 (`structural_robustness.py` now rounds from exact counts). (iii) The
+  strictest rule rung 22/97 (22.7%) and the blind 35-38/97 sit beside 41/97
+  in abstract, 5.3 and conclusion; sign conventions (V = loss(selector) -
+  loss(a); d = -V, positive = worse) stated in each table; p values scoped as
+  raw with Holm/BH in Appendix W; related work separates fixed-prediction
+  faithfulness from evidence-grounded advice; body prose tightened. 75 pages,
+  body ends on page 8; 228/228 reproduce checks; 185 tests.
+
 - **Reviewer-v2 rigor pass: scope/power, rule ablation, proxy calibration,
   structural robustness (2026-12-24, eleventh pass).** Four new deterministic
   analyses on committed records only (no new model call, label or human
@@ -203,9 +219,9 @@ provenance, 0 independent non-author responses to the 86-item kit).
 
 ```bash
 python3 scripts/audit_semantos_data.py --check        # manifest, hygiene, 0 kit responses
-cd code && python3 -m pytest -q                       # 184 passed
-python3 code/evaluation/reproduce_paper.py            # 227 of 227 checks passed
-python3 scripts/check_pdf_anonymity.py paper/main.pdf # text, metadata, links clean (68 pages)
+cd code && python3 -m pytest -q                       # 185 passed
+python3 code/evaluation/reproduce_paper.py            # 228 of 228 checks passed
+python3 scripts/check_pdf_anonymity.py paper/main.pdf # text, metadata, links clean (75 pages)
 ```
 
 The LaTeX build passes `make check` (0 overfull boxes, no undefined references,
@@ -221,8 +237,8 @@ Python 3.10+ with `numpy`, `scipy` and `matplotlib`:
 ```bash
 pip install numpy scipy matplotlib
 python3 scripts/audit_semantos_data.py --check   # 207 files, hygiene clean, 0 kit responses
-python3 code/evaluation/reproduce_paper.py    # 227 of 227 checks passed (~35 s, CPU, no API key)
-cd code && python3 -m pytest -q               # 184 passed
+python3 code/evaluation/reproduce_paper.py    # 228 of 228 checks passed (~35 s, CPU, no API key)
+cd code && python3 -m pytest -q               # 185 passed
 ```
 
 The reproduction script copies `code/evaluation/results/` to a temporary

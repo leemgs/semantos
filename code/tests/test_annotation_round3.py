@@ -11,6 +11,7 @@ numbers.
 import collections
 import csv
 import json
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -146,11 +147,24 @@ class AnnotationRound3Tests(unittest.TestCase):
                        '92.2\\%', '59.7\\%', '77/77', '82 of 119', '68.9\\%', '26 of 27', '96.3\\%',
                        '0.859', '0.830', '37, 38 and 35'):
             self.assertIn(needle, appendix)
-        for needle in ('$\\kappa=0.92$', '$0.86$', '$0.89$', 'all 77 audited claims', '26 of 27'):
+        for needle in ('app:boundary', 'app:variantblind', 'app:crosscheck', 'app:prompt'):
             self.assertIn(needle, limitations)
+        for needle in ('all 77 audited claims', '26 of 27'):
+            self.assertIn(needle, appendix)
         self.assertNotIn('without blind annotators', limitations)
         self.assertNotIn('extraction step had no independent check', appendix)
         self.assertIn('a further blind annotator later completed the same claim sheet', ethics)
+
+    def test_limitations_introduces_no_numeric_results(self):
+        """ARR 2.c: Limitations may interpret, but must not introduce numbers (R5 pass)."""
+        lim = (PAPER / '090-limitations.tex').read_text()
+        txt = re.sub(r'\\(?:ref|label)\{[^}]*\}', '', lim)
+        for allowed in ('Phi-4', 'Qwen2.5-14B', 'bf16/8-bit', '4-bit', 'SHA-256',
+                        '$\\varepsilon>0$', '$\\rho>0$', 'temperature~0'):
+            txt = txt.replace(allowed, '')
+        self.assertIsNone(re.search(r'\d', txt), 'digit left in Limitations: ' + repr(re.findall(r'.{20}\d.{20}', txt)[:5]))
+        self.assertNotIn('\\%', lim)
+        self.assertNotIn('\\kappa', lim)
 
 
 if __name__ == '__main__':

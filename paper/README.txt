@@ -545,3 +545,38 @@ ACL 2027 ARR review fixes: citation and numeric consistency (2026-12-24, elevent
   page 9; 0 overfull boxes; no undefined references or citations; aclpubcheck
   [final] All Clear; anonymity clean; reproduce_paper.py 227 of 227 checks;
   pytest 184 passed; audit_semantos_data.py --check OK; abstract 198 words.
+
+ACL 2027 ARR R5 FIXABLE-gap pass: Limitations policy, numeric consistency, rule sensitivity (2026-12-24, twelfth pass)
+-------------------------------------------------------------------------------------------------------
+- No new model call, experiment, human response or label; every change is text,
+  caption or a regenerated table from the committed records.
+- ARR 2.c (Limitations): rewritten to interpret and cross-refer only. Every
+  numeric result that first appeared in Limitations (kappa 0.60-0.87,
+  re-extraction 86-94%, Fleiss' kappa 0.37, 0.00-0.19, 79 common items,
+  71 of 77, 76/97 = 78.4%, the split-table choice change, the DeepSeek-V3.2
+  explanation length) is reported in the appendix it belongs to (Appendices C,
+  I, N, R, S, Y). 090-limitations.tex now contains no percentage, no kappa and
+  no result digit outside model/precision names; a test and a reproduce_paper
+  check enforce this.
+- Numeric consistency: (a) Section 5.5 now says an assigned worse decision is
+  kept in 59/59 answers (29/29, and 30/30 when disagreement is invited; 89/89
+  with the 30 best-assigned), citing 129/139 in the worse arm (Table 44);
+  Appendix O no longer calls 89 of 89 "worse" answers; (b) the SQLite conflict
+  sentence now reports nine explanations that misreport the training table
+  (three "across both", two "significantly lower" with no test, four lowest or
+  better; Appendix L); (c) structural_robustness.py formats TPR/FPR from the
+  exact counts, so Table 71 shows the two-tier theta=0.5 FPR as 99.1/1.9
+  (4/216), matching Tables 7 and 70; the summary JSON is unchanged.
+- Rule sensitivity and statistics: the strictest rung (22/97, 22.7%) and the
+  blind annotators (35-38/97) sit beside 41/97 in the abstract, Section 5.3 and
+  the conclusion; the sign convention V = loss(selector) - loss(a) (negative =
+  worse) and d = -V (positive = worse) is stated in Sections 5.1/5.5 and in
+  Tables 2, 5, 41, 43 and 51; Section 5.6 states that quoted p values are raw
+  unless marked q, with Holm-Bonferroni and Benjamini-Hochberg applied in
+  Appendix W to the 15 primary tests and all 39 quoted tests; related work
+  separates fixed-prediction faithfulness tests from evidence-grounded advice;
+  dense prose in the 8-page body is tightened (about 130 words shorter).
+- Verification: 75 pages; body ends on page 8 (line 656), Limitations starts on
+  page 9; 0 overfull boxes; no undefined references; abstract 199 words;
+  aclpubcheck [final] All Clear; anonymity clean; reproduce_paper.py 228 of
+  228 checks; pytest 185 passed; audit_semantos_data.py --check OK.
