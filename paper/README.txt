@@ -78,14 +78,13 @@ taskA-adjudication.csv) and read the 27 SQLite explanations
 (taskB-sqlite.csv; 26/27 agreement, kappa 0.926). No
 LLM-superiority, deployment-efficacy or production-safety result is claimed.
 
-Current PDF: 65 pages (body fills pages 1-8 and the Conclusion ends on page 8;
-Limitations starts on page 9 and ends on page 11; Ethical considerations start
-on page 11; Use of AI assistants on page 12; references from page 12; the
-appendix starts on page 16; Appendix X, Disagreement Decomposition and Gate
-Baselines, is the last section and Tables 59-61 close the document).
-Abstract: 198 whitespace-separated words (limit 200), synced word for word
+Current PDF: 68 pages (body fills pages 1-8 and the Conclusion ends on page 8;
+Limitations starts on page 9; Use of AI assistants and references from page
+12; the appendix starts on page 17; Appendix Y, Paraphrase-Robust Structural
+Layer, is the last section).
+Abstract: 199 whitespace-separated words (limit 200), synced word for word
 with the plain-text field in paper/arr-submission-form.md.
-reproduce_paper.py: 197 of 197 checks; pytest 158 passed.
+reproduce_paper.py: 211 of 211 checks; pytest 178 passed.
 
 Originality, theory and 2025-2026 related work (2026-12-19)
 ----------------------------------------------------------
@@ -460,5 +459,5 @@ ACL 2027 ARR review fixes: call accounting, claim-table symmetry, body-appendix 
   from page 12; appendix from page 16; 0 overfull boxes; no undefined
   references or citations; aclpubcheck [final] All Clear; anonymity clean;
   reproduce_paper.py 197 of 197 checks; pytest 158 passed;
-  audit_semantos_data.py --check OK (200 files); anonymous release 438 files
+  audit_semantos_data.py --check OK (203 files); anonymous release 443 files
   with 0 identifying hits.

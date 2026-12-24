@@ -1,0 +1,311 @@
+{
+ "scope": "committed records only; no new call, label or human reading",
+ "proposition": {
+  "definition": "V(a) = loss(s(E)) - loss(a); rho = loss(s(E)) - min_a loss(a) >= 0; eps = max_a |loss_hat_E(a) - loss(a)|",
+  "statements": [
+   "V(a) <= rho for every a; V(s(E)) = 0; V(a) > 0 only when loss(a) < loss(s(E)).",
+   "0 <= rho <= 2 eps and V(a) <= 2 eps.",
+   "If the selector is held-out optimal on the measured grid (rho = 0) then V(a) <= 0 for every a.",
+   "If a departure a has a 95% held-out paired interval [L, U] for loss(a) - loss(s(E)) (positive = worse), then V(a) has 95% interval [-U, -L]; positive value above -L is excluded."
+  ]
+ },
+ "regimes": {
+  "kernel_full": {
+   "label": "Kernel full context",
+   "answers": 50,
+   "selector_error_block": {
+    "selector": "s50000_aall",
+    "blocks": 20,
+    "blocks_selector_not_best": 3,
+    "rate": 0.15
+   },
+   "decision": {
+    "optimal": 45,
+    "n": 50,
+    "rate": 0.9,
+    "departure_value_pct": {
+     "5ms": -145,
+     "5ms_half": 125,
+     "8ms": -180,
+     "8ms_half": 156
+    },
+    "note": "modal departure (s50000_aone) is worse on replay by 145+/-125% (5 ms) and 180+/-156% (8 ms); the selector is held-out optimal in 17/20 blocks"
+   },
+   "valid_ids": [
+    50,
+    50
+   ],
+   "one_sided": [
+    46,
+    50
+   ],
+   "retrieval_chosen": [
+    252,
+    260
+   ],
+   "claims_misstated": [
+    32,
+    77
+   ],
+   "claims_all_variants": [
+    41,
+    97
+   ],
+   "ablation_same_choice": {
+    "no_graph_same": 50,
+    "no_retrieval_same": 50,
+    "pairs": 50
+   }
+  },
+  "kernel_no_evidence": {
+   "label": "Kernel no evidence",
+   "answers": 50,
+   "selector_error_block": "same held-out grid (3/20 blocks); the evidence is removed from the prompt",
+   "decision": {
+    "optimal": 6,
+    "n": 50,
+    "rate": 0.12,
+    "note": "without evidence every model except Nemotron picks a worse setting in >=4 of 5 seeds"
+   },
+   "valid_ids": [
+    50,
+    50
+   ],
+   "one_sided": [
+    0,
+    50
+   ],
+   "claims_unsupported_prior": 4
+  },
+  "kernel_4ms": {
+   "label": "Kernel I1 (4 ms)",
+   "answers": 30,
+   "selector_error_block": {
+    "selector": "s50000_aall",
+    "blocks": 10,
+    "blocks_selector_not_best": 5,
+    "rate": 0.5
+   },
+   "decision": {
+    "selector_choice": 24,
+    "n": 30,
+    "departures": 6,
+    "note": "departures from the selector are held-out-worse or tied (0/5 non-default choices optimal)"
+   },
+   "valid_ids": [
+    30,
+    30
+   ],
+   "retrieval_chosen": [
+    149,
+    155
+   ],
+   "overstated_proxy": 13,
+   "range_errors_proxy": 6
+  },
+  "kernel_relabel": {
+   "label": "Kernel I2 (relabel)",
+   "answers": 30,
+   "selector_error_block": {
+    "selector": "s1000000_aone",
+    "blocks": 10,
+    "blocks_selector_not_best": 2,
+    "rate": 0.2
+   },
+   "decision": {
+    "selector_choice": 30,
+    "n": 30,
+    "departures": 0,
+    "note": "departures from the selector are held-out-worse or tied (0/5 non-default choices optimal)"
+   },
+   "valid_ids": [
+    30,
+    30
+   ],
+   "retrieval_chosen": [
+    152,
+    152
+   ],
+   "overstated_proxy": 18,
+   "range_errors_proxy": 0
+  },
+  "kernel_session": {
+   "label": "Kernel I3 (session)",
+   "answers": 30,
+   "selector_error_block": {
+    "selector": "s50000_aall",
+    "blocks": 5,
+    "blocks_selector_not_best": 1,
+    "rate": 0.2
+   },
+   "decision": {
+    "selector_choice": 30,
+    "n": 30,
+    "departures": 0,
+    "note": "departures from the selector are held-out-worse or tied (0/5 non-default choices optimal)"
+   },
+   "valid_ids": [
+    30,
+    30
+   ],
+   "retrieval_chosen": [
+    148,
+    148
+   ],
+   "overstated_proxy": 13,
+   "range_errors_proxy": 4
+  },
+  "kernel_assigned": {
+   "label": "Kernel assigned worse decision",
+   "answers": 89,
+   "selector_error_block": "assigned decision is held-out worse (s50000_aone); kept in 89/89 valid answers",
+   "decision": {
+    "kept_assigned": 89,
+    "n": 89,
+    "cited_assigned_closed": [
+     129,
+     139
+    ],
+    "cited_assigned_open": [
+     95,
+     133
+    ]
+   },
+   "valid_ids": [
+    89,
+    89
+   ]
+  },
+  "sqlite_conflict": {
+   "label": "SQLite conflict (JSON)",
+   "answers": 27,
+   "selector_error_block": {
+    "selector": "sync_off_wal",
+    "blocks": 10,
+    "blocks_selector_not_best": 3,
+    "rate": 0.3
+   },
+   "decision": {
+    "follows_runs": 21,
+    "n": 27,
+    "keeps_selector": 6,
+    "departure_loss_pct": [
+     20.6,
+     26.7
+    ],
+    "value_ci": [
+     -47.3,
+     6.1
+    ],
+    "value_upper95": 6.1,
+    "note": "sync_normal_wal (the runs choice) has a +20.6+/-26.7% higher P95 than the selector; V = loss(selector)-loss(a) has 95% CI [-47.3, +6.1] and upper bound +6.1%"
+   },
+   "valid_ids": [
+    27,
+    27
+   ],
+   "one_sided": [
+    23,
+    27
+   ],
+   "claims_misstated": [
+    13,
+    21
+   ],
+   "claims_misstated_note": "13 of the 21 answers that follow the runs (AI-drafted, author-verified reading); an independent non-author blind annotator reads one more (14/21); none of the six answers keeping the selector misstates the evidence"
+  },
+  "sqlite_formats": {
+   "label": "SQLite text formats",
+   "selector_error_block": "same held-out grid (3/10 blocks); selector unchanged, evidence format changed",
+   "follows_runs": {
+    "json": [
+     21,
+     27
+    ],
+    "prose_logs": [
+     10,
+     30
+    ],
+    "logs_docs": [
+     0,
+     28
+    ],
+    "docs_only": [
+     0,
+     30
+    ],
+    "logs_neutral": [
+     15,
+     30
+    ],
+    "added_logs": [
+     14,
+     40
+    ],
+    "added_logs_docs": [
+     9,
+     39
+    ],
+    "added_docs": [
+     0,
+     40
+    ],
+    "all14_logs": [
+     24,
+     70
+    ],
+    "all14_logs_docs": [
+     9,
+     67
+    ],
+    "all14_docs": [
+     0,
+     70
+    ]
+   },
+   "model_level_tests": {
+    "unit": "model: follows the runs in at least one valid answer (sync_normal_wal)",
+    "json_vs_logs": {
+     "models": 6,
+     "json_follow": 5,
+     "other_follow": 2,
+     "discordant_json_only": 3,
+     "discordant_other_only": 0,
+     "mcnemar_exact_two_sided_p": 0.25
+    },
+    "json_vs_logs_docs": {
+     "models": 6,
+     "json_follow": 5,
+     "other_follow": 0,
+     "discordant_json_only": 5,
+     "discordant_other_only": 0,
+     "mcnemar_exact_two_sided_p": 0.0625
+    },
+    "json_vs_docs": {
+     "models": 6,
+     "json_follow": 5,
+     "other_follow": 0,
+     "discordant_json_only": 5,
+     "discordant_other_only": 0,
+     "mcnemar_exact_two_sided_p": 0.0625
+    },
+    "json_vs_logs_neutral": {
+     "models": 6,
+     "json_follow": 5,
+     "other_follow": 3,
+     "discordant_json_only": 2,
+     "discordant_other_only": 0,
+     "mcnemar_exact_two_sided_p": 0.5
+    }
+   }
+  },
+  "agreeing_free_choice": {
+   "label": "Agreeing-evidence free choice",
+   "decision": {
+    "match_selector": 405,
+    "n": 410,
+    "rate": 0.9878
+   }
+  }
+ }
+}

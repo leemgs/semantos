@@ -30,6 +30,37 @@ provenance, 0 independent non-author responses to the 86-item kit).
 
 ## Latest additions (2026-12-24)
 
+- **Soundness/Excitement research pass: structural paraphrase gate, reliance
+  units, epsilon>0 regime map (2026-12-24, tenth pass).** Three new
+  deterministic analyses on committed records only (no new model call, label
+  or human response; Kaggle/vault untouched; the submission portal not touched):
+  (i) `code/evaluation/paraphrase_gate.py` + `gate_paraphrase_audit.py`: a
+  structural claim-graph layer over the frozen literal gate closes the
+  constructed benchmark's paraphrase gap (0/24 -> 24/24) and over-flags
+  (11/216 -> 0; TPR 100%, FPR 0%, kappa 1.00) with nested leave-one-source-out
+  (6 folds) and leave-one-template-out (27 folds) selecting theta=0 on every
+  fold (out-of-fold 216/216, 0 FP); lexical router AUROC 0.972 (char cosine),
+  sweep theta=0.5 TPR 99.1%/FPR 1.9%; on human-labelled rationales the layer
+  alone matches 54/60 blind (kappa 0.80, 3 abstain), 26/27 Task B, 33/38
+  unseen and the two-tier router equals the literal gate (57/60, 26/27,
+  32/38). `code/evaluation/results/gate-paraphrase/summary.json`, Table 7 and
+  Appendix Y (Tables 65-66).
+  (ii) `code/evaluation/reliance_cluster_audit.py`: non-estimability is
+  exactly citing the single table item (5/5 vs 0/5 models, Fisher p=0.0079);
+  effective units are 24 seeds = 13 (model, explanation) units = 5 models
+  (insurance ICC 1.0; design effect 4.8/1.85): 5/24 seeds, 1/13 explanation
+  units (CP 0.2-36.0%) and 1/5 models (CP 0.5-71.6%); Phi-4 4-bit quotes 6/6
+  cited values verbatim; split-table redesign collapses to 2/23 and 1/28
+  explanation units. Table 24 and Appendix I.1.
+  (iii) `code/evaluation/epsilon_regime_map.py`: Proposition 7 (decision value
+  under selector error V<=rho<=2eps; paired-interval upper bound) and the
+  seven-regime map (kernel 45/50 optimal, selector error 3/20; SQLite conflict
+  21/27 leave, V CI [-47.3,+6.1], upper bound +6.1%; format shifts 10/30,
+  0/28, 0/30, 15/30; agreeing-evidence 405/410). Table 5 (Table 41 for details) and Appendix O.1.
+  Body ends on page 8 (68 pages total); abstract 199 words; 211/211 reproduce
+  checks; 178 tests; new tests `code/tests/test_novelty_audits.py`; dataset
+  manifest 203 files.
+
 - **Disagreement decomposition and gate baselines (2026-12-24, ninth pass).**
   `code/evaluation/disagreement_audit.py` recomputes from the released label
   sheets: (i) the 21 pairwise disagreements of the 97-claim blind panel by
@@ -62,7 +93,7 @@ provenance, 0 independent non-author responses to the 86-item kit).
   experiment, human response or label was created.
 
 - **Data & Artifact Card and offline dataset audit (2026-12-23).**
-  [DATA_CARD.md](DATA_CARD.md) documents every released data file (200 files,
+  [DATA_CARD.md](DATA_CARD.md) documents every released data file (203 files,
   24,504 rows, 23,206,831 bytes) with a SHA-256 manifest
   (`data/MANIFEST_SHA256.csv`), a machine-readable audit
   (`data/dataset_audit.json`), hygiene checks (0 JSONL/JSON parse errors,
@@ -135,9 +166,9 @@ provenance, 0 independent non-author responses to the 86-item kit).
 
 ```bash
 python3 scripts/audit_semantos_data.py --check        # manifest, hygiene, 0 kit responses
-cd code && python3 -m pytest -q                       # 158 passed
-python3 code/evaluation/reproduce_paper.py            # 197 of 197 checks passed
-python3 scripts/check_pdf_anonymity.py paper/main.pdf # text, metadata, links clean (65 pages)
+cd code && python3 -m pytest -q                       # 178 passed
+python3 code/evaluation/reproduce_paper.py            # 211 of 211 checks passed
+python3 scripts/check_pdf_anonymity.py paper/main.pdf # text, metadata, links clean (68 pages)
 ```
 
 The LaTeX build passes `make check` (0 overfull boxes, no undefined references,
@@ -152,9 +183,9 @@ Python 3.10+ with `numpy`, `scipy` and `matplotlib`:
 
 ```bash
 pip install numpy scipy matplotlib
-python3 scripts/audit_semantos_data.py --check   # 200 files, hygiene clean, 0 kit responses
-python3 code/evaluation/reproduce_paper.py    # 197 of 197 checks passed (~25 s, CPU, no API key)
-cd code && python3 -m pytest -q               # 158 passed
+python3 scripts/audit_semantos_data.py --check   # 203 files, hygiene clean, 0 kit responses
+python3 code/evaluation/reproduce_paper.py    # 211 of 211 checks passed (~35 s, CPU, no API key)
+cd code && python3 -m pytest -q               # 178 passed
 ```
 
 The reproduction script copies `code/evaluation/results/` to a temporary

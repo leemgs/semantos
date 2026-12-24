@@ -127,6 +127,9 @@ GROUP_BY_DIR = {
     "multiple-comparison": "human-analysis",
     "disagreement-audit": "human-analysis",
     "gate-baselines": "gate-analysis",
+    "gate-paraphrase": "gate-analysis",
+    "reliance-cluster": "llm-reruns",
+    "epsilon-regime": "llm-reruns",
 }
 
 

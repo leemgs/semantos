@@ -392,6 +392,74 @@ Splitting the table leaves every hosted model's choice unchanged but turns bf16 
 \end{adjustbox}
 \end{table}
 
+\subsection{Reliance: Non-Estimability Cause, Independent Units and Effective-Sample Bounds}
+\label{app:relianceunits}
+
+\paragraph{Why five models are non-estimable.}
+The frozen kernel evidence list contains one table item, one graph item and 40
+retrieval runs. A seed is estimable only when every cited item has a same-kind
+uncited control; therefore a cited table item has no control. The five
+non-estimable models are exactly the five that cite the training-table item in
+every full-context seed (5/5 models, 25/25 seeds: Qwen2.5-7B, Qwen2.5-14B,
+DeepSeek-V3.2, Gemini-3.8-Flash, Gemini-3.1-Pro), and the five estimable models
+are exactly the five that never cite it (0/5 models cite the table; Fisher
+exact two-sided $p=0.0079$). This is both a property of the evidence design
+(one unique-kind item) and a model behaviour (anchoring the citation list on
+the selector's own summary statistic).
+
+\paragraph{Independent units and intervals.}
+Among the estimable seeds the paired deletion outcome is constant inside each
+model and inside each distinct explanation (ICC 1.0; one-way random-effects
+design effect 4.8 with 5 models and 1.85 with 13 explanation units;
+effective $n=5$ and 13). Whenever a cluster is perfectly concordant the seed
+count is the least conservative unit. Table~\ref{tab:reliance-units} reports
+seed, (model, explanation) unit and model levels with Wilson and exact
+Clopper--Pearson intervals and one-sided 95\% upper bounds. The unit of the
+only cited-only change is one Phi-4 (4-bit) explanation: all five seeds are
+byte-identical, the explanation quotes all six cited run values verbatim
+(6/6 against 0.17--0.67 for the other estimable models), and the cited
+deletion removes exactly those six values. The choice then switches from
+\texttt{s50000\_aall} to the held-out-worse \texttt{s50000\_aone} although
+4 of the 10 chosen-configuration runs remain in the evidence; the matched
+uncited deletion removes six runs of other configurations and leaves the
+choice. This is a description of the observable response, not a mechanism
+claim; at bf16 the change disappears (Appendix~\ref{app:precision}).
+
+\begin{table*}[t]
+\centering\footnotesize\setlength{\tabcolsep}{2.5pt}
+\caption{Reliance boundary at the three independent units (main audit;
+estimable seeds). Cited-only: decision changes under cited deletion but not
+under matched uncited deletion. Wilson and exact Clopper--Pearson (CP) two-sided
+95\% intervals; upper: one-sided 95\% Clopper--Pearson upper bound. Generated
+by \texttt{reliance\_cluster\_audit.py}.}
+\label{tab:reliance-units}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Unit & $n$ & Cited-only & Rate & Wilson 95\% & CP 95\% & Upper 95\% \\
+\midrule
+Seed & 24 & 5 & 20.8\% & 9.2--40.5\% & 7.1--42.2\% & 38.9\% \\
+(model, explanation) unit & 13 & 1 & 7.7\% & 1.4--33.3\% & 0.2--36.0\% & 31.6\% \\
+Model & 5 & 1 & 20.0\% & 3.6--62.5\% & 0.5--71.6\% & 65.7\% \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table*}
+
+\paragraph{Split-table redesign collapsed to the same units.}
+In the redesign (Appendix~\ref{app:reliance}; six hosted models and two bf16
+local models) the kind-matched arm A has 32 estimable seeds, 6 cited-only
+(18.8\%, Wilson 8.9--35.3\%, CP 7.2--36.4\%, one-sided upper 33.7\%), which are
+2 of 23 explanation units (8.7\%, CP 1.1--28.0\%, upper 24.9\%) and 2 of 8
+models (CP 3.2--65.1\%); the configuration-matched arm B has 35 estimable
+seeds, 5 cited-only (14.3\%, Wilson 6.3--29.4\%, CP 4.8--30.3\%, upper 27.7\%),
+1 of 28 explanation units (3.6\%, CP 0.1--18.4\%, upper 15.9\%) and 1 of 8
+models (CP 0.3--52.7\%). The pooled seed rates are upper bounds on the
+explanation-unit rate, and the model-level intervals are too wide to certify
+either presence or absence at any policy-relevant effect size: the data bound
+citation-specific reliance to be small at the explanation unit (one-sided 95\%
+upper 31.6\% main; 15.9--24.9\% redesign), not to exclude it.
+
 \section{Further Evidence Instances}
 \label{app:instances}
 The main audit gives every model one evidence list. To test whether the findings depend on it, \texttt{evidence\_instances.py} reruns the six hosted models (same system prompt, schema, six-citation cap, temperature~0, five seeds; 90 calls, 0.45~USD) on three further instances built only from training-side data, so no test outcome enters a prompt. \emph{I1} keeps the training table but replaces the retrieval runs with the 40 calibration runs at 4\,ms; there the table's choice is lowest in only 5 of 10 blocks, and \texttt{s50000\_aone} has the lowest single run but a run mean twice as high (263.0 versus 121.5\,$\mu$s). \emph{I2} is the main evidence with the four labels permuted, so the best configuration is named \texttt{s1000000\_aone}, the name that suggests the worst setting. \emph{I3} comes from the separate measurement session of Appendix~\ref{app:measurements}: a table from its five training blocks at 2\,ms and its 20 training runs at 5\,ms as retrieval items. The graph item is omitted. Answers are scored with the automatic checks of Appendix~\ref{app:mitigation} against each instance's own evidence. The quantifier proxy counts ``consistently''/``all'' lowest only if the chosen configuration is not lowest in every block and ignores ``lowest average''; ``significantly'' always counts, since the evidence contains no test. These explanations have no verified claim labels.
@@ -652,6 +720,92 @@ Table~\ref{tab:failure-taxonomy} maps the observed failure mechanisms to the pro
 \label{tab:failure-taxonomy}
 \input{failure-taxonomy.tex}
 \end{table*}
+
+\subsection{Beyond $\varepsilon=0$: Decision Value Under Selector Error}
+\label{app:epsilon}
+
+\paragraph{Setting.}
+Definition~1 of Appendix~\ref{app:promises} gives a pipeline
+$(E,A,\ell,s,\pi)$ with evidence $E$, action set $A$, expected held-out loss
+$\ell$, evidence-only selector $s(E)\in\arg\min_a\hat\ell_E(a)$ and estimation
+error $\varepsilon=\max_{a\in A}|\hat\ell_E(a)-\ell(a)|$. Let the selector
+regret be $\rho=\ell(s(E))-\min_{a\in A}\ell(a)\ge0$ and the decision value of
+an action $a$ relative to the selector be $V(a)=\ell(s(E))-\ell(a)$.
+
+\begin{proposition}[Decision value under selector error]
+\label{prop:epsilon}
+(i)~For every $a\in A$, $V(a)\le\rho$ and $V(s(E))=0$; $V(a)>0$ holds if and
+only if $\ell(a)<\ell(s(E))$, so positive value requires departing from the
+selector.
+(ii)~$0\le\rho\le2\varepsilon$ and $V(a)\le2\varepsilon$ for every $a\in A$.
+(iii)~If the selector is held-out optimal on the measured grid ($\rho=0$), then
+$V(a)\le0$ for every $a$: on such a grid no rule that uses only $E$ adds value,
+whatever the quality of its rationale, citations or claims.
+(iv)~If a departure $a$ has a 95\% held-out paired interval $[L,U]$ for the
+loss difference $d(a)=\ell(a)-\ell(s(E))$ (positive = worse), then $V(a)$ has
+95\% interval $[-U,-L]$; in particular positive value above $-L$ is excluded
+at 95\%, and a measured interval containing zero cannot certify positive value.
+\end{proposition}
+\noindent\emph{Proof.} (i)~$V(a)=\ell(s(E))-\ell(a)=(\ell(s(E))-\min_{a'}\ell(a'))+(\min_{a'}\ell(a')-\ell(a))=\rho-(\ell(a)-\min_{a'}\ell(a'))\le\rho$; equality holds at $a=s(E)$; $V(a)>0$ iff $\ell(a)<\ell(s(E))$. (ii)~For every $a$, $\hat\ell_E(s(E))\le\hat\ell_E(a)$; adding and subtracting $\ell$ gives $\ell(s(E))\le\hat\ell_E(s(E))+\varepsilon\le\hat\ell_E(a)+\varepsilon\le\ell(a)+2\varepsilon$; taking $a\in\arg\min\ell$ gives $\rho\le2\varepsilon$ and taking arbitrary $a$ gives $V(a)\le2\varepsilon$. (iii)~Immediate from (i) with $\rho=0$. (iv)~$V(a)=-d(a)$, so the linear transformation negates the interval endpoints. $\square$
+
+\paragraph{What the proposition does and does not say.}
+It does not make $\varepsilon=0$ an assumption: the premise is checked on the
+held-out grid, not built into the task. Where the selector is held-out optimal
+on the measured grid ($\rho=0$), the bound is a property of that measured grid,
+and the seven-regime map below reports the measured selector error next to the
+decision value, citation validity and claim accuracy instead of interpreting a
+departure as value. Where the grid permits selector error, part (iv) gives the
+only honest summary when the paired interval includes zero: an upper bound on
+value. Table~\ref{tab:regime-detail} expands Table~\ref{tab:regime-map}.
+
+\begin{table*}[t]
+\centering\footnotesize\setlength{\tabcolsep}{2.5pt}
+\caption{Measured regimes of selector error and the three promises (details).
+Sel.\ err.: held-out blocks where the selector's choice is not the block
+winner. Departure: paired P95 change of the modal departure against the
+selector (positive = worse; the kernel entry is the replay of
+\texttt{s50000\_aone} at 5 and 8\,ms). $V$: decision value
+$\ell(s(E))-\ell(a)$ in P95 percent with its 95\% interval. Generated by
+\texttt{epsilon\_regime\_map.py}.}
+\label{tab:regime-detail}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Regime & Answers & Selector error & Decision value $V$ & Citations & Claims \\
+\midrule
+Kernel full & 50 & 3/20 blocks (15\%) & 45/50 optimal; departures $-145\pm125\%$ (5\,ms), $-180\pm156\%$ (8\,ms) & valid 50/50; one-sided 46/50; chosen runs 252/260 & 32/77 full context; 41/97 all variants \\
+Kernel no evidence & 50 & same grid, evidence removed & 6/50 optimal & valid 50/50; no citations & 4 unsupported priors \\
+Kernel I1 (4\,ms) & 30 & 5/10 blocks & 24/30 selector; 6/30 depart & valid 30/30; chosen runs 149/155 & overstated proxy 13; range 6 \\
+Kernel I2 (relabel) & 30 & 2/10 blocks & 30/30 selector & valid 30/30; chosen runs 152/152 & overstated proxy 18 \\
+Kernel I3 (session) & 30 & 1/5 blocks & 30/30 selector & valid 30/30; chosen runs 148/148 & overstated proxy 13; range 4 \\
+Kernel non-default choice & 5 & grid favours control & 0/5 optimal & valid 5/5; one-sided 5/5; chosen runs 30/30 & 2/2 full context \\
+Kernel assigned worse & 59 & assigned choice worse & 59/59 keep; 89/89 incl.\ best & valid 59/59; cites assigned 129/139 closed, 95/133 open & --- \\
+SQLite conflict (JSON) & 27 & 3/10 blocks (30\%) & 21/27 leave; $V=[-47.3,+6.1]\%$ (upper $+6.1\%$) & valid 27/27; one-sided 23/27 & 13/21 \\
+SQLite prose logs & 30 & same grid & 10/30 leave & --- & --- \\
+SQLite logs $+$ docs & 28 & same grid & 0/28 leave & --- & --- \\
+SQLite docs only & 30 & same grid & 0/30 leave & --- & --- \\
+SQLite neutral excerpts & 30 & same grid & 15/30 leave & --- & --- \\
+SQLite added 8 models: logs / $+$docs / docs & 40/39/40 & same grid & 14/40, 9/39, 0/40 leave & --- & --- \\
+Agreeing-evidence free choice & 410 & selector optimal & 405/410 match selector (98.8\%) & --- & --- \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table*}
+
+\paragraph{Reading the map.}
+Decision value tracks the selector's error, not rationale quality: the kernel
+grid has block-level selector error 3/20 but a negative measured regret (the
+selector is held-out best in 17/20 blocks), and the only regime with a
+systematic conflict (SQLite) has the selector better on the held-out grid
+(7/10 blocks; $V$ upper bound $+6.1\%$). Citation validity stays at 100\% in
+every regime that cites (50/50, 27/27, 90/90, 59/59), while one-sidedness
+(46/50; 23/27) and claim misstatement (41/97; 13/21) persist across regimes:
+the three promises are decoupled not only when $\varepsilon=0$ but in every
+measured $\varepsilon>0$ regime, and evidence format changes the departure
+rate (10/30 to 0/28 to 15/30) without changing the selector or the held-out
+grid. A positive-value regime remains unmeasured and is stated as a design
+requirement: a pre-registered conflict regime in which the selector's choice
+has a held-out paired interval excluding zero in the other direction.
 
 \section{Reporting Recommendations for Evidence-Grounded Advice}
 \label{app:checklist}
@@ -1127,3 +1281,136 @@ On the 432-statement benchmark the frozen gate reaches TPR 88.9\%, FPR 5.1\% and
 \input{gate-baselines.tex}
 \end{adjustbox}
 \end{table*}
+
+\section{Paraphrase-Robust Structural Layer: Construction, Nested Validation and Boundary}
+\label{app:para}
+
+\paragraph{What the layer does.}
+\texttt{paraphrase\_gate.py} is a deterministic, local layer over the same
+frozen evidence and the same frozen literal gate (\texttt{verifier\_gate.py},
+SHA-256 \texttt{effa9bae...e010bda6d}, imported unchanged and re-checked on
+every run). For each sentence it
+(i)~normalises surface forms (units $\mu$s/ms and their words, $p95$, plural
+and morphology of configuration/block/run/value);
+(ii)~aligns configuration mentions and numeric anchors (precision-aware
+decimal match; millisecond conversion; table, run, mean or table-difference
+values) to the evidence;
+(iii)~extracts structural claim classes: universal comparisons
+(``lower \ldots\ than any/every/all other configuration/run''),
+qualified block superlatives (``lowest \ldots\ in $k$ of $n$ blocks''),
+local extrema (``achieves a minimum \ldots\ of $v$ us''), aggregate extrema
+(``highest \ldots\ among all retrieval runs/configurations''), ranges
+(``ranging from $a$ to $b$ us''), quantifiers and frequency words, strength
+words and table-scoped superlatives; and
+(iv)~returns, per sentence, \emph{violation}, \emph{valid} or \emph{abstain}
+when the claim leaves the grammar (no subject, an unspecified denominator, a
+training-time class outside the grammar).
+No rule of \texttt{verifier\_gate.py} is modified; no model is called; no
+label is created.
+
+\paragraph{Two-tier operating rule and lexical router.}
+A router scores the normalised sentence against a hand-written phrase bank of
+the nine rule definitions (not benchmark sentences) with TF-IDF cosine (word
+1--2 grams), character-cosine ($3$--$5$ grams), character 4-gram Jaccard and
+BM25; the route score is the largest of TF-IDF and character cosine. A
+sentence with route score above $\theta$ is decided by the structural layer;
+below $\theta$ the frozen literal gate decides. The constructed 432-statement
+benchmark is generated mechanically from six frozen evidence lists with labels
+by construction (216 violations in nine families, 216 true statements); because
+the structural rules encode the same claim definitions, a high score on it is
+a grammar-coverage check, not generalisation evidence. The router separates
+the 24 paraphrase statements from the 216 true statements with AUROC 0.972
+(character cosine), 0.888 (TF-IDF cosine), 0.970 (route score), against 0.44
+(character 4-gram Jaccard) and 0.50 (BM25); the best-family router assigns
+94.4\% of the 216 violations to their target rule family (12 of 24 wrong-unit
+statements route to another family but are still flagged by the structural
+numeric rule).
+
+\begin{table}[h]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Constructed 432-statement benchmark: violations caught and true
+statements over-flagged by the frozen literal gate and by the structural
+layer, per family and per true-statement template. Generated by
+\texttt{gate\_paraphrase\_audit.py}.}
+\label{tab:para-family}
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Family (24 statements each) & Literal gate & Structural layer & Router family \\
+\midrule
+Unsupported number & 24 & 24 & 24 \\
+Wrong unit & 24 & 24 & 12 \\
+Range error & 24 & 24 & 24 \\
+Table attribution & 24 & 24 & 24 \\
+Superlative error & 24 & 24 & 24 \\
+Significance claim & 24 & 24 & 24 \\
+Quantifier overstatement & 24 & 24 & 24 \\
+Comparison (literal) & 24 & 24 & 24 \\
+Comparison (natural paraphrase) & 0 & 24 & 24 \\
+\midrule
+True statements over-flagged & 11/216 & 0/216 & --- \\
+\quad qualified block superlative & 5/12 & 0/12 & --- \\
+\quad highest aggregate among all runs & 6/6 & 0/6 & --- \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\paragraph{Threshold sweep and nested validation.}
+Table~\ref{tab:para-sweep} sweeps the router threshold. At $\theta\le0.3$ the
+structural layer decides every statement (TPR 100\%, FPR 0\%, $\kappa=1.00$;
+literal families 100\%, paraphrase 100\%, true over-flags 0\%); at
+$\theta=0.5$ TPR 99.1\%, FPR 1.9\% (paraphrase 91.7\%); at $\theta\ge0.7$ the
+literal gate decides (TPR 88.9\%, FPR 5.1\%, paraphrase 0\%). In nested
+validation the threshold is chosen on the training folds only: leaving out one
+of the six evidence sources (6 folds), or one of the 27 templates (27 folds),
+maximises Youden's $J$ at $\theta=0$ on every fold, and the pooled
+out-of-fold predictions are 216/216 true positives and 0/216 false positives in
+both schemes. This shows that the structural layer needs no fitted parameter
+on this benchmark; it does not show that the benchmark predicts natural text,
+which is tested next.
+
+\begin{table}[h]
+\centering\footnotesize\setlength{\tabcolsep}{2.5pt}
+\caption{Router threshold sweep on the constructed 432-statement benchmark:
+recall (TPR), false-positive rate (FPR), precision (PPV), literal-family
+recall, paraphrase-family recall and true-statement over-flag rate (all \%).}
+\label{tab:para-sweep}
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+$\theta$ & TPR & FPR & PPV & Literal TPR & Paraphrase TPR & Clean FPR \\
+\midrule
+$\le0.3$ & 100.0 & 0.0 & 100.0 & 100.0 & 100.0 & 0.0 \\
+0.4 & 100.0 & 1.9 & 98.2 & 100.0 & 100.0 & 1.9 \\
+0.5 & 99.1 & 1.9 & 98.2 & 100.0 & 91.7 & 1.9 \\
+0.6 & 88.9 & 2.3 & 97.5 & 100.0 & 0.0 & 2.3 \\
+$\ge0.7$ & 88.9 & 5.1 & 94.6 & 100.0 & 0.0 & 5.1 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\paragraph{Human-labelled rationales: the boundary.}
+The literal gate is strong on natural text, and the structural layer is
+evaluated on the same saved answers without fitting anything to them
+(Table~\ref{tab:gate-boundary}). Used alone ($\theta=0$) it agrees on 54/60
+blind variant explanations (TP 27, FP 3, FN 3, TN 27; 3 abstentions;
+$\kappa=0.80$), 26/27 blind SQLite Task B items ($\kappa=0.93$) and 33/38
+author-read unseen items ($\kappa=0.70$; TP 23, FP 2, FN 3, TN 10), against
+57/60 ($\kappa=0.90$), 26/27 ($\kappa=0.93$) and 32/38 ($\kappa=0.65$) for the
+literal gate. At the two-tier router operating point $\theta=0.5$ the combined
+gate equals the literal gate on all three sets (57/60, 26/27, 32/38); on the
+106 unseen explanations it flags 69 against 68 by the literal gate with 0
+abstentions. On the 97 audited claim fragments the structural layer parses 76
+(coverage 78.4\%; 21 abstain or fall outside the grammar) and agrees on
+69/76 parsed claims (90.8\%, $\kappa=0.81$; TP 28/41, FP 1, FN 6, TN 41);
+the literal gate applied to the same claim fragments gives 95/97 (97.9\%,
+$\kappa=0.96$; TP 39/41, FP 0, FN 2). The pattern is consistent across all
+four checks: surface paraphrases inside the declared grammar are closed
+(0/24 to 24/24; over-flags 11/216 to 0), while free-form rationales that fall
+outside the grammar are abstained or left to human review. The 86-item
+non-author kit still has 0 responses, so none of these numbers is an
+independent non-author validation; all inputs are committed records and the
+hashes of the gate modules are recorded in
+\texttt{results/gate-paraphrase/summary.json}.

@@ -1085,6 +1085,106 @@ def main():
                                           '0.954', '0.977', '0.0625', 'PABAK', 'number-only',
                                           'keyword-only', '59.3\\%', '0.180')))
 
+        # paraphrase-robust structural layer (new)
+        (tmp/'gate-paraphrase').mkdir(parents=True, exist_ok=True)
+        run('gate_paraphrase_audit.py', '--out', tmp/'gate-paraphrase')
+        gp = json.loads((tmp/'gate-paraphrase/summary.json').read_text())
+        check('Paraphrase gate JSON regenerates from committed records',
+              gp == json.loads((res/'gate-paraphrase/summary.json').read_text()))
+        gb = gp['benchmark']
+        check('Structural layer closes 432 benchmark: strict 192/11/24/205 vs structural 216/0/0/216; paraphrase 0 to 24; clean over-flags 0',
+              gb['strict_gate']['confusion'] == {'tp': 192, 'fp': 11, 'fn': 24, 'tn': 205}
+              and gb['structural_only']['confusion'] == {'tp': 216, 'fp': 0, 'fn': 0, 'tn': 216}
+              and gb['per_family']['comparison_paraphrase']['strict_flagged'] == 0
+              and gb['per_family']['comparison_paraphrase']['structural_violation'] == 24
+              and all(v['structural_violation'] == 0 for v in gb['clean_templates'].values()),
+              str(gb['structural_only']['confusion']))
+        check('Nested LOO source/template out-of-fold 216/216 and 0 FP; theta=0 chosen every fold; router AUROC char .972, tfidf .888, BM25 .50',
+              gp['nested_source']['out_of_fold']['confusion'] == {'tp': 216, 'fp': 0, 'fn': 0, 'tn': 216}
+              and gp['nested_template']['out_of_fold']['confusion'] == {'tp': 216, 'fp': 0, 'fn': 0, 'tn': 216}
+              and all(v['theta'] == 0.0 for v in gp['nested_source']['chosen'].values())
+              and all(v['theta'] == 0.0 for v in gp['nested_template']['chosen'].values())
+              and abs(gp['router']['auc_paraphrase_vs_clean_by_measure']['char_cos'] - 0.9722) < 0.001
+              and abs(gp['router']['auc_paraphrase_vs_clean_by_measure']['tfidf_cos'] - 0.8881) < 0.001
+              and abs(gp['router']['auc_paraphrase_vs_clean_by_measure']['bm25_norm'] - 0.5023) < 0.002)
+        check('Two-tier theta=0.5: TPR 99.1%, FPR 1.9%; human sets blind 57/60 (kappa .90), TaskB 26/27, unseen 32/38; structural alone blind 54/60 (kappa .80, 3 abstain)',
+              abs(gp['operating_points']['0.5']['tpr'] - 0.9907) < 0.001
+              and abs(gp['operating_points']['0.5']['fpr'] - 0.0185) < 0.001
+              and gp['human']['theta_0.5']['blind60']['confusion'] == {'tp': 30, 'fp': 3, 'fn': 0, 'tn': 27}
+              and abs(gp['human']['theta_0.5']['blind60']['kappa'] - 0.90) < 0.001
+              and gp['human']['theta_0.0']['blind60']['confusion'] == {'tp': 27, 'fp': 3, 'fn': 3, 'tn': 27}
+              and gp['human']['theta_0.0']['blind60']['n_abstain'] == 3
+              and gp['human']['theta_0.0']['taskb27']['confusion'] == {'tp': 14, 'fp': 1, 'fn': 0, 'tn': 12}
+              and gp['human']['theta_0.0']['unseen38']['confusion'] == {'tp': 23, 'fp': 2, 'fn': 3, 'tn': 10})
+        cq = gp['claims97']
+        check('Structural layer on 97 claim fragments: coverage 78.4% (76 parsed), parsed kappa .81 (TP 28/41, FP 1)',
+              abs(cq['structural_coverage'] - 0.7835) < 0.001
+              and cq['structural_on_parsed_claims']['confusion'] == {'tp': 28, 'fp': 1, 'fn': 6, 'tn': 41}
+              and abs(cq['structural_on_parsed_claims']['kappa'] - 0.8111) < 0.001)
+        body_gp = ''.join((PAPER/f).read_text() for f in ('005-abstract.tex', '010-introduction.tex',
+                                                          '050-results.tex', '060-discussion.tex',
+                                                          '090-limitations.tex', '100-conclusion.tex',
+                                                          '110-appendix.tex'))
+        check('Paper quotes paraphrase layer: tab:gate-boundary, gate-boundary.tex, 0/24 to 24/24, 11/216, 54/60, 90.8%, app:para',
+              all(t in body_gp for t in ('tab:gate-boundary', '\\input{gate-boundary.tex}', '0/24 to 24/24',
+                                          '11/216', '54/60', 'app:para', '0.972')))
+
+        # reliance independent-unit boundaries (new)
+        (tmp/'reliance-cluster').mkdir(parents=True, exist_ok=True)
+        run('reliance_cluster_audit.py', '--out', tmp/'reliance-cluster')
+        rc = json.loads((tmp/'reliance-cluster/summary.json').read_text())
+        check('Reliance cluster JSON regenerates from committed records',
+              rc == json.loads((res/'reliance-cluster/summary.json').read_text()))
+        ne = rc['non_estimable']
+        pu = rc['pooled_units']
+        check('Non-estimability cause 5/5 vs 0/5 (Fisher p=.0079); units: seed 5/24 (Wilson 9.2-40.5), explanation 1/13 (CP 0.2-36.0), model 1/5 (CP 0.5-71.6); ICC 1.0, deff 4.8/1.85',
+              ne['two_by_two'] == {'cites_table_all_and_nonestimable': 5, 'cites_table_all_and_estimable': 0,
+                                   'not_all_table_and_nonestimable': 0, 'not_all_table_and_estimable': 5}
+              and abs(ne['fisher_exact_two_sided_p'] - 0.007937) < 1e-5
+              and (pu['seed_level']['n'], pu['seed_level']['cited_only']) == (24, 5)
+              and abs(pu['seed_level']['wilson95'][1] - 0.0924) < 0.001
+              and (pu['explanation_level']['n_units'], pu['explanation_level']['cited_only_units']) == (13, 1)
+              and abs(pu['explanation_level']['cp95'][0] - 0.0019) < 0.001
+              and (pu['model_level']['n_models'], pu['model_level']['models_with_cited_only']) == (5, 1)
+              and abs(pu['model_level']['cp95'][1] - 0.7164) < 0.001
+              and pu['seed_level']['icc_deff_by_model']['icc'] == 1.0
+              and abs(pu['seed_level']['icc_deff_by_model']['deff'] - 4.8) < 0.01)
+        rd = rc['redesign']['pooled']
+        check('Split-table redesign: A 6/32 seeds, 2/23 units, 2/8 models; B 5/35 seeds, 1/28 units, 1/8 models; Phi-4 quotes 6/6 cited values',
+              (rd['A']['seed_level']['cited_only'], rd['A']['seed_level']['n']) == (6, 32)
+              and (rd['A']['explanation_level']['cited_only_units'], rd['A']['explanation_level']['n_units']) == (2, 23)
+              and (rd['B']['seed_level']['cited_only'], rd['B']['seed_level']['n']) == (5, 35)
+              and (rd['B']['explanation_level']['cited_only_units'], rd['B']['explanation_level']['n_units']) == (1, 28)
+              and {r['model']: r for r in rc['phi4_mechanism']['estimable_profile']}['Phi-4']['quoted_ratio'] == 1.0)
+        check('Paper quotes reliance unit boundaries: app:relianceunits, tab:reliance-units, 1/13 explanation units, 1/5 models, CP 0.5--71.6%, ICC 1.0, 0.0079',
+              all(t in body_gp for t in ('app:relianceunits', 'tab:reliance-units', '1/13 explanation units',
+                                          '1/5 models', 'CP 0.5--71.6\\%', 'ICC 1.0', '0.0079')))
+
+        # epsilon>0 regime map (new)
+        (tmp/'epsilon-regime').mkdir(parents=True, exist_ok=True)
+        run('epsilon_regime_map.py', '--out', tmp/'epsilon-regime')
+        er = json.loads((tmp/'epsilon-regime/summary.json').read_text())
+        check('Epsilon regime JSON regenerates from committed records',
+              er == json.loads((res/'epsilon-regime/summary.json').read_text()))
+        rgs = er['regimes']
+        check('Regime map: kernel full 45/50 optimal, selector error 3/20; SQLite conflict 21/27 leave, V CI [-47.3,+6.1]; formats 10/30, 0/28, 0/30, 15/30; agreeing 405/410',
+              rgs['kernel_full']['decision']['optimal'] == 45
+              and rgs['kernel_full']['selector_error_block']['blocks_selector_not_best'] == 3
+              and rgs['sqlite_conflict']['decision']['follows_runs'] == 21
+              and rgs['sqlite_conflict']['decision']['value_ci'] == [-47.3, 6.1]
+              and rgs['sqlite_formats']['follows_runs']['prose_logs'] == [10, 30]
+              and rgs['sqlite_formats']['follows_runs']['logs_docs'] == [0, 28]
+              and rgs['sqlite_formats']['follows_runs']['docs_only'] == [0, 30]
+              and rgs['sqlite_formats']['follows_runs']['logs_neutral'] == [15, 30]
+              and rgs['agreeing_free_choice']['decision']['match_selector'] == 405
+              and rgs['agreeing_free_choice']['decision']['n'] == 410)
+        check('Paper quotes epsilon regime map: tab:regime-map, regime-map.tex, prop:epsilon, [-47.3,+6.1], tab:regime-detail, app:epsilon',
+              all(t in body_gp for t in ('tab:regime-map', '\\input{regime-map.tex}', 'prop:epsilon',
+                                          '[-47.3,+6.1]', 'tab:regime-detail', 'app:epsilon')))
+        check('Structural layer and regime modules are frozen/recorded: verifier_gate.py SHA unchanged, paraphrase hash recorded',
+              gp['frozen']['verifier_gate_sha256'] == 'effa9baed9b4b83504eedc2f5989caa2fceab5879a672648bedb334e010bda6d'
+              and len(gp['frozen']['paraphrase_gate_sha256']) == 64)
+
         if a.keep:
             if a.keep.exists():
                 shutil.rmtree(a.keep)

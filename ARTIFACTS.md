@@ -14,13 +14,13 @@ python3 code/evaluation/reproduce_paper.py
 The script copies `code/evaluation/results/` to a temporary directory, reruns
 every analysis on the raw logs, and compares the regenerated LaTeX tables
 byte for byte with the files the paper includes. It also recomputes the
-numbers quoted in the text. Expected output: `197 of 197 checks passed`
+numbers quoted in the text. Expected output: `211 of 211 checks passed`
 (about 20 seconds on a laptop CPU; no GPU, no API key, no network).
 
 The released data files are documented in [`DATA_CARD.md`](DATA_CARD.md) and
 verified offline by `python3 scripts/audit_semantos_data.py --check` (SHA-256
 manifest `data/MANIFEST_SHA256.csv`, audit `data/dataset_audit.json`, tests
-`code/tests/test_data_audit.py`): 200 files, 24,504 rows, zero JSONL/JSON
+`code/tests/test_data_audit.py`): 203 files, 24,504 rows, zero JSONL/JSON
 parse errors, zero NaN/Infinity tokens, zero ragged CSV rows, and 0 independent
 non-author responses to the 86-item kit.
 
@@ -36,6 +36,9 @@ non-author responses to the 86-item kit.
 | Table 4: provenance audit of every human or programmatic reading | `paper/annotation-*`, `claim-audit.json`, `reliance-power/summary.json`, `blind-extension/summary.json`, `controlled-2026-09-26/analysis.json` | `claim_rate_cis.py`, `claim_reliance_power.py` (read-only audit; no new response) |
 | Appendix W, Tables 56-57: multiplicity of the 39 quoted tests (Holm-Bonferroni, BH FDR; primary m=15) | committed result summaries only (`promise-audit.json`, `scale-family.json`, `gate-stress/summary.json`, `blind-extension/summary.json`, `verifier-gate-heldout/summary.json`, `reliance-power/summary.json`, `controlled-2026-09-26/analysis.json`) | `multiple_comparison_audit.py evaluate --out results/multiple-comparison --tex-main paper/multiple-comparison-main.tex --tex-all paper/multiple-comparison-all.tex`; unit tests in `code/tests/test_multiple_comparison_audit.py` |
 | Appendix X, Tables 58-60: disagreement decomposition of the 97-claim blind panel and Task B dual reading (PABAK, AC1, positive/negative agreement, exact McNemar, root-cause classes, 36/97 majority sensitivity), and trivial number-only/keyword-only/lexical baselines against the frozen gate | `paper/second-annotator-labels.csv`, `third-annotator-labels.csv`, `fourth-annotator-labels.csv`, `annotation-round3/taskB-sqlite.csv`, `annotation-blind-extension/*`, `results/model-audit-summary/claim-audit.json`, `results/blind-extension/summary.json`, `results/gate-stress/summary.json`, saved records and evidence | `disagreement_audit.py evaluate --tex-panel paper/disagreement-panel.tex --tex-taskb paper/disagreement-taskb.tex`; `gate_baseline_audit.py evaluate --tex paper/gate-baselines.tex`; unit tests in `code/tests/test_disagreement_audit.py`, `code/tests/test_gate_baseline_audit.py` |
+| Table 5 (Table 41 details) and Appendix O.1: epsilon>0 regime map (Proposition 7; kernel full 45/50 optimal, selector error 3/20; SQLite conflict 21/27 leave, V 95% CI [-47.3,+6.1]; formats 10/30, 0/28, 0/30, 15/30; agreeing 405/410) | committed summaries and records under `code/evaluation/results/` | `epsilon_regime_map.py --out results/epsilon-regime`; unit tests in `code/tests/test_novelty_audits.py` |
+| Table 7 and Appendix Y (Tables 65-66): structural paraphrase layer and two-tier router (432 benchmark 24/24 paraphrase, 11/216 -> 0 over-flags, nested LOO 216/216/0; router AUROC 0.972; human sets 57/60, 26/27, 32/38; structural alone 54/60, 26/27, 33/38; claims97 coverage 78.4%) | `results/gate-stress/` benchmark sources, `results/model-audit-*/records.json`, `results/blind-extension/`, `paper/annotation-blind-extension/` | `gate_paraphrase_audit.py --out results/gate-paraphrase` (layer: `paraphrase_gate.py`; frozen literal gate imported unchanged); tests in `code/tests/test_novelty_audits.py` |
+| Table 24 and Appendix I.1: reliance non-estimability cause and independent units (5/5 vs 0/5, Fisher p=0.0079; 24 seeds = 13 explanation units = 5 models; 1/13 CP 0.2-36.0%; 1/5 CP 0.5-71.6%; ICC 1.0; redesign A 2/23, B 1/28) | `results/model-audit-*/records.json`, `results/reliance-redesign/`, `results/reliance-power/` | `reliance_cluster_audit.py --out results/reliance-cluster`; tests in `code/tests/test_novelty_audits.py` |
 | Table 3: claim taxonomy (16/28 local all variants, 7/8 local full context, 25/69 hosted full context, 32/77 overall, 41/97) | `model-audit-summary/claim-audit.json` | `claim_taxonomy.py` |
 | Table 4 and Figure 1: example misstatements | `claim-audit.json`, `model-audit-api-deepseek-v3.2/records.json` (seed 4089) | — |
 | §5.4 deletion results | `model-audit-*/records.json` (`delete_cited`, `delete_uncited`) | `summarize_model_audit.py` |
