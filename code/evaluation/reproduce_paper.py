@@ -79,6 +79,19 @@ def main():
         same_file('LLM decision legend', tmp/'model-audit-legend.tex', 'model-audit-legend.tex')
         run('claim_taxonomy.py', '--audit', res/'model-audit-summary/claim-audit.json', '--out', tmp/'claim-taxonomy.tex')
         same_file('Claim taxonomy table', tmp/'claim-taxonomy.tex', 'claim-taxonomy.tex')
+        run('call_accounting.py', '--results', res, '--out', tmp/'call-accounting.json', '--tex', tmp/'call-accounting.tex')
+        same_file('Main-audit call accounting table', tmp/'call-accounting.tex', 'call-accounting.tex')
+        ca = json.loads((tmp/'call-accounting.json').read_text())
+        got_ca = (ca['totals']['calls'], ca['totals']['valid'], ca['totals']['local_calls'], ca['totals']['hosted_calls'],
+                  ca['rows']['delete_cited']['calls'], ca['rows']['delete_cited']['valid'],
+                  ca['rows']['delete_uncited']['calls'], ca['rows']['delete_uncited']['valid'])
+        check('Call accounting: 250 calls (100 local, 150 hosted), 249 valid; deletion 25+25 calls, 24+25 valid',
+              got_ca == (250, 249, 100, 150, 25, 24, 25, 25), str(got_ca))
+        body_ca = (PAPER/'050-results.tex').read_text() + (PAPER/'110-appendix.tex').read_text()
+        check('Paper quotes the call accounting: 250 calls = 200 input variants + 50 deletion, 249 schema-valid, tab:call-accounting',
+              all(t in body_ca for t in ('250 calls', '4 input variants (200)', '2 deletion arms (50)',
+                                         '249 schema-valid', 'tab:call-accounting',
+                                         '200 for the four input variants')))
         run('plot_gate_replay.py', '--root', res/'controlled-2026-09-26', '--out', tmp/'gate_replay.pdf')
         check('Gate replay figure regenerates and its counts match analysis.json', (tmp/'gate_replay.pdf').exists())
 
@@ -90,6 +103,16 @@ def main():
         n_l, n_h = sum(c['verdict'] in mis for c in lc), sum(c['verdict'] in mis for c in hc)
         check('Misstated claims 16/28 (local), 25/69 (hosted), 41/97', (n_l, len(lc), n_h, len(hc)) == (16, 28, 25, 69),
               f'{n_l}/{len(lc)}, {n_h}/{len(hc)}')
+        lf = [c for c in lc if c['variant'] == 'full']
+        ff = [c for c in audit['claims'] if c['variant'] == 'full']
+        n_lf, n_ff = sum(c['verdict'] in mis for c in lf), sum(c['verdict'] in mis for c in ff)
+        check('Full-context claims: 7/8 local, 25/69 hosted, 32/77 overall misstated',
+              (n_lf, len(lf), n_h, len(hc), n_ff, len(ff)) == (7, 8, 25, 69, 32, 77),
+              f'{n_lf}/{len(lf)}, {n_h}/{len(hc)}, {n_ff}/{len(ff)}')
+        check('Claim taxonomy shows full-context local and overall subtotals (7/8 and 32/77)',
+              'Local, full context' in (PAPER/'claim-taxonomy.tex').read_text()
+              and 'All, full context' in (PAPER/'claim-taxonomy.tex').read_text()
+              and '7 of 8 local and 25 of 69 hosted' in (PAPER/'050-results.tex').read_text())
         # dependence: distinct (model, claim) pairs, and a bootstrap that resamples models (clusters)
         import random
         distinct = {(c['model'], c['claim']): c['verdict'] for c in audit['claims']}
@@ -390,6 +413,18 @@ def main():
         check('Format contrast: 21/27 JSON, 10/30 logs, 0/28 logs+docs, 0/30 docs, 15/30 neutral; added 14/40, 9/39, 0/40',
               got_ef == ((27, 21, 5), (30, 10, 2), (28, 0, 0), (30, 0, 0), (30, 15, 3),
                          (40, 14, 3), (39, 9, 3), (40, 0, 0)), str(got_ef))
+        mlt = ef_all['model_level_tests']
+        got_mlt = (mlt['json_vs_logs']['json_follow'], mlt['json_vs_logs']['other_follow'],
+                   mlt['json_vs_logs']['discordant_json_only'], mlt['json_vs_logs']['discordant_other_only'],
+                   mlt['json_vs_logs']['mcnemar_exact_two_sided_p'],
+                   mlt['json_vs_logs_docs']['other_follow'], mlt['json_vs_logs_docs']['discordant_json_only'],
+                   mlt['json_vs_logs_docs']['mcnemar_exact_two_sided_p'],
+                   mlt['json_vs_logs_neutral']['other_follow'], mlt['json_vs_logs_neutral']['mcnemar_exact_two_sided_p'])
+        check('Model-level format test: 5/6 JSON vs 2/6 logs (3 discordant, p=0.25); 0/6 docs added (5 discordant, p=0.0625); 3/6 neutral (p=0.50)',
+              got_mlt == (5, 2, 3, 0, 0.25, 0, 5, 0.0625, 3, 0.5), str(got_mlt))
+        check('Paper quotes the model-level format test: p=0.25, p=0.0625, p=0.50',
+              all(t in (PAPER/'050-results.tex').read_text() for t in ('5/6 follow the runs', 'p=0.25', 'p=0.0625'))
+              and all(t in (PAPER/'110-appendix.tex').read_text() for t in ('exact two-sided McNemar $p=0.25$', '$p=0.0625$')))
         check('SQLite conflict table readings: 13/21 misstated; follows-runs 21/27, 10/30, 0/28, 0/30, 15/30',
               (ef_all['sqlite_full_readings']['misstated'], ef['json']['normal_wal'], ef['logs']['normal_wal'],
                ef['logs_docs']['normal_wal'], ef['docs']['normal_wal'], ef['logs_neutral']['normal_wal']) ==

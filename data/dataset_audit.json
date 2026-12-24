@@ -16,15 +16,14 @@
     ],
     "private_excluded": [
       "paper/annotation-round3/taskB-key.json",
-      "paper/claim-label-review.csv",
-      "paper/second-annotator-blind.csv"
+      "paper/claim-label-review.csv"
     ],
     "note": "Sums and checks over the released data files only. The earlier prototype under code/legacy/, archive/, ppt/ and internal review worksheets are excluded from the anonymous release and from this audit."
   },
   "summary": {
     "files": 200,
     "total_rows": 24504,
-    "total_bytes": 23206831,
+    "total_bytes": 23207762,
     "groups": {
       "blind-sheets": {
         "files": 16,
@@ -74,7 +73,7 @@
       "sqlite-measurements": {
         "files": 9,
         "rows": 239,
-        "bytes": 614266
+        "bytes": 615197
       }
     }
   },

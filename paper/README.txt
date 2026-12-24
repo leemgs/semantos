@@ -78,14 +78,14 @@ taskA-adjudication.csv) and read the 27 SQLite explanations
 (taskB-sqlite.csv; 26/27 agreement, kappa 0.926). No
 LLM-superiority, deployment-efficacy or production-safety result is claimed.
 
-Current PDF: 64 pages (body fills pages 1-8 and the Conclusion ends on page 8;
+Current PDF: 65 pages (body fills pages 1-8 and the Conclusion ends on page 8;
 Limitations starts on page 9 and ends on page 11; Ethical considerations start
 on page 11; Use of AI assistants on page 12; references from page 12; the
 appendix starts on page 16; Appendix X, Disagreement Decomposition and Gate
-Baselines, is the last section and Tables 58-60 close the document).
+Baselines, is the last section and Tables 59-61 close the document).
 Abstract: 198 whitespace-separated words (limit 200), synced word for word
 with the plain-text field in paper/arr-submission-form.md.
-reproduce_paper.py: 190 of 190 checks; pytest 159 passed.
+reproduce_paper.py: 197 of 197 checks; pytest 158 passed.
 
 Originality, theory and 2025-2026 related work (2026-12-19)
 ----------------------------------------------------------
@@ -417,3 +417,48 @@ Disagreement decomposition and gate baselines (2026-12-24, ninth pass)
   results/disagreement-audit/summary.json and results/gate-baselines/summary.json);
   anonymous release regenerated with 0 identifying hits (433 files); PDF built
   with SOURCE_DATE_EPOCH=1798035476.
+
+ACL 2027 ARR review fixes: call accounting, claim-table symmetry, body-appendix alignment (2026-12-24, tenth pass)
+----------------------------------------------------------------------
+- No new model call, experiment, human response or label; every change is
+  text, table or a read-only recomputation from the committed records.
+- Call accounting (W5): new call_accounting.py reads the ten model-audit
+  records and writes paper/call-accounting.tex (Appendix C, Table 15): 250
+  calls = 10 models x 5 seeds x 4 input variants (200) + 5 models with a
+  same-kind uncited control x 5 seeds x 2 deletion arms (50); 249 schema-valid
+  (one Qwen3-235B cited-deletion call truncated at the output-token limit);
+  100 local and 150 hosted calls. Table 2 caption/notes and the body now state
+  the same accounting; Appendix C gives the per-condition breakdown.
+- Claim table (W5): claim_taxonomy.py adds Local, full context (7/8 misstated)
+  and All, full context (32/77) subtotals beside Local, all variants (16/28)
+  and Hosted, full context (25/69), and Table 3's caption states the scope
+  difference; the body reports 7 of 8 local and 25 of 69 hosted full-context
+  claims misstated.
+- Body-appendix alignment (W2/W4/W6): body adds per-model full-context
+  misstated counts, two further examples (Table 13), the eight-judge balanced
+  accuracy 0.47-0.68 (Table 14), the scale trend's Holm failure in the
+  39-test family (0.60-0.62), the 431 held-out gate counts (Table 45), the
+  separate gate-vs-reread kappa (0.22) and inter-rater kappa (0.32), and the
+  reader-eval/table references. Table 4 separates the two Task B kappas and
+  records the 60-item annotator's unrecorded author status against the
+  author's blind readings; Table 6 states what the automatic proxy is.
+- SQLite format effect: evidence_format.py adds model-level paired exact
+  McNemar tests from the saved choices (JSON vs prose logs 5/6 vs 2/6 models,
+  p=0.25; with documentation added 0/6, p=0.0625; neutral excerpts 3/6,
+  p=0.50); Appendix M and section 5.5 quote them.
+- Anonymous supplement: the 97-claim guidelines (paper/second-annotator-
+  guidelines.md) and the second annotator's blind sheet (paper/second-
+  annotator-blind.csv) are now included in the anonymous release; the frozen
+  86-item non-author kit remains local with 0 responses (its checksums are an
+  archival record). Table 4 and Appendix C wording updated.
+- Minor: abstract sentence grammar ("On a single-host, four-label, default-best
+  Linux kernel configuration task, ten LLMs ... show the promises come apart"),
+  synced in arr-submission-form.md; "misstated" wording; body still ends on
+  page 8.
+- Verification: 65 pages; Conclusion ends on page 8; Limitations starts on
+  page 9; Ethical considerations on page 11; Use of AI on page 12; references
+  from page 12; appendix from page 16; 0 overfull boxes; no undefined
+  references or citations; aclpubcheck [final] All Clear; anonymity clean;
+  reproduce_paper.py 197 of 197 checks; pytest 158 passed;
+  audit_semantos_data.py --check OK (200 files); anonymous release 438 files
+  with 0 identifying hits.

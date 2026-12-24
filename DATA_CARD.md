@@ -63,8 +63,6 @@ the manifest and audit:
 
 * `paper/annotation-round3/taskB-key.json` — row-to-model key of the blind SQLite sheet;
 * `paper/claim-label-review.csv` — internal claim-review worksheet;
-* `paper/second-annotator-blind.csv`, `paper/second-annotator-guidelines.md` — the
-  second annotator's blind sheet and instructions;
 * `code/legacy/**` — superseded prototype and its legacy data (earlier submission);
 * `archive/**`, `ppt/**`, `REVIEW_*.md`, `REVIEWER_ACCEPT_TODO.md` and other
   internal pre-submission notes;
@@ -72,7 +70,10 @@ the manifest and audit:
   stored locally by the authors and **not bundled in this repository** (§3.8).
 
 `code/reproduce/raw_runs.schema.csv` is a header-only schema (0 data rows), not a
-dataset file, and is not in the manifest.
+dataset file, and is not in the manifest. The second annotator's blind sheet
+(`paper/second-annotator-blind.csv`) and written guidelines
+(`paper/second-annotator-guidelines.md`) are included in the anonymous
+supplement for label provenance (they are not data-manifest files).
 
 ## 3. Inventory
 
@@ -395,7 +396,7 @@ claims = json.load(open("code/evaluation/results/model-audit-summary/claim-audit
 ```bash
 python3 scripts/audit_semantos_data.py --check          # manifest, hygiene, 0 kit responses
 cd code && python3 -m pytest -q tests/test_data_audit.py
-python3 code/evaluation/reproduce_paper.py              # 190 of 190 checks
+python3 code/evaluation/reproduce_paper.py              # 197 of 197 checks
 (cd code && python3 -m pytest -q)                       # full test suite
 python3 scripts/make_anonymous_release.py --out <new-dir> --zip
 ```

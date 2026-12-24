@@ -18,6 +18,7 @@ one valid answer.
 import argparse
 import csv
 import json
+import math
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -31,6 +32,46 @@ def models_any(models, key, target=NORMAL):
         seq = values if isinstance(values, list) else (values.get(key) or [])
         out += any(c == target for c in seq)
     return out
+
+
+def mcnemar_exact(b, c):
+    """Exact two-sided McNemar p value from discordant-pair counts b and c."""
+    n = b + c
+    if n == 0:
+        return 1.0
+    tail = sum(math.comb(n, k) for k in range(min(b, c) + 1)) / 2 ** n
+    return min(1.0, 2 * tail)
+
+
+def model_level_tests(sqlite, text, nopref, six):
+    """Model-level paired tests of following the runs (any valid answer = N/W).
+
+    At temperature 0 a model's seeds largely repeat its behaviour, so the unit
+    of variation is the model. Each test compares the six main hosted models'
+    JSON answers with one text-evidence format, counting models that follow the
+    runs in at least one valid answer and applying the exact two-sided McNemar
+    test to the discordant models.
+    """
+    def follows(seq):
+        return any(c == NORMAL for c in seq)
+
+    base = {m: follows(sqlite['models'][m]['full']) for m in six}
+
+    def compare(other):
+        alt = {m: follows(other[m]) for m in six}
+        b = sum(base[m] and not alt[m] for m in six)
+        c = sum(alt[m] and not base[m] for m in six)
+        return {'models': len(six), 'json_follow': sum(base.values()), 'other_follow': sum(alt.values()),
+                'discordant_json_only': b, 'discordant_other_only': c,
+                'mcnemar_exact_two_sided_p': round(mcnemar_exact(b, c), 6)}
+
+    return {
+        'unit': 'model: follows the runs in at least one valid answer (sync_normal_wal)',
+        'json_vs_logs': compare({m: text['models'][m]['text_logs'] for m in six}),
+        'json_vs_logs_docs': compare({m: text['models'][m]['text_full'] for m in six}),
+        'json_vs_docs': compare({m: text['models'][m]['text_docs'] for m in six}),
+        'json_vs_logs_neutral': compare({m: nopref['models'][m] for m in six}),
+    }
 
 
 def row(label, valid, nw, models_with, models_total):
@@ -125,6 +166,7 @@ def analyse(results):
         'note': 'same SQLite measurements; N/W chooses sync_normal_wal over the selector sync_off_wal',
         'six_models': len(six), 'added_models': len(added_models),
         'rows': rows,
+        'model_level_tests': model_level_tests(sqlite, text, nopref, six),
         'sqlite_full_readings': {'n': len(read_issues), 'misstated': misstated},
         'sqlite_facts': {
             'selector': sqlite['selector'],

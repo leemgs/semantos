@@ -18,7 +18,7 @@ code/evaluation/results/controlled-2026-09-26/split-check.json,kernel-measuremen
 code/evaluation/results/controlled-2026-09-26/split.json,kernel-measurements,json-object,,46158,50419ea59d5b4c6d576509d065bdad79dee8b35f4276a1e8d23eb44cca43d0e3
 code/evaluation/results/disagreement-audit/summary.json,human-analysis,json-object,,16820,5c974e8c279abe01b1283e0f799d13dfa9565b2543663397c09771fe324beb65
 code/evaluation/results/domain-sqlite/SHA256SUMS.json,sqlite-measurements,json-object,,170,a96a4fceb7626aedfff38da4490b2db3a7eb096c823d7a5d075cdce5ac6c52bf
-code/evaluation/results/domain-sqlite/evidence-format.json,sqlite-measurements,json-object,,1881,27004596034424fc91326b7c381687000e67f2eb3871749e69046965b845a6e2
+code/evaluation/results/domain-sqlite/evidence-format.json,sqlite-measurements,json-object,,2812,5abe3706f4114a5e372a6850b02ad7e61d8d5df226bb0a95f155f70bad6ccd02
 code/evaluation/results/domain-sqlite/explanations-for-review.csv,sqlite-measurements,csv,27,15940,63f75f3426750137f79ffb77f0fdf12f227fb7bcef46e6366fad8b37f35d5a8d
 code/evaluation/results/domain-sqlite/explanations-read.csv,sqlite-measurements,csv,27,17586,e10ea2afe18e7f1d2b48141c27cd0d2a96c06ff47a64ee60090eef31bdfe03dd
 code/evaluation/results/domain-sqlite/llm-plan.json,sqlite-measurements,json-object,,825,a807d712c96901d3c8b8cbe4194688aaee445549973f1f0caef1746562579875

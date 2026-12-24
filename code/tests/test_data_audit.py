@@ -44,7 +44,9 @@ def test_manifest_matches_committed_files_and_audit():
         assert path.exists(), entry["path"]
         assert path.stat().st_size == entry["bytes"], entry["path"]
         assert hashlib.sha256(path.read_bytes()).hexdigest() == entry["sha256"], entry["path"]
-    # Private keys and internal worksheets are not part of the released dataset.
+    # Private keys and internal worksheets are not part of the released dataset;
+    # the second annotator's blind sheet is in the anonymous supplement but not
+    # in this data manifest.
     assert "paper/annotation-round3/taskB-key.json" not in files
     assert "paper/claim-label-review.csv" not in files
     assert "paper/second-annotator-blind.csv" not in files

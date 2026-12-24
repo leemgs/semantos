@@ -136,8 +136,10 @@ class AnnotationRound3Tests(unittest.TestCase):
         limitations = (PAPER/'090-limitations.tex').read_text()
         ethics = (PAPER/'085-ethics.tex').read_text()
         for needle in ('three blind annotators agreed', '$\\kappa=0.92$', '$0.86$', '$0.89$',
-                       'binary $0.91$', '$0.81$', '$0.87$', 'verified label is the majority'):
+                       'verified label is the majority'):
             self.assertIn(needle, protocol)
+        for needle in ('$\\kappa=0.914$', '$\\kappa=0.808$', '$\\kappa=0.871$'):
+            self.assertIn(needle, appendix)
         for needle in ('37, 38 or 35 of 97', 'blind annotator agreed on 26 of 27', 'a blind annotator reads one more'):
             self.assertIn(needle, results)
         for needle in ('$\\kappa=0.885$', '$\\kappa=0.871$', '$\\kappa=0.926$', '$\\kappa=1.00$',

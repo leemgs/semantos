@@ -55,11 +55,21 @@ def main():
         raise SystemExit(f'unknown models in audit: {sorted(unknown)}')
     lines = [r'\begin{tabular}{@{}lrrrrrrr@{}}', r'\toprule',
              r'Model & $n$ & Corr. & Over. & Wrong & Unit/Src & Prior & Misst. \\', r'\midrule']
+    if any(x['variant'] != 'full' for x in claims if x['model'] in HOSTED):
+        raise SystemExit('hosted claims must come from full-context answers only')
     for group, models in [('Local, all variants', LOCAL), ('Hosted, full context', HOSTED)]:
         for m in models:
             lines.append(fmt(row(SHORT[m], [x for x in claims if x['model'] == m])))
-        lines.append(fmt(row(group, [x for x in claims if x['model'] in models]), bold=True))
-        lines.append(r'\midrule' if group.startswith('Local') else r'\bottomrule')
+        if group.startswith('Local'):
+            lines.append(fmt(row('Local, full context',
+                                 [x for x in claims if x['model'] in models and x['variant'] == 'full']), bold=True))
+            lines.append(fmt(row('Local, all variants', [x for x in claims if x['model'] in models]), bold=True))
+            lines.append(r'\midrule')
+        else:
+            lines.append(fmt(row('Hosted, full context', [x for x in claims if x['model'] in models]), bold=True))
+            lines.append(r'\midrule')
+            lines.append(fmt(row('All, full context', [x for x in claims if x['variant'] == 'full']), bold=True))
+            lines.append(r'\bottomrule')
     lines.append(r'\end{tabular}')
     text = '\n'.join(lines) + '\n'
     if a.out:

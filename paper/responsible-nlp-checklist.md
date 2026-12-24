@@ -236,10 +236,10 @@ No crowdworkers were involved.
 **D1.** Yes. The labeling rules are in §4; the annotators received the
 written guidelines (`paper/second-annotator-guidelines.md`, Round-3
 `paper/annotation-round3/GUIDELINES.md`, label definitions, rules and the
-evidence values) and the blind sheet. The 97-claim guidelines file is kept in
-the repository but is not in the anonymous supplement (excluded with the second
-annotator's blind sheet); the supplement carries the Round-3 and variant-blind
-guidelines, and Table 4 of the paper summarizes the provenance of every reading.
+evidence values) and the blind sheet. The 97-claim guidelines file and the second
+annotator's blind sheet are included in the anonymous supplement, with the
+Round-3 and variant-blind guidelines; Table 4 of the paper summarizes the
+provenance of every reading.
 
 **D2.** Yes. All three annotators are fellow researchers who are not authors
 and volunteered to contribute to the research without payment; no one was
@@ -297,7 +297,7 @@ check.
   Limitations (required) begins on page 9 and ends on page 11; Ethical
   considerations on page 11 (Use of AI assistants on page 12); references from
   page 12 (ending on page 16 where the appendix begins); appendix from page
-  16; 64 pages in total (Appendix X, Disagreement Decomposition and Gate Baselines, is the last appendix section and Tables 58-60 close the document).
+  16; 65 pages in total (Appendix X, Disagreement Decomposition and Gate Baselines, is the last appendix section and Tables 59-61 close the document).
 - Abstract: 198 whitespace-separated words in the current source; the ARR form
   plain-text abstract field in `paper/arr-submission-form.md` is synced word
   for word with it (both within the 200-word limit).
@@ -311,7 +311,7 @@ check.
   `scripts/check_pdf_anonymity.py` (text, metadata and links) in `make check`.
 - Anonymity: no author name, e-mail, earlier venue, old project name, self-
   citation or acknowledgments in the PDF text; system named GroundKern.
-  `scripts/make_anonymous_release.py` builds the 433-file release with no
+  `scripts/make_anonymous_release.py` builds the 438-file release with no
   identifying match.
 - aclpubcheck (final-mode build of the same sources): "All Clear!".
 - Widths: no table, figure or text extends beyond the text block or a column

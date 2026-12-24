@@ -166,7 +166,7 @@ class HumanBlindExtensionTests(unittest.TestCase):
         self.assertIn("author's blind reading", abstract)
         self.assertIn('12 repairs', res)
         self.assertIn('17 (63.0', res)
-        self.assertIn('17 of 27', intro)
+        self.assertIn("an author's blind reading", intro)
         self.assertIn('17/27', disc)
         self.assertIn('17 of 27', limit)
         self.assertIn('0.32', res)

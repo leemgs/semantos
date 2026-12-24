@@ -135,15 +135,15 @@ provenance, 0 independent non-author responses to the 86-item kit).
 
 ```bash
 python3 scripts/audit_semantos_data.py --check        # manifest, hygiene, 0 kit responses
-cd code && python3 -m pytest -q                       # 159 passed
-python3 code/evaluation/reproduce_paper.py            # 190 of 190 checks passed
-python3 scripts/check_pdf_anonymity.py paper/main.pdf # text, metadata, links clean (64 pages)
+cd code && python3 -m pytest -q                       # 158 passed
+python3 code/evaluation/reproduce_paper.py            # 197 of 197 checks passed
+python3 scripts/check_pdf_anonymity.py paper/main.pdf # text, metadata, links clean (65 pages)
 ```
 
 The LaTeX build passes `make check` (0 overfull boxes, no undefined references,
 anonymity clean) and `make pubcheck` (official `aclpubcheck` on a `[final]`
 build: All Clear). The anonymous release builder scans every released text file
-(`python3 scripts/make_anonymous_release.py --out <new-dir>`: 433 files, no
+(`python3 scripts/make_anonymous_release.py --out <new-dir>`: 438 files, no
 identifying content).
 
 ## Quick start
@@ -153,8 +153,8 @@ Python 3.10+ with `numpy`, `scipy` and `matplotlib`:
 ```bash
 pip install numpy scipy matplotlib
 python3 scripts/audit_semantos_data.py --check   # 200 files, hygiene clean, 0 kit responses
-python3 code/evaluation/reproduce_paper.py    # 190 of 190 checks passed (~25 s, CPU, no API key)
-cd code && python3 -m pytest -q               # 159 passed
+python3 code/evaluation/reproduce_paper.py    # 197 of 197 checks passed (~25 s, CPU, no API key)
+cd code && python3 -m pytest -q               # 158 passed
 ```
 
 The reproduction script copies `code/evaluation/results/` to a temporary

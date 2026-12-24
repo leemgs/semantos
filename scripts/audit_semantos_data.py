@@ -67,12 +67,13 @@ EXTRA_FILES = (
 # (excluded from the anonymous release by scripts/make_anonymous_release.py):
 #   paper/annotation-round3/taskB-key.json  - row-to-model key of the blind sheet
 #   paper/claim-label-review.csv            - internal review worksheet
-#   paper/second-annotator-blind.csv        - blind sheet of the second annotator
 #   code/legacy/**, archive/**, ppt/**      - earlier prototype / earlier venue
+# The second annotator's blind sheet (paper/second-annotator-blind.csv) and
+# written guidelines (paper/second-annotator-guidelines.md) are in the anonymous
+# supplement; they are not in this data manifest.
 PRIVATE_EXCLUDED = {
     "paper/annotation-round3/taskB-key.json",
     "paper/claim-label-review.csv",
-    "paper/second-annotator-blind.csv",
 }
 
 # Ten main-audit model directories (four local GGUF, six hosted via OpenRouter).

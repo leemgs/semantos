@@ -1,5 +1,5 @@
 {
- "source": "results",
+ "source": "code/evaluation/results",
  "note": "same SQLite measurements; N/W chooses sync_normal_wal over the selector sync_off_wal",
  "six_models": 6,
  "added_models": 8,
@@ -76,6 +76,45 @@
    "normal_wal": 0,
    "models_any": null
   }
+ },
+ "model_level_tests": {
+  "unit": "model: follows the runs in at least one valid answer (sync_normal_wal)",
+  "json_vs_logs": {
+   "models": 6,
+   "json_follow": 5,
+   "other_follow": 2,
+   "discordant_json_only": 3,
+   "discordant_other_only": 0,
+   "mcnemar_exact_two_sided_p": 0.25
+  },
+  "json_vs_logs_docs": {
+   "models": 6,
+   "json_follow": 5,
+   "other_follow": 0,
+   "discordant_json_only": 5,
+   "discordant_other_only": 0,
+   "mcnemar_exact_two_sided_p": 0.0625
+  },
+  "json_vs_docs": {
+   "models": 6,
+   "json_follow": 5,
+   "other_follow": 0,
+   "discordant_json_only": 5,
+   "discordant_other_only": 0,
+   "mcnemar_exact_two_sided_p": 0.0625
+  },
+  "json_vs_logs_neutral": {
+   "models": 6,
+   "json_follow": 5,
+   "other_follow": 3,
+   "discordant_json_only": 2,
+   "discordant_other_only": 0,
+   "mcnemar_exact_two_sided_p": 0.5
+  }
+ },
+ "sqlite_full_readings": {
+  "n": 27,
+  "misstated": 13
  },
  "sqlite_facts": {
   "selector": "sync_off_wal",
