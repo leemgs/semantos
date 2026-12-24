@@ -10,7 +10,7 @@ identifies the authors (scripts/check_pdf_anonymity.py: text, metadata, links);
 `make pubcheck` runs the official aclpubcheck on a `[final]` build of the same
 sources. The build is stamped in UTC from SOURCE_DATE_EPOCH, so no time-zone
 offset reaches the metadata and a rebuild is byte-identical; the tracked
-main.pdf was built with SOURCE_DATE_EPOCH=1797995322 (set it explicitly when
+main.pdf was built with SOURCE_DATE_EPOCH=1798128194 (set it explicitly when
 rebuilding to reproduce the tracked bytes).
 
 Framing: the paper is an NLP audit of evidence-grounded LLM configuration
