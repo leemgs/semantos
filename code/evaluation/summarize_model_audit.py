@@ -141,7 +141,7 @@ def latex(summaries):
             return 'n/e'
         if len(counts) == 1:
             return CODE[next(iter(counts))]
-        return ', '.join(f"{CODE[c]} ($\\times${n})" for c, n in counts.most_common())
+        return ', '.join(f"{CODE[c]} ($\\times${n})" if n > 1 else CODE[c] for c, n in counts.most_common())
     rows, replay = [], {}
     for s in summaries:
         for h in s['heldout_by_choice']:
@@ -150,7 +150,7 @@ def latex(summaries):
         rows.append(' & '.join([name, cell(['full', 'no_graph', 'no_retrieval'], s), cell(['model_only'], s),
                                 cell(['delete_cited'], s), cell(['delete_uncited'], s)]) + ' \\\\')
     table = ('\\begin{tabular}{@{}lcccc@{}}\n\\toprule\n'
-             'Model & Evidence (3 variants) & None & Del.\\ cited & Del.\\ unc. \\\\\n\\midrule\n'
+             'Model & Evidence & None & Del.\\ cited & Del.\\ unc. \\\\\n\\midrule\n'
              + '\n'.join(rows) + '\n\\bottomrule\n\\end{tabular}\n')
     parts = []
     for c in CODE:

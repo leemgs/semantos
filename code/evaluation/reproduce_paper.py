@@ -1320,10 +1320,10 @@ def main():
         run('r6_tables.py', '--results', res, '--out', tmp/'r6')
         for name in ('r6-conflict-phase1.tex', 'r6-conflict-phase2.tex', 'r6-reliance-family.tex'):
             same_file('R6 table', tmp/'r6'/name, name)
-        check('Paper quotes the R6 regime: app:r6, tab:r6-phase1, tab:r6-phase2, tab:r6-family, 21.56%, 17.96--25.26, 16.99%, 21.6%, 18.0--25.3, +17.0%',
-              all(t in read3 for t in ('app:r6', 'tab:r6-phase1', 'tab:r6-phase2', 'tab:r6-family', '21.56\\%', '17.96--25.26',
+        check('Paper quotes the R6 regime: app:secondhost, tab:conflict-phase1, tab:conflict-phase2, tab:reliance-family, 21.56%, 17.96--25.26, 16.99%, 21.6%, 18.0--25.3, +17.0%',
+              all(t in read3 for t in ('app:secondhost', 'tab:conflict-phase1', 'tab:conflict-phase2', 'tab:reliance-family', '21.56\\%', '17.96--25.26',
                                        '16.99\\%', 'r6\\_sqlite\\_measure.py', 'r6\\_tables.py'))
-              and all(t in body_r3 for t in ('app:r6', '21.6\\%', '18.0--25.3', '+17.0\\%'))
+              and all(t in body_r3 for t in ('app:secondhost', '21.6\\%', '18.0--25.3', '+17.0\\%'))
               and all(t in abs_src for t in ('\\rho=21.6\\%', '18.0--25.3', '+17.0\\%')))
 
         if a.keep:

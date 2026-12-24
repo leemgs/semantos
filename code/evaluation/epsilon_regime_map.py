@@ -166,6 +166,7 @@ def evaluate(res=RES):
                          'departures': ins['answers'] - ins['selector_choice'],
                          'note': 'departures from the selector are held-out-worse or tied (0/5 non-default choices optimal)'},
             'valid_ids': [ins['valid_ids'], ins['answers']],
+            'one_sided': [ins['answers'] - ins['counting_contrary_answers'], ins['answers']],
             'retrieval_chosen': [ins['chosen_runs'], ins['retrieval_citations']],
             'overstated_proxy': ins['overstated'], 'range_errors_proxy': ins['range_errors'],
         }

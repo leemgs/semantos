@@ -23,7 +23,7 @@
   "summary": {
     "files": 226,
     "total_rows": 35168,
-    "total_bytes": 27362492,
+    "total_bytes": 27362653,
     "groups": {
       "blind-sheets": {
         "files": 16,
@@ -38,7 +38,7 @@
       "human-analysis": {
         "files": 6,
         "rows": 0,
-        "bytes": 173967
+        "bytes": 174007
       },
       "human-study": {
         "files": 1,
@@ -63,7 +63,7 @@
       "llm-reruns": {
         "files": 45,
         "rows": 1494,
-        "bytes": 9553961
+        "bytes": 9554082
       },
       "optimizer-baselines": {
         "files": 3,

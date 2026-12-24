@@ -31,7 +31,7 @@ class ClaimRateCisTests(unittest.TestCase):
     def test_verified_intervals(self):
         v = self.res['sets']['n97']['verified']
         self.assertEqual(v['rate'], 0.4227)
-        self.assertEqual(v['wilson95'], [0.4227, 0.3292, 0.5221])
+        self.assertEqual(v['wilson95'], [0.4227, 0.329166, 0.522085])
         self.assertEqual(v['cp95'], [0.323, 0.5272])
         m = v['clusters']['model']
         self.assertEqual(m['g'], 10)
@@ -51,7 +51,7 @@ class ClaimRateCisTests(unittest.TestCase):
         self.assertEqual(a4['clusters']['model']['bootstrap']['ci95'], [0.2727, 0.5])
         e = self.res['sets']['n118']['verified']
         self.assertEqual((e['k'], e['n'], e['rate']), (47, 118, 0.3983))
-        self.assertEqual(e['wilson95'], [0.3983, 0.3145, 0.4885])
+        self.assertEqual(e['wilson95'], [0.3983, 0.314527, 0.488496])
         self.assertEqual(e['cp95'], [0.3093, 0.4925])
         self.assertEqual(e['clusters']['model']['cr1']['ci95'], [0.2751, 0.5215])
         self.assertEqual(e['clusters']['model']['bootstrap']['ci95'], [0.2931, 0.537])

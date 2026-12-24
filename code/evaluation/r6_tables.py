@@ -5,7 +5,7 @@ Reads only committed records/summaries:
   results/r6-conflict-phase1/phase1.json (v1 candidates) and phase1_v2.json
   results/r6-conflict-phase2/phase2.json and runs.jsonl
   results/r6-reliance-family/templates.jsonl
-and writes the LaTeX tables included by Appendix~\\ref{app:r6}:
+and writes the LaTeX tables included by Appendix~\\ref{app:secondhost}:
   r6-conflict-phase1.tex, r6-conflict-phase2.tex, r6-reliance-family.tex
 
     python3 r6_tables.py --out ../../paper [--results results]

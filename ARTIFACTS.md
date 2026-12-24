@@ -146,7 +146,7 @@ and checks each against the frozen runs recomputed from
 evidence shown to the models): 15 supported, 6 overstated (4 regularity, 2
 significance), 0 wrong. With the 97 audited claims the expanded coverage is
 103/114 substantive spans (90.4%); pairing the verified labels with the 21 rule
-checks gives 47/118 misstated (39.8%, 95% Wilson 31.5–48.9%) against 41/97
+checks gives 47/118 misstated (39.8%, 95% Wilson 31.5–48.8%) against 41/97
 (42.3%, 32.9–52.2%), and with the annotators' labels 41–44/118. The 21 verdicts
 are deterministic rule checks, not human labels; `results/model-audit-summary/claim-boundary.json`
 and `paper/claim-boundary.tex` hold the catalog (Appendix R).

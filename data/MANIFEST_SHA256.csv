@@ -5,7 +5,7 @@ code/evaluation/results/assigned-choice/plan.json,llm-reruns,json-object,,3550,7
 code/evaluation/results/assigned-choice/records.jsonl,llm-reruns,jsonl,102,249575,013ff18db6660a5c4aee0c79ebc3f2eee4f3085e50d6c16e45dd25757449c544
 code/evaluation/results/assigned-choice/summary.json,llm-reruns,json-object,,3077,caad058aca6204034cebc405b68aa2bca7c1d5cae219367922f2b6de7712a18f
 code/evaluation/results/blind-extension/summary.json,human-analysis,json-object,,64634,39638bd1c5dd517949d68faf133a91f94db85ff35e8419508faee57dbcb21d6d
-code/evaluation/results/claim-rate-ci/summary.json,human-analysis,json-object,,18068,5d5b52765f34575185b99b2266ce42d4df4df7d41739417d7d23cf5c21704fc9
+code/evaluation/results/claim-rate-ci/summary.json,human-analysis,json-object,,18108,002d7b99af9664469596052b3b65d7292a04afbb7abe0cea29780df4485dd9d3
 code/evaluation/results/controlled-2026-09-26/SHA256SUMS.json,kernel-measurements,json-object,,596,d5a1ec2d425fd9ea1ea45b5e65b2cca91f87ca88eff3b3cf879e80435d130b2c
 code/evaluation/results/controlled-2026-09-26/analysis.json,kernel-measurements,json-object,,11057,b3cc69b5f451e3e889159d12211dea23dd685d439c83cd451e770c697b70e253
 code/evaluation/results/controlled-2026-09-26/costs.json,kernel-measurements,json-object,,259,e862805a81ebc6362cb592b182d865dfbcd8d36e98d375ce8c31fcee6166f99e
@@ -26,7 +26,7 @@ code/evaluation/results/domain-sqlite/plan.json,sqlite-measurements,json-object,
 code/evaluation/results/domain-sqlite/records.jsonl,sqlite-measurements,jsonl,65,355429,06ce54f8bfdaad0704dc647588f73597595483cfdcab02f71374f33a7b81de2f
 code/evaluation/results/domain-sqlite/runs.jsonl,sqlite-measurements,jsonl,120,207411,e9e331ec2498a8c521f10388645d3e991c9514d31b4762a88d8144ec429feb60
 code/evaluation/results/domain-sqlite/summary.json,sqlite-measurements,json-object,,3684,2c38af32106197fe1d999fd98734e16355acc384e886a9ad6fc310c889c14253
-code/evaluation/results/epsilon-regime/summary.json,llm-reruns,json-object,,6795,8a79aeaeb593177c450fb8c888434422c569cbc906b7f4ddac606e3abd59f9f5
+code/evaluation/results/epsilon-regime/summary.json,llm-reruns,json-object,,6912,3a43774c3036a9348079bf735bb91ead47b107f882a6af146729ba753e127d47
 code/evaluation/results/evidence-instances/explanations-for-review.csv,llm-reruns,csv,90,49187,69464f494941b378e4752650f3d4895fa52f6f60edf21914d927df27a2554f52
 code/evaluation/results/evidence-instances/plan.json,llm-reruns,json-object,,3834,00eeabdb3fe65768347c8d1f3b75c29d71c3af9d68488bcdf4b60bfc5b84a3a3
 code/evaluation/results/evidence-instances/records.jsonl,llm-reruns,jsonl,90,643922,35cf362ce8b2e96db5c7acc6680b7079f653e3b1924d4b93b5168ba0c4f55c9f
@@ -177,7 +177,7 @@ code/evaluation/results/reasoning-models/attempt1-records.jsonl,llm-reruns,jsonl
 code/evaluation/results/reasoning-models/plan.json,llm-reruns,json-object,,1711,bf474660114ab7b14c82eaf25500363f8db8b8b49ed6ef90fd78362e19ca3c64
 code/evaluation/results/reasoning-models/records.jsonl,llm-reruns,jsonl,20,170419,673c5f29eb2feea2ea672813b3c935a59920cb45e7c5cf9a779017336ac07407
 code/evaluation/results/reasoning-models/summary.json,llm-reruns,json-object,,5763,ceb4c1b7611570447c90a29e42f9d161f24585a29e2e2862373706a1d7251d29
-code/evaluation/results/reliance-cluster/summary.json,llm-reruns,json-object,,16360,c350caf875a72bd41d46d6759050585317f4efabc6ddc3880facdf642334fee6
+code/evaluation/results/reliance-cluster/summary.json,llm-reruns,json-object,,16364,e1b79b2c6160ef8d659df0bbe49527f99ddbdbef04436e8fc166d366d6de4a96
 code/evaluation/results/reliance-power/summary.json,human-analysis,json-object,,7659,e2e6564d4e13a7ebfd81f443155c4bdf3450494292541529f12c957da9d446b7
 code/evaluation/results/reliance-redesign/plan.json,llm-reruns,json-object,,2407,6b1ea970d4a9766842223eacddb8f2bb4dc9bb0a6c39d39766fd7ad61827fad5
 code/evaluation/results/reliance-redesign/records.jsonl,llm-reruns,jsonl,42,623243,83ee2ff01efaa6fd4b45e08cce892fba0824565a20c94dde1d7393dcf7feb942

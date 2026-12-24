@@ -65,7 +65,7 @@ def _wilson(k, n, z=Z95):
     den = 1 + z * z / n
     centre = (p + z * z / (2 * n)) / den
     half = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / den
-    return [round(p, 4), round(max(0.0, centre - half), 4), round(min(1.0, centre + half), 4)]
+    return [round(p, 4), round(max(0.0, centre - half), 6), round(min(1.0, centre + half), 6)]
 
 
 def _binom_cdf(k, n, p):

@@ -163,7 +163,7 @@ Review-driven depth pass (2026-12-19, second pass)
   15 supported, 6 overstated (4 regularity, 2 significance), 0 wrong.
   Expanded coverage 103/114 substantive spans (90.4%, 83.5-94.5%); pairing the
   verified labels of the 97 audited claims with the 21 rule checks gives
-  47/118 misstated (39.8%, 31.5-48.9%) against 41/97 (42.3%, 32.9-52.2%)
+  47/118 misstated (39.8%, 31.5-48.8%) against 41/97 (42.3%, 32.9-52.2%)
   (annotator labels: 41-44/118). The added verdicts are programmatic, not
   blind human labels; the expanded rate is a sensitivity bound.
 - Appendix S (stratified proxy-judge divergence; Tables 35-36;
