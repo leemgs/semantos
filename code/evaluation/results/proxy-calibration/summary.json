@@ -1,0 +1,1190 @@
+{
+ "scope": "committed records, summaries and blind sheets only; no new call, label or human reading",
+ "bootstrap": {
+  "B": 20000,
+  "seed": 20261226
+ },
+ "validation_blind60": {
+  "n": 60,
+  "tp": 14,
+  "fp": 4,
+  "fn": 16,
+  "tn": 26,
+  "sensitivity": 0.4667,
+  "sensitivity_cp95": [
+   0.2834,
+   0.6567
+  ],
+  "specificity": 0.8667,
+  "specificity_cp95": [
+   0.6928,
+   0.9624
+  ],
+  "ppv": 0.7778,
+  "ppv_cp95": [
+   0.5236,
+   0.9359
+  ],
+  "npv": 0.619,
+  "npv_cp95": [
+   0.4564,
+   0.7643
+  ],
+  "proxy_flagged": 18,
+  "human_positive": 30,
+  "proxy_flagged_positive_rate": 0.7778,
+  "proxy_clean_positive_rate": 0.381,
+  "by_quote_class_keyword": {
+   "quantifier": {
+    "n_positive": 9,
+    "proxy_flagged": 6,
+    "proxy_sensitivity": 0.6667
+   },
+   "significance": {
+    "n_positive": 6,
+    "proxy_flagged": 3,
+    "proxy_sensitivity": 0.5
+   },
+   "both": {
+    "n_positive": 5,
+    "proxy_flagged": 3,
+    "proxy_sensitivity": 0.6
+   },
+   "other": {
+    "n_positive": 10,
+    "proxy_flagged": 2,
+    "proxy_sensitivity": 0.2
+   }
+  },
+  "by_source": {
+   "mitigation": {
+    "n": 15,
+    "tp": 1,
+    "fp": 0,
+    "fn": 1,
+    "tn": 13,
+    "sensitivity": 0.5,
+    "sensitivity_cp95": [
+     0.0126,
+     0.9874
+    ],
+    "specificity": 1.0,
+    "specificity_cp95": [
+     0.7529,
+     1.0
+    ]
+   },
+   "nopref": {
+    "n": 4,
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "tn": 2,
+    "sensitivity": 1.0,
+    "sensitivity_cp95": [
+     0.1581,
+     1.0
+    ],
+    "specificity": 1.0,
+    "specificity_cp95": [
+     0.1581,
+     1.0
+    ]
+   },
+   "robustness": {
+    "n": 26,
+    "tp": 10,
+    "fp": 3,
+    "fn": 9,
+    "tn": 4,
+    "sensitivity": 0.5263,
+    "sensitivity_cp95": [
+     0.2886,
+     0.7555
+    ],
+    "specificity": 0.5714,
+    "specificity_cp95": [
+     0.1841,
+     0.901
+    ]
+   },
+   "text": {
+    "n": 15,
+    "tp": 1,
+    "fp": 1,
+    "fn": 6,
+    "tn": 7,
+    "sensitivity": 0.1429,
+    "sensitivity_cp95": [
+     0.0036,
+     0.5787
+    ],
+    "specificity": 0.875,
+    "specificity_cp95": [
+     0.4735,
+     0.9968
+    ]
+   }
+  }
+ },
+ "conditions": [
+  {
+   "n": 30,
+   "k": 21,
+   "p_obs": 0.7,
+   "p_obs_wilson95": [
+    0.5212,
+    0.8334
+   ],
+   "pi_rg": 1.7,
+   "pi_rg_boot95": [
+    1.0,
+    4.25
+   ],
+   "pi_rg_identifiable": false,
+   "pi_pv": 0.6587,
+   "pi_pv_boot95": [
+    0.5478,
+    0.7981
+   ],
+   "set": "mitigation",
+   "condition": "original",
+   "mcnemar_vs_original": null
+  },
+  {
+   "n": 30,
+   "k": 1,
+   "p_obs": 0.0333,
+   "p_obs_wilson95": [
+    0.0059,
+    0.1667
+   ],
+   "pi_rg": -0.3,
+   "pi_rg_boot95": [
+    -1.6,
+    0.0833
+   ],
+   "pi_rg_identifiable": false,
+   "pi_pv": 0.3942,
+   "pi_pv_boot95": [
+    0.3023,
+    0.4681
+   ],
+   "set": "mitigation",
+   "condition": "verify",
+   "mcnemar_vs_original": null
+  },
+  {
+   "n": 30,
+   "k": 4,
+   "p_obs": 0.1333,
+   "p_obs_wilson95": [
+    0.0531,
+    0.2968
+   ],
+   "pi_rg": 0.0,
+   "pi_rg_boot95": [
+    -1.0,
+    0.5
+   ],
+   "pi_rg_identifiable": true,
+   "pi_pv": 0.4339,
+   "pi_pv_boot95": [
+    0.344,
+    0.5
+   ],
+   "set": "mitigation",
+   "condition": "stats",
+   "mcnemar_vs_original": null
+  },
+  {
+   "n": 30,
+   "k": 0,
+   "p_obs": 0.0,
+   "p_obs_wilson95": [
+    0.0,
+    0.1135
+   ],
+   "pi_rg": -0.4,
+   "pi_rg_boot95": [
+    -1.8,
+    -0.0625
+   ],
+   "pi_rg_identifiable": false,
+   "pi_pv": 0.381,
+   "pi_pv_boot95": [
+    0.2895,
+    0.4595
+   ],
+   "set": "mitigation",
+   "condition": "verify+stats",
+   "mcnemar_vs_original": null
+  },
+  {
+   "n": 30,
+   "k": 21,
+   "p_obs": 0.7,
+   "p_obs_wilson95": [
+    0.5212,
+    0.8334
+   ],
+   "pi_rg": 1.7,
+   "pi_rg_boot95": [
+    1.0,
+    4.25
+   ],
+   "pi_rg_identifiable": false,
+   "pi_pv": 0.6587,
+   "pi_pv_boot95": [
+    0.5486,
+    0.7981
+   ],
+   "set": "prompt-robustness",
+   "condition": "original",
+   "mcnemar_vs_original": null
+  },
+  {
+   "n": 30,
+   "k": 15,
+   "p_obs": 0.5,
+   "p_obs_wilson95": [
+    0.3315,
+    0.6685
+   ],
+   "pi_rg": 1.1,
+   "pi_rg_boot95": [
+    0.4706,
+    2.75
+   ],
+   "pi_rg_identifiable": false,
+   "pi_pv": 0.5794,
+   "pi_pv_boot95": [
+    0.4952,
+    0.6919
+   ],
+   "set": "prompt-robustness",
+   "condition": "paraphrase",
+   "mcnemar_vs_original": null
+  },
+  {
+   "n": 30,
+   "k": 13,
+   "p_obs": 0.4333,
+   "p_obs_wilson95": [
+    0.2738,
+    0.608
+   ],
+   "pi_rg": 0.9,
+   "pi_rg_boot95": [
+    0.2857,
+    2.3333
+   ],
+   "pi_rg_identifiable": true,
+   "pi_pv": 0.5529,
+   "pi_pv_boot95": [
+    0.4711,
+    0.6553
+   ],
+   "set": "prompt-robustness",
+   "condition": "reversed",
+   "mcnemar_vs_original": null
+  },
+  {
+   "n": 30,
+   "k": 9,
+   "p_obs": 0.3,
+   "p_obs_wilson95": [
+    0.1666,
+    0.4788
+   ],
+   "pi_rg": 0.5,
+   "pi_rg_boot95": [
+    -0.1667,
+    1.4
+   ],
+   "pi_rg_identifiable": true,
+   "pi_pv": 0.5,
+   "pi_pv_boot95": [
+    0.416,
+    0.5868
+   ],
+   "set": "prompt-robustness",
+   "condition": "shuffled",
+   "mcnemar_vs_original": null
+  },
+  {
+   "n": 30,
+   "k": 21,
+   "p_obs": 0.7,
+   "p_obs_wilson95": [
+    0.5212,
+    0.8334
+   ],
+   "pi_rg": 1.7,
+   "pi_rg_boot95": [
+    1.0,
+    4.25
+   ],
+   "pi_rg_identifiable": false,
+   "pi_pv": 0.6587,
+   "pi_pv_boot95": [
+    0.5478,
+    0.7983
+   ],
+   "set": "prompt-robustness",
+   "condition": "nocap",
+   "mcnemar_vs_original": null
+  },
+  {
+   "n": 30,
+   "k": 13,
+   "p_obs": 0.4333,
+   "p_obs_wilson95": [
+    0.2738,
+    0.608
+   ],
+   "pi_rg": 0.9,
+   "pi_rg_boot95": [
+    0.2857,
+    2.25
+   ],
+   "pi_rg_identifiable": true,
+   "pi_pv": 0.5529,
+   "pi_pv_boot95": [
+    0.47,
+    0.6553
+   ],
+   "set": "prompt-robustness",
+   "condition": "sampled",
+   "mcnemar_vs_original": null
+  },
+  {
+   "n": 5,
+   "k": 4,
+   "p_obs": 0.8,
+   "p_obs_wilson95": [
+    0.3755,
+    0.9638
+   ],
+   "pi_rg": 2.0,
+   "pi_rg_boot95": [
+    0.7273,
+    5.3333
+   ],
+   "pi_rg_identifiable": false,
+   "pi_pv": 0.6984,
+   "pi_pv_boot95": [
+    0.5225,
+    0.9048
+   ],
+   "set": "reasoning",
+   "condition": "DeepSeek-V3.2 +reasoning | original",
+   "mcnemar_vs_original": null
+  },
+  {
+   "n": 5,
+   "k": 4,
+   "p_obs": 0.8,
+   "p_obs_wilson95": [
+    0.3755,
+    0.9638
+   ],
+   "pi_rg": 2.0,
+   "pi_rg_boot95": [
+    0.7143,
+    5.25
+   ],
+   "pi_rg_identifiable": false,
+   "pi_pv": 0.6984,
+   "pi_pv_boot95": [
+    0.5238,
+    0.9091
+   ],
+   "set": "reasoning",
+   "condition": "DeepSeek-V3.2 +reasoning | toggled",
+   "mcnemar_vs_original": null
+  },
+  {
+   "n": 5,
+   "k": 5,
+   "p_obs": 1.0,
+   "p_obs_wilson95": [
+    0.5655,
+    1.0
+   ],
+   "pi_rg": 2.6,
+   "pi_rg_boot95": [
+    1.6875,
+    6.5
+   ],
+   "pi_rg_identifiable": false,
+   "pi_pv": 0.7778,
+   "pi_pv_boot95": [
+    0.6,
+    0.9444
+   ],
+   "set": "reasoning",
+   "condition": "Nemotron-550B +reasoning | original",
+   "mcnemar_vs_original": null
+  },
+  {
+   "n": 5,
+   "k": 2,
+   "p_obs": 0.4,
+   "p_obs_wilson95": [
+    0.1176,
+    0.7693
+   ],
+   "pi_rg": 0.8,
+   "pi_rg_boot95": [
+    -0.5556,
+    3.0
+   ],
+   "pi_rg_identifiable": true,
+   "pi_pv": 0.5397,
+   "pi_pv_boot95": [
+    0.3571,
+    0.745
+   ],
+   "set": "reasoning",
+   "condition": "Nemotron-550B +reasoning | toggled",
+   "mcnemar_vs_original": null
+  },
+  {
+   "n": 5,
+   "k": 5,
+   "p_obs": 1.0,
+   "p_obs_wilson95": [
+    0.5655,
+    1.0
+   ],
+   "pi_rg": 2.6,
+   "pi_rg_boot95": [
+    1.6875,
+    6.5
+   ],
+   "pi_rg_identifiable": false,
+   "pi_pv": 0.7778,
+   "pi_pv_boot95": [
+    0.6,
+    0.9444
+   ],
+   "set": "reasoning",
+   "condition": "Qwen3-235B thinking | original",
+   "mcnemar_vs_original": null
+  },
+  {
+   "n": 5,
+   "k": 5,
+   "p_obs": 1.0,
+   "p_obs_wilson95": [
+    0.5655,
+    1.0
+   ],
+   "pi_rg": 2.6,
+   "pi_rg_boot95": [
+    1.6875,
+    6.5
+   ],
+   "pi_rg_identifiable": false,
+   "pi_pv": 0.7778,
+   "pi_pv_boot95": [
+    0.6,
+    0.9444
+   ],
+   "set": "reasoning",
+   "condition": "Qwen3-235B thinking | toggled",
+   "mcnemar_vs_original": null
+  },
+  {
+   "n": 5,
+   "k": 2,
+   "p_obs": 0.4,
+   "p_obs_wilson95": [
+    0.1176,
+    0.7693
+   ],
+   "pi_rg": 0.8,
+   "pi_rg_boot95": [
+    -0.5556,
+    3.0
+   ],
+   "pi_rg_identifiable": true,
+   "pi_pv": 0.5397,
+   "pi_pv_boot95": [
+    0.3571,
+    0.7488
+   ],
+   "set": "reasoning",
+   "condition": "Gemini-3.8-Flash minimal reasoning | original",
+   "mcnemar_vs_original": null
+  },
+  {
+   "n": 5,
+   "k": 1,
+   "p_obs": 0.2,
+   "p_obs_wilson95": [
+    0.0362,
+    0.6245
+   ],
+   "pi_rg": 0.2,
+   "pi_rg_boot95": [
+    -1.1667,
+    1.6667
+   ],
+   "pi_rg_identifiable": true,
+   "pi_pv": 0.4603,
+   "pi_pv_boot95": [
+    0.3143,
+    0.6366
+   ],
+   "set": "reasoning",
+   "condition": "Gemini-3.8-Flash minimal reasoning | toggled",
+   "mcnemar_vs_original": null
+  },
+  {
+   "n": 30,
+   "k": 13,
+   "p_obs": 0.4333,
+   "p_obs_wilson95": [
+    0.2738,
+    0.608
+   ],
+   "pi_rg": 0.9,
+   "pi_rg_boot95": [
+    0.2857,
+    2.25
+   ],
+   "pi_rg_identifiable": true,
+   "pi_pv": 0.5529,
+   "pi_pv_boot95": [
+    0.47,
+    0.6553
+   ],
+   "set": "kernel-instance",
+   "condition": "4ms",
+   "mcnemar_vs_original": null
+  },
+  {
+   "n": 30,
+   "k": 18,
+   "p_obs": 0.6,
+   "p_obs_wilson95": [
+    0.4232,
+    0.7541
+   ],
+   "pi_rg": 1.4,
+   "pi_rg_boot95": [
+    0.75,
+    3.5
+   ],
+   "pi_rg_identifiable": false,
+   "pi_pv": 0.619,
+   "pi_pv_boot95": [
+    0.525,
+    0.7431
+   ],
+   "set": "kernel-instance",
+   "condition": "relabel",
+   "mcnemar_vs_original": null
+  },
+  {
+   "n": 30,
+   "k": 13,
+   "p_obs": 0.4333,
+   "p_obs_wilson95": [
+    0.2738,
+    0.608
+   ],
+   "pi_rg": 0.9,
+   "pi_rg_boot95": [
+    0.2857,
+    2.25
+   ],
+   "pi_rg_identifiable": true,
+   "pi_pv": 0.5529,
+   "pi_pv_boot95": [
+    0.4711,
+    0.6562
+   ],
+   "set": "kernel-instance",
+   "condition": "session",
+   "mcnemar_vs_original": null
+  }
+ ],
+ "paired_proxy_tests": {
+  "mitigation: original vs verify": {
+   "n_pairs": 30,
+   "orig_flagged": 21,
+   "cond_flagged": 1,
+   "discordant_orig_only": 20,
+   "discordant_cond_only": 0,
+   "mcnemar_exact_two_sided_p": 2e-06
+  },
+  "mitigation: original vs stats": {
+   "n_pairs": 30,
+   "orig_flagged": 21,
+   "cond_flagged": 4,
+   "discordant_orig_only": 17,
+   "discordant_cond_only": 0,
+   "mcnemar_exact_two_sided_p": 1.5e-05
+  },
+  "mitigation: original vs verify+stats": {
+   "n_pairs": 30,
+   "orig_flagged": 21,
+   "cond_flagged": 0,
+   "discordant_orig_only": 21,
+   "discordant_cond_only": 0,
+   "mcnemar_exact_two_sided_p": 1e-06
+  },
+  "prompt-robustness: original vs paraphrase": {
+   "n_pairs": 30,
+   "orig_flagged": 21,
+   "cond_flagged": 15,
+   "discordant_orig_only": 7,
+   "discordant_cond_only": 1,
+   "mcnemar_exact_two_sided_p": 0.070312
+  },
+  "prompt-robustness: original vs reversed": {
+   "n_pairs": 30,
+   "orig_flagged": 21,
+   "cond_flagged": 13,
+   "discordant_orig_only": 8,
+   "discordant_cond_only": 0,
+   "mcnemar_exact_two_sided_p": 0.007812
+  },
+  "prompt-robustness: original vs shuffled": {
+   "n_pairs": 30,
+   "orig_flagged": 21,
+   "cond_flagged": 9,
+   "discordant_orig_only": 14,
+   "discordant_cond_only": 2,
+   "mcnemar_exact_two_sided_p": 0.004181
+  },
+  "prompt-robustness: original vs nocap": {
+   "n_pairs": 30,
+   "orig_flagged": 21,
+   "cond_flagged": 21,
+   "discordant_orig_only": 2,
+   "discordant_cond_only": 2,
+   "mcnemar_exact_two_sided_p": 1.0
+  },
+  "prompt-robustness: original vs sampled": {
+   "n_pairs": 30,
+   "orig_flagged": 21,
+   "cond_flagged": 13,
+   "discordant_orig_only": 9,
+   "discordant_cond_only": 1,
+   "mcnemar_exact_two_sided_p": 0.021484
+  },
+  "reasoning: original vs DeepSeek-V3.2 +reasoning": {
+   "n_pairs": 5,
+   "orig_flagged": 4,
+   "cond_flagged": 4,
+   "discordant_orig_only": 1,
+   "discordant_cond_only": 1,
+   "mcnemar_exact_two_sided_p": 1.0
+  },
+  "reasoning: original vs Nemotron-550B +reasoning": {
+   "n_pairs": 5,
+   "orig_flagged": 5,
+   "cond_flagged": 2,
+   "discordant_orig_only": 3,
+   "discordant_cond_only": 0,
+   "mcnemar_exact_two_sided_p": 0.25
+  },
+  "reasoning: original vs Qwen3-235B thinking": {
+   "n_pairs": 5,
+   "orig_flagged": 5,
+   "cond_flagged": 5,
+   "discordant_orig_only": 0,
+   "discordant_cond_only": 0,
+   "mcnemar_exact_two_sided_p": 1.0
+  },
+  "reasoning: original vs Gemini-3.8-Flash minimal reasoning": {
+   "n_pairs": 5,
+   "orig_flagged": 2,
+   "cond_flagged": 1,
+   "discordant_orig_only": 2,
+   "discordant_cond_only": 1,
+   "mcnemar_exact_two_sided_p": 1.0
+  }
+ },
+ "ranking_checks": [
+  {
+   "set": "mitigation",
+   "a": "verify",
+   "b": "original",
+   "direction": "<",
+   "note": "verify instruction reduces flagged quantifiers (21 to 1)",
+   "observed": {
+    "a": 1,
+    "b": 21,
+    "n": [
+     30,
+     30
+    ],
+    "holds": true
+   },
+   "pv_corrected": {
+    "a": 0.3942,
+    "b": 0.6587,
+    "holds": true
+   },
+   "rg_corrected": {
+    "a": -0.3,
+    "b": 1.7,
+    "clipped": [
+     0.0,
+     1.0
+    ],
+    "holds": true,
+    "status": "preserved"
+   }
+  },
+  {
+   "set": "mitigation",
+   "a": "stats",
+   "b": "original",
+   "direction": "<",
+   "note": "summary statistics reduce flagged quantifiers (21 to 4)",
+   "observed": {
+    "a": 4,
+    "b": 21,
+    "n": [
+     30,
+     30
+    ],
+    "holds": true
+   },
+   "pv_corrected": {
+    "a": 0.4339,
+    "b": 0.6587,
+    "holds": true
+   },
+   "rg_corrected": {
+    "a": 0.0,
+    "b": 1.7,
+    "clipped": [
+     0.0,
+     1.0
+    ],
+    "holds": true,
+    "status": "preserved"
+   }
+  },
+  {
+   "set": "mitigation",
+   "a": "verify+stats",
+   "b": "original",
+   "direction": "<",
+   "note": "both reduce flagged quantifiers (21 to 0)",
+   "observed": {
+    "a": 0,
+    "b": 21,
+    "n": [
+     30,
+     30
+    ],
+    "holds": true
+   },
+   "pv_corrected": {
+    "a": 0.381,
+    "b": 0.6587,
+    "holds": true
+   },
+   "rg_corrected": {
+    "a": -0.4,
+    "b": 1.7,
+    "clipped": [
+     0.0,
+     1.0
+    ],
+    "holds": true,
+    "status": "preserved"
+   }
+  },
+  {
+   "set": "mitigation",
+   "a": "verify",
+   "b": "stats",
+   "direction": "<",
+   "note": "verify (1) lower than stats (4)",
+   "observed": {
+    "a": 1,
+    "b": 4,
+    "n": [
+     30,
+     30
+    ],
+    "holds": true
+   },
+   "pv_corrected": {
+    "a": 0.3942,
+    "b": 0.4339,
+    "holds": true
+   },
+   "rg_corrected": {
+    "a": -0.3,
+    "b": 0.0,
+    "clipped": [
+     0.0,
+     0.0
+    ],
+    "holds": false,
+    "status": "tie_at_boundary"
+   }
+  },
+  {
+   "set": "mitigation",
+   "a": "verify+stats",
+   "b": "stats",
+   "direction": "<",
+   "note": "both (0) lower than stats (4)",
+   "observed": {
+    "a": 0,
+    "b": 4,
+    "n": [
+     30,
+     30
+    ],
+    "holds": true
+   },
+   "pv_corrected": {
+    "a": 0.381,
+    "b": 0.4339,
+    "holds": true
+   },
+   "rg_corrected": {
+    "a": -0.4,
+    "b": 0.0,
+    "clipped": [
+     0.0,
+     0.0
+    ],
+    "holds": false,
+    "status": "tie_at_boundary"
+   }
+  },
+  {
+   "set": "prompt-robustness",
+   "a": "paraphrase",
+   "b": "original",
+   "direction": "<",
+   "note": "paraphrased prompt lower (15 vs 21)",
+   "observed": {
+    "a": 15,
+    "b": 21,
+    "n": [
+     30,
+     30
+    ],
+    "holds": true
+   },
+   "pv_corrected": {
+    "a": 0.5794,
+    "b": 0.6587,
+    "holds": true
+   },
+   "rg_corrected": {
+    "a": 1.1,
+    "b": 1.7,
+    "clipped": [
+     1.0,
+     1.0
+    ],
+    "holds": false,
+    "status": "tie_at_boundary"
+   }
+  },
+  {
+   "set": "prompt-robustness",
+   "a": "reversed",
+   "b": "original",
+   "direction": "<",
+   "note": "reversed runs lower (13 vs 21)",
+   "observed": {
+    "a": 13,
+    "b": 21,
+    "n": [
+     30,
+     30
+    ],
+    "holds": true
+   },
+   "pv_corrected": {
+    "a": 0.5529,
+    "b": 0.6587,
+    "holds": true
+   },
+   "rg_corrected": {
+    "a": 0.9,
+    "b": 1.7,
+    "clipped": [
+     0.9,
+     1.0
+    ],
+    "holds": true,
+    "status": "preserved"
+   }
+  },
+  {
+   "set": "prompt-robustness",
+   "a": "shuffled",
+   "b": "original",
+   "direction": "<",
+   "note": "shuffled runs lower (9 vs 21)",
+   "observed": {
+    "a": 9,
+    "b": 21,
+    "n": [
+     30,
+     30
+    ],
+    "holds": true
+   },
+   "pv_corrected": {
+    "a": 0.5,
+    "b": 0.6587,
+    "holds": true
+   },
+   "rg_corrected": {
+    "a": 0.5,
+    "b": 1.7,
+    "clipped": [
+     0.5,
+     1.0
+    ],
+    "holds": true,
+    "status": "preserved"
+   }
+  },
+  {
+   "set": "prompt-robustness",
+   "a": "sampled",
+   "b": "original",
+   "direction": "<",
+   "note": "sampling lower (13 vs 21)",
+   "observed": {
+    "a": 13,
+    "b": 21,
+    "n": [
+     30,
+     30
+    ],
+    "holds": true
+   },
+   "pv_corrected": {
+    "a": 0.5529,
+    "b": 0.6587,
+    "holds": true
+   },
+   "rg_corrected": {
+    "a": 0.9,
+    "b": 1.7,
+    "clipped": [
+     0.9,
+     1.0
+    ],
+    "holds": true,
+    "status": "preserved"
+   }
+  },
+  {
+   "set": "prompt-robustness",
+   "a": "nocap",
+   "b": "original",
+   "direction": "=",
+   "note": "no citation cap equal (21 vs 21)",
+   "observed": {
+    "a": 21,
+    "b": 21,
+    "n": [
+     30,
+     30
+    ],
+    "holds": true
+   },
+   "pv_corrected": {
+    "a": 0.6587,
+    "b": 0.6587,
+    "holds": true
+   },
+   "rg_corrected": {
+    "a": 1.7,
+    "b": 1.7,
+    "clipped": [
+     1.0,
+     1.0
+    ],
+    "holds": true,
+    "status": "preserved"
+   }
+  },
+  {
+   "set": "prompt-robustness",
+   "a": "shuffled",
+   "b": "paraphrase",
+   "direction": "<",
+   "note": "shuffled lower than paraphrase (9 vs 15)",
+   "observed": {
+    "a": 9,
+    "b": 15,
+    "n": [
+     30,
+     30
+    ],
+    "holds": true
+   },
+   "pv_corrected": {
+    "a": 0.5,
+    "b": 0.5794,
+    "holds": true
+   },
+   "rg_corrected": {
+    "a": 0.5,
+    "b": 1.1,
+    "clipped": [
+     0.5,
+     1.0
+    ],
+    "holds": true,
+    "status": "preserved"
+   }
+  },
+  {
+   "set": "reasoning",
+   "a": "Nemotron-550B +reasoning | toggled",
+   "b": "Nemotron-550B +reasoning | original",
+   "direction": "<",
+   "note": "Nemotron with reasoning flags fewer (5 to 2)",
+   "observed": {
+    "a": 2,
+    "b": 5,
+    "n": [
+     5,
+     5
+    ],
+    "holds": true
+   },
+   "pv_corrected": {
+    "a": 0.5397,
+    "b": 0.7778,
+    "holds": true
+   },
+   "rg_corrected": {
+    "a": 0.8,
+    "b": 2.6,
+    "clipped": [
+     0.8,
+     1.0
+    ],
+    "holds": true,
+    "status": "preserved"
+   }
+  },
+  {
+   "set": "reasoning",
+   "a": "Gemini-3.8-Flash minimal reasoning | toggled",
+   "b": "Gemini-3.8-Flash minimal reasoning | original",
+   "direction": "<",
+   "note": "Gemini-Flash minimal reasoning flags fewer (2 to 1)",
+   "observed": {
+    "a": 1,
+    "b": 2,
+    "n": [
+     5,
+     5
+    ],
+    "holds": true
+   },
+   "pv_corrected": {
+    "a": 0.4603,
+    "b": 0.5397,
+    "holds": true
+   },
+   "rg_corrected": {
+    "a": 0.2,
+    "b": 0.8,
+    "clipped": [
+     0.2,
+     0.8
+    ],
+    "holds": true,
+    "status": "preserved"
+   }
+  },
+  {
+   "set": "reasoning",
+   "a": "DeepSeek-V3.2 +reasoning | toggled",
+   "b": "DeepSeek-V3.2 +reasoning | original",
+   "direction": "=",
+   "note": "DeepSeek with reasoning unchanged (4 to 4)",
+   "observed": {
+    "a": 4,
+    "b": 4,
+    "n": [
+     5,
+     5
+    ],
+    "holds": true
+   },
+   "pv_corrected": {
+    "a": 0.6984,
+    "b": 0.6984,
+    "holds": true
+   },
+   "rg_corrected": {
+    "a": 2.0,
+    "b": 2.0,
+    "clipped": [
+     1.0,
+     1.0
+    ],
+    "holds": true,
+    "status": "preserved"
+   }
+  },
+  {
+   "set": "reasoning",
+   "a": "Qwen3-235B thinking | toggled",
+   "b": "Qwen3-235B thinking | original",
+   "direction": "=",
+   "note": "Qwen3 thinking unchanged (5 to 5)",
+   "observed": {
+    "a": 5,
+    "b": 5,
+    "n": [
+     5,
+     5
+    ],
+    "holds": true
+   },
+   "pv_corrected": {
+    "a": 0.7778,
+    "b": 0.7778,
+    "holds": true
+   },
+   "rg_corrected": {
+    "a": 2.6,
+    "b": 2.6,
+    "clipped": [
+     1.0,
+     1.0
+    ],
+    "holds": true,
+    "status": "preserved"
+   }
+  }
+ ],
+ "ranking_summary": {
+  "n": 15,
+  "observed_holds": 15,
+  "pv_holds": 15,
+  "rg_status": {
+   "preserved": 12,
+   "tie_at_boundary": 3
+  },
+  "rg_holds": 12
+ }
+}

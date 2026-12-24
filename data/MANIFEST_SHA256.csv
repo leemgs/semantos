@@ -153,6 +153,7 @@ code/evaluation/results/optimizer-baselines-2026-09-27/summary.json,optimizer-ba
 code/evaluation/results/prompt-robustness/plan.json,llm-reruns,json-object,,1141,6014a5394815fb3bfdb2d31ee7a4b929f9519867d1874fe39e98e9f60535a607
 code/evaluation/results/prompt-robustness/records.jsonl,llm-reruns,jsonl,152,1327339,bc76a3c304c35268fda113d3124417d60d7e4de6cca48ee68d2e9f1e977bcd06
 code/evaluation/results/prompt-robustness/summary.json,llm-reruns,json-object,,14503,94bb32c07163b7b756f86adc528aea29ef5e36611abb9a0fb03bd8977bcd0b26
+code/evaluation/results/proxy-calibration/summary.json,human-analysis,json-object,,19787,0ee5ca57e620808df8c8ea7087dd74bfc5860781a6f903bd29e74435877bb74e
 code/evaluation/results/reasoning-models/attempt1-records.jsonl,llm-reruns,jsonl,20,163441,01f46de7884af8a1192f3b913ab74d30eff3049a03e33e18dd1ab0705cc3c3d9
 code/evaluation/results/reasoning-models/plan.json,llm-reruns,json-object,,1711,bf474660114ab7b14c82eaf25500363f8db8b8b49ed6ef90fd78362e19ca3c64
 code/evaluation/results/reasoning-models/records.jsonl,llm-reruns,jsonl,20,170419,673c5f29eb2feea2ea672813b3c935a59920cb45e7c5cf9a779017336ac07407
@@ -163,6 +164,9 @@ code/evaluation/results/reliance-redesign/plan.json,llm-reruns,json-object,,2407
 code/evaluation/results/reliance-redesign/records.jsonl,llm-reruns,jsonl,42,623243,83ee2ff01efaa6fd4b45e08cce892fba0824565a20c94dde1d7393dcf7feb942
 code/evaluation/results/reliance-redesign/summary.json,llm-reruns,json-object,,3876,e6a30978d2f063f0c8eb7c912f4ab522f92264992c5a33890d1bf30c655f7e9f
 code/evaluation/results/repair-consistency/summary.json,gate-analysis,json-object,,57562,4e316ea08aacff19597cbdf5b6fdae62727ff91ae8cc8696e9ef80d2eb3b20fe
+code/evaluation/results/rule-ablation/summary.json,gate-analysis,json-object,,31681,c1c17191119664ed13c7319ed3d526da55df65a8a51719053d7ee96bfcafc583
+code/evaluation/results/scope-power/summary.json,llm-reruns,json-object,,8912,39c885a51756ae11056279a2da6e918a8dd90c1e0222bd8b3f52f42eae1dafe1
+code/evaluation/results/structural-robustness/summary.json,gate-analysis,json-object,,14890,0a31bcf892f1c924f54bef79f8346ed84bcb44b5dc1592a44e2b0bf321c13af1
 code/evaluation/results/text-evidence-controls/explanations-for-review.csv,llm-reruns,csv,86,48591,7c0c2bd3d46ba6fe57e1cc6144ab0bd1ccefe41024b7fa16ee74432164dd449f
 code/evaluation/results/text-evidence-controls/plan.json,llm-reruns,json-object,,2283,c684f4114ad1703cbb87f8cc1a85b92ab98d1dfdbd56c9aab35374a3d0e7666c
 code/evaluation/results/text-evidence-controls/records.jsonl,llm-reruns,jsonl,90,1376756,fac98e9a234004bf338f58ff718ef42225b07c1d615b8942902f84dab78f5ecd

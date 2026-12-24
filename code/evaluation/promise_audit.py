@@ -220,7 +220,7 @@ def main():
             r'\multicolumn{3}{@{}l}{\textit{Claims (full-context explanations)}} \\',
             f'Misstated claims & {len(full_mis)}/{len(full_claims)} & {round(100 * len(full_mis) / len(full_claims))}\\% \\\\',
             f'Models with at least one misstated full-context claim & {len(models_misstated)}/{len(MODELS)} & -- \\\\',
-            rf'Misstated claims, all audited variants (Table~\ref{{tab:claims}}) & {len(all_mis)}/{len(claims)} & {round(100 * len(all_mis) / len(claims))}\\% \\\\',
+            rf'Misstated claims, all audited variants (Table~\ref{{tab:claims}}) & {len(all_mis)}/{len(claims)} & {round(100 * len(all_mis) / len(claims))}\% \\',
             r'\midrule',
             r'\multicolumn{3}{@{}l}{\textit{Evidence ablation (same 50 answers)}} \\',
             f'Choice unchanged when all retrieval items are removed & {ablation["no_retrieval_same"]}/{ablation["no_retrieval_pairs"]} & {round(100 * ablation["no_retrieval_same"] / ablation["no_retrieval_pairs"])}\\% \\\\',

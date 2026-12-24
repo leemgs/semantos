@@ -1,0 +1,1400 @@
+{
+ "scope": "committed label sheets, records and gate modules only; no new call, label or human reading",
+ "overstatement_classes": {
+  "n_overstated": 19,
+  "quantifier": 13,
+  "significance": 6,
+  "quantifier_ids": [
+   1,
+   13,
+   58,
+   63,
+   69,
+   73,
+   77,
+   78,
+   79,
+   82,
+   89,
+   93,
+   96
+  ],
+  "significance_ids": [
+   19,
+   21,
+   27,
+   36,
+   38,
+   40
+  ],
+  "rule": "overstated claims whose text contains \"significan\" are significance claims; the rest (\"consistently\"/\"all\") are quantifier claims (their checks read \"lowest in 8 of 10 retrieval blocks\")"
+ },
+ "ladder_claims97": {
+  "primary": {
+   "note": "author-verified labels (41/97)",
+   "n": 97,
+   "misstated": 41,
+   "rate": 0.4227,
+   "rate_wilson95": [
+    0.3292,
+    0.5221
+   ],
+   "vs_primary": {
+    "base_only": 0,
+    "new_only": 0,
+    "mcnemar_exact_two_sided_p": 1.0
+   },
+   "gate_on_claim_fragments": {
+    "n": 97,
+    "tp": 39,
+    "fp": 0,
+    "fn": 2,
+    "tn": 56,
+    "precision": 1.0,
+    "recall": 0.9512,
+    "fpr": 0.0,
+    "f1": 0.975,
+    "accuracy": 0.9794,
+    "kappa": 0.9575,
+    "precision_wilson": [
+     0.9103,
+     1.0
+    ],
+    "recall_wilson": [
+     0.8386,
+     0.9865
+    ],
+    "accuracy_wilson": [
+     0.9279,
+     0.9943
+    ]
+   },
+   "judges": {
+    "claim": {
+     "per_judge_accepted_misstated": {
+      "DeBERTa-v3-large (MNLI/FEVER/ANLI/LingNLI/WANLI)": 12,
+      "DeBERTa-v3-large (SNLI/MNLI cross-encoder)": 3,
+      "RoBERTa-large-MNLI": 3,
+      "Flan-T5-large (yes/no)": 13,
+      "AlignScore-large": 6,
+      "MiniCheck-RoBERTa-large": 3,
+      "MiniCheck-DeBERTa-v3-large": 3,
+      "MiniCheck-Flan-T5-large": 2
+     },
+     "per_judge_ba": {
+      "DeBERTa-v3-large (MNLI/FEVER/ANLI/LingNLI/WANLI)": 0.6421,
+      "DeBERTa-v3-large (SNLI/MNLI cross-encoder)": 0.6461,
+      "RoBERTa-large-MNLI": 0.5884,
+      "Flan-T5-large (yes/no)": 0.678,
+      "AlignScore-large": 0.5422,
+      "MiniCheck-RoBERTa-large": 0.4923,
+      "MiniCheck-DeBERTa-v3-large": 0.473,
+      "MiniCheck-Flan-T5-large": 0.4756
+     },
+     "min": 2,
+     "median": 3.0,
+     "mean": 5.62,
+     "max": 13,
+     "union_accept_misstated": 18,
+     "union_rate": 0.439,
+     "majority_ge5_accept_misstated": 3,
+     "majority_ge4_accept_misstated": 3,
+     "ba_min": 0.473,
+     "ba_max": 0.678,
+     "n_misstated_items": 41,
+     "n_correct_items": 52
+    },
+    "sentence": {
+     "per_judge_accepted_misstated": {
+      "DeBERTa-v3-large (MNLI/FEVER/ANLI/LingNLI/WANLI)": 10,
+      "DeBERTa-v3-large (SNLI/MNLI cross-encoder)": 3,
+      "RoBERTa-large-MNLI": 1,
+      "Flan-T5-large (yes/no)": 14,
+      "AlignScore-large": 5,
+      "MiniCheck-RoBERTa-large": 2,
+      "MiniCheck-DeBERTa-v3-large": 1,
+      "MiniCheck-Flan-T5-large": 1
+     },
+     "per_judge_ba": {
+      "DeBERTa-v3-large (MNLI/FEVER/ANLI/LingNLI/WANLI)": 0.5319,
+      "DeBERTa-v3-large (SNLI/MNLI cross-encoder)": 0.5692,
+      "RoBERTa-large-MNLI": 0.5263,
+      "Flan-T5-large (yes/no)": 0.5023,
+      "AlignScore-large": 0.5544,
+      "MiniCheck-RoBERTa-large": 0.4852,
+      "MiniCheck-DeBERTa-v3-large": 0.4878,
+      "MiniCheck-Flan-T5-large": 0.4878
+     },
+     "min": 1,
+     "median": 2.5,
+     "mean": 4.62,
+     "max": 14,
+     "union_accept_misstated": 20,
+     "union_rate": 0.4878,
+     "majority_ge5_accept_misstated": 2,
+     "majority_ge4_accept_misstated": 3,
+     "ba_min": 0.4852,
+     "ba_max": 0.5692,
+     "n_misstated_items": 41,
+     "n_correct_items": 52
+    },
+    "union_both_conditions": {
+     "accept_misstated": 28,
+     "n_misstated": 41,
+     "rate": 0.6829
+    }
+   }
+  },
+  "drop_quantifier": {
+   "note": "drop the 13 \"consistently/all\" overstatements (= accept lowest in 8 of 10 blocks)",
+   "n": 97,
+   "misstated": 28,
+   "rate": 0.2887,
+   "rate_wilson95": [
+    0.2079,
+    0.3855
+   ],
+   "vs_primary": {
+    "base_only": 0,
+    "new_only": 13,
+    "mcnemar_exact_two_sided_p": 0.000244
+   },
+   "gate_on_claim_fragments": {
+    "n": 97,
+    "tp": 26,
+    "fp": 13,
+    "fn": 2,
+    "tn": 56,
+    "precision": 0.6667,
+    "recall": 0.9286,
+    "fpr": 0.1884,
+    "f1": 0.7761,
+    "accuracy": 0.8454,
+    "kappa": 0.6628,
+    "precision_wilson": [
+     0.5098,
+     0.7937
+    ],
+    "recall_wilson": [
+     0.7735,
+     0.9802
+    ],
+    "accuracy_wilson": [
+     0.7604,
+     0.904
+    ]
+   },
+   "judges": {
+    "claim": {
+     "per_judge_accepted_misstated": {
+      "DeBERTa-v3-large (MNLI/FEVER/ANLI/LingNLI/WANLI)": 11,
+      "DeBERTa-v3-large (SNLI/MNLI cross-encoder)": 3,
+      "RoBERTa-large-MNLI": 3,
+      "Flan-T5-large (yes/no)": 12,
+      "AlignScore-large": 6,
+      "MiniCheck-RoBERTa-large": 3,
+      "MiniCheck-DeBERTa-v3-large": 3,
+      "MiniCheck-Flan-T5-large": 2
+     },
+     "per_judge_ba": {
+      "DeBERTa-v3-large (MNLI/FEVER/ANLI/LingNLI/WANLI)": 0.542,
+      "DeBERTa-v3-large (SNLI/MNLI cross-encoder)": 0.5926,
+      "RoBERTa-large-MNLI": 0.5464,
+      "Flan-T5-large (yes/no)": 0.5626,
+      "AlignScore-large": 0.4852,
+      "MiniCheck-RoBERTa-large": 0.4695,
+      "MiniCheck-DeBERTa-v3-large": 0.4541,
+      "MiniCheck-Flan-T5-large": 0.4643
+     },
+     "min": 2,
+     "median": 3.0,
+     "mean": 5.38,
+     "max": 12,
+     "union_accept_misstated": 17,
+     "union_rate": 0.6071,
+     "majority_ge5_accept_misstated": 3,
+     "majority_ge4_accept_misstated": 3,
+     "ba_min": 0.4541,
+     "ba_max": 0.5926,
+     "n_misstated_items": 28,
+     "n_correct_items": 65
+    },
+    "sentence": {
+     "per_judge_accepted_misstated": {
+      "DeBERTa-v3-large (MNLI/FEVER/ANLI/LingNLI/WANLI)": 7,
+      "DeBERTa-v3-large (SNLI/MNLI cross-encoder)": 3,
+      "RoBERTa-large-MNLI": 1,
+      "Flan-T5-large (yes/no)": 12,
+      "AlignScore-large": 5,
+      "MiniCheck-RoBERTa-large": 2,
+      "MiniCheck-DeBERTa-v3-large": 1,
+      "MiniCheck-Flan-T5-large": 1
+     },
+     "per_judge_ba": {
+      "DeBERTa-v3-large (MNLI/FEVER/ANLI/LingNLI/WANLI)": 0.5212,
+      "DeBERTa-v3-large (SNLI/MNLI cross-encoder)": 0.531,
+      "RoBERTa-large-MNLI": 0.5129,
+      "Flan-T5-large (yes/no)": 0.4396,
+      "AlignScore-large": 0.503,
+      "MiniCheck-RoBERTa-large": 0.472,
+      "MiniCheck-DeBERTa-v3-large": 0.4821,
+      "MiniCheck-Flan-T5-large": 0.4821
+     },
+     "min": 1,
+     "median": 2.5,
+     "mean": 4,
+     "max": 12,
+     "union_accept_misstated": 15,
+     "union_rate": 0.5357,
+     "majority_ge5_accept_misstated": 2,
+     "majority_ge4_accept_misstated": 3,
+     "ba_min": 0.4396,
+     "ba_max": 0.531,
+     "n_misstated_items": 28,
+     "n_correct_items": 65
+    },
+    "union_both_conditions": {
+     "accept_misstated": 22,
+     "n_misstated": 28,
+     "rate": 0.7857
+    }
+   }
+  },
+  "drop_significance": {
+   "note": "drop the 6 \"significantly\" overstatements",
+   "n": 97,
+   "misstated": 35,
+   "rate": 0.3608,
+   "rate_wilson95": [
+    0.2722,
+    0.46
+   ],
+   "vs_primary": {
+    "base_only": 0,
+    "new_only": 6,
+    "mcnemar_exact_two_sided_p": 0.03125
+   },
+   "gate_on_claim_fragments": {
+    "n": 97,
+    "tp": 33,
+    "fp": 6,
+    "fn": 2,
+    "tn": 56,
+    "precision": 0.8462,
+    "recall": 0.9429,
+    "fpr": 0.0968,
+    "f1": 0.8919,
+    "accuracy": 0.9175,
+    "kappa": 0.8255,
+    "precision_wilson": [
+     0.7027,
+     0.9275
+    ],
+    "recall_wilson": [
+     0.8139,
+     0.9842
+    ],
+    "accuracy_wilson": [
+     0.8456,
+     0.9576
+    ]
+   },
+   "judges": {
+    "claim": {
+     "per_judge_accepted_misstated": {
+      "DeBERTa-v3-large (MNLI/FEVER/ANLI/LingNLI/WANLI)": 12,
+      "DeBERTa-v3-large (SNLI/MNLI cross-encoder)": 3,
+      "RoBERTa-large-MNLI": 3,
+      "Flan-T5-large (yes/no)": 10,
+      "AlignScore-large": 6,
+      "MiniCheck-RoBERTa-large": 3,
+      "MiniCheck-DeBERTa-v3-large": 3,
+      "MiniCheck-Flan-T5-large": 2
+     },
+     "per_judge_ba": {
+      "DeBERTa-v3-large (MNLI/FEVER/ANLI/LingNLI/WANLI)": 0.5872,
+      "DeBERTa-v3-large (SNLI/MNLI cross-encoder)": 0.6209,
+      "RoBERTa-large-MNLI": 0.5692,
+      "Flan-T5-large (yes/no)": 0.6847,
+      "AlignScore-large": 0.5177,
+      "MiniCheck-RoBERTa-large": 0.483,
+      "MiniCheck-DeBERTa-v3-large": 0.4658,
+      "MiniCheck-Flan-T5-large": 0.4714
+     },
+     "min": 2,
+     "median": 3.0,
+     "mean": 5.25,
+     "max": 12,
+     "union_accept_misstated": 15,
+     "union_rate": 0.4286,
+     "majority_ge5_accept_misstated": 3,
+     "majority_ge4_accept_misstated": 3,
+     "ba_min": 0.4658,
+     "ba_max": 0.6847,
+     "n_misstated_items": 35,
+     "n_correct_items": 58
+    },
+    "sentence": {
+     "per_judge_accepted_misstated": {
+      "DeBERTa-v3-large (MNLI/FEVER/ANLI/LingNLI/WANLI)": 10,
+      "DeBERTa-v3-large (SNLI/MNLI cross-encoder)": 3,
+      "RoBERTa-large-MNLI": 1,
+      "Flan-T5-large (yes/no)": 8,
+      "AlignScore-large": 5,
+      "MiniCheck-RoBERTa-large": 2,
+      "MiniCheck-DeBERTa-v3-large": 1,
+      "MiniCheck-Flan-T5-large": 1
+     },
+     "per_judge_ba": {
+      "DeBERTa-v3-large (MNLI/FEVER/ANLI/LingNLI/WANLI)": 0.4951,
+      "DeBERTa-v3-large (SNLI/MNLI cross-encoder)": 0.552,
+      "RoBERTa-large-MNLI": 0.5202,
+      "Flan-T5-large (yes/no)": 0.5926,
+      "AlignScore-large": 0.532,
+      "MiniCheck-RoBERTa-large": 0.48,
+      "MiniCheck-DeBERTa-v3-large": 0.4857,
+      "MiniCheck-Flan-T5-large": 0.4857
+     },
+     "min": 1,
+     "median": 2.5,
+     "mean": 3.88,
+     "max": 10,
+     "union_accept_misstated": 14,
+     "union_rate": 0.4,
+     "majority_ge5_accept_misstated": 2,
+     "majority_ge4_accept_misstated": 3,
+     "ba_min": 0.48,
+     "ba_max": 0.5926,
+     "n_misstated_items": 35,
+     "n_correct_items": 58
+    },
+    "union_both_conditions": {
+     "accept_misstated": 22,
+     "n_misstated": 35,
+     "rate": 0.6286
+    }
+   }
+  },
+  "drop_both": {
+   "note": "drop both overstatement classes",
+   "n": 97,
+   "misstated": 22,
+   "rate": 0.2268,
+   "rate_wilson95": [
+    0.1548,
+    0.3196
+   ],
+   "vs_primary": {
+    "base_only": 0,
+    "new_only": 19,
+    "mcnemar_exact_two_sided_p": 4e-06
+   },
+   "gate_on_claim_fragments": {
+    "n": 97,
+    "tp": 20,
+    "fp": 19,
+    "fn": 2,
+    "tn": 56,
+    "precision": 0.5128,
+    "recall": 0.9091,
+    "fpr": 0.2533,
+    "f1": 0.6557,
+    "accuracy": 0.7835,
+    "kappa": 0.5151,
+    "precision_wilson": [
+     0.362,
+     0.6613
+    ],
+    "recall_wilson": [
+     0.7219,
+     0.9747
+    ],
+    "accuracy_wilson": [
+     0.6916,
+     0.8538
+    ]
+   },
+   "judges": {
+    "claim": {
+     "per_judge_accepted_misstated": {
+      "DeBERTa-v3-large (MNLI/FEVER/ANLI/LingNLI/WANLI)": 11,
+      "DeBERTa-v3-large (SNLI/MNLI cross-encoder)": 3,
+      "RoBERTa-large-MNLI": 3,
+      "Flan-T5-large (yes/no)": 9,
+      "AlignScore-large": 6,
+      "MiniCheck-RoBERTa-large": 3,
+      "MiniCheck-DeBERTa-v3-large": 3,
+      "MiniCheck-Flan-T5-large": 2
+     },
+     "per_judge_ba": {
+      "DeBERTa-v3-large (MNLI/FEVER/ANLI/LingNLI/WANLI)": 0.4683,
+      "DeBERTa-v3-large (SNLI/MNLI cross-encoder)": 0.5656,
+      "RoBERTa-large-MNLI": 0.5234,
+      "Flan-T5-large (yes/no)": 0.5701,
+      "AlignScore-large": 0.4481,
+      "MiniCheck-RoBERTa-large": 0.4529,
+      "MiniCheck-DeBERTa-v3-large": 0.4389,
+      "MiniCheck-Flan-T5-large": 0.4545
+     },
+     "min": 2,
+     "median": 3.0,
+     "mean": 5,
+     "max": 11,
+     "union_accept_misstated": 14,
+     "union_rate": 0.6364,
+     "majority_ge5_accept_misstated": 3,
+     "majority_ge4_accept_misstated": 3,
+     "ba_min": 0.4389,
+     "ba_max": 0.5701,
+     "n_misstated_items": 22,
+     "n_correct_items": 71
+    },
+    "sentence": {
+     "per_judge_accepted_misstated": {
+      "DeBERTa-v3-large (MNLI/FEVER/ANLI/LingNLI/WANLI)": 7,
+      "DeBERTa-v3-large (SNLI/MNLI cross-encoder)": 3,
+      "RoBERTa-large-MNLI": 1,
+      "Flan-T5-large (yes/no)": 6,
+      "AlignScore-large": 5,
+      "MiniCheck-RoBERTa-large": 2,
+      "MiniCheck-DeBERTa-v3-large": 1,
+      "MiniCheck-Flan-T5-large": 1
+     },
+     "per_judge_ba": {
+      "DeBERTa-v3-large (MNLI/FEVER/ANLI/LingNLI/WANLI)": 0.4747,
+      "DeBERTa-v3-large (SNLI/MNLI cross-encoder)": 0.5093,
+      "RoBERTa-large-MNLI": 0.5054,
+      "Flan-T5-large (yes/no)": 0.5467,
+      "AlignScore-large": 0.4709,
+      "MiniCheck-RoBERTa-large": 0.4616,
+      "MiniCheck-DeBERTa-v3-large": 0.4773,
+      "MiniCheck-Flan-T5-large": 0.4773
+     },
+     "min": 1,
+     "median": 2.5,
+     "mean": 3.25,
+     "max": 7,
+     "union_accept_misstated": 9,
+     "union_rate": 0.4091,
+     "majority_ge5_accept_misstated": 2,
+     "majority_ge4_accept_misstated": 3,
+     "ba_min": 0.4616,
+     "ba_max": 0.5467,
+     "n_misstated_items": 22,
+     "n_correct_items": 71
+    },
+    "union_both_conditions": {
+     "accept_misstated": 16,
+     "n_misstated": 22,
+     "rate": 0.7273
+    }
+   }
+  },
+  "annotator1": {
+   "note": "blind non-author annotator1",
+   "n": 97,
+   "misstated": 37,
+   "rate": 0.3814,
+   "rate_wilson95": [
+    0.291,
+    0.4809
+   ],
+   "vs_primary": {
+    "base_only": 0,
+    "new_only": 4,
+    "mcnemar_exact_two_sided_p": 0.125
+   },
+   "gate_on_claim_fragments": {
+    "n": 97,
+    "tp": 35,
+    "fp": 4,
+    "fn": 2,
+    "tn": 56,
+    "precision": 0.8974,
+    "recall": 0.9459,
+    "fpr": 0.0667,
+    "f1": 0.9211,
+    "accuracy": 0.9381,
+    "kappa": 0.8703,
+    "precision_wilson": [
+     0.7642,
+     0.9594
+    ],
+    "recall_wilson": [
+     0.823,
+     0.985
+    ],
+    "accuracy_wilson": [
+     0.8716,
+     0.9713
+    ]
+   },
+   "judges": {
+    "claim": {
+     "per_judge_accepted_misstated": {
+      "DeBERTa-v3-large (MNLI/FEVER/ANLI/LingNLI/WANLI)": 11,
+      "DeBERTa-v3-large (SNLI/MNLI cross-encoder)": 3,
+      "RoBERTa-large-MNLI": 3,
+      "Flan-T5-large (yes/no)": 12,
+      "AlignScore-large": 6,
+      "MiniCheck-RoBERTa-large": 3,
+      "MiniCheck-DeBERTa-v3-large": 3,
+      "MiniCheck-Flan-T5-large": 2
+     },
+     "per_judge_ba": {
+      "DeBERTa-v3-large (MNLI/FEVER/ANLI/LingNLI/WANLI)": 0.6281,
+      "DeBERTa-v3-large (SNLI/MNLI cross-encoder)": 0.6291,
+      "RoBERTa-large-MNLI": 0.5755,
+      "Flan-T5-large (yes/no)": 0.6593,
+      "AlignScore-large": 0.5261,
+      "MiniCheck-RoBERTa-large": 0.4862,
+      "MiniCheck-DeBERTa-v3-large": 0.4684,
+      "MiniCheck-Flan-T5-large": 0.473
+     },
+     "min": 2,
+     "median": 3.0,
+     "mean": 5.38,
+     "max": 12,
+     "union_accept_misstated": 17,
+     "union_rate": 0.4595,
+     "majority_ge5_accept_misstated": 3,
+     "majority_ge4_accept_misstated": 3,
+     "ba_min": 0.4684,
+     "ba_max": 0.6593,
+     "n_misstated_items": 37,
+     "n_correct_items": 56
+    },
+    "sentence": {
+     "per_judge_accepted_misstated": {
+      "DeBERTa-v3-large (MNLI/FEVER/ANLI/LingNLI/WANLI)": 10,
+      "DeBERTa-v3-large (SNLI/MNLI cross-encoder)": 3,
+      "RoBERTa-large-MNLI": 1,
+      "Flan-T5-large (yes/no)": 11,
+      "AlignScore-large": 5,
+      "MiniCheck-RoBERTa-large": 2,
+      "MiniCheck-DeBERTa-v3-large": 1,
+      "MiniCheck-Flan-T5-large": 1
+     },
+     "per_judge_ba": {
+      "DeBERTa-v3-large (MNLI/FEVER/ANLI/LingNLI/WANLI)": 0.5077,
+      "DeBERTa-v3-large (SNLI/MNLI cross-encoder)": 0.5577,
+      "RoBERTa-large-MNLI": 0.5222,
+      "Flan-T5-large (yes/no)": 0.5389,
+      "AlignScore-large": 0.5396,
+      "MiniCheck-RoBERTa-large": 0.4819,
+      "MiniCheck-DeBERTa-v3-large": 0.4865,
+      "MiniCheck-Flan-T5-large": 0.4865
+     },
+     "min": 1,
+     "median": 2.5,
+     "mean": 4.25,
+     "max": 11,
+     "union_accept_misstated": 17,
+     "union_rate": 0.4595,
+     "majority_ge5_accept_misstated": 2,
+     "majority_ge4_accept_misstated": 3,
+     "ba_min": 0.4819,
+     "ba_max": 0.5577,
+     "n_misstated_items": 37,
+     "n_correct_items": 56
+    },
+    "union_both_conditions": {
+     "accept_misstated": 24,
+     "n_misstated": 37,
+     "rate": 0.6486
+    }
+   }
+  },
+  "annotator2": {
+   "note": "blind non-author annotator2",
+   "n": 97,
+   "misstated": 38,
+   "rate": 0.3918,
+   "rate_wilson95": [
+    0.3005,
+    0.4912
+   ],
+   "vs_primary": {
+    "base_only": 3,
+    "new_only": 6,
+    "mcnemar_exact_two_sided_p": 0.507812
+   },
+   "gate_on_claim_fragments": {
+    "n": 97,
+    "tp": 33,
+    "fp": 6,
+    "fn": 5,
+    "tn": 53,
+    "precision": 0.8462,
+    "recall": 0.8684,
+    "fpr": 0.1017,
+    "f1": 0.8571,
+    "accuracy": 0.8866,
+    "kappa": 0.7632,
+    "precision_wilson": [
+     0.7027,
+     0.9275
+    ],
+    "recall_wilson": [
+     0.7267,
+     0.9425
+    ],
+    "accuracy_wilson": [
+     0.8083,
+     0.9355
+    ]
+   },
+   "judges": {
+    "claim": {
+     "per_judge_accepted_misstated": {
+      "DeBERTa-v3-large (MNLI/FEVER/ANLI/LingNLI/WANLI)": 14,
+      "DeBERTa-v3-large (SNLI/MNLI cross-encoder)": 4,
+      "RoBERTa-large-MNLI": 4,
+      "Flan-T5-large (yes/no)": 15,
+      "AlignScore-large": 7,
+      "MiniCheck-RoBERTa-large": 4,
+      "MiniCheck-DeBERTa-v3-large": 3,
+      "MiniCheck-Flan-T5-large": 2
+     },
+     "per_judge_ba": {
+      "DeBERTa-v3-large (MNLI/FEVER/ANLI/LingNLI/WANLI)": 0.5703,
+      "DeBERTa-v3-large (SNLI/MNLI cross-encoder)": 0.611,
+      "RoBERTa-large-MNLI": 0.5565,
+      "Flan-T5-large (yes/no)": 0.6026,
+      "AlignScore-large": 0.5079,
+      "MiniCheck-RoBERTa-large": 0.4656,
+      "MiniCheck-DeBERTa-v3-large": 0.4696,
+      "MiniCheck-Flan-T5-large": 0.4737
+     },
+     "min": 2,
+     "median": 4.0,
+     "mean": 6.62,
+     "max": 15,
+     "union_accept_misstated": 20,
+     "union_rate": 0.5263,
+     "majority_ge5_accept_misstated": 4,
+     "majority_ge4_accept_misstated": 4,
+     "ba_min": 0.4656,
+     "ba_max": 0.611,
+     "n_misstated_items": 38,
+     "n_correct_items": 55
+    },
+    "sentence": {
+     "per_judge_accepted_misstated": {
+      "DeBERTa-v3-large (MNLI/FEVER/ANLI/LingNLI/WANLI)": 10,
+      "DeBERTa-v3-large (SNLI/MNLI cross-encoder)": 3,
+      "RoBERTa-large-MNLI": 1,
+      "Flan-T5-large (yes/no)": 14,
+      "AlignScore-large": 5,
+      "MiniCheck-RoBERTa-large": 2,
+      "MiniCheck-DeBERTa-v3-large": 1,
+      "MiniCheck-Flan-T5-large": 1
+     },
+     "per_judge_ba": {
+      "DeBERTa-v3-large (MNLI/FEVER/ANLI/LingNLI/WANLI)": 0.5139,
+      "DeBERTa-v3-large (SNLI/MNLI cross-encoder)": 0.5605,
+      "RoBERTa-large-MNLI": 0.5232,
+      "Flan-T5-large (yes/no)": 0.4794,
+      "AlignScore-large": 0.5433,
+      "MiniCheck-RoBERTa-large": 0.4828,
+      "MiniCheck-DeBERTa-v3-large": 0.4868,
+      "MiniCheck-Flan-T5-large": 0.4868
+     },
+     "min": 1,
+     "median": 2.5,
+     "mean": 4.62,
+     "max": 14,
+     "union_accept_misstated": 20,
+     "union_rate": 0.5263,
+     "majority_ge5_accept_misstated": 2,
+     "majority_ge4_accept_misstated": 3,
+     "ba_min": 0.4794,
+     "ba_max": 0.5605,
+     "n_misstated_items": 38,
+     "n_correct_items": 55
+    },
+    "union_both_conditions": {
+     "accept_misstated": 29,
+     "n_misstated": 38,
+     "rate": 0.7632
+    }
+   }
+  },
+  "annotator3": {
+   "note": "blind non-author annotator3",
+   "n": 97,
+   "misstated": 35,
+   "rate": 0.3608,
+   "rate_wilson95": [
+    0.2722,
+    0.46
+   ],
+   "vs_primary": {
+    "base_only": 0,
+    "new_only": 6,
+    "mcnemar_exact_two_sided_p": 0.03125
+   },
+   "gate_on_claim_fragments": {
+    "n": 97,
+    "tp": 34,
+    "fp": 5,
+    "fn": 1,
+    "tn": 57,
+    "precision": 0.8718,
+    "recall": 0.9714,
+    "fpr": 0.0806,
+    "f1": 0.9189,
+    "accuracy": 0.9381,
+    "kappa": 0.8692,
+    "precision_wilson": [
+     0.7329,
+     0.944
+    ],
+    "recall_wilson": [
+     0.8547,
+     0.9949
+    ],
+    "accuracy_wilson": [
+     0.8716,
+     0.9713
+    ]
+   },
+   "judges": {
+    "claim": {
+     "per_judge_accepted_misstated": {
+      "DeBERTa-v3-large (MNLI/FEVER/ANLI/LingNLI/WANLI)": 12,
+      "DeBERTa-v3-large (SNLI/MNLI cross-encoder)": 3,
+      "RoBERTa-large-MNLI": 3,
+      "Flan-T5-large (yes/no)": 12,
+      "AlignScore-large": 5,
+      "MiniCheck-RoBERTa-large": 3,
+      "MiniCheck-DeBERTa-v3-large": 3,
+      "MiniCheck-Flan-T5-large": 2
+     },
+     "per_judge_ba": {
+      "DeBERTa-v3-large (MNLI/FEVER/ANLI/LingNLI/WANLI)": 0.5872,
+      "DeBERTa-v3-large (SNLI/MNLI cross-encoder)": 0.6209,
+      "RoBERTa-large-MNLI": 0.5692,
+      "Flan-T5-large (yes/no)": 0.6389,
+      "AlignScore-large": 0.5406,
+      "MiniCheck-RoBERTa-large": 0.483,
+      "MiniCheck-DeBERTa-v3-large": 0.4658,
+      "MiniCheck-Flan-T5-large": 0.4714
+     },
+     "min": 2,
+     "median": 3.0,
+     "mean": 5.38,
+     "max": 12,
+     "union_accept_misstated": 17,
+     "union_rate": 0.4857,
+     "majority_ge5_accept_misstated": 3,
+     "majority_ge4_accept_misstated": 3,
+     "ba_min": 0.4658,
+     "ba_max": 0.6389,
+     "n_misstated_items": 35,
+     "n_correct_items": 58
+    },
+    "sentence": {
+     "per_judge_accepted_misstated": {
+      "DeBERTa-v3-large (MNLI/FEVER/ANLI/LingNLI/WANLI)": 10,
+      "DeBERTa-v3-large (SNLI/MNLI cross-encoder)": 3,
+      "RoBERTa-large-MNLI": 1,
+      "Flan-T5-large (yes/no)": 14,
+      "AlignScore-large": 5,
+      "MiniCheck-RoBERTa-large": 2,
+      "MiniCheck-DeBERTa-v3-large": 1,
+      "MiniCheck-Flan-T5-large": 1
+     },
+     "per_judge_ba": {
+      "DeBERTa-v3-large (MNLI/FEVER/ANLI/LingNLI/WANLI)": 0.4951,
+      "DeBERTa-v3-large (SNLI/MNLI cross-encoder)": 0.552,
+      "RoBERTa-large-MNLI": 0.5202,
+      "Flan-T5-large (yes/no)": 0.4552,
+      "AlignScore-large": 0.532,
+      "MiniCheck-RoBERTa-large": 0.48,
+      "MiniCheck-DeBERTa-v3-large": 0.4857,
+      "MiniCheck-Flan-T5-large": 0.4857
+     },
+     "min": 1,
+     "median": 2.5,
+     "mean": 4.62,
+     "max": 14,
+     "union_accept_misstated": 20,
+     "union_rate": 0.5714,
+     "majority_ge5_accept_misstated": 2,
+     "majority_ge4_accept_misstated": 3,
+     "ba_min": 0.4552,
+     "ba_max": 0.552,
+     "n_misstated_items": 35,
+     "n_correct_items": 58
+    },
+    "union_both_conditions": {
+     "accept_misstated": 27,
+     "n_misstated": 35,
+     "rate": 0.7714
+    }
+   }
+  },
+  "majority_non_author": {
+   "note": "majority of the three blind non-author annotators (36/97)",
+   "n": 97,
+   "misstated": 36,
+   "rate": 0.3711,
+   "rate_wilson95": [
+    0.2816,
+    0.4705
+   ],
+   "vs_primary": {
+    "base_only": 0,
+    "new_only": 5,
+    "mcnemar_exact_two_sided_p": 0.0625
+   },
+   "gate_on_claim_fragments": {
+    "n": 97,
+    "tp": 34,
+    "fp": 5,
+    "fn": 2,
+    "tn": 56,
+    "precision": 0.8718,
+    "recall": 0.9444,
+    "fpr": 0.082,
+    "f1": 0.9067,
+    "accuracy": 0.9278,
+    "kappa": 0.848,
+    "precision_wilson": [
+     0.7329,
+     0.944
+    ],
+    "recall_wilson": [
+     0.8186,
+     0.9846
+    ],
+    "accuracy_wilson": [
+     0.8585,
+     0.9646
+    ]
+   },
+   "judges": {
+    "claim": {
+     "per_judge_accepted_misstated": {
+      "DeBERTa-v3-large (MNLI/FEVER/ANLI/LingNLI/WANLI)": 12,
+      "DeBERTa-v3-large (SNLI/MNLI cross-encoder)": 3,
+      "RoBERTa-large-MNLI": 3,
+      "Flan-T5-large (yes/no)": 13,
+      "AlignScore-large": 6,
+      "MiniCheck-RoBERTa-large": 3,
+      "MiniCheck-DeBERTa-v3-large": 3,
+      "MiniCheck-Flan-T5-large": 2
+     },
+     "per_judge_ba": {
+      "DeBERTa-v3-large (MNLI/FEVER/ANLI/LingNLI/WANLI)": 0.5965,
+      "DeBERTa-v3-large (SNLI/MNLI cross-encoder)": 0.625,
+      "RoBERTa-large-MNLI": 0.5724,
+      "Flan-T5-large (yes/no)": 0.6265,
+      "AlignScore-large": 0.5219,
+      "MiniCheck-RoBERTa-large": 0.4846,
+      "MiniCheck-DeBERTa-v3-large": 0.4671,
+      "MiniCheck-Flan-T5-large": 0.4722
+     },
+     "min": 2,
+     "median": 3.0,
+     "mean": 5.62,
+     "max": 13,
+     "union_accept_misstated": 18,
+     "union_rate": 0.5,
+     "majority_ge5_accept_misstated": 3,
+     "majority_ge4_accept_misstated": 3,
+     "ba_min": 0.4671,
+     "ba_max": 0.6265,
+     "n_misstated_items": 36,
+     "n_correct_items": 57
+    },
+    "sentence": {
+     "per_judge_accepted_misstated": {
+      "DeBERTa-v3-large (MNLI/FEVER/ANLI/LingNLI/WANLI)": 10,
+      "DeBERTa-v3-large (SNLI/MNLI cross-encoder)": 3,
+      "RoBERTa-large-MNLI": 1,
+      "Flan-T5-large (yes/no)": 14,
+      "AlignScore-large": 5,
+      "MiniCheck-RoBERTa-large": 2,
+      "MiniCheck-DeBERTa-v3-large": 1,
+      "MiniCheck-Flan-T5-large": 1
+     },
+     "per_judge_ba": {
+      "DeBERTa-v3-large (MNLI/FEVER/ANLI/LingNLI/WANLI)": 0.5015,
+      "DeBERTa-v3-large (SNLI/MNLI cross-encoder)": 0.5548,
+      "RoBERTa-large-MNLI": 0.5212,
+      "Flan-T5-large (yes/no)": 0.4635,
+      "AlignScore-large": 0.5358,
+      "MiniCheck-RoBERTa-large": 0.481,
+      "MiniCheck-DeBERTa-v3-large": 0.4861,
+      "MiniCheck-Flan-T5-large": 0.4861
+     },
+     "min": 1,
+     "median": 2.5,
+     "mean": 4.62,
+     "max": 14,
+     "union_accept_misstated": 20,
+     "union_rate": 0.5556,
+     "majority_ge5_accept_misstated": 2,
+     "majority_ge4_accept_misstated": 3,
+     "ba_min": 0.4635,
+     "ba_max": 0.5548,
+     "n_misstated_items": 36,
+     "n_correct_items": 57
+    },
+    "union_both_conditions": {
+     "accept_misstated": 28,
+     "n_misstated": 36,
+     "rate": 0.7778
+    }
+   }
+  }
+ },
+ "ladder_blind60": {
+  "gate_primary": {
+   "n": 60,
+   "tp": 30,
+   "fp": 3,
+   "fn": 0,
+   "tn": 27,
+   "precision": 0.9091,
+   "recall": 1.0,
+   "fpr": 0.1,
+   "f1": 0.9524,
+   "accuracy": 0.95,
+   "kappa": 0.9,
+   "precision_wilson": [
+    0.7643,
+    0.9686
+   ],
+   "recall_wilson": [
+    0.8865,
+    1.0
+   ],
+   "accuracy_wilson": [
+    0.863,
+    0.9829
+   ]
+  },
+  "relax_quantifier_tol1": {
+   "n": 60,
+   "tp": 30,
+   "fp": 3,
+   "fn": 0,
+   "tn": 27,
+   "precision": 0.9091,
+   "recall": 1.0,
+   "fpr": 0.1,
+   "f1": 0.9524,
+   "accuracy": 0.95,
+   "kappa": 0.9,
+   "precision_wilson": [
+    0.7643,
+    0.9686
+   ],
+   "recall_wilson": [
+    0.8865,
+    1.0
+   ],
+   "accuracy_wilson": [
+    0.863,
+    0.9829
+   ],
+   "base_only": 0,
+   "new_only": 0,
+   "mcnemar_exact_two_sided_p": 1.0
+  },
+  "relax_quantifier_tol2": {
+   "n": 60,
+   "tp": 25,
+   "fp": 0,
+   "fn": 5,
+   "tn": 30,
+   "precision": 1.0,
+   "recall": 0.8333,
+   "fpr": 0.0,
+   "f1": 0.9091,
+   "accuracy": 0.9167,
+   "kappa": 0.8333,
+   "precision_wilson": [
+    0.8668,
+    1.0
+   ],
+   "recall_wilson": [
+    0.6644,
+    0.9266
+   ],
+   "accuracy_wilson": [
+    0.8193,
+    0.9639
+   ],
+   "base_only": 0,
+   "new_only": 8,
+   "mcnemar_exact_two_sided_p": 0.007812
+  },
+  "relax_quantifier_tol3": {
+   "n": 60,
+   "tp": 25,
+   "fp": 0,
+   "fn": 5,
+   "tn": 30,
+   "precision": 1.0,
+   "recall": 0.8333,
+   "fpr": 0.0,
+   "f1": 0.9091,
+   "accuracy": 0.9167,
+   "kappa": 0.8333,
+   "precision_wilson": [
+    0.8668,
+    1.0
+   ],
+   "recall_wilson": [
+    0.6644,
+    0.9266
+   ],
+   "accuracy_wilson": [
+    0.8193,
+    0.9639
+   ],
+   "base_only": 0,
+   "new_only": 8,
+   "mcnemar_exact_two_sided_p": 0.007812
+  },
+  "drop_quantifier": {
+   "n": 60,
+   "tp": 22,
+   "fp": 0,
+   "fn": 8,
+   "tn": 30,
+   "precision": 1.0,
+   "recall": 0.7333,
+   "fpr": 0.0,
+   "f1": 0.8462,
+   "accuracy": 0.8667,
+   "kappa": 0.7333,
+   "precision_wilson": [
+    0.8513,
+    1.0
+   ],
+   "recall_wilson": [
+    0.5555,
+    0.8582
+   ],
+   "accuracy_wilson": [
+    0.7583,
+    0.9309
+   ],
+   "base_only": 0,
+   "new_only": 11,
+   "mcnemar_exact_two_sided_p": 0.000977
+  },
+  "drop_significance": {
+   "n": 60,
+   "tp": 25,
+   "fp": 3,
+   "fn": 5,
+   "tn": 27,
+   "precision": 0.8929,
+   "recall": 0.8333,
+   "fpr": 0.1,
+   "f1": 0.8621,
+   "accuracy": 0.8667,
+   "kappa": 0.7333,
+   "precision_wilson": [
+    0.728,
+    0.9629
+   ],
+   "recall_wilson": [
+    0.6644,
+    0.9266
+   ],
+   "accuracy_wilson": [
+    0.7583,
+    0.9309
+   ],
+   "base_only": 0,
+   "new_only": 5,
+   "mcnemar_exact_two_sided_p": 0.0625
+  },
+  "drop_both": {
+   "n": 60,
+   "tp": 10,
+   "fp": 0,
+   "fn": 20,
+   "tn": 30,
+   "precision": 1.0,
+   "recall": 0.3333,
+   "fpr": 0.0,
+   "f1": 0.5,
+   "accuracy": 0.6667,
+   "kappa": 0.3333,
+   "precision_wilson": [
+    0.7225,
+    1.0
+   ],
+   "recall_wilson": [
+    0.1923,
+    0.5122
+   ],
+   "accuracy_wilson": [
+    0.5406,
+    0.7727
+   ],
+   "base_only": 0,
+   "new_only": 23,
+   "mcnemar_exact_two_sided_p": 0.0
+  },
+  "proxy": {
+   "n": 60,
+   "tp": 14,
+   "fp": 4,
+   "fn": 16,
+   "tn": 26,
+   "precision": 0.7778,
+   "recall": 0.4667,
+   "fpr": 0.1333,
+   "f1": 0.5833,
+   "accuracy": 0.6667,
+   "kappa": 0.3333,
+   "precision_wilson": [
+    0.5479,
+    0.91
+   ],
+   "recall_wilson": [
+    0.3023,
+    0.6386
+   ],
+   "accuracy_wilson": [
+    0.5406,
+    0.7727
+   ],
+   "base_only": 1,
+   "new_only": 16,
+   "mcnemar_exact_two_sided_p": 0.000275
+  }
+ },
+ "ladder_taskb27": {
+  "gate_primary": {
+   "n": 27,
+   "tp": 14,
+   "fp": 1,
+   "fn": 0,
+   "tn": 12,
+   "precision": 0.9333,
+   "recall": 1.0,
+   "fpr": 0.0769,
+   "f1": 0.9655,
+   "accuracy": 0.963,
+   "kappa": 0.9256,
+   "precision_wilson": [
+    0.7018,
+    0.9881
+   ],
+   "recall_wilson": [
+    0.7847,
+    1.0
+   ],
+   "accuracy_wilson": [
+    0.8172,
+    0.9934
+   ]
+  },
+  "relax_quantifier_tol1": {
+   "n": 27,
+   "tp": 14,
+   "fp": 1,
+   "fn": 0,
+   "tn": 12,
+   "precision": 0.9333,
+   "recall": 1.0,
+   "fpr": 0.0769,
+   "f1": 0.9655,
+   "accuracy": 0.963,
+   "kappa": 0.9256,
+   "precision_wilson": [
+    0.7018,
+    0.9881
+   ],
+   "recall_wilson": [
+    0.7847,
+    1.0
+   ],
+   "accuracy_wilson": [
+    0.8172,
+    0.9934
+   ],
+   "base_only": 0,
+   "new_only": 0,
+   "mcnemar_exact_two_sided_p": 1.0
+  },
+  "relax_quantifier_tol2": {
+   "n": 27,
+   "tp": 10,
+   "fp": 1,
+   "fn": 4,
+   "tn": 12,
+   "precision": 0.9091,
+   "recall": 0.7143,
+   "fpr": 0.0769,
+   "f1": 0.8,
+   "accuracy": 0.8148,
+   "kappa": 0.6322,
+   "precision_wilson": [
+    0.6226,
+    0.9838
+   ],
+   "recall_wilson": [
+    0.4535,
+    0.8828
+   ],
+   "accuracy_wilson": [
+    0.633,
+    0.9182
+   ],
+   "base_only": 0,
+   "new_only": 4,
+   "mcnemar_exact_two_sided_p": 0.125
+  },
+  "relax_quantifier_tol3": {
+   "n": 27,
+   "tp": 10,
+   "fp": 1,
+   "fn": 4,
+   "tn": 12,
+   "precision": 0.9091,
+   "recall": 0.7143,
+   "fpr": 0.0769,
+   "f1": 0.8,
+   "accuracy": 0.8148,
+   "kappa": 0.6322,
+   "precision_wilson": [
+    0.6226,
+    0.9838
+   ],
+   "recall_wilson": [
+    0.4535,
+    0.8828
+   ],
+   "accuracy_wilson": [
+    0.633,
+    0.9182
+   ],
+   "base_only": 0,
+   "new_only": 4,
+   "mcnemar_exact_two_sided_p": 0.125
+  },
+  "drop_quantifier": {
+   "n": 27,
+   "tp": 10,
+   "fp": 1,
+   "fn": 4,
+   "tn": 12,
+   "precision": 0.9091,
+   "recall": 0.7143,
+   "fpr": 0.0769,
+   "f1": 0.8,
+   "accuracy": 0.8148,
+   "kappa": 0.6322,
+   "precision_wilson": [
+    0.6226,
+    0.9838
+   ],
+   "recall_wilson": [
+    0.4535,
+    0.8828
+   ],
+   "accuracy_wilson": [
+    0.633,
+    0.9182
+   ],
+   "base_only": 0,
+   "new_only": 4,
+   "mcnemar_exact_two_sided_p": 0.125
+  },
+  "drop_significance": {
+   "n": 27,
+   "tp": 13,
+   "fp": 1,
+   "fn": 1,
+   "tn": 12,
+   "precision": 0.9286,
+   "recall": 0.9286,
+   "fpr": 0.0769,
+   "f1": 0.9286,
+   "accuracy": 0.9259,
+   "kappa": 0.8516,
+   "precision_wilson": [
+    0.6853,
+    0.9873
+   ],
+   "recall_wilson": [
+    0.6853,
+    0.9873
+   ],
+   "accuracy_wilson": [
+    0.7663,
+    0.9794
+   ],
+   "base_only": 0,
+   "new_only": 1,
+   "mcnemar_exact_two_sided_p": 1.0
+  },
+  "drop_both": {
+   "n": 27,
+   "tp": 7,
+   "fp": 1,
+   "fn": 7,
+   "tn": 12,
+   "precision": 0.875,
+   "recall": 0.5,
+   "fpr": 0.0769,
+   "f1": 0.6364,
+   "accuracy": 0.7037,
+   "kappa": 0.4162,
+   "precision_wilson": [
+    0.5291,
+    0.9776
+   ],
+   "recall_wilson": [
+    0.268,
+    0.732
+   ],
+   "accuracy_wilson": [
+    0.5152,
+    0.8415
+   ],
+   "base_only": 0,
+   "new_only": 7,
+   "mcnemar_exact_two_sided_p": 0.015625
+  },
+  "proxy": {
+   "n": 27,
+   "tp": 11,
+   "fp": 0,
+   "fn": 3,
+   "tn": 13,
+   "precision": 1.0,
+   "recall": 0.7857,
+   "fpr": 0.0,
+   "f1": 0.88,
+   "accuracy": 0.8889,
+   "kappa": 0.7793,
+   "precision_wilson": [
+    0.7412,
+    1.0
+   ],
+   "recall_wilson": [
+    0.5241,
+    0.9243
+   ],
+   "accuracy_wilson": [
+    0.7194,
+    0.9615
+   ],
+   "base_only": 0,
+   "new_only": 4,
+   "mcnemar_exact_two_sided_p": 0.125
+  }
+ }
+}

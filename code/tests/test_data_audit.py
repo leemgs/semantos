@@ -35,7 +35,7 @@ def _audit_doc() -> dict:
 def test_manifest_matches_committed_files_and_audit():
     files = audit.discover_data_files()
     manifest = audit.build_manifest()
-    assert len(files) == len(manifest) == 203
+    assert len(files) == len(manifest) == 207
     assert (ROOT / "data" / "MANIFEST_SHA256.csv").read_text(encoding="utf-8") == audit.render_manifest(manifest)
     audit_doc = audit.build_audit(manifest, audit.hygiene_audit(), ROOT)
     assert (ROOT / "data" / "dataset_audit.json").read_text(encoding="utf-8") == audit.render_json(audit_doc)
@@ -54,7 +54,7 @@ def test_manifest_matches_committed_files_and_audit():
 
 def test_hygiene_zero_errors():
     hygiene = audit.hygiene_audit()
-    assert hygiene["files_scanned"] == 203
+    assert hygiene["files_scanned"] == 207
     assert hygiene["jsonl_parse_errors"] == 0
     assert hygiene["json_parse_errors"] == 0
     assert hygiene["nan_or_infinity_tokens"] == 0

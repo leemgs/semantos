@@ -30,6 +30,43 @@ provenance, 0 independent non-author responses to the 86-item kit).
 
 ## Latest additions (2026-12-24)
 
+- **Reviewer-v2 rigor pass: scope/power, rule ablation, proxy calibration,
+  structural robustness (2026-12-24, eleventh pass).** Four new deterministic
+  analyses on committed records only (no new model call, label or human
+  response; portal, Kaggle and vault untouched):
+  (i) `code/evaluation/scope_power_analysis.py`: per-block counter-defaults
+  (kernel 3/20 blocks with the alternative better, mean -14.0%; SQLite 3/10,
+  mean -8.5%) and the power of the held-out replay (80% power only for effects
+  >=127% kernel / >=37% SQLite; 20% effect needs 733 pooled kernel or 30
+  SQLite blocks; 7%/33% power at the measured grid); Appendix O, Table 43.
+  (ii) `code/evaluation/rule_ablation.py`: overstatement and gate-rule ladder
+  (97 claims: 41/28/35/22 of 97; blind 60 gate 30/3/0/27 -> 25/0/5/30 with the
+  8/10 rule, drop-both 10/0/20/30; Task B 14/1/0/12; eight judges' union
+  18/28 -> 14/16 under drop-both, BA 0.47-0.68 -> 0.44-0.57); Appendix U.1,
+  Table 57.
+  (iii) `code/evaluation/proxy_calibration.py`: proxy validation on the blind
+  60 (TP14/FP4/FN16/TN26; sens 46.7%, spec 86.7%) with predictive-value
+  (0.381+0.397p) and Rogan-Gladen corrections (identified for p in
+  [13.3%,46.7%]); all 15 claimed rankings hold under PV and none reverses under
+  RG (12 preserved, 3 ties at the boundary); paired McNemar tests; Appendix
+  S.2, Table 49.
+  (iv) `code/evaluation/structural_robustness.py`: 12 surface perturbations of
+  the 432-statement benchmark (10 label-preserving ones identical: literal
+  192/11, structural 216/0; discourse marker and missing final period move only
+  the router / abstain path), nested source/template hold-out (theta=0 on all
+  6/27 folds), and the anatomy of the Task B re-reading (2 duplicate groups;
+  9 of 10 gate-reread disagreements are the 9 human-boundary items, one
+  elsewhere is S27/B55; majority alignment leaves 18/27 unchanged); Appendix Y,
+  Table 71.
+  Body edits: C1-C10 fixes (Appendix U/Y cross-ref, judge union wording,
+  abstract/conclusion denominators and 198 words, Table 39 unit, Table 5
+  SQLite denominator, URL in a footnote, Phi-4 parameter source, definitions in
+  section 4, related-work paragraph on ALICE/AIS omissions), Table 5 and the
+  regimes/details/gate tables re-typeset at 6.4-8.1 pt. Body ends on page 8
+  (75 pages total); 227/227 reproduce checks; 184 tests; new tests
+  `code/tests/test_r3_robustness.py`; dataset manifest 207 files
+  (24,504 rows, 23,334,435 bytes).
+
 - **Soundness/Excitement research pass: structural paraphrase gate, reliance
   units, epsilon>0 regime map (2026-12-24, tenth pass).** Three new
   deterministic analyses on committed records only (no new model call, label
@@ -93,8 +130,8 @@ provenance, 0 independent non-author responses to the 86-item kit).
   experiment, human response or label was created.
 
 - **Data & Artifact Card and offline dataset audit (2026-12-23).**
-  [DATA_CARD.md](DATA_CARD.md) documents every released data file (203 files,
-  24,504 rows, 23,206,831 bytes) with a SHA-256 manifest
+  [DATA_CARD.md](DATA_CARD.md) documents every released data file (207 files,
+  24,504 rows, 23,334,435 bytes) with a SHA-256 manifest
   (`data/MANIFEST_SHA256.csv`), a machine-readable audit
   (`data/dataset_audit.json`), hygiene checks (0 JSONL/JSON parse errors,
   0 NaN/Infinity tokens, 0 ragged CSV rows), exact corpus counts (8,000
@@ -166,8 +203,8 @@ provenance, 0 independent non-author responses to the 86-item kit).
 
 ```bash
 python3 scripts/audit_semantos_data.py --check        # manifest, hygiene, 0 kit responses
-cd code && python3 -m pytest -q                       # 178 passed
-python3 code/evaluation/reproduce_paper.py            # 211 of 211 checks passed
+cd code && python3 -m pytest -q                       # 184 passed
+python3 code/evaluation/reproduce_paper.py            # 227 of 227 checks passed
 python3 scripts/check_pdf_anonymity.py paper/main.pdf # text, metadata, links clean (68 pages)
 ```
 
@@ -183,9 +220,9 @@ Python 3.10+ with `numpy`, `scipy` and `matplotlib`:
 
 ```bash
 pip install numpy scipy matplotlib
-python3 scripts/audit_semantos_data.py --check   # 203 files, hygiene clean, 0 kit responses
-python3 code/evaluation/reproduce_paper.py    # 211 of 211 checks passed (~35 s, CPU, no API key)
-cd code && python3 -m pytest -q               # 178 passed
+python3 scripts/audit_semantos_data.py --check   # 207 files, hygiene clean, 0 kit responses
+python3 code/evaluation/reproduce_paper.py    # 227 of 227 checks passed (~35 s, CPU, no API key)
+cd code && python3 -m pytest -q               # 184 passed
 ```
 
 The reproduction script copies `code/evaluation/results/` to a temporary

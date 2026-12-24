@@ -1,7 +1,7 @@
 # SemantOS — Data & Artifact Card
 
 **Dataset name:** SemantOS evidence-grounded LLM-advice audit corpora, measurements and annotation sheets
-**Version:** 1.0 (release of 2026-12-23; per-file hashes in [`data/MANIFEST_SHA256.csv`](data/MANIFEST_SHA256.csv), machine-readable summary in [`data/dataset_audit.json`](data/dataset_audit.json))
+**Version:** 1.1 (release of 2026-12-24; per-file hashes in [`data/MANIFEST_SHA256.csv`](data/MANIFEST_SHA256.csv), machine-readable summary in [`data/dataset_audit.json`](data/dataset_audit.json))
 **Paper:** *Cited but Not Correct: Auditing Decisions, Citations and Claims in Evidence-Grounded LLM Advice* (anonymous ACL 2027 submission; sources in `paper/`)
 **Language of documentation:** English.
 
@@ -17,9 +17,9 @@ committed sheet records it.
 
 | Quantity | Value | Where it is recorded |
 |---|---|---|
-| Released data files | **200** (24 CSV, 18 JSONL, 42 JSON arrays, 116 JSON objects) | `data/MANIFEST_SHA256.csv` |
+| Released data files | **207** (24 CSV, 18 JSONL, 42 JSON arrays, 123 JSON objects) | `data/MANIFEST_SHA256.csv` |
 | Total rows across files (JSONL lines + CSV data rows + JSON array elements) | **24,504** | `data/dataset_audit.json` → `summary.total_rows` |
-| Total bytes | **23,206,831** (≈23.2 MB) | `data/dataset_audit.json` → `summary.total_bytes` |
+| Total bytes | **23,334,435** (≈23.3 MB) | `data/dataset_audit.json` → `summary.total_bytes` |
 | JSONL parse errors / JSON parse errors / NaN or Infinity tokens / ragged CSV rows | **0 / 0 / 0 / 0** | `data/dataset_audit.json` → `hygiene` |
 | Controlled wake-up events (200 grid runs + 80 staged runs) | **8,000** | `corpora.kernel_controlled.wake_up_events` |
 | Temporal-holdout kernel events (120 runs) | **9,600** | `corpora.kernel_local.wake_up_events` |
@@ -82,13 +82,13 @@ Totals from `data/dataset_audit.json` (`summary.groups`):
 | Group | Files | Rows | Bytes | What it contains |
 |---|---:|---:|---:|---|
 | `kernel-measurements` | 18 | 3,488 | 2,252,763 | Local baseline operations, temporal-holdout kernel runs, controlled 8,000-event grid with 80 staged executions |
-| `sqlite-measurements` | 9 | 239 | 614,266 | SQLite synchronous × journal-mode runs, LLM answers/explanations, conflict-regime summary |
+| `sqlite-measurements` | 9 | 239 | 615,197 | SQLite synchronous × journal-mode runs, LLM answers/explanations, conflict-regime summary |
 | `optimizer-baselines` | 3 | 16,016 | 3,549,349 | Matched-budget random search, ε-greedy, UCB1 and GP-EI replay over the recorded training runs |
 | `llm-audit` | 89 | 1,084 | 3,655,237 | Main ten-LLM audit (prompts, raw responses, parsed answers, held-out replay), precision reruns, per-claim audit labels and summaries |
-| `llm-reruns` | 42 | 1,494 | 9,521,894 | Prompt-robustness, mitigation, reasoning, reliance redesign, evidence instances, assigned choice, text-evidence reruns and their controls |
+| `llm-reruns` | 45 | 1,494 | 9,553,961 | Prompt-robustness, mitigation, reasoning, reliance redesign, evidence instances, assigned choice, text-evidence reruns and their controls |
 | `llm-crosscheck` | 10 | 1,315 | 1,673,226 | Multi-LLM cross-check of claim labels/explanations/extraction (not human annotation) |
-| `gate-analysis` | 7 | 0 | 329,087 | Frozen verifier-gate evaluations, held-out and 270-variant audit, flag-only/repair modes, stress benchmark, repair consistency, trivial baselines |
-| `human-analysis` | 5 | 0 | 154,180 | Blind-extension scoring summary, dependence-aware claim-rate intervals, reliance-power summary, disagreement decomposition |
+| `gate-analysis` | 10 | 0 | 403,906 | Frozen verifier-gate evaluations, held-out and 270-variant audit, flag-only/repair modes, stress benchmark, repair consistency, trivial baselines |
+| `human-analysis` | 6 | 0 | 173,967 | Blind-extension scoring summary, dependence-aware claim-rate intervals, reliance-power summary, disagreement decomposition |
 | `blind-sheets` | 16 | 868 | 1,445,139 | Annotation sheets, returned labels and keys (claims, Round-3, variant-blind, blind extension) |
 | `human-study` | 1 | 0 | 11,690 | Stimuli of the not-yet-run human-impact study (no human data) |
 
@@ -396,7 +396,7 @@ claims = json.load(open("code/evaluation/results/model-audit-summary/claim-audit
 ```bash
 python3 scripts/audit_semantos_data.py --check          # manifest, hygiene, 0 kit responses
 cd code && python3 -m pytest -q tests/test_data_audit.py
-python3 code/evaluation/reproduce_paper.py              # 211 of 211 checks
+python3 code/evaluation/reproduce_paper.py              # 227 of 227 checks
 (cd code && python3 -m pytest -q)                       # full test suite
 python3 scripts/make_anonymous_release.py --out <new-dir> --zip
 ```

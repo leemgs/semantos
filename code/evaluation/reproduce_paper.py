@@ -1185,6 +1185,97 @@ def main():
               gp['frozen']['verifier_gate_sha256'] == 'effa9baed9b4b83504eedc2f5989caa2fceab5879a672648bedb334e010bda6d'
               and len(gp['frozen']['paraphrase_gate_sha256']) == 64)
 
+        # R3 robustness: scope/power, rule ablation, proxy calibration, structural robustness (new)
+        (tmp/'scope-power').mkdir(parents=True, exist_ok=True)
+        run('scope_power_analysis.py', '--out', tmp/'scope-power', '--tex', tmp/'scope-power.tex')
+        sp = json.loads((tmp/'scope-power/summary.json').read_text())
+        check('Scope/power JSON regenerates from committed block logs',
+              sp == json.loads((res/'scope-power/summary.json').read_text()))
+        same_file('Scope and power table', tmp/'scope-power.tex', 'scope-power.tex')
+        check('Scope: kernel pooled mean 162.4 SD 193.0 alt-better 3/20; SQLite mean 20.6 SD 37.3 V CI [-47.3,6.1] alt-better 3/10; MDE80 127/37; n80@20% 733/30; power@20% 7/33%',
+              (round(sp['kernel']['pooled20']['mean_pct'], 1), round(sp['kernel']['pooled20']['sd_pct'], 1), sp['kernel']['pooled20']['alt_better_blocks'],
+               round(sp['sqlite']['mean_pct'], 1), round(sp['sqlite']['sd_pct'], 1), sp['sqlite']['value_ci_pct'], sp['sqlite']['alt_better_blocks'],
+               round(sp['kernel']['pooled20']['mde80_pct_at_n']), round(sp['sqlite']['mde80_pct_at_n']),
+               sp['kernel']['pooled20']['n80_for_delta_pct']['20'], sp['sqlite']['n80_for_delta_pct']['20'],
+               round(100*sp['kernel']['pooled20']['power_at_n_for_delta_pct']['20']), round(100*sp['sqlite']['power_at_n_for_delta_pct']['20'])) ==
+              (162.4, 193.0, 3, 20.6, 37.3, [-47.3, 6.1], 3, 127, 37, 733, 30, 7, 33), str(sp['sqlite']['value_ci_pct']))
+
+        (tmp/'rule-ablation').mkdir(parents=True, exist_ok=True)
+        run('rule_ablation.py', '--out', tmp/'rule-ablation', '--tex', tmp/'rule-ablation.tex')
+        ra = json.loads((tmp/'rule-ablation/summary.json').read_text())
+        check('Rule-ablation JSON regenerates from committed labels',
+              ra == json.loads((res/'rule-ablation/summary.json').read_text()))
+        same_file('Rule-ablation table', tmp/'rule-ablation.tex', 'rule-ablation.tex')
+        lc = ra['ladder_claims97']; b60 = ra['ladder_blind60']; tb = ra['ladder_taskb27']
+        check('Rule ladder: 41/28/35/22 of 97; drop-quantifier gate 26/13/2; blind60 frozen 30/3/0/27, tol2 25/0/5/30, drop-both 10/0/20/30; taskb 14/1/0/12; judge union 18 (claim) / 28 (both) -> 14 / 16 under drop-both',
+              (lc['primary']['misstated'], lc['drop_quantifier']['misstated'], lc['drop_significance']['misstated'], lc['drop_both']['misstated'],
+               lc['drop_quantifier']['gate_on_claim_fragments']['tp'], lc['drop_quantifier']['gate_on_claim_fragments']['fp'], lc['drop_quantifier']['gate_on_claim_fragments']['fn'],
+               (b60['gate_primary']['tp'], b60['gate_primary']['fp'], b60['gate_primary']['fn'], b60['gate_primary']['tn']),
+               (b60['relax_quantifier_tol2']['tp'], b60['relax_quantifier_tol2']['fp'], b60['relax_quantifier_tol2']['fn'], b60['relax_quantifier_tol2']['tn']),
+               (b60['drop_both']['tp'], b60['drop_both']['fp'], b60['drop_both']['fn'], b60['drop_both']['tn']),
+               (tb['gate_primary']['tp'], tb['gate_primary']['fp'], tb['gate_primary']['fn'], tb['gate_primary']['tn']),
+               lc['primary']['judges']['claim']['union_accept_misstated'], lc['primary']['judges']['union_both_conditions']['accept_misstated'],
+               lc['drop_both']['judges']['claim']['union_accept_misstated'], lc['drop_both']['judges']['union_both_conditions']['accept_misstated']) ==
+              (41, 28, 35, 22, 26, 13, 2, (30, 3, 0, 27), (25, 0, 5, 30), (10, 0, 20, 30), (14, 1, 0, 12), 18, 28, 14, 16), str(lc['primary']['judges']['claim']))
+
+        (tmp/'proxy-calibration').mkdir(parents=True, exist_ok=True)
+        run('proxy_calibration.py', '--out', tmp/'proxy-calibration', '--tex', tmp/'proxy-calibration.tex')
+        pc = json.loads((tmp/'proxy-calibration/summary.json').read_text())
+        check('Proxy-calibration JSON regenerates from committed labels and records',
+              pc == json.loads((res/'proxy-calibration/summary.json').read_text()))
+        same_file('Proxy-calibration table', tmp/'proxy-calibration.tex', 'proxy-calibration.tex')
+        pv = pc['validation_blind60']
+        conds = {(c['set'], c['condition']): c for c in pc['conditions']}
+        check('Proxy calibration: blind 60 14/4/16/26 (sens 46.7, spec 86.7); PV original 65.9 / verify 39.4 / stats 43.4 / both 38.1; rankings 15/15 obs and PV, RG 12 preserved + 3 tie; paired verify 20 vs 0',
+              ((pv['tp'], pv['fp'], pv['fn'], pv['tn']), round(100*pv['sensitivity'], 1), round(100*pv['specificity'], 1),
+               round(100*conds[('mitigation', 'original')]['pi_pv'], 1), round(100*conds[('mitigation', 'verify')]['pi_pv'], 1),
+               round(100*conds[('mitigation', 'stats')]['pi_pv'], 1), round(100*conds[('mitigation', 'verify+stats')]['pi_pv'], 1),
+               pc['ranking_summary']['observed_holds'], pc['ranking_summary']['pv_holds'], pc['ranking_summary']['rg_status'],
+               pc['paired_proxy_tests']['mitigation: original vs verify']['discordant_orig_only'],
+               pc['paired_proxy_tests']['mitigation: original vs verify']['discordant_cond_only']) ==
+              ((14, 4, 16, 26), 46.7, 86.7, 65.9, 39.4, 43.4, 38.1, 15, 15, {'preserved': 12, 'tie_at_boundary': 3}, 20, 0), str(pc['ranking_summary']))
+
+        (tmp/'structural-robustness').mkdir(parents=True, exist_ok=True)
+        run('structural_robustness.py', '--out', tmp/'structural-robustness', '--tex', tmp/'structural-robustness.tex')
+        sr = json.loads((tmp/'structural-robustness/summary.json').read_text())
+        check('Structural-robustness JSON regenerates from committed benchmark and sheets',
+              sr == json.loads((res/'structural-robustness/summary.json').read_text()))
+        same_file('Structural-robustness table', tmp/'structural-robustness.tex', 'structural-robustness.tex')
+        sps = {p['name']: p for p in sr['surface_perturbations']}
+        check('Surface perturbations: 10 label-preserving ones identical (literal 192/11, structural 216/0); discourse_prefix two-tier 192/5; no_terminal_period literal abstain 432; nested source/template select theta=0 and OOF 216/0',
+              (sps['identity']['literal']['tp'], sps['identity']['literal']['fp'], sps['identity']['structural']['tp'], sps['identity']['structural']['fp'],
+               sps['discourse_prefix']['two_tier_0_5']['tp'], sps['no_terminal_period']['literal']['abstain'],
+               sr['nested_validation']['nested_source']['all_folds_theta_zero'], sr['nested_validation']['nested_template']['all_folds_theta_zero'],
+               sr['nested_validation']['nested_template']['out_of_fold_confusion']['tp'], sr['nested_validation']['nested_template']['out_of_fold_confusion']['fp']) ==
+              (192, 11, 216, 0, 192, 432, True, True, 216, 0), str(sps['discourse_prefix']['two_tier_0_5']))
+        rr = sr['reread_anatomy']
+        check('Reread anatomy: 2 duplicate groups, 18/27 agreement unchanged after majority alignment (S03->Y, S25->N); gate vs second 12/3/7/5, 9 of 10 disagreements on human-disagreement items, one elsewhere (S27/B55); gate vs first 26/27',
+              (rr['duplicate_consistency']['groups'], rr['duplicate_consistency']['items'], rr['duplicate_consistency']['recorded_conflicts_within_group'],
+               rr['duplicate_consistency']['agreement_first_vs_second'], rr['duplicate_consistency']['aligned_relabels'],
+               rr['gate_vs_second_reading']['tp'], rr['gate_vs_second_reading']['fp'], rr['gate_vs_second_reading']['fn'], rr['gate_vs_second_reading']['tn'],
+               rr['gate_vs_second_disagreement_on_human_disagreement'], len(rr['gate_vs_second_disagreement_elsewhere']),
+               rr['gate_vs_first_reading']['agreements']) ==
+              (2, 6, 2, '18/27', {'S03': 'Y', 'S25': 'N'}, 12, 3, 7, 5, 9, 1, 26), str(rr['gate_vs_second_reading']))
+
+        body_r3 = ''.join((PAPER/f).read_text() for f in ('005-abstract.tex', '010-introduction.tex', '040-protocol.tex', '050-results.tex', '060-discussion.tex', '100-conclusion.tex'))
+        read3 = (PAPER/'110-appendix.tex').read_text()
+        import re as _re
+        abs_src = (PAPER/'005-abstract.tex').read_text()
+        abs_txt = abs_src.replace('\\begin{abstract}', '').replace('\\end{abstract}', '')
+        abs_txt = abs_txt.replace('$\\varepsilon>0$', 'ε>0').replace('\\%', '%').replace('$\\rho>0$', 'ρ>0').replace('--', '–').replace('$\\kappa=0.90$', 'κ=0.90').replace('~', ' ').replace('\\', '')
+        abs_words = len(abs_txt.split())
+        check('Abstract stays within 200 words and states the C1-C3 fixes: 198 words, nine of ten, 41/97 (full-context 32/77), matches the literal gate',
+              abs_words <= 200 and all(t in abs_src for t in ('nine of ten models reproduce', '41/97 audited claims (full-context 32/77)', 'nine of ten models reproduce the selector', 'matches the literal gate')), f'{abs_words} words')
+        check('Body quotes the R3 fixes: 22/97, at least one judge accepts 28, app:ablation, app:proxycal, app:epsilon, 32/77, 28.6% unseen; no wrong Appendix X on 0/24',
+              all(t in body_r3 for t in ('22/97', 'at least one judge accepts 28', 'app:ablation', 'app:proxycal', 'app:epsilon',
+                                          '32/77', 'Appendices~\\ref{app:gate}, \\ref{app:para}', 'second (author) reading',
+                                          'inconclusive with an upper bound'))
+              and '0/24; Appendix~\\ref{app:disagreement}' not in body_r3)
+        check('Appendix quotes R3 tables and texts: tab:scope-power, tab:rule-ablation, tab:proxy-calibration, tab:struct-robust, tab:regime-detail-b, Rogan--Gladen, S03/S25, B55, four scripts',
+              all(t in read3 for t in ('tab:scope-power', 'tab:rule-ablation', 'tab:proxy-calibration', 'tab:struct-robust',
+                                       'tab:regime-detail-b', 'Rogan--Gladen', 'S03$\\to$Y, S25$\\to$N', 'S27', 'B55',
+                                       'scope\\_power\\_analysis.py', 'rule\\_ablation.py', 'proxy\\_calibration.py', 'structural\\_robustness.py')))
+
         if a.keep:
             if a.keep.exists():
                 shutil.rmtree(a.keep)

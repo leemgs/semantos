@@ -78,13 +78,14 @@ taskA-adjudication.csv) and read the 27 SQLite explanations
 (taskB-sqlite.csv; 26/27 agreement, kappa 0.926). No
 LLM-superiority, deployment-efficacy or production-safety result is claimed.
 
-Current PDF: 68 pages (body fills pages 1-8 and the Conclusion ends on page 8;
-Limitations starts on page 9; Use of AI assistants and references from page
-12; the appendix starts on page 17; Appendix Y, Paraphrase-Robust Structural
-Layer, is the last section).
-Abstract: 199 whitespace-separated words (limit 200), synced word for word
+Current PDF: 75 pages (body fills pages 1-8 and the Conclusion ends on page 8;
+Limitations starts on page 9; Ethical considerations on page 11; Use of AI
+assistants and references from page 12; the appendix starts on page 17;
+Appendix Y, Paraphrase-Robust Structural Layer (with the R3 surface-perturbation
+and re-reading-anatomy analyses), is the last section).
+Abstract: 198 whitespace-separated words (limit 200), synced word for word
 with the plain-text field in paper/arr-submission-form.md.
-reproduce_paper.py: 211 of 211 checks; pytest 178 passed.
+reproduce_paper.py: 227 of 227 checks; pytest 184 passed.
 
 Originality, theory and 2025-2026 related work (2026-12-19)
 ----------------------------------------------------------
@@ -461,3 +462,51 @@ ACL 2027 ARR review fixes: call accounting, claim-table symmetry, body-appendix 
   reproduce_paper.py 197 of 197 checks; pytest 158 passed;
   audit_semantos_data.py --check OK (203 files); anonymous release 443 files
   with 0 identifying hits.
+
+
+Reviewer-v2 rigor pass (2026-12-24)
+-----------------------------------
+Four deterministic analyses on committed records only (no new model call, label
+or human response; portal, Kaggle and vault untouched), each with a paper
+table, a summary JSON and tests in code/tests/test_r3_robustness.py:
+
+- scope_power_analysis.py (Appendix O, Table 43): block-level counter-defaults
+  (kernel 3/20 blocks, mean -14.0%; SQLite 3/10, mean -8.5%; I1 4 ms 5/10) and
+  the power of the held-out replay (per-block SD 175.1/217.4/193.0/37.3%;
+  MDE80 174/217/127/37%; n80@20% 604/930/733/30; power@20% 6/6/7/33%;
+  SQLite 16 blocks for the observed CI to exclude zero).
+- rule_ablation.py (Appendix U.1, Table 57): overstatement and gate-rule ladder
+  (97 claims primary/drop-quantifier/drop-significance/drop-both/majority
+  41/28/35/22/36 of 97; gate on claim fragments 39/0/2 -> 26/13/2; blind 60
+  30/3/0/27 -> 25/0/5/30 (8/10 rule) -> 10/0/20/30 (drop both); Task B
+  14/1/0/12 -> 10/1/4/12 -> 7/1/7/12; eight judges union 18/41 and 28/41 ->
+  14/22 and 16/22 under drop-both, BA 0.47-0.68 -> 0.44-0.57).
+- proxy_calibration.py (Appendix S.2, Table 49): proxy validation on the blind
+  60 (TP14/FP4/FN16/TN26; sens 46.7%, spec 86.7%, PPV 77.8%, NPV 61.9%),
+  predictive-value correction (0.381+0.397p) and Rogan-Gladen correction
+  (identifiable only for observed p in [13.3%,46.7%]); all 15 claimed rankings
+  hold under the proxy and under PV, none reverses under RG (12 preserved, 3
+  ties at the boundary); paired exact McNemar tests per condition.
+- structural_robustness.py (Appendix Y, Table 71): 12 surface perturbations of
+  the 432-statement benchmark (10 label-preserving ones identical: literal
+  192/11, structural 216/0, two-tier 214/4; discourse prefix moves the router
+  to 192/5; missing final period triggers literal abstain 432), nested
+  leave-one-source-out (6 folds) and leave-one-template-out (27 folds) at
+  theta=0, and the Task B re-reading anatomy (two duplicate groups of three
+  byte-identical texts labelled Y/N/Y and N/Y/N; majority alignment S03->Y,
+  S25->N leaves 18/27 unchanged; 9 of 10 gate-reread disagreements are the 9
+  human-boundary items, the tenth is S27/B55; gate vs first reading 26/27).
+
+Body and appendix edits: C1-C10 fixes (Appendix U/Y cross-reference, judge
+union wording, abstract/conclusion denominators and 198 words, Table 39 unit
+42%, Table 5 SQLite denominator, URL in a footnote, Phi-4 parameter source,
+definitions in Section 4, related-work paragraph on ALICE/AIS omissions,
+"second (author) reading", "inconclusive with an upper bound"), Table 5, Tables 13,
+41-42, 49, 52, 57-59 re-typeset at 5.8-8.1 pt, and a short answer to
+the reliance design question in Appendix I.
+
+Verification: 75 pages; body fills pages 1-8 (Conclusion ends on page 8,
+Limitations starts on page 9); 0 overfull hboxes; no undefined references or
+citations; aclpubcheck [final] All Clear; anonymity clean; reproduce_paper.py
+227 of 227 checks; pytest 184 passed; audit_semantos_data.py --check OK
+(207 files, 24,504 rows, 23,334,435 bytes); abstract 198 words.

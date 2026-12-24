@@ -1,0 +1,30 @@
+\begin{adjustbox}{max width=\textwidth}
+{\scriptsize\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+$a$ vs.\ selector & Blocks & $\bar d$\% $\pm$ half & SD\% & $a$ better & $d$ there & $V$ 95\% interval \\
+\midrule
+Kernel 5\,ms & 10 & 145.0 $\pm$ 125.2 & 175.1 & 1/10 & $-16.3$ & $[-270.2, -19.8]$ \\
+Kernel 8\,ms & 10 & 179.8 $\pm$ 155.6 & 217.4 & 2/10 & $-12.8$ & $[-335.4, -24.2]$ \\
+Kernel pooled 20 & 20 & 162.4 $\pm$ 90.3 & 193.0 & 3/20 & $-14.0$ & $[-252.7, -72.1]$ \\
+SQLite conflict & 10 & 20.6 $\pm$ 26.6 & 37.3 & 3/10 & $-8.5$ & $[-47.3, 6.1]$ \\
+I1 4\,ms & 10 & 171.3 $\pm$ 200.8 & 280.8 & 5/10 & $-29.6$ & $[-372.1, 29.5]$ \\
+\bottomrule
+\end{tabular}
+}
+\end{adjustbox}
+\par\vspace{3pt}
+\begin{adjustbox}{max width=\textwidth}
+{\scriptsize\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Regime & MDE$_{80}$ & $n_{80}$@10\% & $n_{80}$@20\% & $n_{80}$@30\% & power@20\% & power@30\% \\
+\midrule
+Kernel 5\,ms & 174\% & 2408 & 604 & 270 & 6\% & 8\% \\
+Kernel 8\,ms & 217\% & 3714 & 930 & 415 & 6\% & 7\% \\
+Kernel pooled 20 & 127\% & 2925 & 733 & 327 & 7\% & 10\% \\
+SQLite conflict & 37\% & 111 & 30 & 15 & 33\% & 62\% \\
+\bottomrule
+\end{tabular}
+}
+\end{adjustbox}

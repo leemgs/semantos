@@ -130,6 +130,10 @@ GROUP_BY_DIR = {
     "gate-paraphrase": "gate-analysis",
     "reliance-cluster": "llm-reruns",
     "epsilon-regime": "llm-reruns",
+    "scope-power": "llm-reruns",
+    "rule-ablation": "gate-analysis",
+    "proxy-calibration": "human-analysis",
+    "structural-robustness": "gate-analysis",
 }
 
 
