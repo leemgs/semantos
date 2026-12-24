@@ -78,3 +78,18 @@ analyses are labelled exploratory.
   of `paper/results/r6_prereg_protocol.md`:
   887c18a3c901e2e3091f36ade44f17e9ac96f7c1840172ac1b2465a45b6b36ed (recorded in
   git; the pre-scrub hash stays in `r6_prereg_LOCK.sha256`).
+
+- 2026-12-25 (KST): protocol text count slip: v1 section 5 wrote "(50)" items
+  per template; the family has 4 + 4 + 40 = **48** items (the item
+  construction is exactly as specified: four table, four graph, forty
+  retrieval items). The tables and text use 48.
+- 2026-12-25 (KST): auxiliary, display-only scripts written after the lock and
+  not part of any decision rule: `r6_tables.py` (generates the three appendix
+  tables from the committed summaries) and `r6_local_models.py` +
+  `r6_free_gpu.ipynb` (the `$0` free-GPU runner for the two unexecuted model
+  arms, same prompts, schemas, seeds and scoring).
+- 2026-12-25 (KST): to keep the main body within 8 pages after the R6
+  additions, the `tab:gate-boundary` float was moved from Section 5.6 to
+  Appendix Y (its caption, label and table file are unchanged; references
+  resolve) and several redundant phrases of Sections 5.1-5.6 were tightened.
+  No number, claim or citation was removed.
