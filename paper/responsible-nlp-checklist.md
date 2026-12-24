@@ -297,7 +297,7 @@ check.
   Limitations (required) begins on page 9 and ends on page 11; Ethical
   considerations on page 11 (Use of AI assistants on page 12); references from
   page 12 (ending on page 16 where the appendix begins); appendix from page
-  16; 61 pages in total (Appendix W, Multiplicity of the Quoted Tests, is the last appendix section and Tables 56-57 close the document).
+  16; 64 pages in total (Appendix X, Disagreement Decomposition and Gate Baselines, is the last appendix section and Tables 58-60 close the document).
 - Abstract: 198 whitespace-separated words in the current source; the ARR form
   plain-text abstract field in `paper/arr-submission-form.md` is synced word
   for word with it (both within the 200-word limit).
@@ -311,7 +311,7 @@ check.
   `scripts/check_pdf_anonymity.py` (text, metadata and links) in `make check`.
 - Anonymity: no author name, e-mail, earlier venue, old project name, self-
   citation or acknowledgments in the PDF text; system named GroundKern.
-  `scripts/make_anonymous_release.py` builds the 419-file release with no
+  `scripts/make_anonymous_release.py` builds the 434-file release with no
   identifying match.
 - aclpubcheck (final-mode build of the same sources): "All Clear!".
 - Widths: no table, figure or text extends beyond the text block or a column

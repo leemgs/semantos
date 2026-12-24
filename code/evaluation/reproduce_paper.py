@@ -991,6 +991,64 @@ def main():
         check('Figure 1 uses bold rather than underline for the false comparison',
               '\\textbf{which is lower than the lowest P95' in (PAPER/'010-introduction.tex').read_text()
               and '\\uline{' not in (PAPER/'010-introduction.tex').read_text())
+        # disagreement decomposition and trivial gate baselines (new)
+        run('disagreement_audit.py', 'evaluate', '--results', res, '--paper', PAPER,
+            '--out', tmp/'disagreement-audit', '--tex-panel', tmp/'disagreement-panel.tex',
+            '--tex-taskb', tmp/'disagreement-taskb.tex')
+        same_file('Disagreement panel table', tmp/'disagreement-panel.tex', 'disagreement-panel.tex')
+        same_file('Disagreement Task B table', tmp/'disagreement-taskb.tex', 'disagreement-taskb.tex')
+        dj = json.loads((tmp/'disagreement-audit/summary.json').read_text())
+        check('Disagreement JSON regenerates from released sheets',
+              dj == json.loads((res/'disagreement-audit/summary.json').read_text()))
+        dp, dt = dj['panel_97'], dj['taskb_27']
+        got = {k: v['pairs'] for k, v in dp['disagreement_classification'].items()}
+        check('97-claim panel: verified 41/97, non-author majority 36/97 (McNemar 0.0625), 21 disagreements = 10 scope + 4 part-whole + 3 significance + 2 range + 2 stale sheet; kappa2 .808 -> .848 -> .954 (annotator 2), .871 -> .977 (annotator 3); unanimous 82',
+              dp['verified_misstated_count'] == 41
+              and dp['majority_of_three']['misstated_count'] == 36
+              and dp['majority_of_three']['mcnemar_vs_verified']['exact_p'] == 0.0625
+              and dp['disagreement_total'] == 21
+              and got == {'scope_parenthetical': 10, 'part_whole_boundary': 4,
+                          'significance_strictness': 3, 'range_basis': 2, 'stale_sheet_row': 2}
+              and abs(dp['annotators']['annotator2']['all']['kappa_binary'] - 0.808) < 0.001
+              and abs(dp['annotators']['annotator2']['excl_stale_sheet_rows']['kappa_binary'] - 0.8476) < 0.0005
+              and abs(dp['annotators']['annotator2']['excl_stale_and_scope']['kappa_binary'] - 0.9537) < 0.0005
+              and abs(dp['annotators']['annotator3']['excl_stale_and_scope']['kappa_binary'] - 0.9767) < 0.0005
+              and dp['unanimous_four_raters'] == 82,
+              str(got))
+        check('Task B two readings: 18/27 agree, kappa 0.323, PABAK 0.333, AC1 0.365, Ppos/Pneg 0.727/0.571, McNemar marginal 0.180, complete/incomplete 66.7% each, 16/23 distinct, 2/2 duplicate groups mixed for second / 0/2 first',
+              dt['agree_count'] == 18
+              and abs(dt['kappa'] - 0.3231) < 0.001
+              and abs(dt['pabak'] - 0.3333) < 0.001
+              and abs(dt['gwet_ac1'] - 0.3648) < 0.001
+              and abs(dt['positive_agreement'] - 0.7273) < 0.001
+              and abs(dt['negative_agreement'] - 0.5714) < 0.001
+              and abs(dt['mcnemar_marginal']['exact_p'] - 0.1797) < 0.001
+              and dt['by_completeness']['complete']['n'] == 12
+              and dt['by_completeness']['incomplete']['n'] == 15
+              and dt['distinct_texts']['n'] == 23
+              and all(not g['second_consistent'] and g['first_consistent'] for g in dt['duplicate_groups']))
+        run('gate_baseline_audit.py', 'evaluate', '--results', res, '--paper', PAPER,
+            '--out', tmp/'gate-baselines', '--tex', tmp/'gate-baselines.tex')
+        same_file('Gate baselines table', tmp/'gate-baselines.tex', 'gate-baselines.tex')
+        gb = json.loads((tmp/'gate-baselines/summary.json').read_text())
+        check('Gate baseline JSON regenerates',
+              gb == json.loads((res/'gate-baselines/summary.json').read_text()))
+        gd = gb['datasets']
+        check('Trivial baselines: frozen gate kappa .838/.900/.926/.650; number-only -.482/.233/.410/.380; keyword-only .333/.033/.000/.000; lexical Jaccard AUROC .391/.554/.687/.327',
+              [round(gd[k]['gate']['kappa'], 3) for k in ('stress432', 'blind60', 'taskb27', 'unseen38')]
+              == [0.838, 0.9, 0.926, 0.65]
+              and [round(gd[k]['number_only']['kappa'], 3) for k in ('stress432', 'blind60', 'taskb27', 'unseen38')]
+              == [-0.481, 0.233, 0.41, 0.38]
+              and [round(gd[k]['keyword_only']['kappa'], 3) for k in ('stress432', 'blind60', 'taskb27', 'unseen38')]
+              == [0.333, 0.033, 0.0, 0.0]
+              and [round(gd[k]['lexical_jaccard']['auroc'], 3) for k in ('stress432', 'blind60', 'taskb27', 'unseen38')]
+              == [0.391, 0.554, 0.687, 0.327])
+        body_dj = ''.join((PAPER/f).read_text() for f in ('050-results.tex', '110-appendix.tex'))
+        check('Paper quotes disagreement decomposition and gate baselines: app:disagreement, 36/97, tab:disagreement-panel/taskb, tab:gate-baselines, 0.848, 0.954, 0.977, 0.0625, PABAK, number-only, keyword-only',
+              all(t in body_dj for t in ('app:disagreement', '36/97', 'tab:disagreement-panel',
+                                          'tab:disagreement-taskb', 'tab:gate-baselines', '0.848',
+                                          '0.954', '0.977', '0.0625', 'PABAK', 'number-only',
+                                          'keyword-only', '59.3\\%', '0.180')))
 
         if a.keep:
             if a.keep.exists():

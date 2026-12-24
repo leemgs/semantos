@@ -124,6 +124,8 @@ GROUP_BY_DIR = {
     "claim-rate-ci": "human-analysis",
     "reliance-power": "human-analysis",
     "multiple-comparison": "human-analysis",
+    "disagreement-audit": "human-analysis",
+    "gate-baselines": "gate-analysis",
 }
 
 

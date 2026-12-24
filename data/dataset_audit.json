@@ -22,9 +22,9 @@
     "note": "Sums and checks over the released data files only. The earlier prototype under code/legacy/, archive/, ppt/ and internal review worksheets are excluded from the anonymous release and from this audit."
   },
   "summary": {
-    "files": 198,
+    "files": 200,
     "total_rows": 24504,
-    "total_bytes": 23185543,
+    "total_bytes": 23206831,
     "groups": {
       "blind-sheets": {
         "files": 16,
@@ -32,14 +32,14 @@
         "bytes": 1445139
       },
       "gate-analysis": {
-        "files": 6,
+        "files": 7,
         "rows": 0,
-        "bytes": 324619
+        "bytes": 329087
       },
       "human-analysis": {
-        "files": 4,
+        "files": 5,
         "rows": 0,
-        "bytes": 137360
+        "bytes": 154180
       },
       "human-study": {
         "files": 1,
@@ -79,7 +79,7 @@
     }
   },
   "hygiene": {
-    "files_scanned": 198,
+    "files_scanned": 200,
     "jsonl_parse_errors": 0,
     "json_parse_errors": 0,
     "nan_or_infinity_tokens": 0,

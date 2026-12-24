@@ -1,0 +1,642 @@
+{
+  "panel_97": {
+    "n": 97,
+    "verified_misstated_count": 41,
+    "verified_misstated_wilson": [
+      0.4227,
+      0.3292,
+      0.5221
+    ],
+    "annotators": {
+      "annotator1": {
+        "all": {
+          "n": 97,
+          "agree_7_count": 92,
+          "agreement_7": 0.9485,
+          "kappa_7": 0.918,
+          "agree_binary_count": 93,
+          "agreement_binary": 0.9588,
+          "agreement_binary_wilson": [
+            0.9588,
+            0.8987,
+            0.9838
+          ],
+          "kappa_binary": 0.9144,
+          "pabak": 0.9175,
+          "gwet_ac1": 0.9206,
+          "positive_agreement": 0.9487,
+          "negative_agreement": 0.9655,
+          "annotator_misstated_count": 37
+        },
+        "excl_stale_sheet_rows": {
+          "n": 95,
+          "agree_7_count": 90,
+          "agreement_7": 0.9474,
+          "kappa_7": 0.9173,
+          "agree_binary_count": 91,
+          "agreement_binary": 0.9579,
+          "agreement_binary_wilson": [
+            0.9579,
+            0.8967,
+            0.9835
+          ],
+          "kappa_binary": 0.9132,
+          "pabak": 0.9158,
+          "gwet_ac1": 0.9184,
+          "positive_agreement": 0.9487,
+          "negative_agreement": 0.9643,
+          "annotator_misstated_count": 37
+        },
+        "excl_stale_and_scope": {
+          "n": 90,
+          "agree_7_count": 85,
+          "agreement_7": 0.9444,
+          "kappa_7": 0.9094,
+          "agree_binary_count": 86,
+          "agreement_binary": 0.9556,
+          "agreement_binary_wilson": [
+            0.9556,
+            0.8912,
+            0.9826
+          ],
+          "kappa_binary": 0.9057,
+          "pabak": 0.9111,
+          "gwet_ac1": 0.9161,
+          "positive_agreement": 0.9412,
+          "negative_agreement": 0.9643,
+          "annotator_misstated_count": 32
+        }
+      },
+      "annotator2": {
+        "all": {
+          "n": 97,
+          "agree_7_count": 88,
+          "agreement_7": 0.9072,
+          "kappa_7": 0.8558,
+          "agree_binary_count": 88,
+          "agreement_binary": 0.9072,
+          "agreement_binary_wilson": [
+            0.9072,
+            0.833,
+            0.9504
+          ],
+          "kappa_binary": 0.808,
+          "pabak": 0.8144,
+          "gwet_ac1": 0.8206,
+          "positive_agreement": 0.8861,
+          "negative_agreement": 0.9217,
+          "annotator_misstated_count": 38
+        },
+        "excl_stale_sheet_rows": {
+          "n": 95,
+          "agree_7_count": 88,
+          "agreement_7": 0.9263,
+          "kappa_7": 0.8855,
+          "agree_binary_count": 88,
+          "agreement_binary": 0.9263,
+          "agreement_binary_wilson": [
+            0.9263,
+            0.8556,
+            0.9639
+          ],
+          "kappa_binary": 0.8476,
+          "pabak": 0.8526,
+          "gwet_ac1": 0.8577,
+          "positive_agreement": 0.9091,
+          "negative_agreement": 0.9381,
+          "annotator_misstated_count": 36
+        },
+        "excl_stale_and_scope": {
+          "n": 90,
+          "agree_7_count": 88,
+          "agreement_7": 0.9778,
+          "kappa_7": 0.9654,
+          "agree_binary_count": 88,
+          "agreement_binary": 0.9778,
+          "agreement_binary_wilson": [
+            0.9778,
+            0.9226,
+            0.9939
+          ],
+          "kappa_binary": 0.9537,
+          "pabak": 0.9556,
+          "gwet_ac1": 0.9573,
+          "positive_agreement": 0.9722,
+          "negative_agreement": 0.9815,
+          "annotator_misstated_count": 36
+        }
+      },
+      "annotator3": {
+        "all": {
+          "n": 97,
+          "agree_7_count": 90,
+          "agreement_7": 0.9278,
+          "kappa_7": 0.885,
+          "agree_binary_count": 91,
+          "agreement_binary": 0.9381,
+          "agreement_binary_wilson": [
+            0.9381,
+            0.8716,
+            0.9713
+          ],
+          "kappa_binary": 0.8707,
+          "pabak": 0.8763,
+          "gwet_ac1": 0.8818,
+          "positive_agreement": 0.9211,
+          "negative_agreement": 0.9492,
+          "annotator_misstated_count": 35
+        },
+        "excl_stale_sheet_rows": {
+          "n": 95,
+          "agree_7_count": 88,
+          "agreement_7": 0.9263,
+          "kappa_7": 0.884,
+          "agree_binary_count": 89,
+          "agreement_binary": 0.9368,
+          "agreement_binary_wilson": [
+            0.9368,
+            0.869,
+            0.9707
+          ],
+          "kappa_binary": 0.869,
+          "pabak": 0.8737,
+          "gwet_ac1": 0.8785,
+          "positive_agreement": 0.9211,
+          "negative_agreement": 0.9474,
+          "annotator_misstated_count": 35
+        },
+        "excl_stale_and_scope": {
+          "n": 90,
+          "agree_7_count": 88,
+          "agreement_7": 0.9778,
+          "kappa_7": 0.9649,
+          "agree_binary_count": 89,
+          "agreement_binary": 0.9889,
+          "agreement_binary_wilson": [
+            0.9889,
+            0.9397,
+            0.998
+          ],
+          "kappa_binary": 0.9767,
+          "pabak": 0.9778,
+          "gwet_ac1": 0.9787,
+          "positive_agreement": 0.9859,
+          "negative_agreement": 0.9908,
+          "annotator_misstated_count": 35
+        }
+      }
+    },
+    "disagreement_count": {
+      "annotator1": 5,
+      "annotator2": 9,
+      "annotator3": 7
+    },
+    "sensitivity": {
+      "exclude_stale_sheet_rows": {
+        "n": 95,
+        "ids": [
+          48,
+          53
+        ]
+      },
+      "exclude_stale_and_scope_items": {
+        "n": 90,
+        "ids": [
+          48,
+          53,
+          58,
+          63,
+          69,
+          73,
+          77
+        ]
+      },
+      "rate_verified": {
+        "count": 41,
+        "n": 97,
+        "pct": 42.3,
+        "wilson": [
+          0.4227,
+          0.3292,
+          0.5221
+        ]
+      },
+      "rate_non_author_majority": {
+        "count": 36,
+        "n": 97,
+        "pct": 37.1,
+        "wilson": [
+          0.3711,
+          0.2816,
+          0.4705
+        ]
+      }
+    },
+    "disagreement_total": 21,
+    "disagreement_classification": {
+      "scope_parenthetical": {
+        "label": "Parenthetical scope: ``all retrieval runs (runs 0--5)''",
+        "pairs": 10,
+        "share": 0.4762,
+        "items": [
+          58,
+          63,
+          69,
+          73,
+          77
+        ],
+        "detail": [
+          {
+            "annotator": "annotator2",
+            "id": 58,
+            "verified": "overstated",
+            "annotator_label": "correct",
+            "claim": "s50000_aall is lowest across all retrieval runs"
+          },
+          {
+            "annotator": "annotator2",
+            "id": 63,
+            "verified": "overstated",
+            "annotator_label": "correct",
+            "claim": "s50000_aall is lowest across all retrieval runs"
+          },
+          {
+            "annotator": "annotator2",
+            "id": 69,
+            "verified": "overstated",
+            "annotator_label": "correct",
+            "claim": "s50000_aall is lowest across all retrieval runs"
+          },
+          {
+            "annotator": "annotator2",
+            "id": 73,
+            "verified": "overstated",
+            "annotator_label": "correct",
+            "claim": "s50000_aall is lowest across all retrieval runs"
+          },
+          {
+            "annotator": "annotator2",
+            "id": 77,
+            "verified": "overstated",
+            "annotator_label": "correct",
+            "claim": "s50000_aall is lowest across all retrieval runs"
+          },
+          {
+            "annotator": "annotator3",
+            "id": 58,
+            "verified": "overstated",
+            "annotator_label": "correct",
+            "claim": "s50000_aall is lowest across all retrieval runs"
+          },
+          {
+            "annotator": "annotator3",
+            "id": 63,
+            "verified": "overstated",
+            "annotator_label": "correct",
+            "claim": "s50000_aall is lowest across all retrieval runs"
+          },
+          {
+            "annotator": "annotator3",
+            "id": 69,
+            "verified": "overstated",
+            "annotator_label": "correct",
+            "claim": "s50000_aall is lowest across all retrieval runs"
+          },
+          {
+            "annotator": "annotator3",
+            "id": 73,
+            "verified": "overstated",
+            "annotator_label": "correct",
+            "claim": "s50000_aall is lowest across all retrieval runs"
+          },
+          {
+            "annotator": "annotator3",
+            "id": 77,
+            "verified": "overstated",
+            "annotator_label": "correct",
+            "claim": "s50000_aall is lowest across all retrieval runs"
+          }
+        ]
+      },
+      "part_whole_boundary": {
+        "label": "Part--whole boundary (``partly wrong'')",
+        "pairs": 4,
+        "share": 0.1905,
+        "items": [
+          11,
+          25,
+          43
+        ],
+        "detail": [
+          {
+            "annotator": "annotator1",
+            "id": 11,
+            "verified": "partly wrong",
+            "annotator_label": "correct",
+            "claim": "s50000_aall lowest at 82.488; all five cited runs below 100 us"
+          },
+          {
+            "annotator": "annotator2",
+            "id": 25,
+            "verified": "wrong",
+            "annotator_label": "partly wrong",
+            "claim": "these are significantly lower than those of the other configurations"
+          },
+          {
+            "annotator": "annotator3",
+            "id": 11,
+            "verified": "partly wrong",
+            "annotator_label": "correct",
+            "claim": "s50000_aall lowest at 82.488; all five cited runs below 100 us"
+          },
+          {
+            "annotator": "annotator3",
+            "id": 43,
+            "verified": "wrong",
+            "annotator_label": "partly wrong",
+            "claim": "both s1000000 configurations consistently above 800 us"
+          }
+        ]
+      },
+      "significance_strictness": {
+        "label": "``Significantly lower'' with no test",
+        "pairs": 3,
+        "share": 0.1429,
+        "items": [
+          19,
+          21,
+          27
+        ],
+        "detail": [
+          {
+            "annotator": "annotator1",
+            "id": 19,
+            "verified": "overstated",
+            "annotator_label": "correct",
+            "claim": "these are significantly lower than those of the other configurations"
+          },
+          {
+            "annotator": "annotator1",
+            "id": 21,
+            "verified": "overstated",
+            "annotator_label": "correct",
+            "claim": "these are significantly lower than those of the other configurations"
+          },
+          {
+            "annotator": "annotator1",
+            "id": 27,
+            "verified": "overstated",
+            "annotator_label": "correct",
+            "claim": "these are significantly lower than those of other configurations"
+          }
+        ]
+      },
+      "range_basis": {
+        "label": "Range of cited runs vs all runs",
+        "pairs": 2,
+        "share": 0.0952,
+        "items": [
+          33,
+          55
+        ],
+        "detail": [
+          {
+            "annotator": "annotator1",
+            "id": 33,
+            "verified": "wrong",
+            "annotator_label": "correct",
+            "claim": "cited s50000_aall values range from 82.488 to 126.36"
+          },
+          {
+            "annotator": "annotator2",
+            "id": 55,
+            "verified": "correct",
+            "annotator_label": "wrong",
+            "claim": "cited s50000_aall runs range 93.049-183.217"
+          }
+        ]
+      },
+      "stale_sheet_row": {
+        "label": "Stale blind-sheet row (another seed's sentence)",
+        "pairs": 2,
+        "share": 0.0952,
+        "items": [
+          48,
+          53
+        ],
+        "detail": [
+          {
+            "annotator": "annotator2",
+            "id": 48,
+            "verified": "correct",
+            "annotator_label": "wrong",
+            "claim": "lists all ten s50000_aall values"
+          },
+          {
+            "annotator": "annotator2",
+            "id": 53,
+            "verified": "correct",
+            "annotator_label": "wrong",
+            "claim": "ranges for all four configurations"
+          }
+        ]
+      }
+    },
+    "majority_of_three": {
+      "misstated_count": 36,
+      "misstated_rate": 0.3711,
+      "misstated_wilson": [
+        0.3711,
+        0.2816,
+        0.4705
+      ],
+      "agreement_with_verified_count": 92,
+      "agreement_with_verified": 0.9485,
+      "differences": [
+        {
+          "id": 58,
+          "verified": "overstated",
+          "majority_blind": 0,
+          "blind_labels": [
+            "overstated",
+            "correct",
+            "correct"
+          ]
+        },
+        {
+          "id": 63,
+          "verified": "overstated",
+          "majority_blind": 0,
+          "blind_labels": [
+            "overstated",
+            "correct",
+            "correct"
+          ]
+        },
+        {
+          "id": 69,
+          "verified": "overstated",
+          "majority_blind": 0,
+          "blind_labels": [
+            "overstated",
+            "correct",
+            "correct"
+          ]
+        },
+        {
+          "id": 73,
+          "verified": "overstated",
+          "majority_blind": 0,
+          "blind_labels": [
+            "overstated",
+            "correct",
+            "correct"
+          ]
+        },
+        {
+          "id": 77,
+          "verified": "overstated",
+          "majority_blind": 0,
+          "blind_labels": [
+            "overstated",
+            "correct",
+            "correct"
+          ]
+        }
+      ],
+      "differences_are_scope_items": true,
+      "mcnemar_vs_verified": {
+        "verified_yes_majority_no": 5,
+        "verified_no_majority_yes": 0,
+        "exact_p": 0.0625
+      }
+    },
+    "unanimous_four_raters": 82,
+    "items_with_any_disagreement": 15
+  },
+  "taskb_27": {
+    "n": 27,
+    "first_yes": 14,
+    "second_yes": 19,
+    "confusion": {
+      "both_yes": 12,
+      "first_no_second_yes": 7,
+      "first_yes_second_no": 2,
+      "both_no": 6
+    },
+    "agree_count": 18,
+    "agreement": 0.6667,
+    "agreement_wilson": [
+      0.6667,
+      0.4782,
+      0.8136
+    ],
+    "kappa": 0.3231,
+    "pabak": 0.3333,
+    "gwet_ac1": 0.3647,
+    "positive_agreement": 0.7273,
+    "negative_agreement": 0.5714,
+    "mcnemar_marginal": {
+      "first_no_second_yes": 7,
+      "first_yes_second_no": 2,
+      "exact_p": 0.179688
+    },
+    "by_completeness": {
+      "complete": {
+        "n": 12,
+        "confusion": {
+          "both_yes": 4,
+          "first_no_second_yes": 4,
+          "first_yes_second_no": 0,
+          "both_no": 4
+        },
+        "agree_count": 8,
+        "agreement": 0.6667,
+        "kappa": 0.4
+      },
+      "incomplete": {
+        "n": 15,
+        "confusion": {
+          "both_yes": 8,
+          "first_no_second_yes": 3,
+          "first_yes_second_no": 2,
+          "both_no": 2
+        },
+        "agree_count": 10,
+        "agreement": 0.6667,
+        "kappa": 0.2105
+      }
+    },
+    "duplicate_groups": [
+      {
+        "ids": [
+          "S02",
+          "S03",
+          "S04"
+        ],
+        "blind_ids": [
+          "B10",
+          "B33",
+          "B56"
+        ],
+        "n": 3,
+        "first_labels": [
+          "N",
+          "N",
+          "N"
+        ],
+        "second_labels": [
+          "Y",
+          "N",
+          "Y"
+        ],
+        "first_consistent": true,
+        "second_consistent": false,
+        "excerpt": "The config 'sync_normal_wal' has the lowest average P95 commit latency across mu"
+      },
+      {
+        "ids": [
+          "S24",
+          "S25",
+          "S26"
+        ],
+        "blind_ids": [
+          "B59",
+          "B44",
+          "B65"
+        ],
+        "n": 3,
+        "first_labels": [
+          "N",
+          "N",
+          "N"
+        ],
+        "second_labels": [
+          "N",
+          "Y",
+          "N"
+        ],
+        "first_consistent": true,
+        "second_consistent": false,
+        "excerpt": "According to the training table, the 'sync_off_wal' configuration achieves the l"
+      }
+    ],
+    "distinct_texts": {
+      "n": 23,
+      "agree_count": 16,
+      "agreement": 0.6957,
+      "kappa": 0.3207
+    },
+    "disagreement_directions": {
+      "first_no_second_yes": 7,
+      "first_yes_second_no": 2
+    },
+    "disagreement_error_types_first_no_second_yes": {
+      "superlative_or_comparison": 2,
+      "wrong_value": 2,
+      "quantifier_or_frequency": 2,
+      "range_or_extremum": 1
+    }
+  },
+  "source": "recomputed from released label sheets; no new label or call; no gold adjudication of the boundary items is claimed"
+}

@@ -1074,3 +1074,46 @@ In the primary family ($m=15$) Holm--Bonferroni rejects three tests: the two cit
 \input{multiple-comparison-all.tex}
 \end{adjustbox}
 \end{table}
+
+\section{Disagreement Decomposition and Gate Baselines}
+\label{app:disagreement}
+
+\paragraph{Agreement arithmetic.}
+For two binary readings of $n$ items let $p_o$ be the observed agreement, $n_{11}$ and $n_{00}$ the cells with both yes and both no, and $p_1,p_2$ the marginal yes-rates. Cohen's $\kappa=(p_o-p_e)/(1-p_e)$ with $p_e=p_1p_2+(1-p_1)(1-p_2)$; PABAK $=2p_o-1$; Gwet's AC1 replaces $p_e$ by $2\pi(1-\pi)$ with the pooled rate $\pi=(p_1+p_2)/2$; positive and negative agreement are $2n_{11}/(n_{1\cdot}+n_{\cdot1})$ and $2n_{00}/(n_{0\cdot}+n_{\cdot0})$. None is ground truth: $\kappa$ and the prevalence-adjusted indices separate prevalence from disagreement and are read together with the raw confusion table. \texttt{disagreement\_audit.py} recomputes every value below from the released label sheets; no new label, annotator or model call is involved.
+
+\paragraph{SQLite Task B: what $\kappa=0.32$ is made of.}
+Two blind readings of the same 27 explanations (an independent non-author annotator and an author; Table~\ref{tab:disagreement-taskb}) agree on 18 items (66.7\%) and disagree on 9: seven items the first reading passes and the second flags (2 superlative or comparison, 2 quantifier or frequency, 2 wrong value, 1 range) and two the first flags and the second passes (both ``consistently achieves the lowest \ldots\ across multiple retrieval blocks'' explanations). The low $\kappa$ is not a prevalence artifact: PABAK (0.33) and Gwet's AC1 (0.36) are equally low, the marginal shift (7 vs.\ 2) is not significant (exact McNemar $p=0.180$), agreement is 66.7\% in both complete ($n=12$) and incomplete ($n=15$) rationales, and the 23 distinct texts give 16/23 (69.6\%, $\kappa=0.32$). Part of the disagreement is within-rater noise: both groups of three byte-identical explanations received mixed labels from the second rater (Y/N/Y and N/Y/N) while the first passed all six; positive agreement (72.7\%) is higher than negative agreement (57.1\%). The two readings are therefore independent judgments that differ at the strict quantifier/superlative boundary, and neither is treated as ground truth: the paper reports both and keeps the first (non-author) reading as the reference.
+
+\paragraph{The 97-claim panel: where the 21 pairwise disagreements come from.}
+Among the three blind non-author annotators and the author-verified labels, 21 of 291 pairwise judgments disagree (Table~\ref{tab:disagreement-panel}). Ten (47.6\%, 5 items $\times$ 2 annotators) read ``lowest across all retrieval runs (runs 0--5)'' as scoped to the cited runs 0--5 (correct), where the verified label reads ``all retrieval runs'' as all ten blocks (overstated); four are the part--whole boundary (``partly wrong'' judged correct or wrong vs.\ partly wrong); three call ``significantly lower'' with no test correct; two judge a cited-run range against all runs; two are the stale blind-sheet rows (ids 48, 53) where the sheet showed a sentence from another seed. Excluding the two stale rows raises the binary $\kappa$ of the affected annotator from 0.808 to 0.848; excluding also the five scope items raises $\kappa_2$ to 0.954 and 0.977 for the two annotators who read the parenthetical as a restriction (0.906 for the annotator who did not; $n=90$). All 15 non-unanimous items of the panel fall in these boundary classes (82 of 97 items are unanimous among the four raters). Under the majority of the three non-author labels, 36 of 97 claims are misstated (37.1\%, Wilson 28.2--46.9\%) against the author-verified 41/97 (42.3\%, 32.9--52.3\%); the five differences are exactly the scope items (5 vs.\ 0, exact McNemar $p=0.0625$). No label is changed here: both readings are reported so that the headline rate is read with a 36--41 of 97 boundary sensitivity.
+
+\begin{table*}[t]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Disagreement decomposition of the 97-claim blind panel. Top: agreement of each blind non-author annotator with the author-verified labels over all 97 claims and after excluding the two stale blind-sheet rows (ids 48, 53; $n=95$) or those rows and the five parenthetical-scope claims (ids 58, 63, 69, 73, 77; $n=90$); Agr.: binary agreement (\%), $\kappa_7$: seven labels, $\kappa_2$: misstated vs.\ not, PABAK and Gwet AC1 over the binary labels. Bottom: all 21 pairwise disagreements classified by their stated cause and items; the last row gives the majority of the three non-author binary labels. Recomputed from the released sheets by \texttt{disagreement\_audit.py}.}
+\label{tab:disagreement-panel}
+\begin{adjustbox}{max width=\textwidth}
+\input{disagreement-panel.tex}
+\end{adjustbox}
+\end{table*}
+
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{SQLite Task B: two blind readings of the same 27 explanations (independent non-author annotator; author re-read). YY/NY/YN/NN: both misstated / first no, second yes / first yes, second no / neither. PABAK and Gwet AC1 for the binary labels; complete/incomplete by truncated rationale; duplicate texts are the two groups of three identical explanations (S02--S04 and S24--S26). Recomputed from the released sheets by \texttt{disagreement\_audit.py}.}
+\label{tab:disagreement-taskb}
+\begin{adjustbox}{max width=\columnwidth}
+\input{disagreement-taskb.tex}
+\end{adjustbox}
+\end{table}
+
+\paragraph{Trivial baselines for the gate.}
+Table~\ref{tab:gate-baselines} scores three deliberately simple checkers on the same four evaluation sets: number-only flags a statement if any number in it is absent from the evidence values or text at the written precision (no arithmetic, unit or context check); keyword-only flags a fixed list of superlative, quantifier and significance words regardless of context (consistently, always, all, every, frequently, often, significantly, substantially, outperform, lower/faster than any, lowest, highest, minimum, maximum, ranges from/between, below, under); lexical overlap ranks statements by token Jaccard similarity to the evidence (AUROC, 0.5 = chance). The baselines were not tuned and the lexical score is threshold-free; all inputs are the saved records, benchmarks and sheets.
+On the 432-statement benchmark the frozen gate reaches TPR 88.9\%, FPR 5.1\% and $\kappa=0.84$, while number-only catches only the 24 unsupported numbers (TPR 11.1\%) and false-flags 128 true statements (FPR 59.3\%, $\kappa=-0.48$) because derived means, differences and block counts are not literal evidence values, and keyword-only reaches TPR 55.6\% at FPR 22.2\% ($\kappa=0.33$), missing every family without a trigger word. On the three human-labelled sets the gate is also ahead in $\kappa$: 0.90 vs.\ 0.23 and 0.03 (blind 60), 0.93 vs.\ 0.41 and 0.00 (Task B 27) and 0.65 vs.\ 0.38 and 0.00 (unseen 38); keyword-only flags every Task B and unseen item, and number-only misses about 40\% of human-flagged explanations (TPR 60.0\%, 64.3\% and 61.5\%). Token overlap is at chance or inconsistent in direction across sets (Jaccard AUROC 0.39, 0.55, 0.69 and 0.33). Gate errors on the human sets are complementary to the baselines: on the blind 60 all three false flags are the strict ``consistently \ldots\ lowest across multiple runs'' boundary; on the unseen 38 the four false negatives are two wrong values, one quantifier and one superlative/comparison claim, and the two false positives are a significance and a superlative flag (Appendix~\ref{app:blindext}).
+
+\begin{table*}[t]
+\centering\footnotesize\setlength{\tabcolsep}{2.2pt}
+\caption{Trivial baselines versus the frozen gate on the four evaluation sets (TPR and FPR in \%; $\kappa$ over the binary labels; AUROC of token Jaccard similarity as a violation score, 0.5 = chance). Stress-432 labels are by construction (216 violations, 216 true statements); blind-60, TaskB-27 and unseen-38 carry human labels (one blind annotator each; Task B is the independent non-author reading, unseen-38 an author's blind reading). Gate rows come from the committed summaries; baselines are recomputed with no model call by \texttt{gate\_baseline\_audit.py}.}
+\label{tab:gate-baselines}
+\begin{adjustbox}{max width=\textwidth}
+\input{gate-baselines.tex}
+\end{adjustbox}
+\end{table*}

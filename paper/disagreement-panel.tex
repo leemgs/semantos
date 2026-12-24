@@ -1,0 +1,20 @@
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+& \multicolumn{5}{c}{All 97 claims} & \multicolumn{2}{c}{$\kappa_2$ excluding} \\
+\cmidrule(lr){2-6}\cmidrule(lr){7-8}
+Annotator (vs.\ verified) & Agr. & $\kappa_7$ & $\kappa_2$ & PABAK & AC1 & stale (95) & +scope (90) \\
+\midrule
+Annotator 1 (5 dis.) & 95.9 & 0.918 & 0.914 & 0.917 & 0.921 & 0.913 & 0.906 \\
+Annotator 2 (9 dis.) & 90.7 & 0.856 & 0.808 & 0.814 & 0.821 & 0.848 & 0.954 \\
+Annotator 3 (7 dis.) & 93.8 & 0.885 & 0.871 & 0.876 & 0.882 & 0.869 & 0.977 \\
+\midrule
+\multicolumn{8}{@{}l}{\textit{Decomposition of the 21 pairwise disagreements (3 annotators $\times$ 97 items)}} \\
+Parenthetical scope: ``all retrieval runs (runs 0--5)'' & \multicolumn{3}{r}10 & \multicolumn{4}{r}{47.6\%} \\
+Part--whole boundary (``partly wrong'') & \multicolumn{3}{r}4 & \multicolumn{4}{r}{19.1\%} \\
+``Significantly lower'' with no test & \multicolumn{3}{r}3 & \multicolumn{4}{r}{14.3\%} \\
+Range of cited runs vs all runs & \multicolumn{3}{r}2 & \multicolumn{4}{r}{9.5\%} \\
+Stale blind-sheet row (another seed's sentence) & \multicolumn{3}{r}2 & \multicolumn{4}{r}{9.5\%} \\
+\midrule
+Non-author majority vs.\ verified & \multicolumn{7}{r}{36/97 = 37.1\% vs.\ 41/97 = 42.3\%; exact McNemar $p=0.0625$} \\
+\bottomrule
+\end{tabular}

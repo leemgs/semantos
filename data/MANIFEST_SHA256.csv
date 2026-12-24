@@ -16,6 +16,7 @@ code/evaluation/results/controlled-2026-09-26/plan.json,kernel-measurements,json
 code/evaluation/results/controlled-2026-09-26/runs.jsonl,kernel-measurements,jsonl,280,1004910,f9e2873b0828cc309647cd5989e2574f15deb81bc4344a63f4f38b12eb7e6805
 code/evaluation/results/controlled-2026-09-26/split-check.json,kernel-measurements,json-object,,166,156d1203d68a3632792e202ed6d2c06cc855b72d917217dd7455e726dd33f189
 code/evaluation/results/controlled-2026-09-26/split.json,kernel-measurements,json-object,,46158,50419ea59d5b4c6d576509d065bdad79dee8b35f4276a1e8d23eb44cca43d0e3
+code/evaluation/results/disagreement-audit/summary.json,human-analysis,json-object,,16820,5c974e8c279abe01b1283e0f799d13dfa9565b2543663397c09771fe324beb65
 code/evaluation/results/domain-sqlite/SHA256SUMS.json,sqlite-measurements,json-object,,170,a96a4fceb7626aedfff38da4490b2db3a7eb096c823d7a5d075cdce5ac6c52bf
 code/evaluation/results/domain-sqlite/evidence-format.json,sqlite-measurements,json-object,,1881,27004596034424fc91326b7c381687000e67f2eb3871749e69046965b845a6e2
 code/evaluation/results/domain-sqlite/explanations-for-review.csv,sqlite-measurements,csv,27,15940,63f75f3426750137f79ffb77f0fdf12f227fb7bcef46e6366fad8b37f35d5a8d
@@ -29,6 +30,7 @@ code/evaluation/results/evidence-instances/explanations-for-review.csv,llm-rerun
 code/evaluation/results/evidence-instances/plan.json,llm-reruns,json-object,,3834,00eeabdb3fe65768347c8d1f3b75c29d71c3af9d68488bcdf4b60bfc5b84a3a3
 code/evaluation/results/evidence-instances/records.jsonl,llm-reruns,jsonl,90,643922,35cf362ce8b2e96db5c7acc6680b7079f653e3b1924d4b93b5168ba0c4f55c9f
 code/evaluation/results/evidence-instances/summary.json,llm-reruns,json-object,,36424,499cc891708ef48fd17266295a7797581477ca50394a4de14b83cd10a54b84e0
+code/evaluation/results/gate-baselines/summary.json,gate-analysis,json-object,,4468,da23e6acfb6533419e3403d9c067964f6e05235b6fda2b3bcae83f6b5df9183a
 code/evaluation/results/gate-modes/summary.json,gate-analysis,json-object,,47849,7f68bf1579d1c59c5dec0ac98cacf11366c1e72bd35e778e3c3d3266bfe6869d
 code/evaluation/results/gate-stress/summary.json,gate-analysis,json-object,,31944,379e14ecd2a88515a6ddc4d2934eab3ed4f1ee9a28b765a90965dab3de5f54ed
 code/evaluation/results/kernel-local-2026-09-26/SHA256SUMS.json,kernel-measurements,json-object,,265,02211b2abf6e0942aedad83ff337cf56d26175ca3405a094c8d22fc3f0b25417

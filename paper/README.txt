@@ -78,13 +78,14 @@ taskA-adjudication.csv) and read the 27 SQLite explanations
 (taskB-sqlite.csv; 26/27 agreement, kappa 0.926). No
 LLM-superiority, deployment-efficacy or production-safety result is claimed.
 
-Current PDF: 61 pages (body fills pages 1-8 and the Conclusion ends on page 8;
+Current PDF: 64 pages (body fills pages 1-8 and the Conclusion ends on page 8;
 Limitations starts on page 9 and ends on page 11; Ethical considerations start
 on page 11; Use of AI assistants on page 12; references from page 12; the
-appendix starts on page 16).
+appendix starts on page 16; Appendix X, Disagreement Decomposition and Gate
+Baselines, is the last section and Tables 58-60 close the document).
 Abstract: 198 whitespace-separated words (limit 200), synced word for word
 with the plain-text field in paper/arr-submission-form.md.
-reproduce_paper.py: 181 of 181 checks; pytest 149 passed.
+reproduce_paper.py: 190 of 190 checks; pytest 159 passed.
 
 Originality, theory and 2025-2026 related work (2026-12-19)
 ----------------------------------------------------------
@@ -389,3 +390,30 @@ ARR weaknesses/questions hardening (2026-12-23, eighth pass)
   references or citations; anonymity clean; reproduce_paper.py 181 of 181
   checks; pytest 149 passed; audit_semantos_data.py --check OK (198 files,
   manifest regenerated with results/multiple-comparison/summary.json).
+Disagreement decomposition and gate baselines (2026-12-24, ninth pass)
+----------------------------------------------------------------------
+- New offline analyses only (no new model call, label, human response or
+  measurement): disagreement_audit.py decomposes the 21 pairwise disagreements
+  of the 97-claim blind panel (10 parenthetical-scope reads of "all retrieval
+  runs (runs 0-5)", 4 part-whole boundary, 3 significance strictness, 2 range
+  basis, 2 stale blind-sheet rows), reports PABAK / Gwet AC1 / positive and
+  negative agreement, kappa after excluding the stale rows (0.808 -> 0.848)
+  and the five scope rows (0.954; 0.977), the non-author majority 36/97 vs the
+  author-verified 41/97 (exact McNemar p = 0.0625), and the Task B two-reading
+  agreement beyond kappa (PABAK 0.33, AC1 0.36, Ppos/Pneg 72.7%/57.1%, exact
+  McNemar 0.180, complete/incomplete 66.7% each, distinct texts 16/23, mixed
+  duplicate-text labels 2/2 second vs 0/2 first).  gate_baseline_audit.py
+  scores number-only, keyword-only and token-Jaccard overlap against the
+  frozen gate on stress-432, blind-60, TaskB-27 and unseen-38 (gate kappa
+  0.84/0.90/0.93/0.65 vs number-only -0.48/0.23/0.41/0.38 and keyword-only
+  0.33/0.03/0.00/0.00).  New Appendix X (Tables 58-60); two short pointers in
+  the body (section 5.3 and 5.6); body still ends on page 8.
+- Verification: 64 pages; Conclusion ends on page 8; Limitations starts on
+  page 9; Ethical considerations on page 11; Use of AI on page 12; references
+  from page 12; appendix from page 16; 0 overfull boxes; no undefined
+  references or citations; aclpubcheck [final] All Clear; anonymity clean;
+  reproduce_paper.py 190 of 190 checks; pytest 159 passed;
+  audit_semantos_data.py --check OK (200 files, manifest regenerated with
+  results/disagreement-audit/summary.json and results/gate-baselines/summary.json);
+  anonymous release regenerated with 0 identifying hits (434 files); PDF built
+  with SOURCE_DATE_EPOCH=1798035476.

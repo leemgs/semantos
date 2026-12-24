@@ -14,13 +14,13 @@ python3 code/evaluation/reproduce_paper.py
 The script copies `code/evaluation/results/` to a temporary directory, reruns
 every analysis on the raw logs, and compares the regenerated LaTeX tables
 byte for byte with the files the paper includes. It also recomputes the
-numbers quoted in the text. Expected output: `181 of 181 checks passed`
+numbers quoted in the text. Expected output: `190 of 190 checks passed`
 (about 20 seconds on a laptop CPU; no GPU, no API key, no network).
 
 The released data files are documented in [`DATA_CARD.md`](DATA_CARD.md) and
 verified offline by `python3 scripts/audit_semantos_data.py --check` (SHA-256
 manifest `data/MANIFEST_SHA256.csv`, audit `data/dataset_audit.json`, tests
-`code/tests/test_data_audit.py`): 198 files, 24,504 rows, zero JSONL/JSON
+`code/tests/test_data_audit.py`): 200 files, 24,504 rows, zero JSONL/JSON
 parse errors, zero NaN/Infinity tokens, zero ragged CSV rows, and 0 independent
 non-author responses to the 86-item kit.
 
@@ -34,6 +34,7 @@ non-author responses to the 86-item kit.
 | §4 formal view, §5.1–5.3 answer-level promises, §6, Appendix M (Table 22): 45/50 optimal, 46/50 one-sided (41 also optimal), 32/77 full-context claims misstated, 10/10 models; exact binomial and block sign tests | `model-audit-*/records.json`, `model-audit-summary/claim-audit.json`, `results/controlled-2026-09-26/runs.jsonl` | `promise_audit.py` → `model-audit-summary/promise-audit.json`, `paper/promise-audit.tex` |
 | Table 4: provenance audit of every human or programmatic reading | `paper/annotation-*`, `claim-audit.json`, `reliance-power/summary.json`, `blind-extension/summary.json`, `controlled-2026-09-26/analysis.json` | `claim_rate_cis.py`, `claim_reliance_power.py` (read-only audit; no new response) |
 | Appendix W, Tables 56-57: multiplicity of the 39 quoted tests (Holm-Bonferroni, BH FDR; primary m=15) | committed result summaries only (`promise-audit.json`, `scale-family.json`, `gate-stress/summary.json`, `blind-extension/summary.json`, `verifier-gate-heldout/summary.json`, `reliance-power/summary.json`, `controlled-2026-09-26/analysis.json`) | `multiple_comparison_audit.py evaluate --out results/multiple-comparison --tex-main paper/multiple-comparison-main.tex --tex-all paper/multiple-comparison-all.tex`; unit tests in `code/tests/test_multiple_comparison_audit.py` |
+| Appendix X, Tables 58-60: disagreement decomposition of the 97-claim blind panel and Task B dual reading (PABAK, AC1, positive/negative agreement, exact McNemar, root-cause classes, 36/97 majority sensitivity), and trivial number-only/keyword-only/lexical baselines against the frozen gate | `paper/second-annotator-labels.csv`, `third-annotator-labels.csv`, `fourth-annotator-labels.csv`, `annotation-round3/taskB-sqlite.csv`, `annotation-blind-extension/*`, `results/model-audit-summary/claim-audit.json`, `results/blind-extension/summary.json`, `results/gate-stress/summary.json`, saved records and evidence | `disagreement_audit.py evaluate --tex-panel paper/disagreement-panel.tex --tex-taskb paper/disagreement-taskb.tex`; `gate_baseline_audit.py evaluate --tex paper/gate-baselines.tex`; unit tests in `code/tests/test_disagreement_audit.py`, `code/tests/test_gate_baseline_audit.py` |
 | Table 3: claim taxonomy (16/28, 25/69, 41/97) | `model-audit-summary/claim-audit.json` | `claim_taxonomy.py` |
 | Table 4 and Figure 1: example misstatements | `claim-audit.json`, `model-audit-api-deepseek-v3.2/records.json` (seed 4089) | — |
 | §5.4 deletion results | `model-audit-*/records.json` (`delete_cited`, `delete_uncited`) | `summarize_model_audit.py` |

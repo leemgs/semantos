@@ -28,7 +28,27 @@ data statement, and how to apply the audit to another advisor. See
 [DATA_CARD.md](DATA_CARD.md) for the Data & Artifact Card (manifest, hygiene,
 provenance, 0 independent non-author responses to the 86-item kit).
 
-## Latest additions (2026-12-23)
+## Latest additions (2026-12-24)
+
+- **Disagreement decomposition and gate baselines (2026-12-24, ninth pass).**
+  `code/evaluation/disagreement_audit.py` recomputes from the released label
+  sheets: (i) the 21 pairwise disagreements of the 97-claim blind panel by
+  cause (10 parenthetical-scope reads of ``all retrieval runs (runs 0--5)''; 4
+  part-whole boundary; 3 significance strictness; 2 range basis; 2 stale
+  blind-sheet rows), the non-author majority rate 36/97 against the
+  author-verified 41/97 (exact McNemar p=0.0625), and binary kappa after
+  excluding those rows (0.808->0.848->0.954 for annotator 2; 0.871->0.977 for
+  annotator 3); (ii) the Task B two-reading agreement beyond kappa (PABAK 0.33,
+  Gwet AC1 0.36, positive/negative agreement 72.7%/57.1%, exact McNemar 0.180,
+  complete/incomplete 66.7% each, duplicate texts mixed 2/2 for the second
+  reading vs 0/2 for the first). `code/evaluation/gate_baseline_audit.py`
+  scores trivial number-only and keyword-only checkers and token-Jaccard
+  overlap against the frozen gate on stress-432 and the three human-labelled
+  sets. New Appendix X (Tables 58-60); body adds two short pointers; tests in
+  `code/tests/test_disagreement_audit.py` and `test_gate_baseline_audit.py`.
+  No new model call, label or human response was created.
+
+## Earlier additions (2026-12-23)
 
 - **AR block W/Q hardening: multiplicity, provenance audit, transfer conditions
   (2026-12-23, eighth pass).** `code/evaluation/multiple_comparison_audit.py`
@@ -42,8 +62,8 @@ provenance, 0 independent non-author responses to the 86-item kit).
   experiment, human response or label was created.
 
 - **Data & Artifact Card and offline dataset audit (2026-12-23).**
-  [DATA_CARD.md](DATA_CARD.md) documents every released data file (198 files,
-  24,504 rows, 23,185,543 bytes) with a SHA-256 manifest
+  [DATA_CARD.md](DATA_CARD.md) documents every released data file (200 files,
+  24,504 rows, 23,206,831 bytes) with a SHA-256 manifest
   (`data/MANIFEST_SHA256.csv`), a machine-readable audit
   (`data/dataset_audit.json`), hygiene checks (0 JSONL/JSON parse errors,
   0 NaN/Infinity tokens, 0 ragged CSV rows), exact corpus counts (8,000
@@ -115,15 +135,15 @@ provenance, 0 independent non-author responses to the 86-item kit).
 
 ```bash
 python3 scripts/audit_semantos_data.py --check        # manifest, hygiene, 0 kit responses
-cd code && python3 -m pytest -q                       # 149 passed
-python3 code/evaluation/reproduce_paper.py            # 181 of 181 checks passed
-python3 scripts/check_pdf_anonymity.py paper/main.pdf # text, metadata, links clean (61 pages)
+cd code && python3 -m pytest -q                       # 159 passed
+python3 code/evaluation/reproduce_paper.py            # 190 of 190 checks passed
+python3 scripts/check_pdf_anonymity.py paper/main.pdf # text, metadata, links clean (64 pages)
 ```
 
 The LaTeX build passes `make check` (0 overfull boxes, no undefined references,
 anonymity clean) and `make pubcheck` (official `aclpubcheck` on a `[final]`
 build: All Clear). The anonymous release builder scans every released text file
-(`python3 scripts/make_anonymous_release.py --out <new-dir>`: 419 files, no
+(`python3 scripts/make_anonymous_release.py --out <new-dir>`: 434 files, no
 identifying content).
 
 ## Quick start
@@ -132,9 +152,9 @@ Python 3.10+ with `numpy`, `scipy` and `matplotlib`:
 
 ```bash
 pip install numpy scipy matplotlib
-python3 scripts/audit_semantos_data.py --check   # 198 files, hygiene clean, 0 kit responses
-python3 code/evaluation/reproduce_paper.py    # 181 of 181 checks passed (~25 s, CPU, no API key)
-cd code && python3 -m pytest -q               # 149 passed
+python3 scripts/audit_semantos_data.py --check   # 200 files, hygiene clean, 0 kit responses
+python3 code/evaluation/reproduce_paper.py    # 190 of 190 checks passed (~25 s, CPU, no API key)
+cd code && python3 -m pytest -q               # 159 passed
 ```
 
 The reproduction script copies `code/evaluation/results/` to a temporary
@@ -154,7 +174,7 @@ make release    # anonymous supplementary release via scripts/make_anonymous_rel
 | Path | Contents |
 |---|---|
 | [ARTIFACTS.md](ARTIFACTS.md) | Reviewer guide: one-command reproduction, result-to-data map, data statement, applying the audit to another advisor |
-| [DATA_CARD.md](DATA_CARD.md) | Data & Artifact Card: 198 released data files (SHA-256 manifest, row counts, hygiene), 86-item kit status (0 responses), model/snapshot provenance |
+| [DATA_CARD.md](DATA_CARD.md) | Data & Artifact Card: 200 released data files (SHA-256 manifest, row counts, hygiene), 86-item kit status (0 responses), model/snapshot provenance |
 | [data/](data/) | `MANIFEST_SHA256.csv` (per-file path, group, format, rows, bytes, SHA-256) and `dataset_audit.json` (machine-readable audit) |
 | [paper/](paper/) | Manuscript sources (`main.tex`, section files, appendices) and built PDF; `paper/README.txt` describes the build and section map |
 | [code/](code/) | Prototype, regression tests and measurement tools |

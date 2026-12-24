@@ -1,0 +1,12 @@
+\begin{tabular}{@{}lrrrrrrrrrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{Stress-432} & \multicolumn{3}{c}{Blind-60} & \multicolumn{3}{c}{TaskB-27} & \multicolumn{3}{c}{Unseen-38} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}\cmidrule(lr){11-13}
+Method & TPR & FPR & $\kappa$ & TPR & FPR & $\kappa$ & TPR & FPR & $\kappa$ & TPR & FPR & $\kappa$ \\
+\midrule
+Frozen gate & 88.9 & 5.1 & 0.84 & 100.0 & 10.0 & 0.90 & 100.0 & 7.7 & 0.93 & 84.6 & 16.7 & 0.65 \\
+Number-only & 11.1 & 59.3 & -0.48 & 60.0 & 36.7 & 0.23 & 64.3 & 23.1 & 0.41 & 61.5 & 16.7 & 0.38 \\
+Keyword-only & 55.6 & 22.2 & 0.33 & 100.0 & 96.7 & 0.03 & 100.0 & 100.0 & 0.00 & 100.0 & 100.0 & 0.00 \\
+Lexical Jaccard (AUROC) & \multicolumn{3}{c}{0.39} & \multicolumn{3}{c}{0.55} & \multicolumn{3}{c}{0.69} & \multicolumn{3}{c}{0.33} \\
+\bottomrule
+\end{tabular}

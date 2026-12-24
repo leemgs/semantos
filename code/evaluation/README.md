@@ -627,3 +627,34 @@ tests in `code/tests/test_multiple_comparison_audit.py`.  In the primary family
 (m = 15) Holm rejects 3 tests and BH 7; in the 39-test family Holm rejects 7
 and BH 8, and the exploratory scale tests do not survive (Holm 0.60--0.62,
 BH q = 0.070).
+
+## Disagreement decomposition, label-boundary sensitivity and gate baselines
+
+`disagreement_audit.py` recomputes from released label sheets only (no new
+label, annotator or call): (i) agreement beyond Cohen's kappa for each of the
+three blind non-author annotators on the 97 claims (PABAK, Gwet AC1, positive
+and negative agreement); (ii) the classification of all 21 pairwise
+disagreements (10 parenthetical-scope reads of ``lowest across all retrieval
+runs (runs 0--5)'' = ids 58, 63, 69, 73, 77; 4 part-whole boundary; 3
+``significantly lower'' without a test; 2 range basis; 2 stale blind-sheet
+rows = ids 48, 53), kappa after excluding the stale rows (n=95) and the
+five scope rows (n=90; annotator 2: 0.808 -> 0.848 -> 0.954; annotator 3:
+0.871 -> 0.977), and the majority-of-three non-author rate 36/97 vs the
+verified 41/97 (exact McNemar 0.0625); (iii) the SQLite Task B two-reading
+confusion table (12/7/2/6), kappa 0.32, PABAK 0.33, Gwet AC1 0.36,
+positive/negative agreement 72.7%/57.1%, exact McNemar marginal-shift
+p = 0.180, complete/incomplete 66.7% each, distinct texts 16/23, and the two
+duplicate-text groups with mixed second labels (2/2 vs 0/2 first).
+Outputs: `results/disagreement-audit/summary.json`,
+`../paper/disagreement-panel.tex`, `../paper/disagreement-taskb.tex`; tests
+in `code/tests/test_disagreement_audit.py`.
+
+`gate_baseline_audit.py` scores three fixed trivial checkers against the frozen
+gate (gate counts from committed summaries; no model call): number-only (a
+number absent from the evidence text/values at written precision),
+keyword-only (a fixed trigger-word list) and lexical token-Jaccard overlap
+(AUROC).  Sets: stress-432 (labels by construction), blind-60, TaskB-27 and
+unseen-38.  The gate has kappa 0.84/0.90/0.93/0.65 against number-only
+-0.48/0.23/0.41/0.38, keyword-only 0.33/0.03/0.00/0.00 and Jaccard AUROC
+0.39/0.55/0.69/0.33.  Outputs: `results/gate-baselines/summary.json` and
+`../paper/gate-baselines.tex`; tests in `code/tests/test_gate_baseline_audit.py`.
