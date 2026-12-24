@@ -59,6 +59,7 @@ def p95_us(lat_ns):
 
 def child(sync, journal, rows, payload_bytes, warmup, txns, workdir):
     """One run: fresh database file, warmup + txns write transactions; prints latencies in ns."""
+    rows, payload_bytes, warmup, txns = int(rows), int(payload_bytes), int(warmup), int(txns)
     path = os.path.join(workdir, 'bench.db')
     con = sqlite3.connect(path, isolation_level=None)
     con.execute(f'PRAGMA journal_mode={journal}')

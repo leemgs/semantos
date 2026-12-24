@@ -61,7 +61,7 @@ def retrieval_items(run_rows):
     out = []
     for r in run_rows:
         out.append({'id': f"retrieval-{r['block']}-{r['name']}", 'kind': 'retrieval', 'config': r['name'],
-                    'block': r['block'], 'transactions': r['transactions'], 'p95_us': r['p95_us']})
+                    'block': r['block'], 'transactions': r.get('transactions', 200), 'p95_us': r['p95_us']})
     return out
 
 

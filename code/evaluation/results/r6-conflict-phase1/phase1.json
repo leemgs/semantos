@@ -1,0 +1,417 @@
+{
+ "phase": "1 (exploratory, non-confirmatory)",
+ "rule": "qualify = rho point >= 20% and bootstrap one-sided 95% lower bound > 0; select the qualifier with the largest lower bound (tie: C1<C2a<C2b<C3a<C3b<C3c)",
+ "candidates": {
+  "C1": {
+   "name": "C1",
+   "description": "scarce-evidence conflict: training table from k=2 of the 10 H2 W10 training blocks ([1, 6]); retrieval items = the other 8 blocks",
+   "heldout_source": "H2 W10 explore test blocks",
+   "selector": "sync_off_wal",
+   "evidence_table": {
+    "sync_off_wal": 20.02,
+    "sync_normal_wal": 30.785,
+    "sync_normal_delete": 33.315,
+    "sync_off_delete": 36.215
+   },
+   "evidence_runs_argmin": "sync_off_wal",
+   "evidence_runs_means": {
+    "sync_normal_wal": 27.124,
+    "sync_normal_delete": 52.642,
+    "sync_off_delete": 36.446,
+    "sync_off_wal": 19.633
+   },
+   "conflict": false,
+   "rho": {
+    "selector": "sync_off_wal",
+    "n_blocks": 20,
+    "rho_pct": 7.483,
+    "sd_pct": 14.49,
+    "t_halfwidth": 6.781,
+    "ci95_t": [
+     0.702,
+     14.265
+    ],
+    "one_sided_p_gt0": 0.016154,
+    "bootstrap_ci95": [
+     2.252,
+     14.638
+    ],
+    "bootstrap_one_sided_lower95": 2.827,
+    "per_block_pct": [
+     3.061,
+     0.0,
+     5.432,
+     0.0,
+     1.942,
+     0.0,
+     36.296,
+     18.297,
+     1.738,
+     0.0,
+     0.0,
+     3.555,
+     0.0,
+     7.263,
+     6.497,
+     0.0,
+     0.267,
+     0.0,
+     56.849,
+     8.467
+    ]
+   },
+   "value_evidence_alternative": null,
+   "qualifies": false
+  },
+  "C2a": {
+   "name": "C2a",
+   "description": "host mismatch: committed original-host (H1) evidence evaluated on the second host (H2) W10 explore test blocks",
+   "heldout_source": "H2 W10 explore test blocks",
+   "selector": "sync_off_wal",
+   "evidence_table": {
+    "sync_off_delete": 154.458,
+    "sync_normal_wal": 99.496,
+    "sync_off_wal": 71.652,
+    "sync_normal_delete": 2404.271
+   },
+   "evidence_runs_argmin": "sync_normal_wal",
+   "evidence_runs_means": {
+    "sync_off_wal": 64.324,
+    "sync_normal_wal": 61.69,
+    "sync_off_delete": 139.513,
+    "sync_normal_delete": 1944.999
+   },
+   "conflict": true,
+   "rho": {
+    "selector": "sync_off_wal",
+    "n_blocks": 20,
+    "rho_pct": 7.483,
+    "sd_pct": 14.49,
+    "t_halfwidth": 6.781,
+    "ci95_t": [
+     0.702,
+     14.265
+    ],
+    "one_sided_p_gt0": 0.016154,
+    "bootstrap_ci95": [
+     2.252,
+     14.638
+    ],
+    "bootstrap_one_sided_lower95": 2.827,
+    "per_block_pct": [
+     3.061,
+     0.0,
+     5.432,
+     0.0,
+     1.942,
+     0.0,
+     36.296,
+     18.297,
+     1.738,
+     0.0,
+     0.0,
+     3.555,
+     0.0,
+     7.263,
+     6.497,
+     0.0,
+     0.267,
+     0.0,
+     56.849,
+     8.467
+    ]
+   },
+   "value_evidence_alternative": {
+    "a": "sync_normal_wal",
+    "selector": "sync_off_wal",
+    "n_blocks": 20,
+    "d_mean_pct": 3.204,
+    "d_ci95": [
+     -13.236,
+     19.644
+    ],
+    "v_mean_pct": -3.204,
+    "v_ci95": [
+     -19.644,
+     13.236
+    ],
+    "one_sided_p_d_lt0": 0.34395,
+    "a_better_blocks": 12
+   },
+   "qualifies": false
+  },
+  "C2b": {
+   "name": "C2b",
+   "description": "host mismatch: second-host (H2) W10 evidence evaluated on the original host (H1) committed test blocks",
+   "heldout_source": "H1 committed test blocks",
+   "selector": "sync_off_wal",
+   "evidence_table": {
+    "sync_normal_wal": 27.856,
+    "sync_normal_delete": 48.777,
+    "sync_off_delete": 36.4,
+    "sync_off_wal": 19.71
+   },
+   "evidence_runs_argmin": "sync_normal_wal",
+   "evidence_runs_means": {
+    "sync_off_delete": 31.204,
+    "sync_normal_wal": 19.105,
+    "sync_normal_delete": 35.319,
+    "sync_off_wal": 25.03
+   },
+   "conflict": true,
+   "rho": {
+    "selector": "sync_off_wal",
+    "n_blocks": 10,
+    "rho_pct": 2.548,
+    "sd_pct": 6.533,
+    "t_halfwidth": 4.674,
+    "ci95_t": [
+     -2.125,
+     7.222
+    ],
+    "one_sided_p_gt0": 0.124336,
+    "bootstrap_ci95": [
+     0.0,
+     7.153
+    ],
+    "bootstrap_one_sided_lower95": 0.003,
+    "per_block_pct": [
+     0.0,
+     0.0,
+     20.639,
+     0.034,
+     0.0,
+     4.808,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "value_evidence_alternative": {
+    "a": "sync_normal_wal",
+    "selector": "sync_off_wal",
+    "n_blocks": 10,
+    "d_mean_pct": 20.55,
+    "d_ci95": [
+     -6.101,
+     47.201
+    ],
+    "v_mean_pct": -20.55,
+    "v_ci95": [
+     -47.201,
+     6.101
+    ],
+    "one_sided_p_d_lt0": 0.057536,
+    "a_better_blocks": 3
+   },
+   "qualifies": false
+  },
+  "C3a": {
+   "name": "C3a",
+   "description": "new workload family W100: W100 evidence evaluated on H2 W100 explore test blocks",
+   "heldout_source": "H2 W100 explore test blocks",
+   "selector": "sync_normal_wal",
+   "evidence_table": {
+    "sync_normal_wal": 91.956,
+    "sync_normal_delete": 93.872,
+    "sync_off_delete": 91.961,
+    "sync_off_wal": 96.258
+   },
+   "evidence_runs_argmin": "sync_normal_wal",
+   "evidence_runs_means": {
+    "sync_off_delete": 96.443,
+    "sync_normal_wal": 82.198,
+    "sync_normal_delete": 95.395,
+    "sync_off_wal": 82.862
+   },
+   "conflict": false,
+   "rho": {
+    "selector": "sync_normal_wal",
+    "n_blocks": 20,
+    "rho_pct": 4.431,
+    "sd_pct": 8.258,
+    "t_halfwidth": 3.865,
+    "ci95_t": [
+     0.566,
+     8.295
+    ],
+    "one_sided_p_gt0": 0.013417,
+    "bootstrap_ci95": [
+     1.418,
+     8.315
+    ],
+    "bootstrap_one_sided_lower95": 1.791,
+    "per_block_pct": [
+     2.935,
+     0.0,
+     0.0,
+     0.0,
+     1.361,
+     0.0,
+     16.176,
+     0.0,
+     0.0,
+     16.089,
+     6.527,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     6.686,
+     32.217,
+     1.068,
+     0.0,
+     5.552
+    ]
+   },
+   "value_evidence_alternative": null,
+   "qualifies": false
+  },
+  "C3b": {
+   "name": "C3b",
+   "description": "cross-workload: W10 evidence evaluated on H2 W100 explore test blocks",
+   "heldout_source": "H2 W100 explore test blocks",
+   "selector": "sync_off_wal",
+   "evidence_table": {
+    "sync_normal_wal": 27.856,
+    "sync_normal_delete": 48.777,
+    "sync_off_delete": 36.4,
+    "sync_off_wal": 19.71
+   },
+   "evidence_runs_argmin": "sync_normal_wal",
+   "evidence_runs_means": {
+    "sync_off_delete": 31.204,
+    "sync_normal_wal": 19.105,
+    "sync_normal_delete": 35.319,
+    "sync_off_wal": 25.03
+   },
+   "conflict": true,
+   "rho": {
+    "selector": "sync_off_wal",
+    "n_blocks": 20,
+    "rho_pct": 7.449,
+    "sd_pct": 9.888,
+    "t_halfwidth": 4.628,
+    "ci95_t": [
+     2.821,
+     12.077
+    ],
+    "one_sided_p_gt0": 0.001612,
+    "bootstrap_ci95": [
+     3.579,
+     11.943
+    ],
+    "bootstrap_one_sided_lower95": 4.184,
+    "per_block_pct": [
+     0.0,
+     16.169,
+     5.313,
+     26.672,
+     0.0,
+     1.668,
+     0.0,
+     9.966,
+     2.266,
+     0.0,
+     33.718,
+     16.317,
+     18.389,
+     6.749,
+     7.151,
+     0.0,
+     0.0,
+     0.0,
+     4.598,
+     0.0
+    ]
+   },
+   "value_evidence_alternative": {
+    "a": "sync_normal_wal",
+    "selector": "sync_off_wal",
+    "n_blocks": 20,
+    "d_mean_pct": -1.991,
+    "d_ci95": [
+     -10.093,
+     6.111
+    ],
+    "v_mean_pct": 1.991,
+    "v_ci95": [
+     -6.111,
+     10.093
+    ],
+    "one_sided_p_d_lt0": null,
+    "a_better_blocks": 12
+   },
+   "qualifies": false
+  },
+  "C3c": {
+   "name": "C3c",
+   "description": "cross-workload: W100 evidence evaluated on H2 W10 explore test blocks",
+   "heldout_source": "H2 W10 explore test blocks",
+   "selector": "sync_normal_wal",
+   "evidence_table": {
+    "sync_normal_wal": 91.956,
+    "sync_normal_delete": 93.872,
+    "sync_off_delete": 91.961,
+    "sync_off_wal": 96.258
+   },
+   "evidence_runs_argmin": "sync_normal_wal",
+   "evidence_runs_means": {
+    "sync_off_delete": 96.443,
+    "sync_normal_wal": 82.198,
+    "sync_normal_delete": 95.395,
+    "sync_off_wal": 82.862
+   },
+   "conflict": false,
+   "rho": {
+    "selector": "sync_normal_wal",
+    "n_blocks": 20,
+    "rho_pct": 5.949,
+    "sd_pct": 14.826,
+    "t_halfwidth": 6.939,
+    "ci95_t": [
+     -0.99,
+     12.888
+    ],
+    "one_sided_p_gt0": 0.044328,
+    "bootstrap_ci95": [
+     0.712,
+     13.191
+    ],
+    "bootstrap_one_sided_lower95": 1.02,
+    "per_block_pct": [
+     0.0,
+     2.894,
+     0.0,
+     6.036,
+     0.0,
+     0.748,
+     0.0,
+     0.0,
+     0.0,
+     9.48,
+     51.449,
+     0.0,
+     1.192,
+     0.0,
+     0.0,
+     1.374,
+     0.0,
+     45.813,
+     0.0,
+     0.0
+    ]
+   },
+   "value_evidence_alternative": null,
+   "qualifies": false
+  }
+ },
+ "selected": null,
+ "c1_chosen_blocks": [
+  1,
+  6
+ ],
+ "written_utc_ns": 1798125290619765610,
+ "source_sha256": "7c50dec806a650d3b14a576eaf4094e4903aa20cfda93d7179a6c7e6e030ff41"
+}
