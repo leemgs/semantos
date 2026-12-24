@@ -311,7 +311,7 @@ check.
   `scripts/check_pdf_anonymity.py` (text, metadata and links) in `make check`.
 - Anonymity: no author name, e-mail, earlier venue, old project name, self-
   citation or acknowledgments in the PDF text; system named GroundKern.
-  `scripts/make_anonymous_release.py` builds the 434-file release with no
+  `scripts/make_anonymous_release.py` builds the 433-file release with no
   identifying match.
 - aclpubcheck (final-mode build of the same sources): "All Clear!".
 - Widths: no table, figure or text extends beyond the text block or a column

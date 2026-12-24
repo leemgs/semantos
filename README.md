@@ -143,7 +143,7 @@ python3 scripts/check_pdf_anonymity.py paper/main.pdf # text, metadata, links cl
 The LaTeX build passes `make check` (0 overfull boxes, no undefined references,
 anonymity clean) and `make pubcheck` (official `aclpubcheck` on a `[final]`
 build: All Clear). The anonymous release builder scans every released text file
-(`python3 scripts/make_anonymous_release.py --out <new-dir>`: 434 files, no
+(`python3 scripts/make_anonymous_release.py --out <new-dir>`: 433 files, no
 identifying content).
 
 ## Quick start

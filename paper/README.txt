@@ -415,5 +415,5 @@ Disagreement decomposition and gate baselines (2026-12-24, ninth pass)
   reproduce_paper.py 190 of 190 checks; pytest 159 passed;
   audit_semantos_data.py --check OK (200 files, manifest regenerated with
   results/disagreement-audit/summary.json and results/gate-baselines/summary.json);
-  anonymous release regenerated with 0 identifying hits (434 files); PDF built
+  anonymous release regenerated with 0 identifying hits (433 files); PDF built
   with SOURCE_DATE_EPOCH=1798035476.
