@@ -215,7 +215,7 @@ from the saved records and blind sheets by the scripts named in `ARTIFACTS.md`
 **`reliance-power/summary.json`** (no new model calls) reports: matched deletion
 is non-estimable for **5 of 10 models**, because the frozen kernel evidence has
 one table item and one graph item and each of those five models cites the
-training table in every valid seed; **25 of 49 seeds** are non-estimable and 24
+training table in every valid seed; **25 of 49 seeds** (the 50 full-context answers less the Qwen3-235B seed 4089 whose cited-deletion call was truncated) are non-estimable and 24
 estimable. With five paired seeds the exact two-sided McNemar test has **0%
 power** (smallest attainable p = 0.0625); 80% power needs 157 / 78 / 52 / 39 /
 31 / 25 pairs per model for 5–30-point effects at 0% background uncited change

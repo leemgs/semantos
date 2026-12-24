@@ -202,6 +202,6 @@ documentation priors could help, more annotators beyond the three blind annotato
 (a blind annotation package is produced by `claim_review_agreement.py export-blind`),
 and claim checkers that aggregate evidence: the eight attribution judges tested
 here, including the fact-checkers AlignScore and MiniCheck, reach balanced
-accuracy 0.47–0.68 on the 93 evidence-based claims, even with all evidence as
+accuracy 0.47–0.68 on the 93 evidence-based claims (92 scored; one partly wrong claim is excluded), even with all evidence as
 premise. Prompt and decoding robustness was tested only for hosted models and
 scored with automatic proxies; verified claim labels for those answers are open.

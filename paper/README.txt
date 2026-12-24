@@ -510,3 +510,38 @@ Limitations starts on page 9); 0 overfull hboxes; no undefined references or
 citations; aclpubcheck [final] All Clear; anonymity clean; reproduce_paper.py
 227 of 227 checks; pytest 184 passed; audit_semantos_data.py --check OK
 (207 files, 24,504 rows, 23,334,435 bytes); abstract 198 words.
+ACL 2027 ARR review fixes: citation and numeric consistency (2026-12-24, eleventh pass)
+--------------------------------------------------------------------------------------
+- No new model call, experiment, human response or label; every change is text,
+  caption or regenerated table from the committed records.
+- Proposition reference (W5a): Section 6 now cites Proposition 6 (residual risk
+  of a sound rule gate, prop:gate) for flagging checkable errors without
+  touching a decision; Section 5.6 keeps Proposition 5 (reading the full
+  evidence).
+- Attribution judges (W5b): Table 15 (tab:entail) caption and text now state
+  93 evidence-based claims judged, 92 scored: the one partly wrong claim
+  (counted under Wrong in Table 3) is excluded from the wrong/overstated/
+  correct breakdown and balanced accuracy; the 22 wrong values are 18 wrong +
+  3 wrong unit + 1 wrong attribution.
+- Abstain overlap (W5c): Section 5.6, Appendix U and Table 52 (tab:gate-heldout)
+  state that Abstain (rationale ending mid-sentence) is an independent marker
+  overlapping Flagged and passed (152 of the 214 abstained held-out rationales
+  are flagged, 62 passed; Task B 10 flagged, 5 passed); Repaired + Blocked =
+  Flagged (269).
+- Table 2 seeds (W5d): summarize_model_audit.py now writes explicit seed counts
+  for every code where calls disagree: Qwen3-235B None cell
+  "1m/1 (x3), ctrl (x1), 50/1 (x1)"; Table 2 notes describe the notation.
+- Upper bounds (W5e): Appendix O now labels the 0/27 bound as Wilson 95%
+  (12.5%) and gives the exact Clopper-Pearson bound for the same cell (12.8%,
+  Table 58); Table 58 caption notes the Wilson bound; abstract spells out
+  Clopper-Pearson; main text defines CP at first use.
+- Appendix I (W5g): 25 of 49 faithfulness seeds explained as the 50
+  full-context answers less the Qwen3-235B seed 4089 whose cited-deletion call
+  is the truncated invalid call of Table 15. "12 re-pairs" was a line-break
+  hyphenation of "12 repairs"; it is now kept unbroken with \mbox.
+- Limitations (2.c) unchanged: no new first-appearing result added; every
+  number in Limitations also appears in the body or appendix.
+- Verification: 75 pages; Conclusion ends on page 8; Limitations starts on
+  page 9; 0 overfull boxes; no undefined references or citations; aclpubcheck
+  [final] All Clear; anonymity clean; reproduce_paper.py 227 of 227 checks;
+  pytest 184 passed; audit_semantos_data.py --check OK; abstract 198 words.

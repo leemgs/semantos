@@ -141,7 +141,7 @@ def latex(summaries):
             return 'n/e'
         if len(counts) == 1:
             return CODE[next(iter(counts))]
-        return ' '.join(CODE[c] + (f'$^{{{n}}}$' if n > 1 else '') for c, n in counts.most_common())
+        return ', '.join(f"{CODE[c]} ($\\times${n})" for c, n in counts.most_common())
     rows, replay = [], {}
     for s in summaries:
         for h in s['heldout_by_choice']:
