@@ -53,6 +53,20 @@ provenance, 0 independent non-author responses to the 86-item kit).
   78 pages; body ends on page 8; 242/242 reproduce checks; 211 tests; dataset
   manifest 234 files (35,198 rows, 27,505,098 bytes); abstract 200 words.
 
+- **Consistency pass: control-choice exceptions, Table 3 note, exact McNemar
+  label, probe-bound precision and numeric-free Limitations (2026-12-25,
+  fifteenth pass).** No new call, label or experiment. (i) Section 5.3 names
+  the six non-control misstated claims behind 35 of 41 (five Llama-3.1-8B
+  claims and one Phi-4 cited-deletion claim whose answer switches to
+  `s50000_aone`); (ii) Table 3 notes state that the one partly wrong and four
+  unsupported prior claims are not counted in Misst.; (iii) Section 5.5
+  labels the 5/6 vs 2/6, 0/6 and 3/6 comparisons as an exact two-sided
+  McNemar test; (iv) Section 5.5 and the abstract quote the probe bound as
+  7.48%; (v) Limitations keeps no word-form or numeric result quantities
+  (Section 2.c), with strengthened checks. 78 pages; body ends on page 8;
+  246/246 reproduce checks; 212 tests; dataset manifest 234 files (35,198
+  rows, 27,505,098 bytes); abstract 200 words.
+
 - **R6 second-host positive-regret regime and R6-reliance evidence family
   (2026-12-25, thirteenth pass).** Pre-registered and run with local `$0`
   computation only (no paid or hosted model call: the hosted arm returned
@@ -269,8 +283,8 @@ provenance, 0 independent non-author responses to the 86-item kit).
 
 ```bash
 python3 scripts/audit_semantos_data.py --check        # manifest, hygiene, 0 kit responses
-cd code && python3 -m pytest -q                       # 211 passed
-python3 code/evaluation/reproduce_paper.py            # 242 of 242 checks passed
+cd code && python3 -m pytest -q                       # 212 passed
+python3 code/evaluation/reproduce_paper.py            # 246 of 246 checks passed
 python3 scripts/check_pdf_anonymity.py paper/main.pdf # text, metadata, links clean (78 pages)
 ```
 
@@ -287,8 +301,8 @@ Python 3.10+ with `numpy`, `scipy` and `matplotlib`:
 ```bash
 pip install numpy scipy matplotlib
 python3 scripts/audit_semantos_data.py --check   # 234 files, hygiene clean, 0 kit responses
-python3 code/evaluation/reproduce_paper.py    # 242 of 242 checks passed (~35 s, CPU, no API key)
-cd code && python3 -m pytest -q               # 211 passed
+python3 code/evaluation/reproduce_paper.py    # 246 of 246 checks passed (~35 s, CPU, no API key)
+cd code && python3 -m pytest -q               # 212 passed
 ```
 
 The reproduction script copies `code/evaluation/results/` to a temporary

@@ -403,6 +403,24 @@ def main():
               (ck['quantifier'], ck['significance'], ck['range'], ck['extremum_or_ordering'], ck['unit'], ck['source'],
                dc['misstated_with_control_choice'], dc['always_optimal_with_misstatement']) ==
               (13, 6, 7, 11, 3, 1, 35, 9), str(ck))
+        # the six non-control misstated claims behind 35/41 (reconstructed from records + labels)
+        import failure_taxonomy as _ftx
+        _choice = _ftx.choices_by_model_variant(res)
+        _mis = [c for c in audit['claims'] if c['verdict'] in _ftx.MISSTATED]
+        _non = collections.Counter((c['model'], c['variant'], _choice[(c['model'], c['variant'])])
+                                   for c in _mis if _choice[(c['model'], c['variant'])] != _ftx.CONTROL)
+        _res_src = (PAPER/'050-results.tex').read_text()
+        check('35 of 41 misstated claims beside the control choice; six non-control exceptions = Llama-3.1-8B 5 (full 2, no graph 1, no retrieval 1, cited deletion 1) + Phi-4 cited deletion 1 (s50000_aone); footnote-style text in §5.3',
+              (len(_mis) - sum(_non.values()), len(_mis)) == (35, 41)
+              and dict(_non) == {('Llama-3.1-8B', 'full', 's50000_aone'): 2,
+                                 ('Llama-3.1-8B', 'no_graph', 's50000_aone'): 1,
+                                 ('Llama-3.1-8B', 'no_retrieval', 's50000_aone'): 1,
+                                 ('Llama-3.1-8B', 'delete_cited', 's1000000_aall'): 1,
+                                 ('Phi-4', 'delete_cited', 's50000_aone'): 1}
+              and all(t in _res_src for t in ('35 of 41 accompany a control choice', 'five Llama-3.1-8B claims',
+                                               'one Phi-4 cited-deletion claim', 'switches to \\texttt{s50000\\_aone}')), str(_non))
+        check('Table 3 note states that the four unsupported prior claims (and the one partly wrong claim) are not counted in Misst.',
+              all(t in _res_src for t in ('the one partly wrong claim and the four unsupported prior claims are not counted',)))
         run('evidence_format.py', '--results', res, '--out', tmp/'evidence-format.json',
             '--tex', tmp/'evidence-format.tex', '--tex-main', tmp/'sqlite-conflict.tex')
         same_file('Evidence-format contrast table', tmp/'evidence-format.tex', 'evidence-format.tex')
@@ -423,9 +441,14 @@ def main():
                    mlt['json_vs_logs_neutral']['other_follow'], mlt['json_vs_logs_neutral']['mcnemar_exact_two_sided_p'])
         check('Model-level format test: 5/6 JSON vs 2/6 logs (3 discordant, p=0.25); 0/6 docs added (5 discordant, p=0.0625); 3/6 neutral (p=0.50)',
               got_mlt == (5, 2, 3, 0, 0.25, 0, 5, 0.0625, 3, 0.5), str(got_mlt))
-        check('Paper quotes the model-level format test: p=0.25, p=0.0625, p=0.50',
-              all(t in (PAPER/'050-results.tex').read_text() for t in ('5/6 follow the runs', 'p=0.25', 'p=0.0625'))
+        check('Paper quotes the model-level format test with the exact two-sided McNemar label: p=0.25, p=0.0625, p=0.50',
+              all(t in (PAPER/'050-results.tex').read_text() for t in ('5/6 follow the runs', 'exact two-sided McNemar: $p=0.25$', 'p=0.0625', 'p=0.50'))
               and all(t in (PAPER/'110-appendix.tex').read_text() for t in ('exact two-sided McNemar $p=0.25$', '$p=0.0625$')))
+        check('Six pre-registered probes are quoted at the same precision everywhere: abstract <=7.48% and body rho=7.48% (no 7.5% for the probe bound)',
+              '7.48\\%' in (PAPER/'005-abstract.tex').read_text()
+              and '\\rho=7.48\\%' in (PAPER/'050-results.tex').read_text()
+              and '\\rho=7.5\\%' not in (PAPER/'050-results.tex').read_text()
+              and '7.48\\%' in (PAPER/'110-appendix.tex').read_text())
         check('SQLite conflict table readings: 13/21 misstated; follows-runs 21/27, 10/30, 0/28, 0/30, 15/30',
               (ef_all['sqlite_full_readings']['misstated'], ef['json']['normal_wal'], ef['logs']['normal_wal'],
                ef['logs_docs']['normal_wal'], ef['docs']['normal_wal'], ef['logs_neutral']['normal_wal']) ==
@@ -1285,6 +1308,12 @@ def main():
             lim_txt = lim_txt.replace(allowed, '')
         check('ARR 2.c: Limitations introduces no numeric result tokens (no %, kappa or result digits; counts live in the appendix)',
               _re.search(r'\d', lim_txt) is None and '\\%' not in lim_src and '\\kappa' not in lim_src)
+        # 2.c strengthened: word-form result quantities that are not in the main text
+        _lim_forbidden = ('about half', 'bare majority', 'substantial share', 'large share', 'no residual numeric',
+                          'no longer changes', 'preferred the repair', 'all but one', 'half of the models')
+        check('ARR 2.c strengthened: no word-form result quantities (about half, bare majority, large share, Phi-4 cited-deletion change, all but one, half the models)',
+              all(p.lower() not in lim_src.lower() for p in _lim_forbidden)
+              and not _re.search(r'\b(half|majority)\b', lim_src, _re.I))
 
         # R6: second-host positive-regret conflict regime and the R6-reliance evidence family (no model call)
         p1 = json.loads((res/'r6-conflict-phase1/phase1.json').read_text())

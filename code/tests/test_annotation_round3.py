@@ -165,6 +165,40 @@ class AnnotationRound3Tests(unittest.TestCase):
         self.assertIsNone(re.search(r'\d', txt), 'digit left in Limitations: ' + repr(re.findall(r'.{20}\d.{20}', txt)[:5]))
         self.assertNotIn('\\%', lim)
         self.assertNotIn('\\kappa', lim)
+        # strengthened: no word-form result quantities that are absent from the main text
+        for phrase in ('about half', 'bare majority', 'substantial share', 'large share',
+                       'no residual numeric', 'no longer changes', 'preferred the repair',
+                       'all but one', 'half of the models'):
+            self.assertNotIn(phrase, lim.lower(), f'Limitations repeats a result as words: {phrase!r}')
+        self.assertIsNone(re.search(r'\b(half|majority)\b', lim, re.I),
+                          'word-form result quantity left in Limitations')
+
+    def test_control_choice_reconstruction_footnote(self):
+        """35 of 41 misstated claims accompany a control choice; the six exceptions are named."""
+        import failure_taxonomy as ft
+        res = EVAL / 'results'
+        audit = json.loads((res / 'model-audit-summary/claim-audit.json').read_text())
+        choice = ft.choices_by_model_variant(res)
+        mis = [c for c in audit['claims'] if c['verdict'] in ft.MISSTATED]
+        non = collections.Counter((c['model'], c['variant'], choice[(c['model'], c['variant'])])
+                                  for c in mis if choice[(c['model'], c['variant'])] != ft.CONTROL)
+        self.assertEqual(len(mis), 41)
+        self.assertEqual(len(mis) - sum(non.values()), 35)
+        self.assertEqual(dict(non), {('Llama-3.1-8B', 'full', 's50000_aone'): 2,
+                                     ('Llama-3.1-8B', 'no_graph', 's50000_aone'): 1,
+                                     ('Llama-3.1-8B', 'no_retrieval', 's50000_aone'): 1,
+                                     ('Llama-3.1-8B', 'delete_cited', 's1000000_aall'): 1,
+                                     ('Phi-4', 'delete_cited', 's50000_aone'): 1})
+        body = (PAPER / '050-results.tex').read_text()
+        for t in ('35 of 41 accompany a control choice', 'five Llama-3.1-8B claims',
+                  'one Phi-4 cited-deletion claim', 'switches to \\texttt{s50000\\_aone}'):
+            self.assertIn(t, body)
+        # Table 3 note states the prior exclusion; probe bound and McNemar label are explicit
+        self.assertIn('the one partly wrong claim and the four unsupported prior claims are not counted', body)
+        self.assertIn('exact two-sided McNemar: $p=0.25$', body)
+        self.assertIn('\\rho=7.48\\%', body)
+        self.assertNotIn('\\rho=7.5\\%', body)
+        self.assertIn('7.48\\%', (PAPER / '005-abstract.tex').read_text())
 
 
 if __name__ == '__main__':

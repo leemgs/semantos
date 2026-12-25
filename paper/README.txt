@@ -10,7 +10,7 @@ identifies the authors (scripts/check_pdf_anonymity.py: text, metadata, links);
 `make pubcheck` runs the official aclpubcheck on a `[final]` build of the same
 sources. The build is stamped in UTC from SOURCE_DATE_EPOCH, so no time-zone
 offset reaches the metadata and a rebuild is byte-identical; the tracked
-main.pdf was built with SOURCE_DATE_EPOCH=1798156248 (set it explicitly when
+main.pdf was built with SOURCE_DATE_EPOCH=1798165479 (set it explicitly when
 rebuilding to reproduce the tracked bytes).
 
 Framing: the paper is an NLP audit of evidence-grounded LLM configuration
@@ -85,7 +85,7 @@ Appendix Z, Second Host: A Positive-Regret Conflict Regime and the R6 Reliance
 Evidence Family, is the last section).
 Abstract: 200 whitespace-separated words (limit 200), synced word for word
 with the plain-text field in paper/arr-submission-form.md.
-reproduce_paper.py: 242 of 242 checks; pytest 211 passed.
+reproduce_paper.py: 246 of 246 checks; pytest 212 passed.
 
 Originality, theory and 2025-2026 related work (2026-12-19)
 ----------------------------------------------------------
@@ -646,3 +646,17 @@ ACL 2027 ARR R8: open-weight 3A audit (H3B-V) on the locked conflict probe (2026
   Limitations; 2.h meta tokens 0; reproduce_paper.py 242 of 242 checks;
   pytest 211 passed; audit_semantos_data.py --check OK (234 files, 35,198
   rows, 27,505,098 bytes).
+
+ACL 2027 ARR consistency pass: control-choice exceptions, Table 3 note, exact McNemar label (2026-12-25, fifteenth pass)
+------------------------------------------------------------------------------------------------------------------------------
+- Paper: Section 5.3 names the six non-control misstated claims behind 35 of
+  41 (five Llama-3.1-8B claims and one Phi-4 cited-deletion claim whose answer
+  switches to s50000_aone); Table 3 notes state that the one partly wrong and
+  four unsupported prior claims are not counted in Misst.; Section 5.5 labels
+  the 5/6 vs 2/6, 0/6 and 3/6 comparisons as an exact two-sided McNemar test
+  and quotes the probe bound as rho = 7.48% (same as the abstract); Limitations
+  keeps no word-form or numeric result quantities (Section 2.c).
+- Verification: 78 pages; body ends on page 8; 0 overfull boxes; no undefined
+  references; abstract 200 words; aclpubcheck [final] All Clear; anonymity
+  clean; reproduce_paper.py 246 of 246 checks; pytest 212 passed;
+  audit_semantos_data.py --check OK (234 files, 35,198 rows, 27,505,098 bytes).
