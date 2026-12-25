@@ -1290,8 +1290,14 @@ def main():
         abs_words = len(abs_txt.split())
         check('Abstract stays within 200 words and states the C1-C3 and R6 fixes: nine of ten, 41/97 (full-context 32/77), matches the literal gate, second-host rho=21.6%',
               abs_words <= 200 and all(t in abs_src for t in ('nine of ten models reproduce', '41/97 audited claims (full-context 32/77)', 'nine of ten models reproduce the selector', 'matches the literal gate', '\\rho=21.6\\%', '18.0--25.3', '+17.0\\%')), f'{abs_words} words')
-        check('Body quotes the R3 fixes: 22/97, at least one judge accepts 28, app:ablation, app:proxycal, app:epsilon, 32/77, 28.6% unseen; no wrong Appendix X on 0/24',
-              all(t in body_r3 for t in ('22/97', 'at least one judge accepts 28', 'app:ablation', 'app:proxycal', 'app:epsilon',
+        check('W4 summary fixes: modal departure bounds +6.1% (all but I1) or +29.5% (I1 4 ms) in abstract, conclusion and discussion; 46/50 answers vs 252/260 cited runs; Table 81 source; I1 interval in Appendix O.1',
+              all(t in abs_src for t in ('46/50 answers; 252/260 cited runs', '+6.1\\%$, or $+29.5\\%$ for I1 at 4\\,ms'))
+              and all(t in (PAPER/'100-conclusion.tex').read_text() for t in ('all but I1', '$+29.5\\%$ (I1 4\\,ms)'))
+              and all(t in (PAPER/'060-discussion.tex').read_text() for t in ('I1 $-171\\pm201\\%$', 'loses on the paired mean'))
+              and '[-372.1,+29.5]\\%' in read3
+              and 'Optimal without evidence & 6/50 & Table~\\ref{tab:regime-map}' in (PAPER/'headline-numbers.tex').read_text())
+        check('Body quotes the R3 fixes: 22/97, judge union accepts 28 (18 claim-only, 1--14 sentence), app:ablation, app:proxycal, app:epsilon, 32/77, 28.6% unseen; no wrong Appendix X on 0/24',
+              all(t in body_r3 for t in ('22/97', 'the union over the claim and sentence hypothesis conditions accepts 28 of the 41 misstated claims', '18 claim-only', '1--14 sentence', 'app:ablation', 'app:proxycal', 'app:epsilon',
                                           '32/77', 'Appendices~\\ref{app:gate}, \\ref{app:para}', 'second (author) reading',
                                           'inconclusive with an upper bound'))
               and '0/24; Appendix~\\ref{app:disagreement}' not in body_r3)
@@ -1316,12 +1322,12 @@ def main():
               and not _re.search(r'\b(half|majority)\b', lim_src, _re.I))
 
         # R6: second-host positive-regret conflict regime and the R6-reliance evidence family (no model call)
-        p1 = json.loads((res/'r6-conflict-phase1/phase1.json').read_text())
-        p1v2 = json.loads((res/'r6-conflict-phase1/phase1_v2.json').read_text())
-        p2 = json.loads((res/'r6-conflict-phase2/phase2.json').read_text())
-        lock = json.loads((res/'r6-conflict-phase1/probe_lock.json').read_text())
-        fam = [json.loads(x) for x in (res/'r6-reliance-family/templates.jsonl').read_text().splitlines() if x.strip()]
-        fam_runs = sum(1 for x in (res/'r6-reliance-family/runs.jsonl').read_text().splitlines() if x.strip())
+        p1 = json.loads((res/'conflict-phase1/phase1.json').read_text())
+        p1v2 = json.loads((res/'conflict-phase1/phase1_v2.json').read_text())
+        p2 = json.loads((res/'conflict-phase2/phase2.json').read_text())
+        lock = json.loads((res/'conflict-phase1/probe_lock.json').read_text())
+        fam = [json.loads(x) for x in (res/'reliance-family/templates.jsonl').read_text().splitlines() if x.strip()]
+        fam_runs = sum(1 for x in (res/'reliance-family/runs.jsonl').read_text().splitlines() if x.strip())
         c1max = max(c['rho']['rho_pct'] for c in p1['candidates'].values())
         check('R6 Phase 1 (v1): 6 pre-registered probes, none qualifies, max rho 7.48% (C1/C2a), 3 conflict probes',
               (len(p1['candidates']), p1['selected'], round(c1max, 2), sum(c['conflict'] for c in p1['candidates'].values()))
@@ -1347,19 +1353,19 @@ def main():
               and sum(i['kind'] == 'table' for i in kinds) == 4 and sum(i['kind'] == 'graph' for i in kinds) == 4
               and sum(i['kind'] == 'retrieval' for i in kinds) == 40)
         (tmp/'r6').mkdir(parents=True, exist_ok=True)
-        run('r6_tables.py', '--results', res, '--out', tmp/'r6')
-        for name in ('r6-conflict-phase1.tex', 'r6-conflict-phase2.tex', 'r6-conflict-3a.tex', 'r6-reliance-family.tex',
-                     'r6-conflict-3a-kexaone.tex', 'r6-reliance-3b-kexaone.tex'):
+        run('conflict_tables.py', '--results', res, '--out', tmp/'r6')
+        for name in ('conflict-phase1.tex', 'conflict-phase2.tex', 'conflict-3a.tex', 'reliance-family.tex',
+                     'conflict-3a-kexaone.tex', 'reliance-3b-kexaone.tex'):
             same_file('R6 table', tmp/'r6'/name, name)
         check('Paper quotes the R6 regime: app:secondhost, tab:conflict-phase1, tab:conflict-phase2, tab:reliance-family, 21.56%, 17.96--25.26, 16.99%, 21.6%, 18.0--25.3, +17.0%',
               all(t in read3 for t in ('app:secondhost', 'tab:conflict-phase1', 'tab:conflict-phase2', 'tab:reliance-family', '21.56\\%', '17.96--25.26',
-                                       '16.99\\%', 'r6\\_sqlite\\_measure.py', 'r6\\_tables.py'))
+                                       '16.99\\%', 'sqlite\\_measure.py', 'conflict\\_tables.py'))
               and all(t in body_r3 for t in ('app:secondhost', '21.6\\%', '18.0--25.3', '+17.0\\%'))
               and all(t in abs_src for t in ('\\rho=21.6\\%', '18.0--25.3', '+17.0\\%')))
 
         # R6 3A open-weight audit (H3B-V): $0 substitute for the hosted arm
-        import r6_conflict_probe as _cp
-        local = res/'r6-conflict-models-local'
+        import conflict_probe as _cp
+        local = res/'conflict-models-local'
         s3a = json.loads((local/'summary.json').read_text())
         rescore3a = json.loads((local/'rescore-local-summary.json').read_text())
         ver3a = json.loads((local/'verification.json').read_text())
@@ -1394,7 +1400,7 @@ def main():
                ver3a['automatic_checks']['retrieval_citations']) == (15, 0, 5, 0, 0, 0, 85)
               and ver3a['automatic_checks']['overstated_by_model'] == {'Llama-3.1-8B': 0, 'Phi-4': 5, 'Qwen2.5-7B': 0}
               and sum(c['overstated'] for c in chk3a) == 5 and sum(c['retrieval_citations'] for c in chk3a) == 85)
-        grid3a = _cp.test_grid([json.loads(x) for x in (res/'r6-conflict-phase2/runs.jsonl').read_text().splitlines() if x.strip()])
+        grid3a = _cp.test_grid([json.loads(x) for x in (res/'conflict-phase2/runs.jsonl').read_text().splitlines() if x.strip()])
         check('R6 3A value recomputed from Phase 2 runs; a* is not the evidence-designated alternative (alt_from_evidence = sync_normal_wal)',
               all(abs(_cp.value_summary(a, 'sync_normal_delete', grid3a)['v_mean_pct'] - s3a['value_by_action'][a]['v_mean_pct']) < 1e-6
                   for a in ('sync_off_wal', 'sync_normal_wal', 'sync_off_delete'))
@@ -1408,7 +1414,7 @@ def main():
               and 'open-weight only, hosted not audited' in body_r3)
 
         # Fourth model family (K-EXAONE, free API, $0) on the same locked 3A probe.
-        kd = res/'r6-conflict-models-kexaone'
+        kd = res/'conflict-models-kexaone'
         ksum = json.loads((kd/'summary.json').read_text())
         kkex = json.loads((kd/'summary_kexaone.json').read_text())
         kver = json.loads((kd/'verification.json').read_text())
@@ -1468,7 +1474,7 @@ def main():
               )
 
         # K-EXAONE 3B reliance-deletion pilot (family-level deletion, n=12; not the pre-registered 756-call run).
-        pd = res/'r6-reliance-family-kexaone-pilot'
+        pd = res/'reliance-family-kexaone-pilot'
         psum = json.loads((pd/'summary.json').read_text())
         prec = [json.loads(x) for x in (pd/'records.jsonl').read_text().splitlines() if x.strip()]
         psam = json.loads((pd/'sample.json').read_text())
@@ -1531,7 +1537,7 @@ def main():
 
         # Weakness-analysis appendix tables (W2, W3, W5, W6) from committed results only.
         (tmp/'weak').mkdir(parents=True, exist_ok=True)
-        run('weakness_tables.py', '--results', res, '--paper', PAPER, '--out', tmp/'weak')
+        run('summary_tables.py', '--results', res, '--paper', PAPER, '--out', tmp/'weak')
         for name in ('claim-verdict-agreement.tex', 'gate-abstention.tex', 'probe-amendment.tex', 'headline-numbers.tex'):
             same_file('Weakness table', tmp/'weak'/name, name)
         wtex = {n: (PAPER/n).read_text() for n in ('claim-verdict-agreement.tex', 'gate-abstention.tex', 'probe-amendment.tex', 'headline-numbers.tex')}

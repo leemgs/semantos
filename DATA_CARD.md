@@ -31,7 +31,7 @@ committed sheet records it.
 | Blind human sheets committed | variant sample 60 (30 yes/30 no); extension 65 + 28; Round-3 SQLite 27 | `corpora.blind_sheets` |
 | Independent non-author responses to the 86-item kit | **0** | `corpora.human_eval_kit.responses_collected` |
 | Reliance power: non-estimable models / total; power at five seeds | **5 of 10**; **0%** (min attainable p 0.0625) | `corpora.reliance_power` |
-| R6 second-host SQLite measurements (W10/W100 explore 320 runs; Phase 2 120 runs), the R6-reliance family (84 templates, 10,080 runs) and the open-weight 3A audit (30 calls: 3 models x 2 variants x 5 seeds) | **320 / 120 / 10,080** runs; **30** calls | `results/r6-conflict-h2-explore`, `results/r6-conflict-phase2`, `results/r6-reliance-family`, `results/r6-conflict-models-local` |
+| R6 second-host SQLite measurements (W10/W100 explore 320 runs; Phase 2 120 runs), the R6-reliance family (84 templates, 10,080 runs) and the open-weight 3A audit (30 calls: 3 models x 2 variants x 5 seeds) | **320 / 120 / 10,080** runs; **30** calls | `results/conflict-h2-explore`, `results/conflict-phase2`, `results/reliance-family`, `results/conflict-models-local` |
 
 All counts regenerate offline (no network, no GPU, no API key):
 
@@ -49,7 +49,7 @@ result-to-data map is `ARTIFACTS.md`.
 The released dataset is everything discovered under these paths:
 
 * `code/evaluation/results/**` — measurement logs, LLM audit records, prompts and
-  raw responses, analysis summaries and gate outputs (217 files; including the R6 measurements, the 60 invalid hosted-call attempts of `results/r6-conflict-models`, and the 30 open-weight 3A audit records of `results/r6-conflict-models-local`, no cost);
+  raw responses, analysis summaries and gate outputs (217 files; including the R6 measurements, the 60 invalid hosted-call attempts of `results/conflict-models`, and the 30 open-weight 3A audit records of `results/conflict-models-local`, no cost);
 * `paper/annotation-blind-extension/**`, `paper/annotation-round3/**`,
   `paper/annotation-variant-blind/**` — blind sheets, returned labels and keys (13 files);
 * `paper/second-annotator-labels.csv`, `paper/third-annotator-labels.csv`,

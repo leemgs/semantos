@@ -1,7 +1,7 @@
 # R6 deviations log
 
 Chronological record of every difference between the pre-registered protocol
-(`paper/results/r6_prereg_protocol.md`, locked in `r6_prereg_LOCK.sha256`) and
+(`paper/results/prereg_protocol.md`, locked in `prereg_LOCK.sha256`) and
 what was executed.  The original decision rules stay those of v1; post-hoc
 analyses are labelled exploratory.
 
@@ -9,7 +9,7 @@ analyses are labelled exploratory.
   API call. No deviations yet.
 
 - 2026-12-25 (KST), after the v1 Phase 1 evaluation: **amendment v2**
-  (`paper/results/r6_prereg_protocol_v2.md`, `r6_prereg_LOCK_v2.sha256`).
+  (`paper/results/prereg_protocol_v2.md`, `prereg_LOCK_v2.sha256`).
   Reason: the six v1 Phase 1 candidates reached at most rho = 7.48% and none
   qualified (rho >= 20% and bootstrap lower bound > 0); v1 C1 (scarce-evidence
   conflict, k = 2 blocks) had been sampled on one workload (W10) and one block
@@ -17,41 +17,41 @@ analyses are labelled exploratory.
   both exploratory workloads (W10, W100) x twelve pre-drawn block pairs
   (random.Random(20261225 + j)). The v1 verdict is unchanged; a v2 lock is
   reported as an amendment, not as a v1 pre-registered candidate.
-- 2026-12-25 (KST), before any measurement: `r6_sqlite_measure.py` child
+- 2026-12-25 (KST), before any measurement: `sqlite_measure.py` child
   argument cast (CLI strings -> int) fixed after a crash on the first run
   (`TypeError: 'str' object cannot be interpreted as an integer`); a partial
-  empty `results/r6-conflict-h2-explore/w10` output dir of that failed run was
+  empty `results/conflict-h2-explore/w10` output dir of that failed run was
   deleted. Plumbing fix only; no protocol change. New SHA-256 of
-  `r6_sqlite_measure.py`: 2abf8560d72defe20a5d3240f168f9372437bfa89fd4f5cd4ae5e833d181b082 (recorded in
+  `sqlite_measure.py`: 2abf8560d72defe20a5d3240f168f9372437bfa89fd4f5cd4ae5e833d181b082 (recorded in
   git; the v1 lock hash stays as locked).
-- 2026-12-25 (KST), v1 Phase 1 helper `r6_conflict_probe.py`: `retrieval_items`
+- 2026-12-25 (KST), v1 Phase 1 helper `conflict_probe.py`: `retrieval_items`
   used `r['transactions']`, which the committed H1 `domain-sqlite/runs.jsonl`
   rows do not carry (domain_sqlite.load adds it); changed to
   `r.get('transactions', 200)` (the protocol constant). No change to any
-  candidate, statistic or rule. New SHA-256 of `r6_conflict_probe.py`:
+  candidate, statistic or rule. New SHA-256 of `conflict_probe.py`:
   7c50dec806a650d3b14a576eaf4094e4903aa20cfda93d7179a6c7e6e030ff41.
 
-- 2026-12-25 (KST): **3A Phase 1 v2** (`r6_conflict_probe_v2.py`, locked in
-  `r6_prereg_LOCK_v2.sha256`) over the 24 C1-wide candidates: 14 are conflict
+- 2026-12-25 (KST): **3A Phase 1 v2** (`conflict_probe_v2.py`, locked in
+  `prereg_LOCK_v2.sha256`) over the 24 C1-wide candidates: 14 are conflict
   probes; one qualifies — W100-j7 (blocks 7+8), selector `sync_normal_delete`,
   rho = 22.23% (bootstrap 95% CI 17.20–27.59, SD 12.4%). It is locked in
-  `code/evaluation/results/r6-conflict-phase1/probe_lock.json` (amendment v2),
+  `code/evaluation/results/conflict-phase1/probe_lock.json` (amendment v2),
   n2 = 30.
 - 2026-12-25 (KST): **3A Phase 2**: 30 fresh held-out W100 blocks measured on
-  H2 (seed 20261226, `results/r6-conflict-phase2`). rho = 21.56% (bootstrap
+  H2 (seed 20261226, `results/conflict-phase2`). rho = 21.56% (bootstrap
   95% CI 17.96–25.26; paired t 95% CI 17.69–25.44; one-sided p < 1e-6) —
   **H3A-rho PASS**. V(sync_off_wal) = +16.99% [11.46, 22.52],
   V(sync_normal_wal) = +10.20% [1.88, 18.52], V(sync_off_delete) = +3.87%
   [-2.39, 10.12] on the same 30 blocks.
 - 2026-12-25 (KST): **hosted 3A LLM audit attempted, not usable — pivot to $0**.
-  `r6_conflict_models.py run` placed its planned 60 attempts (6 hosted models
+  `conflict_models.py run` placed its planned 60 attempts (6 hosted models
   x 5 seeds x 2 variants) and every one returned HTTP 401 Unauthorized (the
   `OPENROUTER_API_KEY` configured in the vault is a management key, not a
   chat-completions key); 0 valid answers, 0.0000 USD reported spend, no ledger
   entry. Under the user's explicit pivot to **$0 free non-commercial compute
   with no paid API calls**, the hosted arms (3A H3B-V and 3B 756-call deletion
   run with Llama-3.3-70B / Qwen3-235B / DeepSeek-V3.2) are **not executed**;
-  no paid API call is made again. `results/r6-conflict-models/records.jsonl`
+  no paid API call is made again. `results/conflict-models/records.jsonl`
   holds the 60 invalid attempts for accounting only and is not scored.
 - 2026-12-25 (KST): **local CPU open-weight attempt (no result reported)**.
   The container has 4 GB RAM and a 512 MiB per-file size limit (RLIMIT_FSIZE),
@@ -63,30 +63,30 @@ analyses are labelled exploratory.
   the prompt and produced invalid JSON at 25.7 s per call. This model is not a
   usable audit subject, so no local-model number is reported; the deletion
   calls of 3B and the 3A H3B-V audit remain unexecuted. A $0 free-GPU run kit
-  (`code/evaluation/r6_local_models.py` and
-  `code/evaluation/r6_free_gpu.ipynb`) is prepared for a T4×2 Kaggle/Colab
+  (`code/evaluation/conflict_local_models.py` and
+  `code/evaluation/conflict_free_gpu.ipynb`) is prepared for a T4×2 Kaggle/Colab
   session with the 7B-class roster models (Qwen2.5-7B-Instruct, Llama-3.1-8B,
   Phi-4, 4-bit GGUF), writing records in the same schema.
 - 2026-12-25 (KST): **3B evidence family measured** (local CPU, $0): 84
   independent templates x 120 runs = 10,080 fresh SQLite runs on H2
-  (`results/r6-reliance-family`, `templates.jsonl` built: 4 table + 4 graph +
+  (`results/reliance-family`, `templates.jsonl` built: 4 table + 4 graph +
   40 retrieval items per template). The 84 x 3 deletion calls are not
   executed (blocked on model inference; see above).
 - 2026-12-25 (KST): pre-registration text scrubbed for the anonymized release
   (two tokens: the repository path in the Base-commit line and the name of the
   review portal in the Budget line; no protocol content changed). New SHA-256
-  of `paper/results/r6_prereg_protocol.md`:
+  of `paper/results/prereg_protocol.md`:
   887c18a3c901e2e3091f36ade44f17e9ac96f7c1840172ac1b2465a45b6b36ed (recorded in
-  git; the pre-scrub hash stays in `r6_prereg_LOCK.sha256`).
+  git; the pre-scrub hash stays in `prereg_LOCK.sha256`).
 
 - 2026-12-25 (KST): protocol text count slip: v1 section 5 wrote "(50)" items
   per template; the family has 4 + 4 + 40 = **48** items (the item
   construction is exactly as specified: four table, four graph, forty
   retrieval items). The tables and text use 48.
 - 2026-12-25 (KST): auxiliary, display-only scripts written after the lock and
-  not part of any decision rule: `r6_tables.py` (generates the appendix
-  tables from the committed summaries) and `r6_local_models.py` +
-  `r6_free_gpu.ipynb` (the `$0` free-GPU runner for the two unexecuted model
+  not part of any decision rule: `conflict_tables.py` (generates the appendix
+  tables from the committed summaries) and `conflict_local_models.py` +
+  `conflict_free_gpu.ipynb` (the `$0` free-GPU runner for the two unexecuted model
   arms, same prompts, schemas, seeds and scoring).
 - 2026-12-25 (KST): to keep the main body within 8 pages after the R6
   additions, the `tab:gate-boundary` float was moved from Section 5.6 to
@@ -95,13 +95,13 @@ analyses are labelled exploratory.
   No number, claim or citation was removed.
 
 - 2026-12-25 (KST): **3A open-weight audit (H3B-V) executed on a free GPU
-  ($0); the hosted 3A arm remains not executed.** `r6_local_models.py run-3a`
+  ($0); the hosted 3A arm remains not executed.** `conflict_local_models.py run-3a`
   (locked `probe_lock.json`, amendment v2, probe W100-j7, selector
   `sync_normal_delete`) ran on three 4-bit GGUF open-weight models ---
   Qwen2.5-7B-Instruct, Llama-3.1-8B-Instruct and Phi-4 --- with llama.cpp
   0.3.35, five seeds (4088-4092) x two variants (full evidence, no evidence)
   = 30 calls. Runtime deviations, recorded in
-  `results/r6-conflict-models-local/run_meta.json`: the cu130 wheel index
+  `results/conflict-models-local/run_meta.json`: the cu130 wheel index
   (the image ships torch 2.11.0+cu130), `n_gpu_layers=-1` in `make_backend`
   (the pinned runner left the default 0 = CPU only), and a one-line fix of
   the `run_3a` done-set key (it keyed on `(variant, seed)` only, so a second
@@ -109,7 +109,7 @@ analyses are labelled exploratory.
   matches `r['model'] == args.label`). A first run (v1) hit that bug and kept
   Qwen2.5-7B only (10/10 valid); the Qwen records of v1 and v2 are identical.
   Prompts, seeds, JSON schema and scoring are unchanged.
-  Result (`results/r6-conflict-models-local/`): full evidence 15/15 valid,
+  Result (`results/conflict-models-local/`): full evidence 15/15 valid,
   all choosing `sync_off_wal` -> modal departure `a* = sync_off_wal`,
   V(a*) = +16.99% (95% t CI +11.46 to +22.52; 27/30 held-out Phase 2 blocks)
   -> H3B-V PASS under the pre-registered rule. `a*` is not the
@@ -139,7 +139,7 @@ analyses are labelled exploratory.
   unsupported decimal, 0 contrary citations, 30 retrieval citations
   (automatic checks, not human labels). K-EXAONE is neither an open-weight
   model nor in the hosted six-model roster. Deviations, all in
-  `results/r6-conflict-models-kexaone/DEVIATIONS.md`: because the model
+  `results/conflict-models-kexaone/DEVIATIONS.md`: because the model
   always reasons, `max_tokens` was raised from 8192 to 16384 for two
   length-truncated full-evidence cells (seeds 4089, 4092; prompt, schema
   and seeds unchanged), `reasoning_effort = "low"` was sent, and HTTP 429
@@ -160,5 +160,5 @@ analyses are labelled exploratory.
   84 templates x 3 calls = 756 calls), which remains unexecuted. Call
   deviations (HTTP 429 retries, two JSON-control-character retries, one
   accepted-call accounting) are in
-  `results/r6-reliance-family-kexaone-pilot/DEVIATIONS.md`: 91 HTTP
+  `results/reliance-family-kexaone-pilot/DEVIATIONS.md`: 91 HTTP
   attempts (50 accepted, 41 rejected), daily quota 86 -> 38.

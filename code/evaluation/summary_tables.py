@@ -8,13 +8,13 @@ Reads only released records and summaries (no new call, label or measurement):
   results/gate-stress/summary.json, verifier-gate-audit/summary.json,
   verifier-gate-heldout/summary.json, blind-extension/summary.json
                                             -> gate-abstention.tex (W3)
-  results/r6-conflict-phase1/phase1_v2.json  -> probe-amendment.tex (W5)
+  results/conflict-phase1/phase1_v2.json  -> probe-amendment.tex (W5)
   model-audit-summary/promise-audit.json, epsilon-regime, gate-*,
-  verifier-gate, blind-extension, reliance-*, r6-conflict-phase2,
-  r6-conflict-models-*, r6-reliance-family-kexaone-pilot
+  verifier-gate, blind-extension, reliance-*, conflict-phase2,
+  conflict-models-*, reliance-family-kexaone-pilot
                                             -> headline-numbers.tex (W6)
 
-    python3 weakness_tables.py [--results results] [--paper ../../paper] [--out ../../paper]
+    python3 summary_tables.py [--results results] [--paper ../../paper] [--out ../../paper]
 """
 import argparse
 import csv
@@ -68,7 +68,7 @@ def claim_verdict_tex(res, paper):
             key = 'significance' if 'signific' in c['claim'].lower() else 'quantifier'
             subtypes[key][0] += 1
             subtypes[key][1] += bin_majority
-    lines = [r'% generated from results/model-audit-summary/claim-audit.json and the three blind annotator sheets by weakness_tables.py',
+    lines = [r'% generated from results/model-audit-summary/claim-audit.json and the three blind annotator sheets by summary_tables.py',
              r'\begin{tabular}{@{}lrrrrrr@{}}', r'\toprule',
              r'Verified verdict & $n$ & Blind maj.\ (binary) & Blind maj.\ (7-label) & A1 & A2 & A3 \\',
              r'\midrule']
@@ -110,7 +110,7 @@ def gate_abstention_tex(res):
         x = eu[key]
         rows.append((label, x['n'], x['flagged'], x['passed'], x['abstain_incomplete'],
                      x['coverage_flagged'], x['repaired_clean'], x['blocked']))
-    lines = [r'% generated from results/gate-stress, verifier-gate-audit, verifier-gate-heldout and blind-extension by weakness_tables.py',
+    lines = [r'% generated from results/gate-stress, verifier-gate-audit, verifier-gate-heldout and blind-extension by summary_tables.py',
              r'\begin{tabular}{@{}lrrrrrrr@{}}', r'\toprule',
              r'Set & $n$ & Flagged & Passed & Incompl. & Coverage & Repaired & Blocked \\', r'\midrule']
     for label, n, fl, pa, inc, cov, rep, blk in rows:
@@ -126,8 +126,8 @@ def gate_abstention_tex(res):
 # W5: the 24 candidates of the pre-locked widened amendment
 # --------------------------------------------------------------------------- #
 def probe_amendment_tex(res):
-    p = _json(res / 'r6-conflict-phase1/phase1_v2.json')
-    lines = [r'% generated from results/r6-conflict-phase1/phase1_v2.json by weakness_tables.py',
+    p = _json(res / 'conflict-phase1/phase1_v2.json')
+    lines = [r'% generated from results/conflict-phase1/phase1_v2.json by summary_tables.py',
              r'\begin{tabular}{@{}lcccrcc@{}}', r'\toprule',
              r'Candidate & Blocks & Selector & Runs argmin & $\rho$ (\%) & Bootstrap 95\% CI & Qualifies \\',
              r'\midrule']
@@ -154,9 +154,9 @@ def headline_numbers_tex(res):
     vga = _json(res / 'verifier-gate-audit/summary.json')
     be = _json(res / 'blind-extension/summary.json')
     vgh = _json(res / 'verifier-gate-heldout/summary.json')
-    p2 = _json(res / 'r6-conflict-phase2/phase2.json')
-    ka = _json(res / 'r6-conflict-models-kexaone/summary.json')
-    kb = _json(res / 'r6-reliance-family-kexaone-pilot/summary.json')
+    p2 = _json(res / 'conflict-phase2/phase2.json')
+    ka = _json(res / 'conflict-models-kexaone/summary.json')
+    kb = _json(res / 'reliance-family-kexaone-pilot/summary.json')
     a = pa['answers']
     ca = pa['claims_all_variants']
     cf = pa['claims_full_context']
@@ -179,7 +179,7 @@ def headline_numbers_tex(res):
     kw = ka['value_a_star']
     strict = sum(1 for c in ca_claims if c['verdict'] in {'wrong', 'wrong unit', 'wrong attribution'})
     n_claims = len(ca_claims)
-    lines = [r'% generated from the committed summaries by weakness_tables.py',
+    lines = [r'% generated from the committed summaries by summary_tables.py',
              r'\begin{tabular}{@{}p{0.30\textwidth}p{0.44\textwidth}p{0.20\textwidth}@{}}', r'\toprule',
              r'Quantity & Value & Source \\', r'\midrule']
 
@@ -194,7 +194,7 @@ def headline_numbers_tex(res):
     row("Answers choosing the selector's configuration",
         f"{a['optimal_choice']}/50 ({a['models_optimal_in_every_seed']}/{a['models']} models)",
         r'Table~\ref{tab:model-audit}')
-    row('Optimal without evidence', f"{kn['decision']['optimal']}/50", r'Table~\ref{tab:promises}')
+    row('Optimal without evidence', f"{kn['decision']['optimal']}/50", r'Table~\ref{tab:regime-map}')
     row('Valid citation IDs', f"{a['valid_citation_ids']}/50", r'Table~\ref{tab:promises}')
     row('One-sided answers', f"{a['one_sided']}/50 ({a['one_sided_and_optimal']} of 45 optimal)",
         r'Table~\ref{tab:promises}')

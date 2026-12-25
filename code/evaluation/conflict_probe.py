@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """R6 experiment 3A: a positive-regret (rho > 0) conflict regime on a second host.
 
-Pre-registered in paper/results/r6_prereg_protocol.md (v1) before any
+Pre-registered in paper/results/prereg_protocol.md (v1) before any
 measurement or API call.  Two phases:
 
 * ``phase1`` (exploratory, non-confirmatory): evaluates the pre-registered
@@ -17,10 +17,10 @@ measurement or API call.  Two phases:
   PASS = bootstrap 95 % lower bound > 0 and point estimate >= 20 %.
 
 No model is called here; the LLM audit of the locked evidence is
-r6_conflict_models.py.  All numbers come from measured runs (runs.jsonl).
+conflict_models.py.  All numbers come from measured runs (runs.jsonl).
 
-    python3 r6_conflict_probe.py phase1 --explore-r10 DIR --explore-r100 DIR --h1 DIR --out results/r6-conflict-phase1
-    python3 r6_conflict_probe.py confirm --lock results/r6-conflict-phase1/probe_lock.json --heldout DIR --out results/r6-conflict-phase2
+    python3 conflict_probe.py phase1 --explore-r10 DIR --explore-r100 DIR --h1 DIR --out results/conflict-phase1
+    python3 conflict_probe.py confirm --lock results/conflict-phase1/probe_lock.json --heldout DIR --out results/conflict-phase2
 """
 import argparse
 import hashlib
@@ -34,7 +34,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 import sys
 sys.path.insert(0, str(HERE))
-from r6_common import ALLOWED, SEED, bootstrap_mean_ci, mean_t_ci  # noqa: E402
+from conflict_common import ALLOWED, SEED, bootstrap_mean_ci, mean_t_ci  # noqa: E402
 
 
 def load_runs(d):

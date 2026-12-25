@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """R6 experiment 3B: a powered, pre-registered reliance deletion run.
 
-Pre-registered in paper/results/r6_prereg_protocol.md section 5.  Evidence
-family: the R6-reliance templates measured by r6_sqlite_measure.py templates
+Pre-registered in paper/results/prereg_protocol.md section 5.  Evidence
+family: the R6-reliance templates measured by sqlite_measure.py templates
 (84 independent templates, each with 4 table items, 4 graph items and 40
 retrieval runs).  For each of three hosted models and each template:
 
@@ -21,8 +21,8 @@ exact two-sided McNemar p per model; Holm and Benjamini-Hochberg adjustment
 across the three models; paired difference delta = (a - b)/n with a template
 bootstrap 95% interval.  No human label or reading is created.
 
-    OPENROUTER_API_KEY=... python3 r6_reliance_run.py run --family results/r6-reliance-family --out results/r6-reliance-run
-    python3 r6_reliance_run.py score --out results/r6-reliance-run
+    OPENROUTER_API_KEY=... python3 reliance_family_run.py run --family results/reliance-family --out results/reliance-run
+    python3 reliance_family_run.py score --out results/reliance-run
 """
 import argparse
 import hashlib
@@ -37,7 +37,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 import sys
 sys.path.insert(0, str(HERE))
-import r6_common as rc  # noqa: E402
+import conflict_common as rc  # noqa: E402
 
 SYSTEM_R6 = ('Select one allowed config to minimize SQLite write-transaction P95 commit latency. '
              'Return JSON with config (exact allowed name), cited_ids (evidence IDs), and explanation. '

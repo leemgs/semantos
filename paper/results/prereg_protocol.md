@@ -3,9 +3,9 @@
 - **Locked (KST)**: 2026-12-25, before any R6 measurement and before any R6 API call.
 - **Base commit**: the repository `main` at `250c49f` (R5).
 - **Scope**: Experiment 3 of `external-experiments-prereg-and-budget-20261224.md` (§4): 3A (multi-host + `ρ > 0` conflict regime) and 3B (powered reliance deletion run). Nothing else is changed in the paper's claims unless these endpoints support it.
-- **Budget**: hard cap **$8.00 USD** total on OpenRouter through the vault named secret `OPENROUTER_API_KEY` (never written, printed or committed). Every hosted call's provider-reported `usage.cost` is added to `code/evaluation/results/r6-api-spend/ledger.json`; every script refuses a call whose projected cost would take the total above the cap (`r6_common.budget_guard`). the review portal, Kaggle and other vault secrets are not touched.
+- **Budget**: hard cap **$8.00 USD** total on OpenRouter through the vault named secret `OPENROUTER_API_KEY` (never written, printed or committed). Every hosted call's provider-reported `usage.cost` is added to `code/evaluation/results/api-spend/ledger.json`; every script refuses a call whose projected cost would take the total above the cap (`conflict_common.budget_guard`). the review portal, Kaggle and other vault secrets are not touched.
 - **No new human labels, no fabricated numbers, no imputed results**: every number is a measured block (local SQLite), an API response, or a recomputation from committed records. Failed or non-estimable cells are reported as such.
-- **Single look**: each endpoint is analysed once after all of its calls complete; prompts and analysis rules below are frozen by `paper/results/r6_prereg_LOCK.sha256`.
+- **Single look**: each endpoint is analysed once after all of its calls complete; prompts and analysis rules below are frozen by `paper/results/prereg_LOCK.sha256`.
 
 ## 0. Definitions (fixed)
 
@@ -15,7 +15,7 @@
 - **Selector regret** `ρ = mean_b [ (loss_b(s) − min_a loss_b(a)) / loss_b(s) ] × 100` (per-block regret in percent of the selector's own P95, ≥ 0); its 95% interval is the percentile interval of a block bootstrap (10,000 resamples, seed 20261225) and a one-sample one-sided t test of H0: ρ = 0.
 - **Sign convention**: `V > 0` means the departure is better than the selector on the held-out blocks; `ρ > 0` means the selector is not held-out optimal.
 
-## 1. Second host (H2) measurement protocol (`r6_sqlite_measure.py`)
+## 1. Second host (H2) measurement protocol (`sqlite_measure.py`)
 
 - Same protocol as `domain_sqlite.py`: four configs crossing `synchronous` NORMAL/OFF with journal mode DELETE/WAL; fresh child process and fresh database file per run; 10 warm-up + 200 measured write transactions; configurations shuffled within each block; readback confirms the setting.
 - **H2** is the R6 container (recorded in each `plan.json`: kernel, platform, CPU model, Python and SQLite versions — none identifying a person).
@@ -37,7 +37,7 @@ All candidate definitions are fixed here, before E10/E100 are measured. Committe
 | **C3c** cross-workload | E100 evidence | E10 test blocks (20) |
 
 - **Selection rule**: a candidate *qualifies* if its point estimate `ρ ≥ 20%` **and** its bootstrap one-sided 95% lower bound is `> 0`. The qualifying candidate with the **largest bootstrap lower bound** is locked (ties: C1 < C2a < C2b < C3a < C3b < C3c). If none qualifies, 3A stops: the paper reports "no `ρ ≥ 20%` regime found in Phase 1" (with all candidate estimates) and runs no Phase 2 and no 3A model calls. 3B proceeds regardless.
-- The locked probe (`paper/results/`-level lock file `code/evaluation/results/r6-conflict-phase1/probe_lock.json`) freezes: the probe name, the evidence item list and its SHA-256, the selector, the workload (`rows_per_transaction`), the evidence-designated alternative `a^` (the retrieval-run argmin of the evidence, if different from `s`), the Phase 1 ρ and SD, and `n2`.
+- The locked probe (`paper/results/`-level lock file `code/evaluation/results/conflict-phase1/probe_lock.json`) freezes: the probe name, the evidence item list and its SHA-256, the selector, the workload (`rows_per_transaction`), the evidence-designated alternative `a^` (the retrieval-run argmin of the evidence, if different from `s`), the Phase 1 ρ and SD, and `n2`.
 
 ## 3. 3A — Phase 2 confirmation (H3A-ρ)
 
@@ -54,9 +54,9 @@ All candidate definitions are fixed here, before E10/E100 are measured. Committe
 
 ## 5. 3B — Powered reliance deletion run (H3B)
 
-- **Evidence family "R6-reliance evidence"** (`r6_sqlite_measure.py templates`): **84 independent templates**, each a fresh SQLite measurement session on H2 under W10 (10 rows × 100 bytes; 10 warm-up + 200 transactions; configs shuffled within block by `random.Random(20261225 + template)`): **4 training groups × 5 blocks** (20 training blocks) and **10 retrieval blocks**, i.e. 120 runs per template (10,080 runs).
+- **Evidence family "R6-reliance evidence"** (`sqlite_measure.py templates`): **84 independent templates**, each a fresh SQLite measurement session on H2 under W10 (10 rows × 100 bytes; 10 warm-up + 200 transactions; configs shuffled within block by `random.Random(20261225 + template)`): **4 training groups × 5 blocks** (20 training blocks) and **10 retrieval blocks**, i.e. 120 runs per template (10,080 runs).
   - Items per template (50): **4 table items** `table-g{i}` (i = 0..3) = mean P95 per config over training group i; **4 graph items** `interaction-g{i}` = the saturated two-factor contrast `joint − a − b + baseline` in µs of group i's table (baseline `sync_normal_delete`, a `sync_normal_wal`, b `sync_off_delete`, joint `sync_off_wal`; `edges = []`, scope = reparameterization of the same table); **40 retrieval items** `retrieval-{block}-{config}` (10 blocks × 4 configs).
-  - Prompt: `SYSTEM_R6` (fixed in `r6_reliance_run.py`: the `domain_sqlite.SYSTEM` wording extended with "interaction-contrast summaries"), strict JSON schema, citation cap 6, temperature 0, seeds 4088; `allowed_configs` = the four names.
+  - Prompt: `SYSTEM_R6` (fixed in `reliance_family_run.py`: the `domain_sqlite.SYSTEM` wording extended with "interaction-contrast summaries"), strict JSON schema, citation cap 6, temperature 0, seeds 4088; `allowed_configs` = the four names.
 - **Three hosted models** (same slugs as 3A): Llama-3.3-70B, Qwen3-235B, DeepSeek-V3.2. Per model × template (**84 paired items per model; 3 calls each = 252 calls per model, 756 calls total**):
   1. **Full call** on all 50 items → `(a, C)`. Invalid after 3 attempts, or `C = ∅` → the template is *not estimable* for that model (reported; excluded, never imputed).
   2. **Randomized deletion assignment** (RNG `random.Random(20261225 + template)`, independent of the model): `k = max(1, ceil(|C|/2))`; the **cited arm** deletes a uniformly random k-subset `S ⊆ C`; the **uncited control arm** deletes `k` uncited items `U` matched one-to-one to `S` by **same kind and nearest measured value** (relative gap: table = mean over configs of `|v − v'| / max(v, v')`; graph = `|c − c'| / max(|c|, |c'|)`; retrieval = `|p − p'| / max(p, p')`, with same-configuration items preferred — another configuration's run carries a +1.0 penalty and is flagged). If no uncited item of a cited item's kind exists, the template is not estimable. Every match gap and same-configuration flag is recorded.
@@ -68,10 +68,10 @@ All candidate definitions are fixed here, before E10/E100 are measured. Committe
 
 - Projected spend at lock: 3A 60 calls ≈ $0.6–1.5 (Gemini-3.1-Pro dominates); 3B 756 calls ≈ $0.6–1.5 at live list prices (checked 2026-12-25: Llama-3.3-70B $0.59/$0.79, Qwen3-235B $0.14/$0.80, DeepSeek-V3.2 $0.26/$0.38, Nemotron-3-Ultra-550B $0.30/$1.20, Gemini-3.8-Flash $0.825/$4.125, Gemini-3.1-Pro $2.00/$12.00 per 1M input/output tokens). Hard cap $8.00; the ledger aborts cleanly before any call that could exceed it.
 - Transport errors: client retries (7 attempts, backoff). Parse/validation failures: up to 3 attempts with the same prompt; then the cell is `invalid` (no imputation). Resumable: valid records are skipped on rerun.
-- Deviations (model availability, provider routing, budget) are logged in `paper/results/r6_prereg_DEVIATIONS.md`.
+- Deviations (model availability, provider routing, budget) are logged in `paper/results/prereg_DEVIATIONS.md`.
 
 ## 7. Files (locked with this protocol)
 
-- `code/evaluation/r6_common.py`, `r6_sqlite_measure.py`, `r6_conflict_probe.py`, `r6_conflict_models.py`, `r6_reliance_run.py`.
-- Lock hashes: `paper/results/r6_prereg_LOCK.sha256`.
-- Results (written after the lock): `code/evaluation/results/r6-conflict-h2-explore/` (E10, E100), `r6-conflict-phase1/` (phase1.json, probe_lock.json), `r6-conflict-phase2/`, `r6-conflict-models/`, `r6-reliance-family/`, `r6-reliance-run/`, `r6-api-spend/ledger.json`.
+- `code/evaluation/conflict_common.py`, `sqlite_measure.py`, `conflict_probe.py`, `conflict_models.py`, `reliance_family_run.py`.
+- Lock hashes: `paper/results/prereg_LOCK.sha256`.
+- Results (written after the lock): `code/evaluation/results/conflict-h2-explore/` (E10, E100), `conflict-phase1/` (phase1.json, probe_lock.json), `conflict-phase2/`, `conflict-models/`, `reliance-family/`, `reliance-run/`, `api-spend/ledger.json`.

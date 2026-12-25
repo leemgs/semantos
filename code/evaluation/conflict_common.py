@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Shared helpers for the R6 pre-registered runs of SemantOS (#410).
 
-Used by r6_sqlite_measure.py, r6_conflict_probe.py, r6_conflict_models.py,
-r6_reliance_run.py.  No helper here invents or imputes a measurement: every
+Used by sqlite_measure.py, conflict_probe.py, conflict_models.py,
+reliance_family_run.py.  No helper here invents or imputes a measurement: every
 number is read from a committed JSON/JSONL record, a fresh local measurement,
 or an API response's reported usage.
 
-The running API spend ledger (results/r6-api-spend/ledger.json) is updated by
+The running API spend ledger (results/api-spend/ledger.json) is updated by
 every hosted call from the provider-reported usage.cost; all R6 scripts refuse
 to place a call that would take the total above the hard cap (8.00 USD).
 """
@@ -22,7 +22,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 RES = HERE / 'results'
-LEDGER = RES / 'r6-api-spend' / 'ledger.json'
+LEDGER = RES / 'api-spend' / 'ledger.json'
 CAP_USD = 8.00
 SEED = 20261225
 BOOT_N = 10000

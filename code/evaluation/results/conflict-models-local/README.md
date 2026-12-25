@@ -2,7 +2,7 @@
 
 A `$0` open-weight substitute for the unexecuted hosted 3A arm: the locked
 `W100-j7` evidence, system prompt, JSON schema, seeds 4088-4092 and scoring
-of `r6_local_models.py run-3a` / `score-3a` were run on three 4-bit GGUF
+of `conflict_local_models.py run-3a` / `score-3a` were run on three 4-bit GGUF
 models (Qwen2.5-7B-Instruct, Llama-3.1-8B-Instruct, Phi-4) on two T4 GPUs
 with llama.cpp (llama-cpp-python 0.3.35), 30 calls in total: 3 models x
 2 variants (full evidence, no evidence) x 5 seeds. No API was called and no
@@ -28,14 +28,14 @@ Files
 
 Reproduce the table and scoring locally (CPU, no model call):
 
-    python3 code/evaluation/r6_tables.py   # writes paper/r6-conflict-3a.tex
-    python3 code/evaluation/r6_local_models.py score-3a \
-        --lock code/evaluation/results/r6-conflict-phase1/probe_lock.json \
-        --heldout code/evaluation/results/r6-conflict-phase2 \
-        --out code/evaluation/results/r6-conflict-models-local
+    python3 code/evaluation/conflict_tables.py   # writes paper/conflict-3a.tex
+    python3 code/evaluation/conflict_local_models.py score-3a \
+        --lock code/evaluation/results/conflict-phase1/probe_lock.json \
+        --heldout code/evaluation/results/conflict-phase2 \
+        --out code/evaluation/results/conflict-models-local
 
 Deviations from the pinned runner, recorded in
-`paper/results/r6_prereg_DEVIATIONS.md`: the `cu130` wheel index (the image
+`paper/results/prereg_DEVIATIONS.md`: the `cu130` wheel index (the image
 ships torch 2.11.0+cu130), `n_gpu_layers=-1` so llama.cpp actually uses the
 GPUs, and a one-line fix of the `run_3a` done-set key (it keyed on
 `(variant, seed)` only, so a second model in the same output directory was

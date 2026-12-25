@@ -30,6 +30,11 @@
         "rows": 868,
         "bytes": 1445139
       },
+      "conflict-regime": {
+        "files": 23,
+        "rows": 250,
+        "bytes": 504184
+      },
       "gate-analysis": {
         "files": 10,
         "rows": 0,
@@ -70,12 +75,7 @@
         "rows": 16016,
         "bytes": 3549349
       },
-      "r6-conflict-regime": {
-        "files": 23,
-        "rows": 250,
-        "bytes": 504184
-      },
-      "r6-reliance-family": {
+      "reliance-family": {
         "files": 9,
         "rows": 10303,
         "bytes": 4145997

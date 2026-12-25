@@ -4,26 +4,26 @@
 The R6 pre-registration planned hosted calls for 3A's LLM audit (H3B-V) and for
 the 3B powered deletion run; the hosted calls were abandoned when the configured
 key turned out to be a management key with no chat-completions credit (see
-paper/results/r6_prereg_DEVIATIONS.md).  This script runs the same two arms on
+paper/results/prereg_DEVIATIONS.md).  This script runs the same two arms on
 local open-weight 4-bit GGUF models through llama.cpp (llama-cpp-python), the
 backend of the main audit's local models, on a free GPU (e.g. a Kaggle T4x2 or
-Colab session; see r6_free_gpu.ipynb).  No API is called and no money is spent.
+Colab session; see conflict_free_gpu.ipynb).  No API is called and no money is spent.
 
 Rules, prompts, schemas, seeds and scoring are the pre-registered ones:
 
-* 3A (H3B-V, r6_conflict_models.py): six? no -- any number of local models,
+* 3A (H3B-V, conflict_models.py): six? no -- any number of local models,
   five seeds (4088-4092), full evidence and no evidence on the locked probe;
   modal departure a* among the full-evidence answers and V(a*) on the Phase 2
   held-out blocks.
-* 3B (H3B, r6_reliance_run.py): the 84 R6-reliance templates, one full call
+* 3B (H3B, reliance_family_run.py): the 84 R6-reliance templates, one full call
   and the two pre-registered deletion calls per template (random k = ceil(|C|/2)
   cited subset versus k content-matched uncited controls); exact two-sided
   McNemar per model, Holm and BH across the models.
 
-    python3 r6_local_models.py run-3a  --lock results/r6-conflict-phase1/probe_lock.json --out results/r6-conflict-models-local --label Qwen2.5-7B --gguf /kaggle/working/qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf
-    python3 r6_local_models.py run-3b  --family results/r6-reliance-family --out results/r6-reliance-run-local --label Qwen2.5-7B --gguf ...
-    python3 r6_local_models.py score-3a --lock ... --heldout results/r6-conflict-phase2 --out results/r6-conflict-models-local
-    python3 r6_local_models.py score-3b --out results/r6-reliance-run-local
+    python3 conflict_local_models.py run-3a  --lock results/conflict-phase1/probe_lock.json --out results/conflict-models-local --label Qwen2.5-7B --gguf /kaggle/working/qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf
+    python3 conflict_local_models.py run-3b  --family results/reliance-family --out results/reliance-run-local --label Qwen2.5-7B --gguf ...
+    python3 conflict_local_models.py score-3a --lock ... --heldout results/conflict-phase2 --out results/conflict-models-local
+    python3 conflict_local_models.py score-3b --out results/reliance-run-local
 """
 import argparse
 import hashlib
@@ -38,9 +38,9 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import model_audit  # noqa: E402
-import r6_common as rc  # noqa: E402
-import r6_reliance_run as rr  # noqa: E402
-from r6_conflict_probe import test_grid, value_summary  # noqa: E402
+import conflict_common as rc  # noqa: E402
+import reliance_family_run as rr  # noqa: E402
+from conflict_probe import test_grid, value_summary  # noqa: E402
 
 
 def shard_paths(path):

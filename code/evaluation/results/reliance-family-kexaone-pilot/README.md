@@ -1,7 +1,7 @@
 # K-EXAONE 3B reliance-deletion pilot (family-level deletion)
 
 A `$0` free-API pilot on the frozen R6-reliance evidence family
-(`r6-reliance-family/`, 84 independent SQLite templates on the second
+(`reliance-family/`, 84 independent SQLite templates on the second
 host). **Pilot only**: one model family (K-EXAONE), 12 stratified
 templates, 4 arms each = 48 calls (all valid), seed 4088, temperature 0,
 same evidence, prompt, JSON schema and citation cap (6). It is
@@ -60,4 +60,4 @@ Deviations (`DEVIATIONS.md`)
 
 Reproduce the table locally (CPU, no model call):
 
-    python3 code/evaluation/r6_tables.py   # writes paper/r6-reliance-3b-kexaone.tex
+    python3 code/evaluation/conflict_tables.py   # writes paper/reliance-3b-kexaone.tex

@@ -134,14 +134,14 @@ GROUP_BY_DIR = {
     "rule-ablation": "gate-analysis",
     "proxy-calibration": "human-analysis",
     "structural-robustness": "gate-analysis",
-    "r6-conflict-h2-explore": "sqlite-measurements",
-    "r6-conflict-phase1": "r6-conflict-regime",
-    "r6-conflict-phase2": "r6-conflict-regime",
-    "r6-conflict-models": "r6-conflict-regime",
-    "r6-conflict-models-local": "r6-conflict-regime",
-    "r6-conflict-models-kexaone": "r6-conflict-regime",
-    "r6-reliance-family": "r6-reliance-family",
-    "r6-reliance-family-kexaone-pilot": "r6-reliance-family",
+    "conflict-h2-explore": "sqlite-measurements",
+    "conflict-phase1": "conflict-regime",
+    "conflict-phase2": "conflict-regime",
+    "conflict-models": "conflict-regime",
+    "conflict-models-local": "conflict-regime",
+    "conflict-models-kexaone": "conflict-regime",
+    "reliance-family": "reliance-family",
+    "reliance-family-kexaone-pilot": "reliance-family",
 }
 
 

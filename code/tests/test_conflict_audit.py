@@ -18,10 +18,10 @@ EVAL = ROOT / 'code/evaluation'
 RES = EVAL / 'results'
 sys.path.insert(0, str(EVAL))
 
-import r6_common as rc  # noqa: E402
-import r6_conflict_probe as cp  # noqa: E402
-import r6_reliance_run as rr  # noqa: E402
-import r6_tables as rt  # noqa: E402
+import conflict_common as rc  # noqa: E402
+import conflict_probe as cp  # noqa: E402
+import reliance_family_run as rr  # noqa: E402
+import conflict_tables as rt  # noqa: E402
 
 
 def _json(name):
@@ -31,13 +31,13 @@ def _json(name):
 class R6ConflictRegimeTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.p1 = _json('r6-conflict-phase1/phase1.json')
-        cls.p1v2 = _json('r6-conflict-phase1/phase1_v2.json')
-        cls.lock = _json('r6-conflict-phase1/probe_lock.json')
-        cls.p2 = _json('r6-conflict-phase2/phase2.json')
-        cls.explore10 = [json.loads(x) for x in (RES / 'r6-conflict-h2-explore/w10/runs.jsonl').read_text().splitlines() if x.strip()]
-        cls.explore100 = [json.loads(x) for x in (RES / 'r6-conflict-h2-explore/w100/runs.jsonl').read_text().splitlines() if x.strip()]
-        cls.phase2_runs = [json.loads(x) for x in (RES / 'r6-conflict-phase2/runs.jsonl').read_text().splitlines() if x.strip()]
+        cls.p1 = _json('conflict-phase1/phase1.json')
+        cls.p1v2 = _json('conflict-phase1/phase1_v2.json')
+        cls.lock = _json('conflict-phase1/probe_lock.json')
+        cls.p2 = _json('conflict-phase2/phase2.json')
+        cls.explore10 = [json.loads(x) for x in (RES / 'conflict-h2-explore/w10/runs.jsonl').read_text().splitlines() if x.strip()]
+        cls.explore100 = [json.loads(x) for x in (RES / 'conflict-h2-explore/w100/runs.jsonl').read_text().splitlines() if x.strip()]
+        cls.phase2_runs = [json.loads(x) for x in (RES / 'conflict-phase2/runs.jsonl').read_text().splitlines() if x.strip()]
 
     def test_phase1_v1_none_qualifies(self):
         c = self.p1['candidates']
@@ -113,19 +113,19 @@ class R6ConflictRegimeTests(unittest.TestCase):
 
     def test_phase1_requires_no_model(self):
         # the hosted 3A attempt recorded 60 invalid calls with no reported cost; no ledger entry exists
-        recs = [json.loads(x) for x in (RES / 'r6-conflict-models/records.jsonl').read_text().splitlines() if x.strip()]
+        recs = [json.loads(x) for x in (RES / 'conflict-models/records.jsonl').read_text().splitlines() if x.strip()]
         self.assertEqual(len(recs), 60)
         self.assertTrue(all(r['status'] == 'invalid' for r in recs))
         self.assertTrue(all(r.get('meta') is None for r in recs))
-        self.assertFalse((RES / 'r6-api-spend/ledger.json').exists())
+        self.assertFalse((RES / 'api-spend/ledger.json').exists())
 
 
 class R6RelianceFamilyTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.templates = [json.loads(x) for x in (RES / 'r6-reliance-family/templates.jsonl').read_text().splitlines() if x.strip()]
-        cls.runs = [json.loads(x) for x in (RES / 'r6-reliance-family/runs.jsonl').read_text().splitlines() if x.strip()]
-        cls.plan = _json('r6-reliance-family/plan.json')
+        cls.templates = [json.loads(x) for x in (RES / 'reliance-family/templates.jsonl').read_text().splitlines() if x.strip()]
+        cls.runs = [json.loads(x) for x in (RES / 'reliance-family/runs.jsonl').read_text().splitlines() if x.strip()]
+        cls.plan = _json('reliance-family/plan.json')
 
     def test_family_size(self):
         self.assertEqual(len(self.templates), 84)
@@ -201,13 +201,13 @@ class R6HelpersTests(unittest.TestCase):
 class R6ThreeAOpenWeightTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.dir = RES / 'r6-conflict-models-local'
-        cls.summary = _json('r6-conflict-models-local/summary.json')
-        cls.rescore = _json('r6-conflict-models-local/rescore-local-summary.json')
-        cls.verification = _json('r6-conflict-models-local/verification.json')
+        cls.dir = RES / 'conflict-models-local'
+        cls.summary = _json('conflict-models-local/summary.json')
+        cls.rescore = _json('conflict-models-local/rescore-local-summary.json')
+        cls.verification = _json('conflict-models-local/verification.json')
         cls.recs = [json.loads(x) for x in (cls.dir / 'records.jsonl').read_text().splitlines() if x.strip()]
-        cls.lock = _json('r6-conflict-phase1/probe_lock.json')
-        cls.phase2_runs = [json.loads(x) for x in (RES / 'r6-conflict-phase2/runs.jsonl').read_text().splitlines() if x.strip()]
+        cls.lock = _json('conflict-phase1/probe_lock.json')
+        cls.phase2_runs = [json.loads(x) for x in (RES / 'conflict-phase2/runs.jsonl').read_text().splitlines() if x.strip()]
 
     def test_records_and_prompt_hashes(self):
         recs, lock = self.recs, self.lock
@@ -292,7 +292,7 @@ class R6LocalRunnerTests(unittest.TestCase):
     def test_run_3a_done_set_is_per_model(self):
         import tempfile
         import types
-        import r6_local_models as lm
+        import conflict_local_models as lm
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp) / 'out'
             out.mkdir()
@@ -310,7 +310,7 @@ class R6LocalRunnerTests(unittest.TestCase):
             orig = lm.make_backend
             lm.make_backend = fake_backend
             try:
-                args = types.SimpleNamespace(lock=RES / 'r6-conflict-phase1/probe_lock.json', out=out,
+                args = types.SimpleNamespace(lock=RES / 'conflict-phase1/probe_lock.json', out=out,
                                              label='This-Model', gguf=Path('x.gguf'), n_ctx=8192, threads=4, max_tokens=384)
                 lm.run_3a(args)
             finally:
@@ -324,29 +324,29 @@ class R6LocalRunnerTests(unittest.TestCase):
 
 class R6TablesTests(unittest.TestCase):
     def test_tables_match_paper(self):
-        for name, text in (('r6-conflict-phase1.tex', rt.phase1_tex(RES)),
-                           ('r6-conflict-phase2.tex', rt.phase2_tex(RES)),
-                           ('r6-conflict-3a.tex', rt.threea_tex(RES)),
-                           ('r6-reliance-family.tex', rt.family_tex(RES)),
-                           ('r6-conflict-3a-kexaone.tex', rt.threea_kexaone_tex(RES)),
-                           ('r6-reliance-3b-kexaone.tex', rt.threeb_kexaone_tex(RES))):
+        for name, text in (('conflict-phase1.tex', rt.phase1_tex(RES)),
+                           ('conflict-phase2.tex', rt.phase2_tex(RES)),
+                           ('conflict-3a.tex', rt.threea_tex(RES)),
+                           ('reliance-family.tex', rt.family_tex(RES)),
+                           ('conflict-3a-kexaone.tex', rt.threea_kexaone_tex(RES)),
+                           ('reliance-3b-kexaone.tex', rt.threeb_kexaone_tex(RES))):
             self.assertEqual((PAPER / name).read_text(), text, name)
 
     def test_paper_and_locks_present(self):
-        for rel in ('paper/results/r6_prereg_protocol.md', 'paper/results/r6_prereg_protocol_v2.md',
-                    'paper/results/r6_prereg_LOCK.sha256', 'paper/results/r6_prereg_LOCK_v2.sha256',
-                    'paper/results/r6_prereg_DEVIATIONS.md', 'code/evaluation/r6_free_gpu.ipynb',
-                    'code/evaluation/r6_local_models.py'):
+        for rel in ('paper/results/prereg_protocol.md', 'paper/results/prereg_protocol_v2.md',
+                    'paper/results/prereg_LOCK.sha256', 'paper/results/prereg_LOCK_v2.sha256',
+                    'paper/results/prereg_DEVIATIONS.md', 'code/evaluation/conflict_free_gpu.ipynb',
+                    'code/evaluation/conflict_local_models.py'):
             self.assertTrue((ROOT / rel).is_file(), rel)
-        nb = json.loads((EVAL / 'r6_free_gpu.ipynb').read_text())
+        nb = json.loads((EVAL / 'conflict_free_gpu.ipynb').read_text())
         self.assertEqual(nb['nbformat'], 4)
         self.assertGreaterEqual(len(nb['cells']), 6)
-        lock = (ROOT / 'paper/results/r6_prereg_LOCK.sha256').read_text()
-        for name in ('r6_prereg_protocol.md', 'r6_common.py', 'r6_sqlite_measure.py', 'r6_conflict_probe.py',
-                     'r6_conflict_models.py', 'r6_reliance_run.py'):
+        lock = (ROOT / 'paper/results/prereg_LOCK.sha256').read_text()
+        for name in ('prereg_protocol.md', 'conflict_common.py', 'sqlite_measure.py', 'conflict_probe.py',
+                     'conflict_models.py', 'reliance_family_run.py'):
             self.assertIn(name, lock)
-        lock2 = (ROOT / 'paper/results/r6_prereg_LOCK_v2.sha256').read_text()
-        for name in ('r6_prereg_protocol_v2.md', 'r6_conflict_probe_v2.py'):
+        lock2 = (ROOT / 'paper/results/prereg_LOCK_v2.sha256').read_text()
+        for name in ('prereg_protocol_v2.md', 'conflict_probe_v2.py'):
             self.assertIn(name, lock2)
 
 
@@ -355,13 +355,13 @@ class KexaoneAuditTests(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.d3a = RES / 'r6-conflict-models-kexaone'
+        cls.d3a = RES / 'conflict-models-kexaone'
         cls.s = json.loads((cls.d3a / 'summary.json').read_text())
         cls.sk = json.loads((cls.d3a / 'summary_kexaone.json').read_text())
         cls.v = json.loads((cls.d3a / 'verification.json').read_text())
         cls.recs = [json.loads(x) for x in (cls.d3a / 'records.jsonl').read_text().splitlines() if x.strip()]
         cls.calls = [json.loads(x) for x in (cls.d3a / 'calls.jsonl').read_text().splitlines() if x.strip()]
-        cls.d3b = RES / 'r6-reliance-family-kexaone-pilot'
+        cls.d3b = RES / 'reliance-family-kexaone-pilot'
         cls.p = json.loads((cls.d3b / 'summary.json').read_text())
         cls.precs = [json.loads(x) for x in (cls.d3b / 'records.jsonl').read_text().splitlines() if x.strip()]
         cls.psam = json.loads((cls.d3b / 'sample.json').read_text())
@@ -410,7 +410,7 @@ class KexaoneAuditTests(unittest.TestCase):
 
 class WeaknessTablesTests(unittest.TestCase):
     def test_tables_match_paper(self):
-        import weakness_tables as wt
+        import summary_tables as wt
         self.assertEqual((PAPER / 'claim-verdict-agreement.tex').read_text(), wt.claim_verdict_tex(RES, PAPER))
         self.assertEqual((PAPER / 'gate-abstention.tex').read_text(), wt.gate_abstention_tex(RES))
         self.assertEqual((PAPER / 'probe-amendment.tex').read_text(), wt.probe_amendment_tex(RES))

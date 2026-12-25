@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """R6 amendment v2: Phase 1 continuation over the C1-wide scarce-evidence conflict family.
 
-See paper/results/r6_prereg_protocol_v2.md.  Applies the v1 C1 construction
+See paper/results/prereg_protocol_v2.md.  Applies the v1 C1 construction
 (training table from k = 2 blocks, retrieval items from the other 8 training
 blocks, conflict only if the retrieval-run argmin differs from the table
 selector) to both exploratory workloads (W10, W100) and twelve pre-drawn
@@ -9,11 +9,11 @@ block pairs (random.Random(20261225 + j), j = 0..11).  Qualification and
 selection are those of v1: rho >= 20% with bootstrap one-sided 95% lower
 bound > 0, conflict probe; largest lower bound wins.
 
-Writes results/r6-conflict-phase1/phase1_v2.json and, if a candidate
-qualifies, results/r6-conflict-phase1/probe_lock.json (with amendment = v2)
-for r6_conflict_probe.py confirm and r6_conflict_models.py.
+Writes results/conflict-phase1/phase1_v2.json and, if a candidate
+qualifies, results/conflict-phase1/probe_lock.json (with amendment = v2)
+for conflict_probe.py confirm and conflict_models.py.
 
-    python3 r6_conflict_probe_v2.py --explore-r10 DIR --explore-r100 DIR --out results/r6-conflict-phase1
+    python3 conflict_probe_v2.py --explore-r10 DIR --explore-r100 DIR --out results/conflict-phase1
 """
 import argparse
 import hashlib
@@ -26,8 +26,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 import sys
 sys.path.insert(0, str(HERE))
-from r6_common import ALLOWED, SEED  # noqa: E402
-from r6_conflict_probe import (evidence_from, load_runs, regret_summary, runs_argmin,  # noqa: E402
+from conflict_common import ALLOWED, SEED  # noqa: E402
+from conflict_probe import (evidence_from, load_runs, regret_summary, runs_argmin,  # noqa: E402
                                table_of, test_grid, value_summary)
 
 

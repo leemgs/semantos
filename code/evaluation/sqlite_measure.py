@@ -26,9 +26,9 @@ Three subcommands:
                 retrieval items) into templates.jsonl and plan.json;
 * ``child``     internal: one run in a fresh process.
 
-    python3 r6_sqlite_measure.py session --out results/r6-conflict-h2-explore/w10 --roles train:10,retrieval:10,test:20 --rows 10
-    python3 r6_sqlite_measure.py templates --out results/r6-reliance-family --templates 84 --max-seconds 240
-    python3 r6_sqlite_measure.py build --out results/r6-reliance-family
+    python3 sqlite_measure.py session --out results/conflict-h2-explore/w10 --roles train:10,retrieval:10,test:20 --rows 10
+    python3 sqlite_measure.py templates --out results/reliance-family --templates 84 --max-seconds 240
+    python3 sqlite_measure.py build --out results/reliance-family
 """
 import argparse
 import hashlib
@@ -47,7 +47,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from r6_common import CONFIGS, SEED  # noqa: E402
+from conflict_common import CONFIGS, SEED  # noqa: E402
 
 WARMUP, TXNS, PAYLOAD = 10, 200, 100
 

@@ -192,7 +192,7 @@ class R3RobustnessTests(unittest.TestCase):
                                                         '050-results.tex', '060-discussion.tex', '100-conclusion.tex'))
         app = (PAPER / '110-appendix.tex').read_text()
         for t in ('nine of ten models reproduce', '41/97 audited claims (full-context 32/77)', '22/97',
-                  'at least one judge accepts 28', 'app:ablation', 'app:proxycal', 'app:epsilon',
+                  'the union over the claim and sentence hypothesis conditions accepts 28', 'app:ablation', 'app:proxycal', 'app:epsilon',
                   'Appendices~\\ref{app:gate}, \\ref{app:para}', 'second (author) reading',
                   'inconclusive with an upper bound', 'Table~\\ref{tab:failure-taxonomy}'):
             self.assertIn(t, body)

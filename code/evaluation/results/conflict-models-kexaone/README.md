@@ -4,7 +4,7 @@ K-EXAONE (LG AI Research; EXAONE API Platform, requested model
 `k-exaone`; 750B total / 31B active, always reasoning) answered the locked
 `W100-j7` probe under the frozen evidence, system prompt, JSON schema,
 citation cap (6), temperature 0, seeds 4088-4092 and scoring of the 3A
-design (`r6_local_models.py score-3a`), five seeds x two variants (full
+design (`conflict_local_models.py score-3a`), five seeds x two variants (full
 evidence, no evidence) = 10 cells. The API is free ($0). K-EXAONE is a
 free-API model family: it is **not** one of the three open-weight models
 and **not** the hosted six-model roster; its answers are automatic checks,
@@ -72,4 +72,4 @@ Deviations from the frozen 3A settings (all recorded in `DEVIATIONS.md`)
 
 Reproduce the table locally (CPU, no model call):
 
-    python3 code/evaluation/r6_tables.py   # writes paper/r6-conflict-3a-kexaone.tex
+    python3 code/evaluation/conflict_tables.py   # writes paper/conflict-3a-kexaone.tex

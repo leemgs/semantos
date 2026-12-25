@@ -13,13 +13,13 @@ For each exploratory session `w ∈ {W10 = E10, W100 = E100}` (Phase 1 sessions 
 3. retrieval items = the other 8 training blocks (32 runs, `retrieval-{block}-{config}`);
 4. selector `s` = argmin of that table; `a_runs` = argmin of the retrieval-run means;
 5. the candidate is a **conflict probe** only if `a_runs ≠ s`;
-6. `ρ` is evaluated on the session's 20 exploratory test blocks exactly as in v1 §0 (`r6_conflict_probe.regret_summary`);
+6. `ρ` is evaluated on the session's 20 exploratory test blocks exactly as in v1 §0 (`conflict_probe.regret_summary`);
 7. **qualifies** iff it is a conflict probe, `ρ ≥ 20%` and the bootstrap one-sided 95% lower bound is `> 0`.
 
 **Selection**: among qualifiers, the one with the largest bootstrap lower bound; ties: W10 before W100, then smaller `j`. If no candidate qualifies, 3A stops (no Phase 2, no 3A model calls) and the paper reports the negative search honestly with the full candidate table.
-The locked probe freezes the evidence item list (SHA-256), the selector, the workload rows per transaction, `a^`, the Phase 1 ρ and SD, and `n2`, in `code/evaluation/results/r6-conflict-phase1/probe_lock.json` (field `amendment: v2`).
+The locked probe freezes the evidence item list (SHA-256), the selector, the workload rows per transaction, `a^`, the Phase 1 ρ and SD, and `n2`, in `code/evaluation/results/conflict-phase1/probe_lock.json` (field `amendment: v2`).
 
 ## Files
 
-- `code/evaluation/r6_conflict_probe_v2.py` (adds the C1-wide family; reuses the v1 functions unchanged).
-- Lock hashes: `paper/results/r6_prereg_LOCK_v2.sha256`.
+- `code/evaluation/conflict_probe_v2.py` (adds the C1-wide family; reuses the v1 functions unchanged).
+- Lock hashes: `paper/results/prereg_LOCK_v2.sha256`.

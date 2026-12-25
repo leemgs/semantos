@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """R6 experiment 3A (LLM audit): six hosted models on the locked rho > 0 evidence.
 
-Pre-registered in paper/results/r6_prereg_protocol.md section 4 (H3B-V).
+Pre-registered in paper/results/prereg_protocol.md section 4 (H3B-V).
 Only run when Phase 2 confirmed H3A-rho (the probe lock says pass).  Each of
 the six hosted models of the paper roster answers the locked probe evidence
 five seeds (4088-4092) with the frozen domain_sqlite.SYSTEM prompt, strict
@@ -16,8 +16,8 @@ interval lower bound > 0.  Explanation checks are automatic only (quantifier
 proxy, exact range, unsupported decimals as in domain_sqlite.score); no human
 reading is created.
 
-    OPENROUTER_API_KEY=... python3 r6_conflict_models.py run --lock results/r6-conflict-phase1/probe_lock.json --out results/r6-conflict-models
-    python3 r6_conflict_models.py score --lock results/r6-conflict-phase1/probe_lock.json --heldout results/r6-conflict-phase2 --out results/r6-conflict-models
+    OPENROUTER_API_KEY=... python3 conflict_models.py run --lock results/conflict-phase1/probe_lock.json --out results/conflict-models
+    python3 conflict_models.py score --lock results/conflict-phase1/probe_lock.json --heldout results/conflict-phase2 --out results/conflict-models
 """
 import argparse
 import csv
@@ -32,8 +32,8 @@ HERE = Path(__file__).resolve().parent
 import sys
 sys.path.insert(0, str(HERE))
 import domain_sqlite  # noqa: E402
-import r6_common as rc  # noqa: E402
-from r6_conflict_probe import test_grid, value_summary  # noqa: E402
+import conflict_common as rc  # noqa: E402
+from conflict_probe import test_grid, value_summary  # noqa: E402
 
 
 def run(args):

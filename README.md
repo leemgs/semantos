@@ -50,14 +50,14 @@ provenance, 0 independent non-author responses to the 86-item kit).
   0/12 (0.0-24.3%); full answers cite retrieval 47, table 25, graph 0; not
   powered, no confirmatory claim, and it does not replace the pre-registered
   756-call run (unexecuted). New result directories
-  `r6-conflict-models-kexaone/` and `r6-reliance-family-kexaone-pilot/`,
-  tables `r6-conflict-3a-kexaone.tex` (Table 77) and
-  `r6-reliance-3b-kexaone.tex` (Table 79). Appendix tables from committed data:
+  `conflict-models-kexaone/` and `reliance-family-kexaone-pilot/`,
+  tables `conflict-3a-kexaone.tex` (Table 77) and
+  `reliance-3b-kexaone.tex` (Table 79). Appendix tables from committed data:
   agreement by verified verdict (W2, Table 68), gate abstention and coverage
   by set (W3, Table 59), the 24 candidates and lock times of the pre-locked
   amendment (W5, Table 75), a formal one-sided definition with the no-cap
   answer (9.03 mean, 256/256, 128/256, Gemini 50/50), and headline numbers
-  with source tables (W6, Table 81, `weakness_tables.py`). Section 5.1 now
+  with source tables (W6, Table 81, `summary_tables.py`). Section 5.1 now
   says three evidence conditions (full, no graph and no retrieval) instead of
   three variants; the 431 held-out explanations are stated as 269 flagged and
   162 passed. 81 pages; body ends on page 8; 265/265 reproduce checks; 216
@@ -80,9 +80,9 @@ provenance, 0 independent non-author responses to the 86-item kit).
   18.52]) but a third setting (block minimum in 4 of 8 retrieval blocks, run
   mean 98.09 us). Open-weight, non-commercial, $0; three models / 15
   full-evidence answers; not the hosted six-model roster. New results in
-  `code/evaluation/results/r6-conflict-models-local/`, table
-  `paper/r6-conflict-3a.tex` (Appendix Z, Table 73) and deviations in
-  `paper/results/r6_prereg_DEVIATIONS.md`; `r6_local_models.py run-3a`
+  `code/evaluation/results/conflict-models-local/`, table
+  `paper/conflict-3a.tex` (Appendix Z, Table 73) and deviations in
+  `paper/results/prereg_DEVIATIONS.md`; `conflict_local_models.py run-3a`
   done-set fix (it keyed on `(variant, seed)` only) with a regression test.
   78 pages; body ends on page 8; 242/242 reproduce checks; 211 tests; dataset
   manifest 234 files (35,198 rows, 27,505,098 bytes); abstract 200 words.
@@ -116,13 +116,13 @@ provenance, 0 independent non-author responses to the 86-item kit).
   (H3B-V not run). 3B: 84 fresh independent SQLite templates measured (10,080
   runs; 4 table + 4 graph + 40 retrieval items each) for the pre-registered
   84-pair deletion design; the deletion calls were not executed. New:
-  `code/evaluation/r6_common.py`, `r6_sqlite_measure.py`,
-  `r6_conflict_probe.py`, `r6_conflict_probe_v2.py`, `r6_conflict_models.py`,
-  `r6_reliance_run.py`, `r6_tables.py`, `r6_local_models.py` (free-GPU
-  runner) and `r6_free_gpu.ipynb`; `paper/results/r6_prereg_*` (protocol v1,
+  `code/evaluation/conflict_common.py`, `sqlite_measure.py`,
+  `conflict_probe.py`, `conflict_probe_v2.py`, `conflict_models.py`,
+  `reliance_family_run.py`, `conflict_tables.py`, `conflict_local_models.py` (free-GPU
+  runner) and `conflict_free_gpu.ipynb`; `paper/results/prereg_*` (protocol v1,
   amendment v2, locks, deviations); Appendix Z (Tables 71-74); tables
-  `r6-conflict-phase1.tex`, `r6-conflict-phase2.tex`,
-  `r6-conflict-3a.tex`, `r6-reliance-family.tex`; `code/tests/test_r6_audit.py`. 78 pages, body ends
+  `conflict-phase1.tex`, `conflict-phase2.tex`,
+  `conflict-3a.tex`, `reliance-family.tex`; `code/tests/test_conflict_audit.py`. 78 pages, body ends
   on page 8; 242/242 reproduce checks; 211 tests; dataset manifest
   234 files (35,198 rows, 27,505,098 bytes); abstract 200 words.
 

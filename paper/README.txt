@@ -590,30 +590,30 @@ ACL 2027 ARR R5 FIXABLE-gap pass: Limitations policy, numeric consistency, rule 
 
 ACL 2027 ARR R6 pass: second-host positive-regret regime and R6-reliance evidence family (2026-12-25, thirteenth pass)
 ---------------------------------------------------------------------------------------------------------------------
-- Pre-registration locked in paper/results/r6_prereg_protocol.md (v1) and
-  r6_prereg_protocol_v2.md (amendment), hashes in r6_prereg_LOCK.sha256 /
-  r6_prereg_LOCK_v2.sha256, deviations in r6_prereg_DEVIATIONS.md. No hosted
+- Pre-registration locked in paper/results/prereg_protocol.md (v1) and
+  prereg_protocol_v2.md (amendment), hashes in prereg_LOCK.sha256 /
+  prereg_LOCK_v2.sha256, deviations in prereg_DEVIATIONS.md. No hosted
   or paid model call was made: the pre-registered hosted arm returned HTTP 401
   and the work continued on free local computation only (API spend USD
   0.0000).
-- 3A: r6_sqlite_measure.py measures fresh SQLite blocks on a second host (a
+- 3A: sqlite_measure.py measures fresh SQLite blocks on a second host (a
   four-vCPU container) for workload W10 (10-row commits) and W100 (100-row
-  commits); r6_conflict_probe.py evaluates the six pre-registered conflict
-  probes (none qualifies; max rho 7.48%) and r6_conflict_probe_v2.py the
+  commits); conflict_probe.py evaluates the six pre-registered conflict
+  probes (none qualifies; max rho 7.48%) and conflict_probe_v2.py the
   24-candidate C1-wide family (14 conflict probes; one qualifier W100-j7,
   locked in probe_lock.json). Phase 2 on 30 fresh W100 blocks: rho = 21.56%
   (bootstrap 95% CI 17.96-25.26; t 17.69-25.44; p = 1.6e-12), V(sync_off_wal)
   = +16.99% [+11.46, +22.52], V(sync_normal_wal) = +10.20% [+1.88, +18.52],
   V(sync_off_delete) = +3.87% [-2.39, +10.12]: the first measured rho > 0
   regime (H3A-rho PASS). H3B-V (modal departure of the hosted models) was
-  not run; r6_local_models.py and r6_free_gpu.ipynb run it and the 3B
+  not run; conflict_local_models.py and conflict_free_gpu.ipynb run it and the 3B
   deletion calls on a free GPU session.
-- 3B: r6_sqlite_measure.py templates measures 84 independent templates on the
+- 3B: sqlite_measure.py templates measures 84 independent templates on the
   second host (10,080 runs; 4 table + 4 graph + 40 retrieval items each);
-  r6_reliance_run.py holds the pre-registered 84-pair deletion design (random
+  reliance_family_run.py holds the pre-registered 84-pair deletion design (random
   half of cited items vs content-matched uncited controls; exact McNemar;
   Holm/BH). The deletion calls were not executed.
-- Paper: new Appendix Z (app:secondhost; Tables 71-74 via r6_tables.py; the
+- Paper: new Appendix Z (app:secondhost; Tables 71-74 via conflict_tables.py; the
   gate-boundary table moved to Appendix Y), new sentences in Sections 5.4/5.5,
   the abstract (200 words) and the conclusion; Limitations stays numeric-free;
   body ends on page 8 (line 661).
@@ -627,7 +627,7 @@ ACL 2027 ARR R8: open-weight 3A audit (H3B-V) on the locked conflict probe (2026
 - 3A open-weight substitute for the unexecuted hosted arm: Qwen2.5-7B-Instruct,
   Llama-3.1-8B-Instruct and Phi-4 (4-bit GGUF, llama.cpp 0.3.35, two T4 GPUs;
   seeds 4088-4092 x full / no evidence = 30 calls) on the locked W100-j7
-  evidence (`code/evaluation/results/r6-conflict-models-local/`). Full
+  evidence (`code/evaluation/results/conflict-models-local/`). Full
   evidence 15/15 valid, all choosing sync_off_wal: a* = sync_off_wal,
   V(a*) = +16.99% (95% t CI +11.46 to +22.52; 27/30 held-out blocks), H3B-V
   PASS under the pre-registered rule. No-evidence arm 10/15 valid
@@ -640,12 +640,12 @@ ACL 2027 ARR R8: open-weight 3A audit (H3B-V) on the locked conflict probe (2026
   Open-weight, non-commercial, $0; three models / 15 full-evidence answers;
   not the hosted six-model roster.
 - Paper: Appendix Z adds the open-weight 3A paragraph, the evidence-argmin
-  caveat paragraph and Table 73 (`r6-conflict-3a.tex`); Section 5.5 and the
+  caveat paragraph and Table 73 (`conflict-3a.tex`); Section 5.5 and the
   conclusion state the audit and that hosted models were not audited;
   Limitations stays numeric-free; abstract unchanged (200 words). Body ends
   on page 8; Limitations starts on page 9.
-- Code: `r6_local_models.py run-3a` done-set fix (it keyed on `(variant,
-  seed)` only) and its regression test; `r6_tables.py` writes Table 73;
+- Code: `conflict_local_models.py run-3a` done-set fix (it keyed on `(variant,
+  seed)` only) and its regression test; `conflict_tables.py` writes Table 73;
   `reproduce_paper.py` adds 6 checks; `audit_semantos_data.py` maps the new
   result directory.
 - Verification: 78 pages; 0 overfull boxes; no undefined references; abstract
@@ -690,12 +690,12 @@ ACL 2027 ARR fourth-family 3A, family-level 3B pilot and weakness-analysis table
   Appendices O and D. Section 5.1 says three evidence conditions (full, no
   graph and no retrieval); 431 held-out explanations are 269 flagged and 162
   passed. Limitations unchanged (2.c numeric-free).
-- Code: new results r6-conflict-models-kexaone/ (13 records, 27 call attempts,
-  summary, verification, plan) and r6-reliance-family-kexaone-pilot/ (48
-  records, sample, summary, 91 call attempts); r6_tables.py writes Tables 77
-  and 79; weakness_tables.py writes Tables 59, 75, 76 and 81;
+- Code: new results conflict-models-kexaone/ (13 records, 27 call attempts,
+  summary, verification, plan) and reliance-family-kexaone-pilot/ (48
+  records, sample, summary, 91 call attempts); conflict_tables.py writes Tables 77
+  and 79; summary_tables.py writes Tables 59, 75, 76 and 81;
   reproduce_paper.py adds 19 checks; audit_semantos_data.py maps both result
-  directories; tests in code/tests/test_r6_audit.py.
+  directories; tests in code/tests/test_conflict_audit.py.
 - Verification: 81 pages; body ends on page 8; 0 overfull boxes; no undefined
   references; abstract 200 words; aclpubcheck [final] All Clear; anonymity
   clean; reproduce_paper.py 265 of 265 checks; pytest 216 passed;
