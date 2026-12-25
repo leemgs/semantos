@@ -1,0 +1,40 @@
+% generated from the committed summaries by weakness_tables.py
+\begin{tabular}{@{}p{0.30\textwidth}p{0.44\textwidth}p{0.20\textwidth}@{}}
+\toprule
+Quantity & Value & Source \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Decisions and citations (main kernel audit, 50 full-context answers)}} \\
+Valid full-context answers & 50/50 & Table~\ref{tab:promises} \\
+Answers choosing the selector's configuration & 45/50 (9/10 models) & Table~\ref{tab:model-audit} \\
+Optimal without evidence & 6/50 & Table~\ref{tab:promises} \\
+Valid citation IDs & 50/50 & Table~\ref{tab:promises} \\
+One-sided answers & 46/50 (41 of 45 optimal) & Table~\ref{tab:promises} \\
+Cited runs of the chosen configuration & 252/260 (96.9\%) & Table~\ref{tab:promises} \\
+Cited runs in the first half & 209/260 (80\%) & Table~\ref{tab:promises} \\
+Answers citing a competing run & 4/50 (Gemini-3.1-Pro) & Table~\ref{tab:promises} \\
+\multicolumn{3}{@{}l}{\textit{Claims (author-verified labels) and blind agreement}} \\
+Misstated claims, all variants & 41/97 (42.3\%; Wilson 33--52\%) & Table~\ref{tab:claims} \\
+Misstated claims, full context & 32/77 (41.6\%) & Table~\ref{tab:claims} \\
+Misstated claims, local / hosted & 16/28 / 25/69 & Table~\ref{tab:claims} \\
+Blind non-author annotators (3) & 37, 38, 35 of 97; non-author majority 36/97 & Table~\ref{tab:disagreement-panel} \\
+Strictest rung (overstatements excluded) & 22/97 (22.7\%) & Table~\ref{tab:claims} \\
+\multicolumn{3}{@{}l}{\textit{SQLite conflict, selector error and the second-host regime}} \\
+SQLite: follow the runs / misstate & 21/27; 13/21 (13/27 overall) & Table~\ref{tab:regime-detail-b} \\
+SQLite: modal departure 95\% upper bound & +6.1\% (V CI -47.3 to +6.1\%) & Table~\ref{tab:regime-detail} \\
+Selector held-out optimal & 17/20 kernel, 7/10 SQLite & Table~\ref{tab:regime-detail} \\
+Second-host selector regret $\rho$ (30 fresh blocks) & 21.56\% (95\% CI 17.96--25.26\%) & Table~\ref{tab:conflict-phase2} \\
+Second-host departure to \texttt{sync\_off\_wal} & $V=+16.99\%$ (+11.46 to +22.52; 27/30 blocks) & Table~\ref{tab:conflict-phase2} \\
+\multicolumn{3}{@{}l}{\textit{Open-weight audit, fourth-family audit and reliance pilot}} \\
+Open-weight 3A (3 models, 15 answers) & 15/15 \texttt{sync\_off\_wal}; $a^*=\texttt{sync\_off\_wal}$; $V=+16.99\%$ (+11.46 to +22.52); PASS & Table~\ref{tab:conflict-3a} \\
+K-EXAONE 3A (free API, 5 answers) & 5/5 \texttt{sync\_normal\_wal}; $a^*=\texttt{sync\_normal\_wal}$; $V=+10.20\%$ (+1.88 to +18.52; 25/30); PASS & Table~\ref{tab:conflict-3a-kexaone} \\
+K-EXAONE 3B pilot (12 templates, family-level deletion) & drop\_retrieval 7/12 (58.3\%); drop\_table 1/12 (8.3\%); drop\_graph 0/12 & Table~\ref{tab:reliance-3b-kexaone} \\
+Reliance (estimable seeds / units / models) & 5/24 = 1/13 = 1/5; CP 0.5--71.6\% & Table~\ref{tab:reliance-units} \\
+Reliance clustering and power & ICC 1.0; design effect 4.8; $n=5$ power 0\% & Table~\ref{tab:reliance-power} \\
+\multicolumn{3}{@{}l}{\textit{Verifier gate and its natural-rationale boundary}} \\
+Constructed 432-statement benchmark (literal gate) & TPR 88.9\% / FPR 5.1\% (192/11/24/205) & Table~\ref{tab:gate-stress} \\
+Blind 60 (human labels) & 57/60; $\kappa$ 0.90 (TP 30, FP 3, FN 0, TN 27) & Table~\ref{tab:gate} \\
+SQLite Task B 27 / unseen 38 & 26/27 ($\kappa$ 0.93) / 32/38 ($\kappa$ 0.65) & Table~\ref{tab:gate-stats}, \ref{tab:blind-extension} \\
+Structural layer alone (natural rationales) & 54/60 ($\kappa$ 0.80; 3 abstain), 26/27, 33/38 ($\kappa$ 0.70) & Table~\ref{tab:gate-boundary} \\
+Blind 60 incomplete / one-sided lists flagged & 26/60; 45/60 & Table~\ref{tab:gate-abstention} \\
+\bottomrule
+\end{tabular}

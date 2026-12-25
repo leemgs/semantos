@@ -327,7 +327,9 @@ class R6TablesTests(unittest.TestCase):
         for name, text in (('r6-conflict-phase1.tex', rt.phase1_tex(RES)),
                            ('r6-conflict-phase2.tex', rt.phase2_tex(RES)),
                            ('r6-conflict-3a.tex', rt.threea_tex(RES)),
-                           ('r6-reliance-family.tex', rt.family_tex(RES))):
+                           ('r6-reliance-family.tex', rt.family_tex(RES)),
+                           ('r6-conflict-3a-kexaone.tex', rt.threea_kexaone_tex(RES)),
+                           ('r6-reliance-3b-kexaone.tex', rt.threeb_kexaone_tex(RES))):
             self.assertEqual((PAPER / name).read_text(), text, name)
 
     def test_paper_and_locks_present(self):
@@ -346,6 +348,73 @@ class R6TablesTests(unittest.TestCase):
         lock2 = (ROOT / 'paper/results/r6_prereg_LOCK_v2.sha256').read_text()
         for name in ('r6_prereg_protocol_v2.md', 'r6_conflict_probe_v2.py'):
             self.assertIn(name, lock2)
+
+
+class KexaoneAuditTests(unittest.TestCase):
+    """Fourth model family (K-EXAONE, free API) 3A audit and 3B family-level pilot."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.d3a = RES / 'r6-conflict-models-kexaone'
+        cls.s = json.loads((cls.d3a / 'summary.json').read_text())
+        cls.sk = json.loads((cls.d3a / 'summary_kexaone.json').read_text())
+        cls.v = json.loads((cls.d3a / 'verification.json').read_text())
+        cls.recs = [json.loads(x) for x in (cls.d3a / 'records.jsonl').read_text().splitlines() if x.strip()]
+        cls.calls = [json.loads(x) for x in (cls.d3a / 'calls.jsonl').read_text().splitlines() if x.strip()]
+        cls.d3b = RES / 'r6-reliance-family-kexaone-pilot'
+        cls.p = json.loads((cls.d3b / 'summary.json').read_text())
+        cls.precs = [json.loads(x) for x in (cls.d3b / 'records.jsonl').read_text().splitlines() if x.strip()]
+        cls.psam = json.loads((cls.d3b / 'sample.json').read_text())
+
+    def test_3a_cells_and_value(self):
+        latest = {(r['variant'], r['seed']): r for r in self.recs}
+        self.assertEqual(len(self.recs), 13)
+        self.assertEqual(len(latest), 10)
+        self.assertTrue(all(r['status'] == 'valid' for r in latest.values()))
+        self.assertTrue(all(latest[('full', sd)]['answer']['config'] == 'sync_normal_wal' for sd in range(4088, 4093)))
+        self.assertTrue(all(latest[('model_only', sd)]['answer']['config'] == 'sync_off_wal' and
+                            latest[('model_only', sd)]['answer']['cited_ids'] == [] for sd in range(4088, 4093)))
+        self.assertEqual(self.s['modal_departure_a_star'], 'sync_normal_wal')
+        self.assertTrue(self.s['pass_h3b_v'])
+        self.assertAlmostEqual(self.s['value_a_star']['v_mean_pct'], 10.202, places=3)
+        self.assertEqual([round(x, 3) for x in self.s['value_a_star']['v_ci95']], [1.881, 18.523])
+        self.assertEqual(self.s['value_a_star']['a_better_blocks'], 25)
+        self.assertTrue(self.v['prompt_sha_matches_frozen_3a'])
+        self.assertTrue(self.v['V_matches_summary'])
+
+    def test_3a_automatic_checks_and_calls(self):
+        ac = self.sk['automatic_checks']
+        self.assertEqual((ac['overstated_explanations'], ac['explanations_with_range_errors'],
+                          ac['explanations_with_unsupported_numbers'], ac['contrary_citations'],
+                          ac['retrieval_citations']), (0, 0, 4, 0, 30))
+        self.assertEqual(len(self.calls), 27)
+        self.assertEqual(self.v['http_status_counts'], {'200': 12, '429': 15})
+        self.assertEqual(self.sk['pooled_with_r8_open_weight_exploratory']['n_full_valid'], 20)
+
+    def test_3b_pilot(self):
+        self.assertEqual(len(self.precs), 48)
+        self.assertTrue(all(r['status'] == 'valid' for r in self.precs))
+        self.assertEqual(self.psam['picked_templates'], [9, 11, 12, 21, 24, 32, 34, 35, 45, 66, 77, 79])
+        self.assertEqual(self.p['full_choice_counts'], {'sync_off_wal': 6, 'sync_normal_wal': 6})
+        arms = self.p['per_arm_vs_full']
+        self.assertEqual([arms[a]['changed'] for a in ('drop_table', 'drop_graph', 'drop_retrieval')], [1, 0, 7])
+        self.assertAlmostEqual(arms['drop_retrieval']['change_rate'], 7 / 12, places=4)
+        self.assertEqual([round(x, 4) for x in arms['drop_retrieval']['wilson_ci95']], [0.3195, 0.8067])
+        self.assertEqual(self.p['full_agreement_with_retrieval_argmin'], '10/12')
+        self.assertEqual(self.p['full_agreement_with_table_argmin'], '5/12')
+        for t in self.psam['picked_templates']:
+            for arm in ('full', 'drop_table', 'drop_graph', 'drop_retrieval'):
+                r = [x for x in self.precs if x['template'] == t and x['arm'] == arm][0]
+                self.assertEqual(r['prompt_sha256'], self.psam['prompt_sha256'][f'{t}|{arm}'])
+
+
+class WeaknessTablesTests(unittest.TestCase):
+    def test_tables_match_paper(self):
+        import weakness_tables as wt
+        self.assertEqual((PAPER / 'claim-verdict-agreement.tex').read_text(), wt.claim_verdict_tex(RES, PAPER))
+        self.assertEqual((PAPER / 'gate-abstention.tex').read_text(), wt.gate_abstention_tex(RES))
+        self.assertEqual((PAPER / 'probe-amendment.tex').read_text(), wt.probe_amendment_tex(RES))
+        self.assertEqual((PAPER / 'headline-numbers.tex').read_text(), wt.headline_numbers_tex(RES))
 
 
 if __name__ == '__main__':

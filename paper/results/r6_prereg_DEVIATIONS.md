@@ -123,3 +123,42 @@ analyses are labelled exploratory.
   $0 models and three models / 15 full-evidence answers, not the hosted
   six-model roster. The hosted 3A arm and the 3B deletion calls remain
   unexecuted.
+
+- 2026-12-25 (KST): **Fourth model family (K-EXAONE, free API, $0) on the
+  locked 3A probe; hosted 3A and pre-registered 3B remain unexecuted.**
+  Under the same locked probe (`W100-j7`, selector `sync_normal_delete`,
+  `alt_from_evidence = sync_normal_wal`), frozen evidence, prompt, JSON
+  schema, citation cap, temperature 0, seeds 4088-4092 and scoring, a
+  free-API family (LG AI Research EXAONE API Platform, requested model
+  `k-exaone`, 750B total / 31B active, always reasoning) gave 5/5 valid
+  full-evidence answers, all choosing `sync_normal_wal` -> modal departure
+  `a* = sync_normal_wal`, V(a*) = +10.202% (95% t CI +1.881 to +18.523;
+  25/30 held-out Phase 2 blocks) -> H3B-V PASS. The no-evidence arm gave
+  5/5 valid answers, all choosing `sync_off_wal` with no citations.
+  Automatic explanation checks: 0 overstated, 0 range errors, 4/5 with an
+  unsupported decimal, 0 contrary citations, 30 retrieval citations
+  (automatic checks, not human labels). K-EXAONE is neither an open-weight
+  model nor in the hosted six-model roster. Deviations, all in
+  `results/r6-conflict-models-kexaone/DEVIATIONS.md`: because the model
+  always reasons, `max_tokens` was raised from 8192 to 16384 for two
+  length-truncated full-evidence cells (seeds 4089, 4092; prompt, schema
+  and seeds unchanged), `reasoning_effort = "low"` was sent, and HTTP 429
+  "service is busy" windows caused retries (27 HTTP attempts: 12 accepted,
+  15 rejected, 429 did not consume quota; daily quota 99 -> 86).
+- 2026-12-25 (KST): **K-EXAONE reliance-deletion pilot (family-level
+  deletion), descriptive only.** On the frozen 84-template reliance family,
+  12 templates were drawn by stratification on each template's own frozen
+  evidence (table argmin, retrieval argmin), seed 20261225, and run with
+  four arms: full, drop all table items, drop all graph items, drop all
+  retrieval runs (48 calls, all valid; seed 4088). `drop_table` changed the
+  choice in 1/12 templates (8.3%, Wilson 1.5-35.4%), `drop_graph` 0/12
+  (0-24.3%) and `drop_retrieval` 7/12 (58.3%, 32.0-80.7%); full answers
+  cited retrieval 47, table 25, graph 0 items, and after dropping retrieval
+  all 12 choices equal the table argmin. This is a pilot (1 model family,
+  n=12, not powered, no confirmatory claim) and does not replace the
+  pre-registered cited-vs-uncited matched-deletion run (3 hosted models x
+  84 templates x 3 calls = 756 calls), which remains unexecuted. Call
+  deviations (HTTP 429 retries, two JSON-control-character retries, one
+  accepted-call accounting) are in
+  `results/r6-reliance-family-kexaone-pilot/DEVIATIONS.md`: 91 HTTP
+  attempts (50 accepted, 41 rejected), daily quota 86 -> 38.

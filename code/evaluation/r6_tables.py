@@ -6,9 +6,13 @@ Reads only committed records/summaries:
   results/r6-conflict-phase2/phase2.json and runs.jsonl
   results/r6-reliance-family/templates.jsonl
   results/r6-conflict-models-local/summary.json, records.jsonl, verification.json
+  results/r6-conflict-models-kexaone/summary.json, summary_kexaone.json
+  results/r6-reliance-family-kexaone-pilot/summary.json
 and writes the LaTeX tables included by Appendix~\\ref{app:secondhost}:
   r6-conflict-phase1.tex, r6-conflict-phase2.tex, r6-reliance-family.tex,
-  r6-conflict-3a.tex (the open-weight 3A audit, H3B-V)
+  r6-conflict-3a.tex (the open-weight 3A audit, H3B-V),
+  r6-conflict-3a-kexaone.tex (the free-API fourth-family 3A audit) and
+  r6-reliance-3b-kexaone.tex (the family-level deletion pilot)
 
     python3 r6_tables.py --out ../../paper [--results results]
 """
@@ -118,6 +122,44 @@ def threea_tex(res):
     return '\n'.join(lines) + '\n'
 
 
+def threea_kexaone_tex(res):
+    d = res / 'r6-conflict-models-kexaone'
+    s = json.loads((d / 'summary.json').read_text())
+    sk = json.loads((d / 'summary_kexaone.json').read_text())
+    choice = [a for a, n in s['full_choice_counts'].items() if n]
+    full_valid = s['n_full_valid']
+    mo_valid = sk['status_counts'].get('model_only|valid', 0)
+    ac = sk['automatic_checks']
+    lines = [r'% generated from results/r6-conflict-models-kexaone/ by r6_tables.py',
+             r'\begin{tabular}{@{}lrrrrr@{}}', r'\toprule',
+             r'Model (free API) & Full valid & Choice & No-ev.\ valid & Overst. & Unsup. \\', r'\midrule',
+             f"K-EXAONE & {full_valid}/5 & {SHORT[choice[0]]} & {mo_valid}/5 & "
+             f"{ac['overstated_explanations']}/{full_valid} & {ac['explanations_with_unsupported_numbers']}/{full_valid} \\\\",
+             r'\bottomrule', r'\end{tabular}']
+    return '\n'.join(lines) + '\n'
+
+
+def threeb_kexaone_tex(res):
+    d = res / 'r6-reliance-family-kexaone-pilot'
+    s = json.loads((d / 'summary.json').read_text())
+    fc = s['full_choice_counts']
+    n_full = s['full_valid_n']
+    lines = [r'% generated from results/r6-reliance-family-kexaone-pilot/ by r6_tables.py',
+             r'\begin{tabular}{@{}lrrrrl@{}}', r'\toprule',
+             r'Arm & Pairs & Changed & Rate & Wilson 95\% & Choices O/W, N/W \\', r'\midrule',
+             f"Full evidence & {n_full} & -- & -- & -- & "
+             f"{fc.get('sync_off_wal', 0)}, {fc.get('sync_normal_wal', 0)} \\\\",
+             r'\midrule']
+    for arm, label in (('drop_table', 'Drop table'), ('drop_graph', 'Drop graph'), ('drop_retrieval', 'Drop retrieval')):
+        a = s['per_arm_vs_full'][arm]
+        cc = a['choice_counts']
+        lo, hi = (100 * x + 1e-9 for x in a['wilson_ci95'])
+        lines.append(f"{label} & {a['n_pairs_valid']} & {a['changed']} & {100 * a['change_rate'] + 1e-9:.1f}\\% & "
+                     f"{lo:.1f}--{hi:.1f}\\% & {cc.get('sync_off_wal', 0)}, {cc.get('sync_normal_wal', 0)} \\\\")
+    lines += [r'\bottomrule', r'\end{tabular}']
+    return '\n'.join(lines) + '\n'
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--results', type=Path, default=Path(__file__).resolve().parent / 'results')
@@ -127,7 +169,10 @@ def main():
     (a.out / 'r6-conflict-phase2.tex').write_text(phase2_tex(a.results))
     (a.out / 'r6-reliance-family.tex').write_text(family_tex(a.results))
     (a.out / 'r6-conflict-3a.tex').write_text(threea_tex(a.results))
-    print('wrote r6-conflict-phase1.tex, r6-conflict-phase2.tex, r6-reliance-family.tex, r6-conflict-3a.tex')
+    (a.out / 'r6-conflict-3a-kexaone.tex').write_text(threea_kexaone_tex(a.results))
+    (a.out / 'r6-reliance-3b-kexaone.tex').write_text(threeb_kexaone_tex(a.results))
+    print('wrote r6-conflict-phase1.tex, r6-conflict-phase2.tex, r6-reliance-family.tex, r6-conflict-3a.tex, '
+          'r6-conflict-3a-kexaone.tex, r6-reliance-3b-kexaone.tex')
 
 
 if __name__ == '__main__':

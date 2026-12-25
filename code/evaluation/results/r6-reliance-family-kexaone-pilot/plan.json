@@ -1,0 +1,49 @@
+{
+ "experiment": "K-EXAONE 3B reliance-deletion pilot (family-level: full vs drop_table/drop_graph/drop_retrieval), $0 free API",
+ "model": "K-EXAONE",
+ "requested_model": "k-exaone",
+ "endpoint": "https://api.exaone.ai/v1/chat/completions",
+ "family": "/workspace/downloads/2026-12-25-ACL-r9/semantos-weakness/_src_dbc45b7/code/evaluation/results/r6-reliance-family",
+ "family_sha256": {
+  "plan.json": "03daf3f5297e76c28fded2c3a59e8de7879ff615dfd0e7a2aa4f7769c1712542",
+  "templates.jsonl": "ba7f22e7aea6cd3984c50fd48143a1fe9c7b8e9dba2499985484854c26ddaaff",
+  "runs.jsonl": "a431bbed939cf0dac4b950e5baa53a31dc7df1baa72cc49e9b2f977d896b9bcf"
+ },
+ "sample_sha256": "c14b2c19655b889478a96ad5b8533327f63711efb16bf236aa0620233504f326",
+ "lock_sha256": "b9c87e459b8f446d7d6e97799c4c9f9059bdc37507399005bcff53b78b5fc574",
+ "seed": 20261225,
+ "picked_templates": [
+  9,
+  11,
+  12,
+  21,
+  24,
+  32,
+  34,
+  35,
+  45,
+  66,
+  77,
+  79
+ ],
+ "arms": [
+  "full",
+  "drop_table",
+  "drop_graph",
+  "drop_retrieval"
+ ],
+ "system": "Select one allowed config to minimize SQLite write-transaction P95 commit latency. Return JSON with config (exact allowed name), cited_ids (evidence IDs), and explanation. Evidence contains measured training summaries, interaction-contrast summaries and retrieval runs, not held-out test outcomes. Do not invent evidence.",
+ "seed_call": 4088,
+ "temperature": 0,
+ "citation_cap": 6,
+ "explanation_max_chars": 400,
+ "max_tokens": 16384,
+ "reasoning_effort": "low",
+ "attempts_per_cell": 2,
+ "call_cap_http_attempts": 58,
+ "min_interval_s": 1.2,
+ "planned_calls": 48,
+ "source_sha256": "9b212760e1aa4f26d7eea6b2beb2262797e803f8bb636267c8773aa8112ef7f4",
+ "client_sha256": "35fb938a8dff058b94ab60b5b8478467d577bb87efbbcfe0164ed0bc6a40308e",
+ "started_utc_ns": 1798168649399631817
+}

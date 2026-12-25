@@ -1348,7 +1348,8 @@ def main():
               and sum(i['kind'] == 'retrieval' for i in kinds) == 40)
         (tmp/'r6').mkdir(parents=True, exist_ok=True)
         run('r6_tables.py', '--results', res, '--out', tmp/'r6')
-        for name in ('r6-conflict-phase1.tex', 'r6-conflict-phase2.tex', 'r6-conflict-3a.tex', 'r6-reliance-family.tex'):
+        for name in ('r6-conflict-phase1.tex', 'r6-conflict-phase2.tex', 'r6-conflict-3a.tex', 'r6-reliance-family.tex',
+                     'r6-conflict-3a-kexaone.tex', 'r6-reliance-3b-kexaone.tex'):
             same_file('R6 table', tmp/'r6'/name, name)
         check('Paper quotes the R6 regime: app:secondhost, tab:conflict-phase1, tab:conflict-phase2, tab:reliance-family, 21.56%, 17.96--25.26, 16.99%, 21.6%, 18.0--25.3, +17.0%',
               all(t in read3 for t in ('app:secondhost', 'tab:conflict-phase1', 'tab:conflict-phase2', 'tab:reliance-family', '21.56\\%', '17.96--25.26',
@@ -1406,6 +1407,165 @@ def main():
               and all(t in body_r3 for t in ('open-weight', 'not the hosted six-model roster', 'not human labels'))
               and 'open-weight only, hosted not audited' in body_r3)
 
+        # Fourth model family (K-EXAONE, free API, $0) on the same locked 3A probe.
+        kd = res/'r6-conflict-models-kexaone'
+        ksum = json.loads((kd/'summary.json').read_text())
+        kkex = json.loads((kd/'summary_kexaone.json').read_text())
+        kver = json.loads((kd/'verification.json').read_text())
+        krec = [json.loads(x) for x in (kd/'records.jsonl').read_text().splitlines() if x.strip()]
+        kcalls = [json.loads(x) for x in (kd/'calls.jsonl').read_text().splitlines() if x.strip()]
+        latest = {}
+        for r in krec:
+            latest[(r['variant'], r['seed'])] = r
+        kfull = [latest[('full', sd)] for sd in (4088, 4089, 4090, 4091, 4092)]
+        kmo = [latest[('model_only', sd)] for sd in (4088, 4089, 4090, 4091, 4092)]
+        check('K-EXAONE 3A: 13 raw records -> 10 latest valid cells; prompt hashes match the locked evidence (13/13); full 5/5 valid all sync_normal_wal; no-evidence 5/5 valid all sync_off_wal with no citations',
+              len(krec) == 13 and len(latest) == 10 and all(r['status'] == 'valid' for r in latest.values())
+              and sum(r['status'] == 'invalid' for r in krec) == 3
+              and all(r['prompt_sha256'] == hashlib.sha256((full_ev if r['variant'] == 'full' else mo_ev).encode()).hexdigest()
+                      for r in krec) and kver['prompt_sha_matches_frozen_3a'] is True
+              and len(kfull) == 5 and all(r['answer']['config'] == 'sync_normal_wal' for r in kfull)
+              and len(kmo) == 5 and all(r['answer']['config'] == 'sync_off_wal' and r['answer']['cited_ids'] == [] for r in kmo)
+              and kver['records_raw_lines'] == 13 and kver['cells'] == 10
+              and all(v == 'valid' for v in kver['cells_latest_status'].values()))
+        check('K-EXAONE 3A summary: a*=sync_normal_wal (the evidence-designated alternative), V(a*)=+10.202% [1.881, 18.523], 25/30 blocks, H3B-V PASS; frozen 5/5',
+              (ksum['n_full_valid'], ksum['departure_count'], ksum['modal_departure_a_star'], ksum['pass_h3b_v']) == (5, 5, 'sync_normal_wal', True)
+              and ksum['full_choice_counts'] == {'sync_normal_delete': 0, 'sync_normal_wal': 5, 'sync_off_delete': 0, 'sync_off_wal': 0}
+              and round(ksum['value_a_star']['v_mean_pct'], 3) == 10.202
+              and [round(x, 3) for x in ksum['value_a_star']['v_ci95']] == [1.881, 18.523]
+              and ksum['value_a_star']['a_better_blocks'] == 25 and ksum['value_a_star']['n_blocks'] == 30
+              and kver['frozen_score_summary_n_full_valid'] == 5 and kver['frozen_score_a_star'] == 'sync_normal_wal'
+              and kver['frozen_score_pass_h3b_v'] is True and kver['extended_matches_frozen'] is True
+              and kkex['matches_frozen_score_3a'] is True and kkex['requested_model'] == 'k-exaone'
+              and kkex['n_full_valid'] == 5 and kkex['full_choice_counts'] == ksum['full_choice_counts'])
+        check('K-EXAONE 3A value recomputed from Phase 2 runs; the departure is the lock alt_from_evidence; exploratory 20-answer pooling recorded (15 O/W + 5 N/W, modal O/W)',
+              all(abs(_cp.value_summary(ak, 'sync_normal_delete', grid3a)['v_mean_pct'] - ksum['value_by_action'][ak]['v_mean_pct']) < 1e-6
+                  for ak in ('sync_normal_wal', 'sync_off_wal', 'sync_off_delete'))
+              and ksum['modal_departure_a_star'] == lock['alt_from_evidence'] == 'sync_normal_wal'
+              and kver['V_matches_summary'] is True
+              and kkex['pooled_with_r8_open_weight_exploratory']['n_full_valid'] == 20
+              and kkex['pooled_with_r8_open_weight_exploratory']['full_choice_counts'] ==
+                  {'sync_normal_delete': 0, 'sync_normal_wal': 5, 'sync_off_delete': 0, 'sync_off_wal': 15}
+              and kkex['pooled_with_r8_open_weight_exploratory']['modal_departure_a_star'] == 'sync_off_wal')
+        facts3b = _ei.facts(lock['evidence'])
+        chkk = [_ei.check(r['answer'], lock['evidence'], facts3b) for r in kfull]
+        check('K-EXAONE 3A automatic checks: 0 overstated, 0 range, 4/5 unsupported decimal, 0 contrary, 30 retrieval citations; HTTP attempts 27 (200 12, 429 15); daily quota 99->86',
+              (kkex['automatic_checks']['answers'], kkex['automatic_checks']['selector_choice'],
+               kkex['automatic_checks']['overstated_explanations'], kkex['automatic_checks']['explanations_with_range_errors'],
+               kkex['automatic_checks']['explanations_with_unsupported_numbers'], kkex['automatic_checks']['contrary_citations'],
+               kkex['automatic_checks']['retrieval_citations']) == (5, 0, 0, 0, 4, 0, 30)
+              and sum(c['overstated'] for c in chkk) == 0 and sum(c['retrieval_citations'] for c in chkk) == 30
+              and sum(1 for c in chkk if c['unsupported_numbers']) == 4
+              and len(kcalls) == 27 and kver['http_attempts'] == 27
+              and kver['http_status_counts'] == {'200': 12, '429': 15}
+              and kver['accepted_200_calls'] == 12 and kver['day_remaining_last'] == '86')
+        check('Paper quotes the fourth-family 3A audit: K-EXAONE, free API, not open-weight, not hosted six-model roster, 5/5 valid, 10.20%, +1.88/+18.52, 25/30, evidence-designated alternative, unsupported decimal 4/5, 16384, reasoning effort low, service is busy, not human labels',
+              all(t in read3 for t in ('K-EXAONE', 'free-API model, not open-weight', 'not in the hosted six-model roster',
+                                       '5/5 valid full-evidence answers', '10.20\\%', '+1.88', '+18.52', '25/30 held-out blocks',
+                                       'evidence-designated alternative', 'unsupported decimal', 'not human labels',
+                                       '16384', 'reasoning\\_effort', 'service is busy', 'tab:conflict-3a-kexaone',
+                                       'exploratory only'))
+              )
+
+        # K-EXAONE 3B reliance-deletion pilot (family-level deletion, n=12; not the pre-registered 756-call run).
+        pd = res/'r6-reliance-family-kexaone-pilot'
+        psum = json.loads((pd/'summary.json').read_text())
+        prec = [json.loads(x) for x in (pd/'records.jsonl').read_text().splitlines() if x.strip()]
+        psam = json.loads((pd/'sample.json').read_text())
+        pcalls = [json.loads(x) for x in (pd/'calls.jsonl').read_text().splitlines() if x.strip()]
+        picked = psam['picked_templates']
+        cells = {}
+        for r in prec:
+            cells.setdefault(r['template'], {})[r['arm']] = r
+
+        def _argmins(t):
+            tabs = [i for i in t['items'] if i['kind'] == 'table']
+            tm = {k: sum(tb['values'][k] for tb in tabs) / len(tabs) for k in tabs[0]['values']}
+            by = collections.defaultdict(list)
+            for i in t['items']:
+                if i['kind'] == 'retrieval':
+                    by[i['config']].append(i['p95_us'])
+            rm = {k: sum(v) / len(v) for k, v in by.items()}
+            return min(tm, key=tm.get), min(rm, key=rm.get)
+        am = {t: _argmins(fam[t]) for t in picked}
+        chg = {arm: sum(cells[t][arm]['answer']['config'] != cells[t]['full']['answer']['config'] for t in picked)
+               for arm in ('drop_table', 'drop_graph', 'drop_retrieval')}
+        kinds3 = collections.Counter()
+        for t in picked:
+            for cid in cells[t]['full']['answer']['cited_ids']:
+                kinds3['table' if cid.startswith('table') else 'graph' if cid.startswith('interaction') else 'retrieval'] += 1
+        check('K-EXAONE 3B pilot: 12 stratified templates x 4 arms = 48/48 valid; drop_table 1/12, drop_graph 0/12, drop_retrieval 7/12; Wilson 1.5-35.4, 0.0-24.3, 32.0-80.7; choices O/W-N/W 6-6, 7-5, 6-6, 7-5',
+              len(prec) == 48 and all(r['status'] == 'valid' for r in prec) and len(picked) == 12
+              and picked == [9, 11, 12, 21, 24, 32, 34, 35, 45, 66, 77, 79] and psam['n_prompts'] == 48
+              and chg == {'drop_table': 1, 'drop_graph': 0, 'drop_retrieval': 7}
+              and psum['full_valid_n'] == 12 and psum['full_choice_counts'] == {'sync_off_wal': 6, 'sync_normal_wal': 6}
+              and abs(psum['per_arm_vs_full']['drop_table']['change_rate'] - 1/12) < 1e-4
+              and [round(x, 4) for x in psum['per_arm_vs_full']['drop_table']['wilson_ci95']] == [0.0149, 0.3539]
+              and [round(x, 4) for x in psum['per_arm_vs_full']['drop_graph']['wilson_ci95']] == [0.0, 0.2425]
+              and abs(psum['per_arm_vs_full']['drop_retrieval']['change_rate'] - 7/12) < 1e-4
+              and [round(x, 4) for x in psum['per_arm_vs_full']['drop_retrieval']['wilson_ci95']] == [0.3195, 0.8067]
+              and psum['per_arm_vs_full']['drop_table']['choice_counts'] == {'sync_off_wal': 7, 'sync_normal_wal': 5}
+              and psum['per_arm_vs_full']['drop_graph']['choice_counts'] == {'sync_off_wal': 6, 'sync_normal_wal': 6}
+              and psum['per_arm_vs_full']['drop_retrieval']['choice_counts'] == {'sync_off_wal': 7, 'sync_normal_wal': 5})
+        check('K-EXAONE 3B pilot recomputed from the frozen family: full cites retrieval 47, table 25, graph 0; full choice = retrieval argmin 10/12 and table argmin 5/12; after drop_retrieval 12/12 table argmin; all 48 prompt hashes match sample.json',
+              dict(kinds3) == {'retrieval': 47, 'table': 25} and sum(kinds3.values()) == 72
+              and sum(cells[t]['full']['answer']['config'] == am[t][1] for t in picked) == 10
+              and sum(cells[t]['full']['answer']['config'] == am[t][0] for t in picked) == 5
+              and sum(cells[t]['drop_retrieval']['answer']['config'] == am[t][0] for t in picked) == 12
+              and all(psam['prompt_sha256'][f'{t}|{arm}'] ==
+                      hashlib.sha256(cells[t][arm]['prompt'].encode()).hexdigest()
+                      for t in picked for arm in ('full', 'drop_table', 'drop_graph', 'drop_retrieval'))
+              and all(cells[t][arm]['prompt_sha256'] == psam['prompt_sha256'][f'{t}|{arm}']
+                      for t in picked for arm in ('full', 'drop_table', 'drop_graph', 'drop_retrieval'))
+              and psum['full_agreement_with_table_argmin'] == '5/12' and psum['full_agreement_with_retrieval_argmin'] == '10/12'
+              and psum['automatic_checks_full']['answers'] == 12 and psum['automatic_checks_full']['overstated'] == 1
+              and psum['automatic_checks_full']['with_unsupported_numbers'] == 4 and psum['automatic_checks_full']['contrary_citations'] == 4
+              and len(pcalls) == 91 and psum['http_status_counts'] == {'429': 41, '200': 50})
+        check('Paper quotes the 3B pilot as a pilot (1 model family, n=12, family-level deletion, not powered, no confirmatory claim, not the 756-call pre-registered run, remains unexecuted): 58.3%, 8.3%, 0.0-24.3%, 47 retrieval, 25 table, 0 graph, 10/12, 5/12, all 12',
+              all(t in read3 for t in ('Family-level deletion pilot (K-EXAONE)', '12 of 84 templates', 'seed 20261225',
+                                       '7/12 templates (58.3\\%', 'Wilson 32.0--80.7\\%', '1/12 (8.3\\%', '1.5--35.4\\%',
+                                       '0/12 (0.0--24.3\\%', '47 retrieval, 25 table and 0 graph', '10/12', '5/12', 'all 12 choices equal the table argmin',
+                                       'family-level', 'not powered and makes no confirmatory claim',
+                                       '3 hosted models $\\times$ 84 templates $\\times$ 3 calls = 756 calls', 'remains unexecuted',
+                                       'tab:reliance-3b-kexaone')))
+
+        # Weakness-analysis appendix tables (W2, W3, W5, W6) from committed results only.
+        (tmp/'weak').mkdir(parents=True, exist_ok=True)
+        run('weakness_tables.py', '--results', res, '--paper', PAPER, '--out', tmp/'weak')
+        for name in ('claim-verdict-agreement.tex', 'gate-abstention.tex', 'probe-amendment.tex', 'headline-numbers.tex'):
+            same_file('Weakness table', tmp/'weak'/name, name)
+        wtex = {n: (PAPER/n).read_text() for n in ('claim-verdict-agreement.tex', 'gate-abstention.tex', 'probe-amendment.tex', 'headline-numbers.tex')}
+        check('W2 table: agreement by verdict type (correct 51/51, overstated 14/19, wrong 18/18, partly wrong 0/1 seven-label; subtype quantifier 8/13, significance 6/6) and five scope items',
+              'Overstated & 19 & 14/19 & 14/19 & 16/19 & 14/19 & 14/19' in wtex['claim-verdict-agreement.tex']
+              and 'Partly wrong & 1 & 1/1 & 0/1 & 0/1 & 1/1 & 0/1' in wtex['claim-verdict-agreement.tex']
+              and 'Quantifier template & 13 & \\multicolumn{5}{l}{8/13}' in wtex['claim-verdict-agreement.tex']
+              and 'Significance claim & 6 & \\multicolumn{5}{l}{6/6}' in wtex['claim-verdict-agreement.tex'])
+        check('W3 table: abstention/coverage/repair by set (blind 60 33/27/26/45/33/0; Task B 15/12/15/23/15/0; unseen 38 24/14; held-out 86 53/33/27/60/51/2; full-context 27 25/2/9/26/25/0; new 106 68/38/32/80/66/2)',
+              'Blind 60 & 60 & 33 & 27 & 26 & 45 & 33 & 0' in wtex['gate-abstention.tex']
+              and 'SQLite Task B 27 & 27 & 15 & 12 & 15 & 23 & 15 & 0' in wtex['gate-abstention.tex']
+              and 'Unseen 38 & 38 & 24 & 14 & --- & --- & --- & ---' in wtex['gate-abstention.tex']
+              and 'Held-out 86 (controlled) & 86 & 53 & 33 & 27 & 60 & 51 & 2' in wtex['gate-abstention.tex']
+              and 'Held-out 27 (full context) & 27 & 25 & 2 & 9 & 26 & 25 & 0' in wtex['gate-abstention.tex']
+              and 'New unseen 106 & 106 & 68 & 38 & 32 & 80 & 66 & 2' in wtex['gate-abstention.tex'])
+        check('W5 table: all 24 widened-amendment candidates, 14 conflict, one qualifies (W100-j7 rho 22.23 [17.20, 27.59]); lock timeline in the appendix',
+              (' & yes' in wtex['probe-amendment.tex'] and wtex['probe-amendment.tex'].count(' & no') == 23) and 'W100-j7 & 7,8 & N/D & N/W & 22.23 & [17.20, 27.59] & yes' in wtex['probe-amendment.tex']
+              and 'Candidate & Blocks' in wtex['probe-amendment.tex']
+              and all(t in read3 for t in ('2026-12-24 15:14:50 UTC', '15:17:24 UTC', '15:17:30--15:17:38 UTC', 'tab:probe-amendment',
+                                           '14 are conflict probes and only \\texttt{W100-j7} qualifies')))
+        check('W6 table and definitions: one-sided formal definition, no-cap answer (9.03 mean, 256/256, 128/256, Gemini 50/50 mean 11.0), headline numbers with source tables (50/50, 45/50, 41/97, 22/97, 21.56%, 27/30 blocks, 10.20%, 57/60, 26/27, 32/38)',
+              all(t in read3 for t in ('\\mathrm{one-sided}(a,C)', '9.03', '256/256', '128 of 256', 'mean 11.0',
+                                       'tab:headline-numbers', 'Headline Numbers and Source Tables'))
+              and 'Valid full-context answers & 50/50' in wtex['headline-numbers.tex']
+              and 'Answers choosing the selector\'s configuration & 45/50 (9/10 models)' in wtex['headline-numbers.tex']
+              and 'Misstated claims, all variants & 41/97 (42.3\\%; Wilson 33--52\\%)' in wtex['headline-numbers.tex']
+              and 'Strictest rung (overstatements excluded) & 22/97 (22.7\\%)' in wtex['headline-numbers.tex']
+              and '21.56\\% (95\\% CI 17.96--25.26\\%)' in wtex['headline-numbers.tex']
+              and '27/30 blocks' in wtex['headline-numbers.tex']
+              and 'V=+10.20\\%' in wtex['headline-numbers.tex']
+              and '57/60' in wtex['headline-numbers.tex'] and '26/27' in wtex['headline-numbers.tex']
+              and '32/38' in wtex['headline-numbers.tex'])
+        check('C2b wording: the three evidence conditions (full, no graph and no retrieval) replace the ambiguous three variants; no all three variants remains in the body',
+              'all three variants' not in body_r3 and 'under all three evidence conditions (full, no graph and no retrieval)' in body_r3)
 
         if a.keep:
             if a.keep.exists():

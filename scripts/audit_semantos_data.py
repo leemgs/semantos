@@ -139,7 +139,9 @@ GROUP_BY_DIR = {
     "r6-conflict-phase2": "r6-conflict-regime",
     "r6-conflict-models": "r6-conflict-regime",
     "r6-conflict-models-local": "r6-conflict-regime",
+    "r6-conflict-models-kexaone": "r6-conflict-regime",
     "r6-reliance-family": "r6-reliance-family",
+    "r6-reliance-family-kexaone-pilot": "r6-reliance-family",
 }
 
 

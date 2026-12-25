@@ -17,9 +17,9 @@ committed sheet records it.
 
 | Quantity | Value | Where it is recorded |
 |---|---|---|
-| Released data files | **234** (24 CSV, 25 JSONL, 42 JSON arrays, 143 JSON objects) | `data/MANIFEST_SHA256.csv` |
-| Total rows across files (JSONL lines + CSV data rows + JSON array elements) | **35,198** | `data/dataset_audit.json` → `summary.total_rows` |
-| Total bytes | **27,505,098** (≈27.5 MB) | `data/dataset_audit.json` → `summary.total_bytes` |
+| Released data files | **245** (24 CSV, 29 JSONL, 42 JSON arrays, 150 JSON objects) | `data/MANIFEST_SHA256.csv` |
+| Total rows across files (JSONL lines + CSV data rows + JSON array elements) | **35,377** | `data/dataset_audit.json` → `summary.total_rows` |
+| Total bytes | **28,074,175** (≈28.1 MB) | `data/dataset_audit.json` → `summary.total_bytes` |
 | JSONL parse errors / JSON parse errors / NaN or Infinity tokens / ragged CSV rows | **0 / 0 / 0 / 0** | `data/dataset_audit.json` → `hygiene` |
 | Controlled wake-up events (200 grid runs + 80 staged runs) | **8,000** | `corpora.kernel_controlled.wake_up_events` |
 | Temporal-holdout kernel events (120 runs) | **9,600** | `corpora.kernel_local.wake_up_events` |
@@ -397,7 +397,7 @@ claims = json.load(open("code/evaluation/results/model-audit-summary/claim-audit
 ```bash
 python3 scripts/audit_semantos_data.py --check          # manifest, hygiene, 0 kit responses
 cd code && python3 -m pytest -q tests/test_data_audit.py
-python3 code/evaluation/reproduce_paper.py              # 246 of 246 checks
+python3 code/evaluation/reproduce_paper.py              # 265 of 265 checks
 (cd code && python3 -m pytest -q)                       # full test suite
 python3 scripts/make_anonymous_release.py --out <new-dir> --zip
 ```

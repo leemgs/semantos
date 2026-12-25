@@ -10,7 +10,7 @@ identifies the authors (scripts/check_pdf_anonymity.py: text, metadata, links);
 `make pubcheck` runs the official aclpubcheck on a `[final]` build of the same
 sources. The build is stamped in UTC from SOURCE_DATE_EPOCH, so no time-zone
 offset reaches the metadata and a rebuild is byte-identical; the tracked
-main.pdf was built with SOURCE_DATE_EPOCH=1798165479 (set it explicitly when
+main.pdf was built with SOURCE_DATE_EPOCH=1798200000 (set it explicitly when
 rebuilding to reproduce the tracked bytes).
 
 Framing: the paper is an NLP audit of evidence-grounded LLM configuration
@@ -78,14 +78,21 @@ taskA-adjudication.csv) and read the 27 SQLite explanations
 (taskB-sqlite.csv; 26/27 agreement, kappa 0.926). No
 LLM-superiority, deployment-efficacy or production-safety result is claimed.
 
-Current PDF: 78 pages (body fills pages 1-8 and the Conclusion ends on page 8;
-Limitations starts on page 9; Ethical considerations on page 11; Use of AI
-assistants and references from page 12; the appendix starts on page 17;
+Current PDF: 81 pages (body fills pages 1-8 and the Conclusion ends on page 8;
+Limitations starts on page 9; the appendix starts on page 17;
 Appendix Z, Second Host: A Positive-Regret Conflict Regime and the R6 Reliance
-Evidence Family, is the last section).
+Evidence Family, is followed by a short unnumbered section Headline Numbers and
+Source Tables).
+New tables: Table 68 (blind agreement by verified verdict), Table 59 (gate
+abstention and coverage by set), Table 75 (pre-locked widened amendment, 24
+candidates), Table 77 (K-EXAONE fourth-family 3A audit, free API, H3B-V),
+Table 79 (K-EXAONE family-level deletion pilot) and Table 81 (headline numbers
+with source tables); the existing open-weight 3A table is now Table 76. The
+one-sided formal definition and the no-cap answer (9.03 mean, 256/256) are in
+Appendices O and D.
 Abstract: 200 whitespace-separated words (limit 200), synced word for word
 with the plain-text field in paper/arr-submission-form.md.
-reproduce_paper.py: 246 of 246 checks; pytest 212 passed.
+reproduce_paper.py: 265 of 265 checks; pytest 216 passed.
 
 Originality, theory and 2025-2026 related work (2026-12-19)
 ----------------------------------------------------------
@@ -660,3 +667,37 @@ ACL 2027 ARR consistency pass: control-choice exceptions, Table 3 note, exact Mc
   references; abstract 200 words; aclpubcheck [final] All Clear; anonymity
   clean; reproduce_paper.py 246 of 246 checks; pytest 212 passed;
   audit_semantos_data.py --check OK (234 files, 35,198 rows, 27,505,098 bytes).
+
+ACL 2027 ARR fourth-family 3A, family-level 3B pilot and weakness-analysis tables (2026-12-25, sixteenth pass)
+--------------------------------------------------------------------------------------------------------------
+- Paper: Appendix Z adds a fourth-family 3A audit (K-EXAONE, LG AI Research,
+  free API, $0; not open-weight, not the hosted six-model roster, not human
+  labels): 5/5 valid full-evidence answers all choose sync_normal_wal (the
+  evidence-designated alternative), a* = sync_normal_wal, V(a*) = +10.20%
+  [1.88, 18.52], 25/30 blocks, PASS; no-evidence 5/5 sync_off_wal with no
+  citations; automatic checks 4/5 unsupported decimal, 0 overstated/range/
+  contrary, 30 retrieval citations; max_tokens 8192 -> 16384 for two
+  length-truncated cells, reasoning effort low, service-busy retries (27 HTTP
+  attempts, 12 accepted, 15 rejected; daily quota 99 -> 86). A K-EXAONE
+  family-level deletion pilot on 12 of 84 reliance templates (48/48 valid):
+  drop_retrieval 7/12 (58.3%, Wilson 32.0-80.7%), drop_table 1/12 (8.3%),
+  drop_graph 0/12 (0-24.3%); pilot only (one model family, n=12, not powered,
+  no confirmatory claim) and not the pre-registered 756-call run (unexecuted).
+  Appendix tables from committed data: blind agreement by verified verdict
+  (Table 68), gate abstention/coverage by set (Table 59), the 24 candidates
+  and lock times of the pre-locked amendment (Table 75), headline numbers with
+  source tables (Table 81); one-sided formal definition and no-cap answer in
+  Appendices O and D. Section 5.1 says three evidence conditions (full, no
+  graph and no retrieval); 431 held-out explanations are 269 flagged and 162
+  passed. Limitations unchanged (2.c numeric-free).
+- Code: new results r6-conflict-models-kexaone/ (13 records, 27 call attempts,
+  summary, verification, plan) and r6-reliance-family-kexaone-pilot/ (48
+  records, sample, summary, 91 call attempts); r6_tables.py writes Tables 77
+  and 79; weakness_tables.py writes Tables 59, 75, 76 and 81;
+  reproduce_paper.py adds 19 checks; audit_semantos_data.py maps both result
+  directories; tests in code/tests/test_r6_audit.py.
+- Verification: 81 pages; body ends on page 8; 0 overfull boxes; no undefined
+  references; abstract 200 words; aclpubcheck [final] All Clear; anonymity
+  clean; reproduce_paper.py 265 of 265 checks; pytest 216 passed;
+  audit_semantos_data.py --check OK (245 files, 35,377 rows, 28,074,175
+  bytes).

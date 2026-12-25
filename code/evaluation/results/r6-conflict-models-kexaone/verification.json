@@ -1,0 +1,44 @@
+{
+ "evidence_sha256_check": true,
+ "prompt_sha_full": "398accebb8f6f318c0326d7de63f44c99d42b8c15f38b31b1c25f2614c1bcbf9",
+ "prompt_sha_model_only": "0489be87cb016f891e9599097e8e4deb537d5167fc0c5544773d53703bc8b26a",
+ "prompt_sha_matches_frozen_3a": true,
+ "records_raw_lines": 13,
+ "cells": 10,
+ "cells_latest_status": {
+  "full|4088": "valid",
+  "full|4089": "valid",
+  "full|4090": "valid",
+  "full|4091": "valid",
+  "full|4092": "valid",
+  "model_only|4088": "valid",
+  "model_only|4089": "valid",
+  "model_only|4090": "valid",
+  "model_only|4091": "valid",
+  "model_only|4092": "valid"
+ },
+ "all_prompt_sha_consistent": true,
+ "frozen_score_summary_n_full_valid": 5,
+ "frozen_score_a_star": "sync_normal_wal",
+ "frozen_score_pass_h3b_v": true,
+ "extended_matches_frozen": true,
+ "independent_V_recompute": {
+  "a": "sync_normal_wal",
+  "selector": "sync_normal_delete",
+  "n_blocks": 30,
+  "v_mean_pct": 10.202,
+  "v_ci95": [
+   1.881,
+   18.523
+  ],
+  "blocks_better": 25
+ },
+ "V_matches_summary": true,
+ "http_attempts": 27,
+ "http_status_counts": {
+  "200": 12,
+  "429": 15
+ },
+ "accepted_200_calls": 12,
+ "day_remaining_last": "86"
+}

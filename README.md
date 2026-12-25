@@ -30,6 +30,40 @@ provenance, 0 independent non-author responses to the 86-item kit).
 
 ## Latest additions (2026-12-25)
 
+- **Fourth model family (K-EXAONE, free API) on the locked 3A probe, a
+  family-level 3B pilot, weakness-analysis appendix tables and wording fixes
+  (2026-12-25, sixteenth pass).** No paid call and no new human label ($0 free
+  API; 62 accepted calls, 118 HTTP attempts including 56 busy rejections;
+  daily quota 99 -> 38). 3A: K-EXAONE (LG AI Research, requested model
+  `k-exaone`, always reasoning) on the same locked W100-j7 evidence, prompt,
+  JSON schema and seeds 4088-4092 gave 5/5 valid full-evidence answers, all
+  choosing `sync_normal_wal` (the evidence-designated alternative):
+  a* = sync_normal_wal, V(a*) = +10.20% (95% t CI +1.88 to +18.52; 25/30
+  blocks), H3B-V PASS; no-evidence 5/5 valid all `sync_off_wal` with no
+  citations; automatic checks 0 overstated, 0 range errors, 4/5 unsupported
+  decimal, 0 contrary citations, 30 retrieval citations. Free API, not
+  open-weight, not the hosted six-model roster, not human labels;
+  `max_tokens` was raised 8192 -> 16384 for two length-truncated cells and
+  `reasoning_effort` was low. 3B pilot: 12 of 84 templates (stratified, seed
+  20261225) x 4 arms = 48/48 valid family-level deletion; drop_retrieval 7/12
+  (58.3%, Wilson 32.0-80.7%), drop_table 1/12 (8.3%, 1.5-35.4%), drop_graph
+  0/12 (0.0-24.3%); full answers cite retrieval 47, table 25, graph 0; not
+  powered, no confirmatory claim, and it does not replace the pre-registered
+  756-call run (unexecuted). New result directories
+  `r6-conflict-models-kexaone/` and `r6-reliance-family-kexaone-pilot/`,
+  tables `r6-conflict-3a-kexaone.tex` (Table 77) and
+  `r6-reliance-3b-kexaone.tex` (Table 79). Appendix tables from committed data:
+  agreement by verified verdict (W2, Table 68), gate abstention and coverage
+  by set (W3, Table 59), the 24 candidates and lock times of the pre-locked
+  amendment (W5, Table 75), a formal one-sided definition with the no-cap
+  answer (9.03 mean, 256/256, 128/256, Gemini 50/50), and headline numbers
+  with source tables (W6, Table 81, `weakness_tables.py`). Section 5.1 now
+  says three evidence conditions (full, no graph and no retrieval) instead of
+  three variants; the 431 held-out explanations are stated as 269 flagged and
+  162 passed. 81 pages; body ends on page 8; 265/265 reproduce checks; 216
+  tests; dataset manifest 245 files (35,377 rows, 28,074,175 bytes); abstract
+  200 words.
+
 - **R6 3A open-weight audit (H3B-V) on the locked conflict probe
   (2026-12-25, fourteenth pass).** A `$0` open-weight substitute for the
   unexecuted hosted 3A arm: Qwen2.5-7B-Instruct, Llama-3.1-8B-Instruct and
@@ -283,15 +317,15 @@ provenance, 0 independent non-author responses to the 86-item kit).
 
 ```bash
 python3 scripts/audit_semantos_data.py --check        # manifest, hygiene, 0 kit responses
-cd code && python3 -m pytest -q                       # 212 passed
-python3 code/evaluation/reproduce_paper.py            # 246 of 246 checks passed
-python3 scripts/check_pdf_anonymity.py paper/main.pdf # text, metadata, links clean (78 pages)
+cd code && python3 -m pytest -q                       # 216 passed
+python3 code/evaluation/reproduce_paper.py            # 265 of 265 checks passed
+python3 scripts/check_pdf_anonymity.py paper/main.pdf # text, metadata, links clean (81 pages)
 ```
 
 The LaTeX build passes `make check` (0 overfull boxes, no undefined references,
 anonymity clean) and `make pubcheck` (official `aclpubcheck` on a `[final]`
 build: All Clear). The anonymous release builder scans every released text file
-(`python3 scripts/make_anonymous_release.py --out <new-dir>`: 508 files, no
+(`python3 scripts/make_anonymous_release.py --out <new-dir>`: 530 files, no
 identifying content).
 
 ## Quick start
@@ -300,9 +334,9 @@ Python 3.10+ with `numpy`, `scipy` and `matplotlib`:
 
 ```bash
 pip install numpy scipy matplotlib
-python3 scripts/audit_semantos_data.py --check   # 234 files, hygiene clean, 0 kit responses
-python3 code/evaluation/reproduce_paper.py    # 246 of 246 checks passed (~35 s, CPU, no API key)
-cd code && python3 -m pytest -q               # 212 passed
+python3 scripts/audit_semantos_data.py --check   # 245 files, hygiene clean, 0 kit responses
+python3 code/evaluation/reproduce_paper.py    # 265 of 265 checks passed (~40 s, CPU, no API key)
+cd code && python3 -m pytest -q               # 216 passed
 ```
 
 The reproduction script copies `code/evaluation/results/` to a temporary
