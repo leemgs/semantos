@@ -21,9 +21,9 @@
     "note": "Sums and checks over the released data files only. The earlier prototype under code/legacy/, archive/, ppt/ and internal review worksheets are excluded from the anonymous release and from this audit."
   },
   "summary": {
-    "files": 247,
+    "files": 248,
     "total_rows": 35377,
-    "total_bytes": 28080323,
+    "total_bytes": 28083434,
     "groups": {
       "blind-sheets": {
         "files": 16,
@@ -56,9 +56,9 @@
         "bytes": 2252763
       },
       "llm-audit": {
-        "files": 90,
+        "files": 91,
         "rows": 1084,
-        "bytes": 3658004
+        "bytes": 3661115
       },
       "llm-crosscheck": {
         "files": 10,
@@ -88,7 +88,7 @@
     }
   },
   "hygiene": {
-    "files_scanned": 247,
+    "files_scanned": 248,
     "jsonl_parse_errors": 0,
     "json_parse_errors": 0,
     "nan_or_infinity_tokens": 0,

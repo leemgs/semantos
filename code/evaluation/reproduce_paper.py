@@ -1779,7 +1779,7 @@ def main():
               and dd14['models_optimal'] == {'call_based': 9, 'distinct_based': 9, 'n_models': 10}
               and dd14['claims'] == {'audited_claims': 97, 'distinct_full_context_explanations': 27})
         check('Paper quotes the denominators and co-primary labels: 45/50 calls, 26/27 distinct answers; co-primary majority 36/97; kappa target vs verified labels; App. O.1 and tab:denominators',
-              all(t in b14 for t in ('45/50 calls, 26/27 distinct answers (App.~\\ref{app:denominators})',
+              all(t in b14 for t in ('45/50 full-context calls, 26/27 distinct answers (App.~\\ref{app:denominators})',
                                      'non-author majority 36/97, co-primary', 'agreement with the verified labels $\\kappa=0.92$, $0.86$, $0.89$'))
               and all(t in ab14 for t in ('45/50 calls; 26/27 distinct answers', 'blind non-author majority 36/97, co-primary'))
               and all(t in a14 for t in ('\\label{app:denominators}', 'tab:denominators', 'label\\_denominator\\_audit.py',
@@ -1811,6 +1811,47 @@ def main():
               abs(rho2 - 21.562) < 1e-9
               and all(abs(vs2[k] - x) < 1e-6 for k, x in (('sync_off_wal', 16.986), ('sync_normal_wal', 10.202), ('sync_off_delete', 3.865)))
               and all(v <= rho2 for v in vs2.values()) and round(rho2 / 2, 1) == 10.8)
+
+        # R15: three-condition denominators, I1 0/6, V(a) estimand wording, Table 48 row label
+        run('r15_consistency_audit.py', '--out', tmp/'r15-consistency')
+        r15 = json.loads((tmp/'r15-consistency/summary.json').read_text())
+        tc15, i15, es15 = r15['three_condition_calls'], r15['i1_non_default'], r15['estimands']
+        sp15 = (PAPER/'scope-power.tex').read_text()
+        check('R15 three-condition denominators: full 45/50 (27 distinct), no_graph 45/50, no_retrieval 45/50; pooled 135/150 (90.0%), choices identical, only llama3.1-8b non-optimal (15)',
+              (tc15['conditions']['full']['optimal'], tc15['conditions']['full']['valid'], tc15['conditions']['full']['distinct']) == (45, 50, 27)
+              and (tc15['conditions']['no_graph']['optimal'], tc15['conditions']['no_graph']['valid']) == (45, 50)
+              and (tc15['conditions']['no_retrieval']['optimal'], tc15['conditions']['no_retrieval']['valid']) == (45, 50)
+              and (tc15['total_calls'], tc15['total_optimal'], tc15['total_valid'], tc15['pct_optimal']) == (150, 135, 150, 90.0)
+              and tc15['choices_identical_across_conditions'] is True
+              and tc15['non_optimal_by_model'] == {'llama3.1-8b': 15}
+              and tc15['full_context'] == {'calls': 50, 'optimal': 45, 'distinct': 27})
+        check('R15 I1: 30 answers, 6 non-default (s50000_aone), 0/6 optimal, 6/6 valid citations (Llama-3.3-70B 5, Qwen3-235B 1)',
+              (i15['answers'], i15['non_default'], i15['non_default_configs'], i15['non_default_optimal'], i15['valid_citations'])
+              == (30, 6, {'s50000_aone': 6}, 0, 6)
+              and i15['by_model'] == {'Llama-3.3-70B': 5, 'Qwen3-235B': 1})
+        check('R15 V(a) estimand: block-paired d_bar 145.0 +/- 125.2 (5 ms), 179.8 +/- 155.6 (8 ms), 162.4 +/- 90.3 (pooled 20); V -145.0/-179.8/-162.4; pooled-mean ratio +119.0%; mean-P95 ratios +91.5%/+150.7%',
+              (es15['kernel_5ms']['d_bar_pct'], es15['kernel_5ms']['half_pct'], es15['kernel_5ms']['V_pct'], es15['kernel_5ms']['V_ci95'])
+              == (144.96, 125.24, -145.0, [-270.2, -19.7])
+              and (es15['kernel_8ms']['d_bar_pct'], es15['kernel_8ms']['half_pct'], es15['kernel_8ms']['V_pct'], es15['kernel_8ms']['V_ci95'])
+              == (179.8, 155.55, -179.8, [-335.4, -24.3])
+              and (es15['kernel_pooled20']['d_bar_pct'], es15['kernel_pooled20']['half_pct'], es15['kernel_pooled20']['V_pct'], es15['kernel_pooled20']['V_ci95'])
+              == (162.38, 90.31, -162.4, [-252.7, -72.1])
+              and es15['pooled_means_us'] == {'selector': 167.74, 'rival': 367.33}
+              and es15['ratio_of_pooled_means_pct'] == 118.99
+              and (es15['ratio_of_mean_p95_pct']['5ms']['ratio_pct'], es15['ratio_of_mean_p95_pct']['8ms']['ratio_pct']) == (91.5, 150.7))
+        check('R15 paper text: 135/150 beside 45/50 full-context; I1 0/6 and 6/6; block-paired V in Table 2 note, Table 6/44/45/47/48 captions, App. O.2 ratio explanation; Kernel pooled row label unique',
+              all(t in b14 for t in ('45/50 full-context calls, 26/27 distinct answers (App.~\\ref{app:denominators})',
+                                     'under all three evidence conditions (full, no graph and no retrieval) 135/150 calls, 45/50 each, same choices',
+                                     'six non-default choices, 0/6 optimal yet 6/6 cite valid IDs',
+                                     'block-paired $V=-145\\pm125\\%$, $-180\\pm156\\%$',
+                                     'the block-paired mean $V(a)=\\mathrm{mean}_b\\,100\\times(1-\\ell_b(\\text{chosen})/\\ell_b(\\text{control}))$'))
+              and 'five non-default choices are 0/5 optimal yet' not in b14
+              and all(t in a14 for t in ('mean over the 20 held-out blocks of the per-block paired percent difference $d_b=100(\\ell_b(a)-\\ell_b(s))/\\ell_b(s)$',
+                                         '$V(a)=-\\bar d$', '+119.0\\%', '$+91.5\\%$ at 5\\,ms and $+150.7\\%$ at 8\\,ms',
+                                         'estimated in P95 percent by the block-paired mean',
+                                         'the reported $V(a)$ is the mean over blocks'))
+              and 'in tables its percent is the block-paired mean' in (PAPER/'notation.tex').read_text()
+              and 'Kernel pooled 20' not in sp15 and 'Kernel pooled & 20 & 162.4' in sp15)
 
         if a.keep:
             if a.keep.exists():

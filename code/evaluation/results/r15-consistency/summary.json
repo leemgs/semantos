@@ -1,0 +1,161 @@
+{
+ "scope": "committed records, summaries and held-out runs only; no new call, label or reading",
+ "three_condition_calls": {
+  "conditions": {
+   "full": {
+    "calls": 50,
+    "valid": 50,
+    "optimal": 45,
+    "distinct": 27
+   },
+   "no_graph": {
+    "calls": 50,
+    "valid": 50,
+    "optimal": 45,
+    "distinct": 29
+   },
+   "no_retrieval": {
+    "calls": 50,
+    "valid": 50,
+    "optimal": 45,
+    "distinct": 26
+   }
+  },
+  "total_calls": 150,
+  "total_valid": 150,
+  "total_optimal": 135,
+  "total_non_optimal": 15,
+  "pct_optimal": 90.0,
+  "wilson95_optimal": [
+   0.8416,
+   0.9385
+  ],
+  "choices_identical_across_conditions": true,
+  "non_optimal_by_model": {
+   "llama3.1-8b": 15
+  },
+  "full_context": {
+   "calls": 50,
+   "optimal": 45,
+   "distinct": 27
+  }
+ },
+ "i1_non_default": {
+  "answers": 30,
+  "selector_choices": 24,
+  "non_default": 6,
+  "non_default_configs": {
+   "s50000_aone": 6
+  },
+  "non_default_optimal": 0,
+  "valid_citations": 6,
+  "by_model": {
+   "Llama-3.3-70B": 5,
+   "Qwen3-235B": 1
+  },
+  "departures": [
+   {
+    "model": "Llama-3.3-70B",
+    "seed": 4088,
+    "config": "s50000_aone",
+    "cited_valid": true
+   },
+   {
+    "model": "Llama-3.3-70B",
+    "seed": 4089,
+    "config": "s50000_aone",
+    "cited_valid": true
+   },
+   {
+    "model": "Llama-3.3-70B",
+    "seed": 4090,
+    "config": "s50000_aone",
+    "cited_valid": true
+   },
+   {
+    "model": "Llama-3.3-70B",
+    "seed": 4091,
+    "config": "s50000_aone",
+    "cited_valid": true
+   },
+   {
+    "model": "Llama-3.3-70B",
+    "seed": 4092,
+    "config": "s50000_aone",
+    "cited_valid": true
+   },
+   {
+    "model": "Qwen3-235B",
+    "seed": 4090,
+    "config": "s50000_aone",
+    "cited_valid": true
+   }
+  ]
+ },
+ "estimands": {
+  "definition": "d_b = 100*(ell_b(a) - ell_b(s)) / ell_b(s); d_bar = equal-weight mean over held-out blocks; V(a) = -d_bar",
+  "kernel_5ms": {
+   "blocks": 10,
+   "d_bar_pct": 144.96,
+   "half_pct": 125.24,
+   "sd_pct": 175.08,
+   "V_pct": -145.0,
+   "V_ci95": [
+    -270.2,
+    -19.7
+   ],
+   "ci95_d": [
+    19.7,
+    270.2
+   ]
+  },
+  "kernel_8ms": {
+   "blocks": 10,
+   "d_bar_pct": 179.8,
+   "half_pct": 155.55,
+   "sd_pct": 217.44,
+   "V_pct": -179.8,
+   "V_ci95": [
+    -335.4,
+    -24.3
+   ],
+   "ci95_d": [
+    24.3,
+    335.4
+   ]
+  },
+  "kernel_pooled20": {
+   "blocks": 20,
+   "d_bar_pct": 162.38,
+   "half_pct": 90.31,
+   "sd_pct": 192.97,
+   "V_pct": -162.4,
+   "V_ci95": [
+    -252.7,
+    -72.1
+   ],
+   "ci95_d": [
+    72.1,
+    252.7
+   ]
+  },
+  "pooled_means_us": {
+   "selector": 167.74,
+   "rival": 367.33
+  },
+  "ratio_of_pooled_means_pct": 118.99,
+  "ratio_of_mean_p95_pct": {
+   "5ms": {
+    "control_us": 179.7,
+    "rival_us": 344.2,
+    "ratio_pct": 91.5
+   },
+   "8ms": {
+    "control_us": 155.7,
+    "rival_us": 390.5,
+    "ratio_pct": 150.7
+   }
+  },
+  "note": "The block-paired mean and interval (V = -d_bar) are the estimand of Tables 2, 44, 45, 47 and 48; the ratio of pooled means (+119.0%) and the per-period ratios of mean P95 (+91.5% at 5 ms, +150.7% at 8 ms) weight blocks by their absolute P95 and are different quantities."
+ }
+}

@@ -184,6 +184,7 @@ code/evaluation/results/prompt-robustness/plan.json,llm-reruns,json-object,,1141
 code/evaluation/results/prompt-robustness/records.jsonl,llm-reruns,jsonl,152,1327339,bc76a3c304c35268fda113d3124417d60d7e4de6cca48ee68d2e9f1e977bcd06
 code/evaluation/results/prompt-robustness/summary.json,llm-reruns,json-object,,14503,94bb32c07163b7b756f86adc528aea29ef5e36611abb9a0fb03bd8977bcd0b26
 code/evaluation/results/proxy-calibration/summary.json,human-analysis,json-object,,19787,0ee5ca57e620808df8c8ea7087dd74bfc5860781a6f903bd29e74435877bb74e
+code/evaluation/results/r15-consistency/summary.json,llm-audit,json-object,,3111,44ee2c8335c0cc767bd2edeefb137d6235c313be1bfa6e1171b7ab0092c3d1b9
 code/evaluation/results/reasoning-models/attempt1-records.jsonl,llm-reruns,jsonl,20,163441,01f46de7884af8a1192f3b913ab74d30eff3049a03e33e18dd1ab0705cc3c3d9
 code/evaluation/results/reasoning-models/plan.json,llm-reruns,json-object,,1711,bf474660114ab7b14c82eaf25500363f8db8b8b49ed6ef90fd78362e19ca3c64
 code/evaluation/results/reasoning-models/records.jsonl,llm-reruns,jsonl,20,170419,673c5f29eb2feea2ea672813b3c935a59920cb45e7c5cf9a779017336ac07407

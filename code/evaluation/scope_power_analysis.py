@@ -213,7 +213,7 @@ def write_tex(out, path):
     L.append('\\midrule')
     L.append(row('Kernel 5\\,ms', k5))
     L.append(row('Kernel 8\\,ms', k8))
-    L.append(row('Kernel pooled 20', kp))
+    L.append(row('Kernel pooled', kp))
     L.append(row('SQLite conflict', sq))
     L.append(row('I1 4\\,ms', i1))
     L.append('\\bottomrule')
@@ -227,7 +227,7 @@ def write_tex(out, path):
     L.append('\\toprule')
     L.append('Regime & MDE$_{80}$ & $n_{80}$@10\\% & $n_{80}$@20\\% & $n_{80}$@30\\% & power@20\\% & power@30\\% \\\\')
     L.append('\\midrule')
-    for name, s in (('Kernel 5\\,ms', k5), ('Kernel 8\\,ms', k8), ('Kernel pooled 20', kp),
+    for name, s in (('Kernel 5\\,ms', k5), ('Kernel 8\\,ms', k8), ('Kernel pooled', kp),
                     ('SQLite conflict', sq)):
         n10 = s['n80_for_delta_pct']['10']
         n20 = s['n80_for_delta_pct']['20']

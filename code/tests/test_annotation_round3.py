@@ -141,7 +141,7 @@ class AnnotationRound3Tests(unittest.TestCase):
             self.assertIn(needle, protocol)
         for needle in ('$\\kappa=0.914$', '$\\kappa=0.808$', '$\\kappa=0.871$'):
             self.assertIn(needle, appendix)
-        for needle in ('37, 38 or 35 of 97', 'blind annotator agreed on 26 of 27', 'a blind annotator reads one more'):
+        for needle in ('37, 38 or 35 of 97', 'blind annotator agreed on 26/27', 'a blind annotator reads one more'):
             self.assertIn(needle, results)
         for needle in ('$\\kappa=0.885$', '$\\kappa=0.871$', '$\\kappa=0.926$', '$\\kappa=1.00$',
                        '92.2\\%', '59.7\\%', '77/77', '82 of 119', '68.9\\%', '26 of 27', '96.3\\%',

@@ -133,6 +133,7 @@ GROUP_BY_DIR = {
     "scope-power": "llm-reruns",
     "rho-def": "llm-reruns",
     "label-denominator": "llm-audit",
+    "r15-consistency": "llm-audit",
     "rule-ablation": "gate-analysis",
     "proxy-calibration": "human-analysis",
     "structural-robustness": "gate-analysis",

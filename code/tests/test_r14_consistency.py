@@ -150,7 +150,7 @@ class DistinctAnswerTests(unittest.TestCase):
     def test_paper_reports_both_denominators(self):
         body = (PAPER / '050-results.tex').read_text()
         app = (PAPER / '110-appendix.tex').read_text()
-        self.assertIn('45/50 calls, 26/27 distinct answers (App.~\\ref{app:denominators})', body)
+        self.assertIn('45/50 full-context calls, 26/27 distinct answers (App.~\\ref{app:denominators})', body)
         self.assertIn('\\label{app:denominators}', app)
         self.assertIn('tab:denominators', app)
         self.assertIn('label\\_denominator\\_audit.py', app)
