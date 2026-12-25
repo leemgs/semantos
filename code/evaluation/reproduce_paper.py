@@ -1713,9 +1713,9 @@ def main():
         check('R13 kernel grid: selector lowest on pooled mean P95 (rho=0), block winner 17/20 (error 3/20), rival wins 3/20 and is worse on paired mean 162.4 +/- 90.3%',
               (kp13['mean_pct'], kp13['half_pct'], kp13['alt_better_blocks']) == (162.38, 90.31, 3)
               and kp13['ci_pct'] == [72.1, 252.7]
-              and 'mean P95 is lowest ($\\rho=0$; Table~\\ref{tab:regime-comparison})' in b13
-              and 'block winner in 17/20 blocks (block-level selector error 3/20)' in b13
-              and '$162.4\\pm90.3\\%$ (Table~\\ref{tab:scope-power})' in b13
+              and 'mean P95 is lowest: $\\rho=\\ell(s(E))-\\min_a\\ell(a)=0$' in b13
+              and 'block winner in only 17/20 blocks (selector error 3/20; mean block regret 2.1\\% of its P95; App.~\\ref{app:rho})' in b13
+              and 'nearest rival $+162.4\\pm90.3\\%$ worse, 95\\% CI 72.1--252.7; Table~\\ref{tab:scope-power}' in b13
               and 'negative measured regret' not in a13 and 'pooled mean P95 is the lowest ($\\rho=0$)' in a13)
         check('R13 citation denominators: 285 = 260 retrieval + 25 training-table; 252/260 = 96.9% (88.4% of 285); no 252 (97%)',
               (prom_13['retrieval_chosen'], prom_13['retrieval_citations'], prom_13['cited_training_table']) == (252, 260, 25)
@@ -1735,6 +1735,82 @@ def main():
               and 'on the unseen items agreement is higher' not in l13
               and 'trails the literal gate on a few blind items' not in l13
               and '\\%' not in l13 and '\\kappa' not in l13)
+
+        # R14: rho definition/interval audit, call-vs-distinct denominators, scope and transparency text
+        run('rho_def_audit.py', '--out', tmp/'rho-def', '--tex', tmp/'rho-def.tex')
+        same_file('Rho definition table', tmp/'rho-def.tex', 'rho-def.tex')
+        rr14 = json.loads((tmp/'rho-def/summary.json').read_text())
+        run('label_denominator_audit.py', '--out', tmp/'label-denominator', '--tex', tmp/'answer-denominators.tex')
+        same_file('Answer-denominators table', tmp/'answer-denominators.tex', 'answer-denominators.tex')
+        dd14 = json.loads((tmp/'label-denominator/summary.json').read_text())
+        ab14 = (PAPER/'005-abstract.tex').read_text()
+        b14 = ''.join((PAPER/f).read_text() for f in ('010-introduction.tex', '040-protocol.tex', '050-results.tex',
+                                                      '060-discussion.tex', '100-conclusion.tex', '085-ethics.tex'))
+        a14 = (PAPER/'110-appendix.tex').read_text()
+        t14 = (PAPER/'000-title.tex').read_text()
+        p14, k14, rob14 = rr14['pooled'], rr14['block_level'], rr14['robustness']
+        check('R14 rho audit: pooled rho = 0 with 95% upper bound 0; nearest rival +162.4% [72.1, 252.7]; bootstrap selector best in 20000/20000; block winners 17/20, mean block regret 2.1% [-0.46, 4.66], 3 exception blocks 16.3/18.4/7.3; leave-one-out 20/20',
+              p14['rho_point_pct'] == 0.0 and p14['rho_upper95_pct'] == 0.0
+              and (p14['nearest_rival'], p14['nearest_rival_gap_pct'], p14['nearest_rival_ci_pct']) == ('s50000_aone', 162.38, [72.1, 252.7])
+              and p14['bootstrap']['selector_best_share'] == 1.0 and p14['bootstrap']['rho_positive_share'] == 0.0
+              and k14['block_winners'] == {'s50000_aall': 17, 's50000_aone': 3}
+              and (k14['mean_regret_pct_of_selector'], k14['ci_pct'], k14['conditional_mean_pct']) == (2.1, [-0.46, 4.66], 13.99)
+              and [e['regret_pct_of_selector'] for e in k14['exception_blocks']] == [16.31, 18.39, 7.28]
+              and rob14['leave_one_block_out_selector_best'] == '20/20'
+              and rob14['excluding_exception_blocks']['selector_best'] is True)
+        check('Paper states the rho audit: pooled rho = ell(s(E)) - min_a ell(a) = 0 with CI, nearest rival, block error 3/20 and block-mean regret 2.1% in 5.1; App. O.2 with tab:rho; Prop 7(iii) conditional on the pooled ell',
+              all(t in b14 for t in ('$\\rho=\\ell(s(E))-\\min_a\\ell(a)=0$', 'nearest rival $+162.4\\pm90.3\\%$ worse, 95\\% CI 72.1--252.7',
+                                     'block winner in only 17/20 blocks (selector error 3/20; mean block regret 2.1\\% of its P95; App.~\\ref{app:rho})',
+                                     'Proposition~\\ref{prop:epsilon}(iii) applies to the pooled $\\ell$'))
+              and all(t in a14 for t in ('\\label{app:rho}', 'tab:rho', 'rho\\_def\\_audit.py', '16.3\\% of the', '20,000 resamples',
+                                         'leave-one-block-out', 'the pooled $\\ell$, where $\\rho=0$ holds', '4.7\\%', '14.0\\%',
+                                         'not the selector regret $\\rho$, which is'))
+              and '199,000' not in a14)
+        check('R14 denominators audit: 50 calls = 27 distinct answers (local 20/4, hosted 30/23); optimal 45/50 (90.0%, 78.6-95.7) vs 26/27 (96.3%, 81.7-99.3); one-sided 46/50 vs 26/27; chosen runs 252/260 vs 134/136; 9/10 models under both',
+              dd14['calls']['optimal'] == 45 and dd14['calls']['n'] == 50 and dd14['distinct_answers']['optimal'] == 26
+              and dd14['distinct_answers']['n'] == 27
+              and dd14['distinct_answers']['optimal_wilson'] == [0.8172, 0.9934]
+              and dd14['calls']['optimal_wilson'] == [0.7864, 0.9565]
+              and (dd14['calls']['one_sided'], dd14['distinct_answers']['one_sided']) == (46, 26)
+              and (dd14['calls']['retrieval_chosen'], dd14['calls']['retrieval_citations']) == (252, 260)
+              and (dd14['distinct_answers']['retrieval_chosen'], dd14['distinct_answers']['retrieval_citations']) == (134, 136)
+              and dd14['groups']['local'] == {'calls': 20, 'distinct': 4}
+              and dd14['groups']['hosted'] == {'calls': 30, 'distinct': 23}
+              and dd14['models_optimal'] == {'call_based': 9, 'distinct_based': 9, 'n_models': 10}
+              and dd14['claims'] == {'audited_claims': 97, 'distinct_full_context_explanations': 27})
+        check('Paper quotes the denominators and co-primary labels: 45/50 calls, 26/27 distinct answers; co-primary majority 36/97; kappa target vs verified labels; App. O.1 and tab:denominators',
+              all(t in b14 for t in ('45/50 calls, 26/27 distinct answers (App.~\\ref{app:denominators})',
+                                     'non-author majority 36/97, co-primary', 'agreement with the verified labels $\\kappa=0.92$, $0.86$, $0.89$'))
+              and all(t in ab14 for t in ('45/50 calls; 26/27 distinct answers', 'blind non-author majority 36/97, co-primary'))
+              and all(t in a14 for t in ('\\label{app:denominators}', 'tab:denominators', 'label\\_denominator\\_audit.py',
+                                         '26/27 distinct answers (96.3\\%,', '134/136 (98.5\\%)',
+                                         'Per model the distinct counts are 1 for each of the four',
+                                         'as a co-primary estimate alongside the verified 41/97'))
+              and '50/1' not in (PAPER/'model-audit.tex').read_text()
+              and '\\texttt{s50000\\_aall}' in (PAPER/'model-audit.tex').read_text())
+        check('R14 scope, theory and transparency: title names the single-host kernel scope; one candidate/5 answers per model; Prop 7 second-host V <= rho verified; notation table; ethics additions',
+              'Single-Host Kernel Task' in t14
+              and 'single-host, four-label kernel task' in ab14
+              and all(t in ab14 for t in ('one candidate; 5 answers per model'))
+              and all(t in b14 for t in ('one candidate qualifies (W100-j7; five full-evidence answers per model, 3$\\times$5 open-weight and K-EXAONE 5)',
+                                         'one qualifying candidate, five answers per model',
+                                         'on this single-host, four-label kernel task',
+                                         'the estimable five are a citing-behaviour-selected, non-random subset',
+                                         'notation in Table~\\ref{tab:notation}',
+                                         'All three non-author annotators were unpaid volunteers (fellow researchers)',
+                                         'We report that status as unrecorded rather than inferring it',
+                                         'not relicensed beyond them'))
+              and all(t in a14 for t in ('\\label{tab:notation}', 'notation.tex', 'Proposition~\\ref{prop:epsilon} at the second host',
+                                         '16.99', '10.20', '3.87', '10.8\\%', '1/10 and 6/10',
+                                         'Parts (i) and (ii) are direct consequences of the definition of the minimiser'))
+              and 'Table~\\ref{tab:regime-comparison}' not in (PAPER/'010-introduction.tex').read_text())
+        ph2 = json.loads((res/'conflict-phase2/phase2.json').read_text())
+        rho2 = ph2['rho']['rho_pct']
+        vs2 = {k: v['v_mean_pct'] for k, v in ph2['value_by_action'].items()}
+        check('R14 Proposition 7 at the second host: rho 21.562% and every V (16.986, 10.202, 3.865) <= rho; eps >= rho/2 = 10.8%',
+              abs(rho2 - 21.562) < 1e-9
+              and all(abs(vs2[k] - x) < 1e-6 for k, x in (('sync_off_wal', 16.986), ('sync_normal_wal', 10.202), ('sync_off_delete', 3.865)))
+              and all(v <= rho2 for v in vs2.values()) and round(rho2 / 2, 1) == 10.8)
 
         if a.keep:
             if a.keep.exists():

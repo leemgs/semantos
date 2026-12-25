@@ -1,0 +1,129 @@
+{
+ "scope": "committed held-out runs only; no new call, label or human reading",
+ "definition": {
+  "rho": "rho = ell(s(E)) - min_a ell(a) >= 0, with ell(a) the pooled mean held-out P95 over the 20 test blocks (10 at 5 ms, 10 at 8 ms)",
+  "rho_block": "rho_b = ell_b(s(E)) - min_a ell_b(a), the per-block regret of the selector against the block winner",
+  "V": "V(a) = ell(s(E)) - ell(a)",
+  "selector": "s50000_aall",
+  "blocks": 20
+ },
+ "pooled": {
+  "means_us": {
+   "s1000000_aall": 967.9,
+   "s1000000_aone": 1032.45,
+   "s50000_aall": 167.74,
+   "s50000_aone": 367.33
+  },
+  "best_config": "s50000_aall",
+  "rho_point_us": 0.0,
+  "rho_point_pct": 0.0,
+  "rho_upper95_pct": 0.0,
+  "gaps_vs_selector": {
+   "s1000000_aall": {
+    "mean_pct": 614.92,
+    "half_pct": 117.22,
+    "ci_pct": [
+     497.7,
+     732.1
+    ],
+    "nonneg_gap_upper95_pct": 497.7
+   },
+   "s1000000_aone": {
+    "mean_pct": 665.12,
+    "half_pct": 125.17,
+    "ci_pct": [
+     540.0,
+     790.3
+    ],
+    "nonneg_gap_upper95_pct": 540.0
+   },
+   "s50000_aone": {
+    "mean_pct": 162.38,
+    "half_pct": 90.31,
+    "ci_pct": [
+     72.1,
+     252.7
+    ],
+    "nonneg_gap_upper95_pct": 72.1
+   }
+  },
+  "nearest_rival": "s50000_aone",
+  "nearest_rival_gap_pct": 162.38,
+  "nearest_rival_ci_pct": [
+   72.1,
+   252.7
+  ],
+  "bootstrap": {
+   "reps": 20000,
+   "seed": 20261225,
+   "selector_best_share": 1.0,
+   "rho_positive_share": 0.0,
+   "nearest_gap_ci_pct": [
+    58.3,
+    205.0
+   ]
+  }
+ },
+ "block_level": {
+  "block_winners": {
+   "s50000_aall": 17,
+   "s50000_aone": 3
+  },
+  "selector_error_blocks": 3,
+  "selector_error_rate": 0.15,
+  "exception_blocks": [
+   {
+    "period_ms": 5,
+    "block": 1,
+    "selector_p95_us": 573.921,
+    "best_config": "s50000_aone",
+    "best_p95_us": 480.333,
+    "regret_us": 93.588,
+    "regret_pct_of_selector": 16.31
+   },
+   {
+    "period_ms": 8,
+    "block": 1,
+    "selector_p95_us": 150.866,
+    "best_config": "s50000_aone",
+    "best_p95_us": 123.121,
+    "regret_us": 27.745,
+    "regret_pct_of_selector": 18.39
+   },
+   {
+    "period_ms": 8,
+    "block": 6,
+    "selector_p95_us": 128.364,
+    "best_config": "s50000_aone",
+    "best_p95_us": 119.018,
+    "regret_us": 9.346,
+    "regret_pct_of_selector": 7.28
+   }
+  ],
+  "mean_regret_pct_of_selector": 2.1,
+  "sd_regret_pct": 5.47,
+  "half_pct": 2.56,
+  "ci_pct": [
+   -0.46,
+   4.66
+  ],
+  "mean_regret_us": 6.53,
+  "sd_regret_us": 21.47,
+  "conditional_mean_pct": 13.99
+ },
+ "robustness": {
+  "leave_one_block_out_selector_best": "20/20",
+  "excluding_exception_blocks": {
+   "n_blocks": 17,
+   "means_us": {
+    "s1000000_aall": 970.45,
+    "s1000000_aone": 1031.54,
+    "s50000_aall": 147.15,
+    "s50000_aone": 389.65
+   },
+   "selector_best": true,
+   "nearest_rival_gap_of_means_pct": 164.8
+  }
+ },
+ "prop7_condition": "Proposition 7(iii) is stated for the pooled expected loss ell: on this grid the selector is the pooled-mean minimiser, so rho = 0 (nearest rival worse by 162.4%, 95% CI 72.1-252.7) and the premise holds. Block-level selector error 3/20 is a different estimand (per-block argmin error); the equal-weight block-mean regret is 2.1% of the selector P95, so if ell were defined block-by-block the premise rho = 0 would fail and only parts (i), (ii) and (iv) of Proposition 7 apply (V(a) <= rho_block at block level; the measured departure V = -162.4% is consistent)."
+}

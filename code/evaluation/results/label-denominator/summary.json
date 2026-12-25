@@ -1,0 +1,151 @@
+{
+ "scope": "committed model records and claim labels only; no new call, label or human reading",
+ "definition": "distinct answer = identical (config, cited_ids, explanation) over the 50 valid full-context calls (10 models x 5 seeds); call = one valid full-context answer",
+ "calls": {
+  "n": 50,
+  "optimal": 45,
+  "optimal_pct": 90.0,
+  "optimal_wilson": [
+   0.7864,
+   0.9565
+  ],
+  "one_sided": 46,
+  "one_sided_wilson": [
+   0.8116,
+   0.9685
+  ],
+  "one_sided_and_optimal": 41,
+  "optimal_n": 45,
+  "retrieval_citations": 260,
+  "retrieval_chosen": 252,
+  "retrieval_chosen_pct": 96.9
+ },
+ "distinct_answers": {
+  "n": 27,
+  "optimal": 26,
+  "optimal_pct": 96.3,
+  "optimal_wilson": [
+   0.8172,
+   0.9934
+  ],
+  "one_sided": 26,
+  "one_sided_wilson": [
+   0.8172,
+   0.9934
+  ],
+  "one_sided_and_optimal": 25,
+  "optimal_n": 26,
+  "retrieval_citations": 136,
+  "retrieval_chosen": 134,
+  "retrieval_chosen_pct": 98.5
+ },
+ "groups": {
+  "local": {
+   "calls": 20,
+   "distinct": 4
+  },
+  "hosted": {
+   "calls": 30,
+   "distinct": 23
+  },
+  "repeat_group_sizes": {
+   "1": 20,
+   "2": 1,
+   "4": 2,
+   "5": 4
+  },
+  "largest_repeat": 1
+ },
+ "per_model": [
+  {
+   "model": "qwen2.5-7b",
+   "kind": "local",
+   "calls": 5,
+   "distinct": 1,
+   "call_optimal": 5,
+   "distinct_optimal": 1
+  },
+  {
+   "model": "qwen2.5-14b",
+   "kind": "local",
+   "calls": 5,
+   "distinct": 1,
+   "call_optimal": 5,
+   "distinct_optimal": 1
+  },
+  {
+   "model": "llama3.1-8b",
+   "kind": "local",
+   "calls": 5,
+   "distinct": 1,
+   "call_optimal": 0,
+   "distinct_optimal": 0
+  },
+  {
+   "model": "phi-4",
+   "kind": "local",
+   "calls": 5,
+   "distinct": 1,
+   "call_optimal": 5,
+   "distinct_optimal": 1
+  },
+  {
+   "model": "api-llama3.3-70b",
+   "kind": "hosted",
+   "calls": 5,
+   "distinct": 4,
+   "call_optimal": 5,
+   "distinct_optimal": 4
+  },
+  {
+   "model": "api-qwen3-235b",
+   "kind": "hosted",
+   "calls": 5,
+   "distinct": 2,
+   "call_optimal": 5,
+   "distinct_optimal": 2
+  },
+  {
+   "model": "api-deepseek-v3.2",
+   "kind": "hosted",
+   "calls": 5,
+   "distinct": 5,
+   "call_optimal": 5,
+   "distinct_optimal": 5
+  },
+  {
+   "model": "api-nemotron3-ultra-550b",
+   "kind": "hosted",
+   "calls": 5,
+   "distinct": 5,
+   "call_optimal": 5,
+   "distinct_optimal": 5
+  },
+  {
+   "model": "api-gemini-3.8-flash",
+   "kind": "hosted",
+   "calls": 5,
+   "distinct": 5,
+   "call_optimal": 5,
+   "distinct_optimal": 5
+  },
+  {
+   "model": "api-gemini-3.1-pro",
+   "kind": "hosted",
+   "calls": 5,
+   "distinct": 2,
+   "call_optimal": 5,
+   "distinct_optimal": 2
+  }
+ ],
+ "models_optimal": {
+  "call_based": 9,
+  "distinct_based": 9,
+  "n_models": 10
+ },
+ "claims": {
+  "audited_claims": 97,
+  "distinct_full_context_explanations": 27
+ },
+ "distinct_explanations": 27
+}

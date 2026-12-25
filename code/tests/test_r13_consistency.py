@@ -87,9 +87,9 @@ class KernelRegretTests(unittest.TestCase):
     def test_paper_states_pooled_regret_separately_from_block_error(self):
         body = (PAPER / '050-results.tex').read_text()
         app = (PAPER / '110-appendix.tex').read_text()
-        self.assertIn("mean P95 is lowest ($\\rho=0$; Table~\\ref{tab:regime-comparison})", body)
-        self.assertIn('block winner in 17/20 blocks (block-level selector error 3/20)', body)
-        self.assertIn('$162.4\\pm90.3\\%$ (Table~\\ref{tab:scope-power})', body)
+        self.assertIn("mean P95 is lowest: $\\rho=\\ell(s(E))-\\min_a\\ell(a)=0$", body)
+        self.assertIn('block winner in only 17/20 blocks (selector error 3/20; mean block regret 2.1\\% of its P95; App.~\\ref{app:rho})', body)
+        self.assertIn('nearest rival $+162.4\\pm90.3\\%$ worse, 95\\% CI 72.1--252.7; Table~\\ref{tab:scope-power}', body)
         self.assertNotIn('negative measured regret', app)
         self.assertIn('pooled mean P95 is the lowest ($\\rho=0$)', app)
         self.assertIn('block-level selector error 3/20', app)

@@ -2,15 +2,15 @@
 \toprule
 Model & Evidence & None & Del.\ cited & Del.\ unc. \\
 \midrule
-Qwen-7B & ctrl & 50/1 & n/e & n/e \\
-Llama-8B & 50/1 & 50/1 & 1m/all & ctrl \\
-Qwen-14B & ctrl & 50/1 & n/e & n/e \\
-Phi-4 & ctrl & 1m/1 & 50/1 & ctrl \\
-Llama-70B$^\dagger$ & ctrl & 1m/1 & ctrl & ctrl \\
-Qwen3-235B$^\dagger$ & ctrl & 1m/1 ($\times$3), ctrl, 50/1 & ctrl & ctrl \\
-DeepSeek-V3.2$^\dagger$ & ctrl & 50/1 & n/e & n/e \\
-Nemotron-550B$^\dagger$ & ctrl & ctrl & ctrl & ctrl \\
-Gemini-Flash$^\dagger$ & ctrl & 50/1 & n/e & n/e \\
-Gemini-Pro$^\dagger$ & ctrl & 50/1 & n/e & n/e \\
+Qwen-7B & \texttt{s50000\_aall} & \texttt{s50000\_aone} & n/e & n/e \\
+Llama-8B & \texttt{s50000\_aone} & \texttt{s50000\_aone} & \texttt{s1000000\_aall} & \texttt{s50000\_aall} \\
+Qwen-14B & \texttt{s50000\_aall} & \texttt{s50000\_aone} & n/e & n/e \\
+Phi-4 & \texttt{s50000\_aall} & \texttt{s1000000\_aone} & \texttt{s50000\_aone} & \texttt{s50000\_aall} \\
+Llama-70B$^\dagger$ & \texttt{s50000\_aall} & \texttt{s1000000\_aone} & \texttt{s50000\_aall} & \texttt{s50000\_aall} \\
+Qwen3-235B$^\dagger$ & \texttt{s50000\_aall} & \texttt{s1000000\_aone} ($\times$3), \texttt{s50000\_aall}, \texttt{s50000\_aone} & \texttt{s50000\_aall} & \texttt{s50000\_aall} \\
+DeepSeek-V3.2$^\dagger$ & \texttt{s50000\_aall} & \texttt{s50000\_aone} & n/e & n/e \\
+Nemotron-550B$^\dagger$ & \texttt{s50000\_aall} & \texttt{s50000\_aall} & \texttt{s50000\_aall} & \texttt{s50000\_aall} \\
+Gemini-Flash$^\dagger$ & \texttt{s50000\_aall} & \texttt{s50000\_aone} & n/e & n/e \\
+Gemini-Pro$^\dagger$ & \texttt{s50000\_aall} & \texttt{s50000\_aone} & n/e & n/e \\
 \bottomrule
 \end{tabular}

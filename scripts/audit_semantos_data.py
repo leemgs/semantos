@@ -131,6 +131,8 @@ GROUP_BY_DIR = {
     "reliance-cluster": "llm-reruns",
     "epsilon-regime": "llm-reruns",
     "scope-power": "llm-reruns",
+    "rho-def": "llm-reruns",
+    "label-denominator": "llm-audit",
     "rule-ablation": "gate-analysis",
     "proxy-calibration": "human-analysis",
     "structural-robustness": "gate-analysis",

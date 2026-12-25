@@ -1,0 +1,20 @@
+% notation table for the main text symbols (paper #410 R14)
+{\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.66\columnwidth}@{}}
+\toprule
+Symbol & Meaning \\
+\midrule
+$E$, $A$ & evidence list (table, graph, 40 retrieval runs); allowed actions (four configurations) \\
+$\ell(a)$, $\hat\ell_E(a)$ & expected held-out P95 loss of $a$ (pooled mean over the 20 test blocks); its estimate from $E$ \\
+$s(E)$ & evidence-only selector, $\arg\min_a\hat\ell_E(a)$ (here \texttt{s50000\_aall}, the control) \\
+$\varepsilon$ & estimation error $\max_a|\hat\ell_E(a)-\ell(a)|$ \\
+$\rho$ & selector regret $\ell(s(E))-\min_a\ell(a)\ge0$ (pooled; $0$ on this grid) \\
+$\rho_b$ & block-level regret $\ell_b(s(E))-\min_a\ell_b(a)$ (block $b$) \\
+$V(a)$ & decision value $\ell(s(E))-\ell(a)$; positive = better than the selector \\
+$C$, $r$ & cited evidence IDs; rationale \\
+$\delta$ & citation-specific reliance (cited vs.\ matched uncited deletion) \\
+$\kappa$, $\kappa_7$ & Cohen's $\kappa$ and its seven-label form, measured against the verified labels \\
+n/e & non-estimable: no same-kind uncited control \\
+\bottomrule
+\end{tabular}
+}
