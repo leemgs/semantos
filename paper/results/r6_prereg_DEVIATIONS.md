@@ -84,7 +84,7 @@ analyses are labelled exploratory.
   construction is exactly as specified: four table, four graph, forty
   retrieval items). The tables and text use 48.
 - 2026-12-25 (KST): auxiliary, display-only scripts written after the lock and
-  not part of any decision rule: `r6_tables.py` (generates the three appendix
+  not part of any decision rule: `r6_tables.py` (generates the appendix
   tables from the committed summaries) and `r6_local_models.py` +
   `r6_free_gpu.ipynb` (the `$0` free-GPU runner for the two unexecuted model
   arms, same prompts, schemas, seeds and scoring).
@@ -93,3 +93,33 @@ analyses are labelled exploratory.
   Appendix Y (its caption, label and table file are unchanged; references
   resolve) and several redundant phrases of Sections 5.1-5.6 were tightened.
   No number, claim or citation was removed.
+
+- 2026-12-25 (KST): **3A open-weight audit (H3B-V) executed on a free GPU
+  ($0); the hosted 3A arm remains not executed.** `r6_local_models.py run-3a`
+  (locked `probe_lock.json`, amendment v2, probe W100-j7, selector
+  `sync_normal_delete`) ran on three 4-bit GGUF open-weight models ---
+  Qwen2.5-7B-Instruct, Llama-3.1-8B-Instruct and Phi-4 --- with llama.cpp
+  0.3.35, five seeds (4088-4092) x two variants (full evidence, no evidence)
+  = 30 calls. Runtime deviations, recorded in
+  `results/r6-conflict-models-local/run_meta.json`: the cu130 wheel index
+  (the image ships torch 2.11.0+cu130), `n_gpu_layers=-1` in `make_backend`
+  (the pinned runner left the default 0 = CPU only), and a one-line fix of
+  the `run_3a` done-set key (it keyed on `(variant, seed)` only, so a second
+  model in the same output directory was skipped as already done; it now also
+  matches `r['model'] == args.label`). A first run (v1) hit that bug and kept
+  Qwen2.5-7B only (10/10 valid); the Qwen records of v1 and v2 are identical.
+  Prompts, seeds, JSON schema and scoring are unchanged.
+  Result (`results/r6-conflict-models-local/`): full evidence 15/15 valid,
+  all choosing `sync_off_wal` -> modal departure `a* = sync_off_wal`,
+  V(a*) = +16.99% (95% t CI +11.46 to +22.52; 27/30 held-out Phase 2 blocks)
+  -> H3B-V PASS under the pre-registered rule. `a*` is not the
+  evidence-designated alternative: `alt_from_evidence = sync_normal_wal`
+  (block minimum in 4 of 8 retrieval blocks but run mean 98.09 us against
+  87.32 us for sync_normal_wal). No-evidence arm 10/15 valid (Llama-3.1-8B
+  5/5 invalid: invented URL citations, after 3 attempts). Automatic
+  explanation checks: overstated 5/15 (all Phi-4), range errors 0,
+  unsupported numbers 0, contrary citations 0, retrieval citations 85;
+  automatic checks, not human labels. These are open-weight, non-commercial,
+  $0 models and three models / 15 full-evidence answers, not the hosted
+  six-model roster. The hosted 3A arm and the 3B deletion calls remain
+  unexecuted.

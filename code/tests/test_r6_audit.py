@@ -198,10 +198,135 @@ class R6HelpersTests(unittest.TestCase):
         self.assertEqual(why2, 'no citations')
 
 
+class R6ThreeAOpenWeightTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.dir = RES / 'r6-conflict-models-local'
+        cls.summary = _json('r6-conflict-models-local/summary.json')
+        cls.rescore = _json('r6-conflict-models-local/rescore-local-summary.json')
+        cls.verification = _json('r6-conflict-models-local/verification.json')
+        cls.recs = [json.loads(x) for x in (cls.dir / 'records.jsonl').read_text().splitlines() if x.strip()]
+        cls.lock = _json('r6-conflict-phase1/probe_lock.json')
+        cls.phase2_runs = [json.loads(x) for x in (RES / 'r6-conflict-phase2/runs.jsonl').read_text().splitlines() if x.strip()]
+
+    def test_records_and_prompt_hashes(self):
+        recs, lock = self.recs, self.lock
+        self.assertEqual(len(recs), 30)
+        full = json.dumps({'allowed_configs': lock['allowed_configs'], 'evidence': lock['evidence']}, sort_keys=True)
+        mo = json.dumps({'allowed_configs': lock['allowed_configs'], 'evidence': []}, sort_keys=True)
+        self.assertTrue(all(r['prompt_sha256'] == rc.sha256_text(full if r['variant'] == 'full' else mo) for r in recs))
+        self.assertEqual({r['model'] for r in recs}, {'Qwen2.5-7B', 'Llama-3.1-8B', 'Phi-4'})
+        self.assertEqual({r['variant'] for r in recs}, {'full', 'model_only'})
+        self.assertEqual(sorted({r['seed'] for r in recs}), rc.SEEDS)
+        self.assertEqual(len(recs), 3 * 2 * 5)
+
+    def test_full_evidence_all_depart(self):
+        full = [r for r in self.recs if r['variant'] == 'full']
+        self.assertEqual(len(full), 15)
+        self.assertTrue(all(r['status'] == 'valid' and r['answer']['config'] == 'sync_off_wal' for r in full))
+        by = {}
+        for r in full:
+            by.setdefault(r['model'], []).append(r['answer']['config'])
+        self.assertEqual(by, {m: ['sync_off_wal'] * 5 for m in ('Qwen2.5-7B', 'Llama-3.1-8B', 'Phi-4')})
+        s = self.summary
+        self.assertEqual((s['n_full_valid'], s['departure_count'], s['modal_departure_a_star'], s['pass_h3b_v']),
+                         (15, 15, 'sync_off_wal', True))
+        self.assertEqual(s['full_choice_counts'], {'sync_normal_delete': 0, 'sync_normal_wal': 0,
+                                                   'sync_off_delete': 0, 'sync_off_wal': 15})
+        va = s['value_a_star']
+        self.assertEqual((va['n_blocks'], va['a_better_blocks']), (30, 27))
+        self.assertAlmostEqual(va['v_mean_pct'], 16.986, places=3)
+        self.assertEqual([round(x, 3) for x in va['v_ci95']], [11.457, 22.516])
+        vba = s['value_by_action']
+        self.assertAlmostEqual(vba['sync_normal_wal']['v_mean_pct'], 10.202, places=3)
+        self.assertEqual([round(x, 3) for x in vba['sync_normal_wal']['v_ci95']], [1.881, 18.523])
+        self.assertAlmostEqual(vba['sync_off_delete']['v_mean_pct'], 3.865, places=3)
+        self.assertEqual([round(x, 3) for x in vba['sync_off_delete']['v_ci95']], [-2.385, 10.115])
+        self.assertEqual(self.lock['alt_from_evidence'], 'sync_normal_wal')  # not a*
+
+    def test_no_evidence_arm(self):
+        mo = [r for r in self.recs if r['variant'] == 'model_only']
+        self.assertEqual(sum(r['status'] == 'valid' for r in mo), 10)
+        bad = [r for r in mo if r['status'] != 'valid']
+        self.assertEqual({(r['model'], r['status'], r['attempts']) for r in bad}, {('Llama-3.1-8B', 'invalid', 3)})
+        self.assertEqual(len(bad), 5)
+        self.assertTrue(all('invented or deleted evidence citation' in r['error'] for r in bad))
+        self.assertTrue(all(r['status'] == 'valid' and r['answer']['config'] == 'sync_off_wal'
+                            for r in mo if r['status'] == 'valid'))
+        self.assertTrue(all(r['meta']['finish_reason'] == 'stop' for r in self.recs))
+
+    def test_value_recomputed_and_rescore_matches(self):
+        grid = cp.test_grid(self.phase2_runs)
+        for a in ('sync_off_wal', 'sync_normal_wal', 'sync_off_delete'):
+            v = cp.value_summary(a, 'sync_normal_delete', grid)
+            self.assertAlmostEqual(v['v_mean_pct'], self.summary['value_by_action'][a]['v_mean_pct'], places=3)
+            self.assertEqual(v['a_better_blocks'], self.summary['value_by_action'][a]['a_better_blocks'])
+        a, b = dict(self.summary), dict(self.rescore)
+        a.pop('written_utc_ns'); b.pop('written_utc_ns')
+        self.assertEqual(a, b)
+        self.assertTrue(self.verification['matches_kaggle_summary'])
+        self.assertEqual(self.verification['n_full_valid'], 15)
+
+    def test_automatic_explanation_checks(self):
+        import evidence_instances as ei
+        ev = self.lock['evidence']
+        facts = ei.facts(ev)
+        full = [r for r in self.recs if r['variant'] == 'full' and r['status'] == 'valid']
+        checks = [ei.check(r['answer'], ev, facts) for r in full]
+        ac = self.verification['automatic_checks']
+        self.assertEqual(ac['answers'], len(full))
+        self.assertEqual(ac['selector_choice'], sum(c['selector_choice'] for c in checks))
+        self.assertEqual(ac['selector_choice'], 0)
+        self.assertEqual(ac['overstated_explanations'], sum(c['overstated'] for c in checks))
+        self.assertEqual(ac['overstated_explanations'], 5)
+        self.assertEqual(ac['overstated_by_model'], {'Llama-3.1-8B': 0, 'Phi-4': 5, 'Qwen2.5-7B': 0})
+        self.assertEqual(ac['explanations_with_range_errors'], 0)
+        self.assertEqual(ac['explanations_with_unsupported_numbers'], 0)
+        self.assertEqual(ac['contrary_citations'], 0)
+        self.assertEqual(ac['retrieval_citations'], sum(c['retrieval_citations'] for c in checks))
+        self.assertEqual(ac['retrieval_citations'], 85)
+        self.assertEqual(facts['block_wins'], {'sync_off_wal': 4, 'sync_normal_wal': 3, 'sync_normal_delete': 1})
+
+
+class R6LocalRunnerTests(unittest.TestCase):
+    def test_run_3a_done_set_is_per_model(self):
+        import tempfile
+        import types
+        import r6_local_models as lm
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / 'out'
+            out.mkdir()
+            other = {'model': 'Other-Model', 'variant': 'full', 'seed': 4088, 'status': 'valid'}
+            other2 = {'model': 'Other-Model', 'variant': 'model_only', 'seed': 4089, 'status': 'valid'}
+            (out / 'records.jsonl').write_text(json.dumps(other) + '\n' + json.dumps(other2) + '\n')
+            calls = []
+
+            def fake_backend(gguf, n_ctx, threads, max_tokens):
+                def call(system, prompt, allowed, ev, cap, seed):
+                    calls.append(seed)
+                    return json.dumps({'config': 'sync_off_wal', 'cited_ids': [], 'explanation': 'x'}), {'finish_reason': 'stop'}
+                return call, {}
+
+            orig = lm.make_backend
+            lm.make_backend = fake_backend
+            try:
+                args = types.SimpleNamespace(lock=RES / 'r6-conflict-phase1/probe_lock.json', out=out,
+                                             label='This-Model', gguf=Path('x.gguf'), n_ctx=8192, threads=4, max_tokens=384)
+                lm.run_3a(args)
+            finally:
+                lm.make_backend = orig
+            rows = [json.loads(x) for x in (out / 'records.jsonl').read_text().splitlines() if x.strip()]
+            mine = [r for r in rows if r['model'] == 'This-Model']
+            self.assertEqual(len(mine), 10)
+            self.assertEqual(sorted(r['seed'] for r in mine), sorted(list(rc.SEEDS) * 2))
+            self.assertEqual(len(calls), 10)
+
+
 class R6TablesTests(unittest.TestCase):
     def test_tables_match_paper(self):
         for name, text in (('r6-conflict-phase1.tex', rt.phase1_tex(RES)),
                            ('r6-conflict-phase2.tex', rt.phase2_tex(RES)),
+                           ('r6-conflict-3a.tex', rt.threea_tex(RES)),
                            ('r6-reliance-family.tex', rt.family_tex(RES))):
             self.assertEqual((PAPER / name).read_text(), text, name)
 

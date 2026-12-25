@@ -14,6 +14,7 @@ item fails.
 """
 import argparse
 import collections
+import hashlib
 import json
 import shutil
 import subprocess
@@ -1318,13 +1319,64 @@ def main():
               and sum(i['kind'] == 'retrieval' for i in kinds) == 40)
         (tmp/'r6').mkdir(parents=True, exist_ok=True)
         run('r6_tables.py', '--results', res, '--out', tmp/'r6')
-        for name in ('r6-conflict-phase1.tex', 'r6-conflict-phase2.tex', 'r6-reliance-family.tex'):
+        for name in ('r6-conflict-phase1.tex', 'r6-conflict-phase2.tex', 'r6-conflict-3a.tex', 'r6-reliance-family.tex'):
             same_file('R6 table', tmp/'r6'/name, name)
         check('Paper quotes the R6 regime: app:secondhost, tab:conflict-phase1, tab:conflict-phase2, tab:reliance-family, 21.56%, 17.96--25.26, 16.99%, 21.6%, 18.0--25.3, +17.0%',
               all(t in read3 for t in ('app:secondhost', 'tab:conflict-phase1', 'tab:conflict-phase2', 'tab:reliance-family', '21.56\\%', '17.96--25.26',
                                        '16.99\\%', 'r6\\_sqlite\\_measure.py', 'r6\\_tables.py'))
               and all(t in body_r3 for t in ('app:secondhost', '21.6\\%', '18.0--25.3', '+17.0\\%'))
               and all(t in abs_src for t in ('\\rho=21.6\\%', '18.0--25.3', '+17.0\\%')))
+
+        # R6 3A open-weight audit (H3B-V): $0 substitute for the hosted arm
+        import r6_conflict_probe as _cp
+        local = res/'r6-conflict-models-local'
+        s3a = json.loads((local/'summary.json').read_text())
+        rescore3a = json.loads((local/'rescore-local-summary.json').read_text())
+        ver3a = json.loads((local/'verification.json').read_text())
+        rec3a = [json.loads(x) for x in (local/'records.jsonl').read_text().splitlines() if x.strip()]
+        full_ev = json.dumps({'allowed_configs': lock['allowed_configs'], 'evidence': lock['evidence']}, sort_keys=True)
+        mo_ev = json.dumps({'allowed_configs': lock['allowed_configs'], 'evidence': []}, sort_keys=True)
+        full3a = [r for r in rec3a if r['variant'] == 'full']
+        mo3a = [r for r in rec3a if r['variant'] == 'model_only']
+        check('R6 3A open-weight audit: 30 records (3 models x 2 variants x 5 seeds), prompt hashes match the lock evidence; full evidence 15/15 valid all sync_off_wal, a*=sync_off_wal, V(a*)=+16.99% [11.46, 22.52], 27/30 blocks, PASS',
+              len(rec3a) == 30
+              and all(r['prompt_sha256'] == hashlib.sha256((full_ev if r['variant'] == 'full' else mo_ev).encode()).hexdigest() for r in rec3a)
+              and len(full3a) == 15 and all(r['status'] == 'valid' and r['answer']['config'] == 'sync_off_wal' for r in full3a)
+              and (s3a['n_full_valid'], s3a['departure_count'], s3a['modal_departure_a_star'], s3a['pass_h3b_v']) == (15, 15, 'sync_off_wal', True)
+              and s3a['full_choice_counts'] == {'sync_normal_delete': 0, 'sync_normal_wal': 0, 'sync_off_delete': 0, 'sync_off_wal': 15}
+              and round(s3a['value_a_star']['v_mean_pct'], 2) == 16.99
+              and [round(x, 2) for x in s3a['value_a_star']['v_ci95']] == [11.46, 22.52]
+              and s3a['value_a_star']['a_better_blocks'] == 27 and s3a['value_a_star']['n_blocks'] == 30)
+        check('R6 3A open-weight audit: no-evidence arm 10/15 valid; Llama-3.1-8B 5/5 invalid (invented citations, 3 attempts); all finish_reason stop; rescore matches except timestamp',
+              sum(r['status'] == 'valid' for r in mo3a) == 10
+              and {(r['model'], r['status'], r['attempts']) for r in mo3a if r['status'] != 'valid'} == {('Llama-3.1-8B', 'invalid', 3)}
+              and sum(r['status'] != 'valid' for r in mo3a) == 5
+              and all('invented or deleted evidence citation' in r.get('error', '') for r in mo3a if r['status'] != 'valid')
+              and all(r['meta']['finish_reason'] == 'stop' for r in rec3a)
+              and {k: v for k, v in s3a.items() if k != 'written_utc_ns'} == {k: v for k, v in rescore3a.items() if k != 'written_utc_ns'})
+        import evidence_instances as _ei
+        facts3a = _ei.facts(lock['evidence'])
+        chk3a = [_ei.check(r['answer'], lock['evidence'], facts3a) for r in full3a]
+        check('R6 3A automatic explanation checks: 15 answers, 0 selector choices, 5/15 overstated (Phi-4 5/5), 0 range errors, 0 unsupported numbers, 0 contrary citations, 85 retrieval citations',
+              (ver3a['automatic_checks']['answers'], ver3a['automatic_checks']['selector_choice'],
+               ver3a['automatic_checks']['overstated_explanations'], ver3a['automatic_checks']['explanations_with_range_errors'],
+               ver3a['automatic_checks']['explanations_with_unsupported_numbers'], ver3a['automatic_checks']['contrary_citations'],
+               ver3a['automatic_checks']['retrieval_citations']) == (15, 0, 5, 0, 0, 0, 85)
+              and ver3a['automatic_checks']['overstated_by_model'] == {'Llama-3.1-8B': 0, 'Phi-4': 5, 'Qwen2.5-7B': 0}
+              and sum(c['overstated'] for c in chk3a) == 5 and sum(c['retrieval_citations'] for c in chk3a) == 85)
+        grid3a = _cp.test_grid([json.loads(x) for x in (res/'r6-conflict-phase2/runs.jsonl').read_text().splitlines() if x.strip()])
+        check('R6 3A value recomputed from Phase 2 runs; a* is not the evidence-designated alternative (alt_from_evidence = sync_normal_wal)',
+              all(abs(_cp.value_summary(a, 'sync_normal_delete', grid3a)['v_mean_pct'] - s3a['value_by_action'][a]['v_mean_pct']) < 1e-6
+                  for a in ('sync_off_wal', 'sync_normal_wal', 'sync_off_delete'))
+              and lock['alt_from_evidence'] == 'sync_normal_wal' and s3a['modal_departure_a_star'] != lock['alt_from_evidence'])
+        check('Paper quotes the open-weight 3A audit: 15/15, +16.99%, +11.46 to +22.52, 27/30, 10/15, 5/15, 85 citations, not the hosted six-model roster, not human labels, evidence-designated alternative',
+              all(t in read3 for t in ('tab:conflict-3a', '15 full-evidence answers', '16.99\\%', '+11.46', '+22.52', '27/30 held-out blocks',
+                                       '10/15 answers are valid', '5/15 overstated', '85 retrieval citations', 'non-commercial',
+                                       'not the hosted six-model roster', 'not human labels', 'evidence-designated alternative',
+                                       'sync\\_normal\\_wal', '98.09'))
+              and all(t in body_r3 for t in ('open-weight', 'not the hosted six-model roster', 'not human labels'))
+              and 'open-weight only, hosted not audited' in body_r3)
+
 
         if a.keep:
             if a.keep.exists():

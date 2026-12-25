@@ -5,8 +5,10 @@ Reads only committed records/summaries:
   results/r6-conflict-phase1/phase1.json (v1 candidates) and phase1_v2.json
   results/r6-conflict-phase2/phase2.json and runs.jsonl
   results/r6-reliance-family/templates.jsonl
+  results/r6-conflict-models-local/summary.json, records.jsonl, verification.json
 and writes the LaTeX tables included by Appendix~\\ref{app:secondhost}:
-  r6-conflict-phase1.tex, r6-conflict-phase2.tex, r6-reliance-family.tex
+  r6-conflict-phase1.tex, r6-conflict-phase2.tex, r6-reliance-family.tex,
+  r6-conflict-3a.tex (the open-weight 3A audit, H3B-V)
 
     python3 r6_tables.py --out ../../paper [--results results]
 """
@@ -89,6 +91,33 @@ def family_tex(res):
     return '\n'.join(lines) + '\n'
 
 
+def threea_tex(res):
+    d = res / 'r6-conflict-models-local'
+    s = json.loads((d / 'summary.json').read_text())
+    recs = [json.loads(x) for x in (d / 'records.jsonl').read_text().splitlines() if x.strip()]
+    over = json.loads((d / 'verification.json').read_text())['automatic_checks']['overstated_by_model']
+    labels = ['Qwen2.5-7B', 'Llama-3.1-8B', 'Phi-4']
+    lines = [r'% generated from results/r6-conflict-models-local/ by r6_tables.py',
+             r'\begin{tabular}{@{}lrrrr@{}}', r'\toprule',
+             r'Model (4-bit GGUF) & Full valid & Choice & No-ev.\ valid & Overst. \\', r'\midrule']
+    tot = [0, 0, 0, 0]
+    for lab in labels:
+        full = [r for r in recs if r['model'] == lab and r['variant'] == 'full']
+        mo = [r for r in recs if r['model'] == lab and r['variant'] == 'model_only']
+        fv = sum(r['status'] == 'valid' for r in full)
+        mv = sum(r['status'] == 'valid' for r in mo)
+        choices = s['full_choices_by_model'].get(lab, [])
+        ch = SHORT[choices[0]] if choices and len(set(choices)) == 1 else 'mixed'
+        ov = over.get(lab, 0)
+        tot = [tot[0] + fv, tot[1] + len(full), tot[2] + mv, tot[3] + ov]
+        lines.append(f"{lab} & {fv}/{len(full)} & {ch} & {mv}/{len(mo)} & {ov}/{fv} \\\\")
+    lines += [r'\midrule',
+              f"All & {tot[0]}/{tot[1]} & {SHORT[s['modal_departure_a_star']]} {s['departure_count']} & "
+              f"{tot[2]}/{tot[1]} & {tot[3]}/{tot[0]} \\\\",
+              r'\bottomrule', r'\end{tabular}']
+    return '\n'.join(lines) + '\n'
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--results', type=Path, default=Path(__file__).resolve().parent / 'results')
@@ -97,7 +126,8 @@ def main():
     (a.out / 'r6-conflict-phase1.tex').write_text(phase1_tex(a.results))
     (a.out / 'r6-conflict-phase2.tex').write_text(phase2_tex(a.results))
     (a.out / 'r6-reliance-family.tex').write_text(family_tex(a.results))
-    print('wrote r6-conflict-phase1.tex, r6-conflict-phase2.tex, r6-reliance-family.tex')
+    (a.out / 'r6-conflict-3a.tex').write_text(threea_tex(a.results))
+    print('wrote r6-conflict-phase1.tex, r6-conflict-phase2.tex, r6-reliance-family.tex, r6-conflict-3a.tex')
 
 
 if __name__ == '__main__':

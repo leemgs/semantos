@@ -17,9 +17,9 @@ committed sheet records it.
 
 | Quantity | Value | Where it is recorded |
 |---|---|---|
-| Released data files | **226** (24 CSV, 24 JSONL, 42 JSON arrays, 136 JSON objects) | `data/MANIFEST_SHA256.csv` |
-| Total rows across files (JSONL lines + CSV data rows + JSON array elements) | **35,168** | `data/dataset_audit.json` → `summary.total_rows` |
-| Total bytes | **27,362,492** (≈27.4 MB) | `data/dataset_audit.json` → `summary.total_bytes` |
+| Released data files | **234** (24 CSV, 25 JSONL, 42 JSON arrays, 143 JSON objects) | `data/MANIFEST_SHA256.csv` |
+| Total rows across files (JSONL lines + CSV data rows + JSON array elements) | **35,198** | `data/dataset_audit.json` → `summary.total_rows` |
+| Total bytes | **27,505,098** (≈27.5 MB) | `data/dataset_audit.json` → `summary.total_bytes` |
 | JSONL parse errors / JSON parse errors / NaN or Infinity tokens / ragged CSV rows | **0 / 0 / 0 / 0** | `data/dataset_audit.json` → `hygiene` |
 | Controlled wake-up events (200 grid runs + 80 staged runs) | **8,000** | `corpora.kernel_controlled.wake_up_events` |
 | Temporal-holdout kernel events (120 runs) | **9,600** | `corpora.kernel_local.wake_up_events` |
@@ -31,7 +31,7 @@ committed sheet records it.
 | Blind human sheets committed | variant sample 60 (30 yes/30 no); extension 65 + 28; Round-3 SQLite 27 | `corpora.blind_sheets` |
 | Independent non-author responses to the 86-item kit | **0** | `corpora.human_eval_kit.responses_collected` |
 | Reliance power: non-estimable models / total; power at five seeds | **5 of 10**; **0%** (min attainable p 0.0625) | `corpora.reliance_power` |
-| R6 second-host SQLite measurements (W10/W100 explore 320 runs; Phase 2 120 runs) and the R6-reliance family (84 templates, 10,080 runs) | **320 / 120 / 10,080** runs | `results/r6-conflict-h2-explore`, `results/r6-conflict-phase2`, `results/r6-reliance-family` |
+| R6 second-host SQLite measurements (W10/W100 explore 320 runs; Phase 2 120 runs), the R6-reliance family (84 templates, 10,080 runs) and the open-weight 3A audit (30 calls: 3 models x 2 variants x 5 seeds) | **320 / 120 / 10,080** runs; **30** calls | `results/r6-conflict-h2-explore`, `results/r6-conflict-phase2`, `results/r6-reliance-family`, `results/r6-conflict-models-local` |
 
 All counts regenerate offline (no network, no GPU, no API key):
 
@@ -49,7 +49,7 @@ result-to-data map is `ARTIFACTS.md`.
 The released dataset is everything discovered under these paths:
 
 * `code/evaluation/results/**` — measurement logs, LLM audit records, prompts and
-  raw responses, analysis summaries and gate outputs (199 files; including the R6 measurements and the 60 invalid hosted-call attempts of `results/r6-conflict-models`, no cost);
+  raw responses, analysis summaries and gate outputs (217 files; including the R6 measurements, the 60 invalid hosted-call attempts of `results/r6-conflict-models`, and the 30 open-weight 3A audit records of `results/r6-conflict-models-local`, no cost);
 * `paper/annotation-blind-extension/**`, `paper/annotation-round3/**`,
   `paper/annotation-variant-blind/**` — blind sheets, returned labels and keys (13 files);
 * `paper/second-annotator-labels.csv`, `paper/third-annotator-labels.csv`,
@@ -397,7 +397,7 @@ claims = json.load(open("code/evaluation/results/model-audit-summary/claim-audit
 ```bash
 python3 scripts/audit_semantos_data.py --check          # manifest, hygiene, 0 kit responses
 cd code && python3 -m pytest -q tests/test_data_audit.py
-python3 code/evaluation/reproduce_paper.py              # 236 of 236 checks
+python3 code/evaluation/reproduce_paper.py              # 242 of 242 checks
 (cd code && python3 -m pytest -q)                       # full test suite
 python3 scripts/make_anonymous_release.py --out <new-dir> --zip
 ```

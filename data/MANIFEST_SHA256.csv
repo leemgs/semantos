@@ -160,6 +160,14 @@ code/evaluation/results/r6-conflict-h2-explore/w10/runs.jsonl,sqlite-measurement
 code/evaluation/results/r6-conflict-h2-explore/w100/SHA256SUMS.json,sqlite-measurements,json-object,,168,13fbed3bde8d6ee2abd8a083506aa149af1b43da6e25c44e6eae92b6f8f14b2d
 code/evaluation/results/r6-conflict-h2-explore/w100/plan.json,sqlite-measurements,json-object,,931,8f724e2faac6442c62eb0773982523447d1167519685e7f340030fad0bb894a3
 code/evaluation/results/r6-conflict-h2-explore/w100/runs.jsonl,sqlite-measurements,jsonl,160,43695,529d58d65e99cafdbc715a06eea329b493e34f4ed3c6b7c876ba7ee9e194b70e
+code/evaluation/results/r6-conflict-models-local/plan-llama3.1-8b.json,r6-conflict-regime,json-object,,1709,db69e7f737b98cb9be42fe2cd3d74457418ef0b99bae38237e1b9f42fd0f2bf0
+code/evaluation/results/r6-conflict-models-local/plan-phi-4.json,r6-conflict-regime,json-object,,1741,37e3c25c31b9ac386836369a10add4ca3f3123a3d12774a68be57f1ada7ec22f
+code/evaluation/results/r6-conflict-models-local/plan-qwen2.5-7b.json,r6-conflict-regime,json-object,,1862,9b771eebddd68e5ded9efb54eff554b423e937eb25cdbf38072f38107e1ee60f
+code/evaluation/results/r6-conflict-models-local/records.jsonl,r6-conflict-regime,jsonl,30,121513,82b9806a0a1a31fc577ffb776deb1d639c9a724fc7264fc9f5e42d678427a723
+code/evaluation/results/r6-conflict-models-local/rescore-local-summary.json,r6-conflict-regime,json-object,,1991,a4f8bae66caf3547f11f0a9d50c998c1eba381f737a042ff519d6d1ea80c83f0
+code/evaluation/results/r6-conflict-models-local/run_meta.json,r6-conflict-regime,json-object,,3989,3915cf4bd2107a5e487a610d86eb90485553becc57d3c78f17a9f84b35e60b8f
+code/evaluation/results/r6-conflict-models-local/summary.json,r6-conflict-regime,json-object,,1991,b02adbd151b64f4bda63d560cfda14a0dc92311c18b12ed08e083616587c15d5
+code/evaluation/results/r6-conflict-models-local/verification.json,r6-conflict-regime,json-object,,7649,3a57efebc341980094221f60b7621d5108847d1dcdd3114f1edab7eb3ce6703a
 code/evaluation/results/r6-conflict-models/plan.json,r6-conflict-regime,json-object,,1262,a119e7064792e1fc0c00cf307636c2751427220c63a64b95e139be24e14b9f2e
 code/evaluation/results/r6-conflict-models/records.jsonl,r6-conflict-regime,jsonl,60,186900,4a6d45964f59edc321207bc55689801938f8bc841a6599830d58180d9f4d5ee7
 code/evaluation/results/r6-conflict-phase1/phase1.json,r6-conflict-regime,json-object,,8583,ce948ae037c7a64a759504f3ffa79bca3de1605c5f34bda03065507c9ffbfec4

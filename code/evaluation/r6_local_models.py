@@ -121,7 +121,7 @@ def run_3a(args):
         for line in records.read_text().splitlines():
             if line.strip():
                 r = json.loads(line)
-                if r.get('status') == 'valid':
+                if r.get('status') == 'valid' and r.get('model') == args.label:
                     done.add((r['variant'], r['seed']))
     for variant in ('full', 'model_only'):
         evidence = ev if variant == 'full' else []

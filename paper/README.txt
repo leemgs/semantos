@@ -10,7 +10,7 @@ identifies the authors (scripts/check_pdf_anonymity.py: text, metadata, links);
 `make pubcheck` runs the official aclpubcheck on a `[final]` build of the same
 sources. The build is stamped in UTC from SOURCE_DATE_EPOCH, so no time-zone
 offset reaches the metadata and a rebuild is byte-identical; the tracked
-main.pdf was built with SOURCE_DATE_EPOCH=1798128194 (set it explicitly when
+main.pdf was built with SOURCE_DATE_EPOCH=1798156248 (set it explicitly when
 rebuilding to reproduce the tracked bytes).
 
 Framing: the paper is an NLP audit of evidence-grounded LLM configuration
@@ -78,14 +78,14 @@ taskA-adjudication.csv) and read the 27 SQLite explanations
 (taskB-sqlite.csv; 26/27 agreement, kappa 0.926). No
 LLM-superiority, deployment-efficacy or production-safety result is claimed.
 
-Current PDF: 76 pages (body fills pages 1-8 and the Conclusion ends on page 8;
+Current PDF: 78 pages (body fills pages 1-8 and the Conclusion ends on page 8;
 Limitations starts on page 9; Ethical considerations on page 11; Use of AI
 assistants and references from page 12; the appendix starts on page 17;
 Appendix Z, Second Host: A Positive-Regret Conflict Regime and the R6 Reliance
 Evidence Family, is the last section).
 Abstract: 200 whitespace-separated words (limit 200), synced word for word
 with the plain-text field in paper/arr-submission-form.md.
-reproduce_paper.py: 236 of 236 checks; pytest 200 passed.
+reproduce_paper.py: 242 of 242 checks; pytest 211 passed.
 
 Originality, theory and 2025-2026 related work (2026-12-19)
 ----------------------------------------------------------
@@ -606,7 +606,7 @@ ACL 2027 ARR R6 pass: second-host positive-regret regime and R6-reliance evidenc
   r6_reliance_run.py holds the pre-registered 84-pair deletion design (random
   half of cited items vs content-matched uncited controls; exact McNemar;
   Holm/BH). The deletion calls were not executed.
-- Paper: new Appendix Z (app:r6; Tables 71-73 via r6_tables.py; the
+- Paper: new Appendix Z (app:secondhost; Tables 71-74 via r6_tables.py; the
   gate-boundary table moved to Appendix Y), new sentences in Sections 5.4/5.5,
   the abstract (200 words) and the conclusion; Limitations stays numeric-free;
   body ends on page 8 (line 661).
@@ -614,3 +614,35 @@ ACL 2027 ARR R6 pass: second-host positive-regret regime and R6-reliance evidenc
   200 words; aclpubcheck [final] All Clear; anonymity clean; reproduce_paper.py
   236 of 236 checks; pytest 200 passed; audit_semantos_data.py --check OK
   (226 files, 35,168 rows, 27,362,492 bytes).
+
+ACL 2027 ARR R8: open-weight 3A audit (H3B-V) on the locked conflict probe (2026-12-25, fourteenth pass)
+----------------------------------------------------------------------------------------------------------
+- 3A open-weight substitute for the unexecuted hosted arm: Qwen2.5-7B-Instruct,
+  Llama-3.1-8B-Instruct and Phi-4 (4-bit GGUF, llama.cpp 0.3.35, two T4 GPUs;
+  seeds 4088-4092 x full / no evidence = 30 calls) on the locked W100-j7
+  evidence (`code/evaluation/results/r6-conflict-models-local/`). Full
+  evidence 15/15 valid, all choosing sync_off_wal: a* = sync_off_wal,
+  V(a*) = +16.99% (95% t CI +11.46 to +22.52; 27/30 held-out blocks), H3B-V
+  PASS under the pre-registered rule. No-evidence arm 10/15 valid
+  (Llama-3.1-8B 5/5 invalid: invented URL citations, 3 attempts). Automatic
+  explanation checks: 15 answers, 0 selector choices, 5/15 overstated
+  (Phi-4 5/5), 0 range errors, 0 unsupported numbers, 0 contrary citations,
+  85 retrieval citations; automatic checks, not human labels. a* is a third
+  setting, not the evidence-designated alternative sync_normal_wal
+  (V = +10.20%); block minimum in 4 of 8 retrieval blocks, run mean 98.09 us.
+  Open-weight, non-commercial, $0; three models / 15 full-evidence answers;
+  not the hosted six-model roster.
+- Paper: Appendix Z adds the open-weight 3A paragraph, the evidence-argmin
+  caveat paragraph and Table 73 (`r6-conflict-3a.tex`); Section 5.5 and the
+  conclusion state the audit and that hosted models were not audited;
+  Limitations stays numeric-free; abstract unchanged (200 words). Body ends
+  on page 8; Limitations starts on page 9.
+- Code: `r6_local_models.py run-3a` done-set fix (it keyed on `(variant,
+  seed)` only) and its regression test; `r6_tables.py` writes Table 73;
+  `reproduce_paper.py` adds 6 checks; `audit_semantos_data.py` maps the new
+  result directory.
+- Verification: 78 pages; 0 overfull boxes; no undefined references; abstract
+  200 words; aclpubcheck [final] All Clear; anonymity clean; 2.c numeric-free
+  Limitations; 2.h meta tokens 0; reproduce_paper.py 242 of 242 checks;
+  pytest 211 passed; audit_semantos_data.py --check OK (234 files, 35,198
+  rows, 27,505,098 bytes).

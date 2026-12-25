@@ -1,0 +1,51 @@
+{
+ "experiment": "R6 3A LLM audit (H3B-V) on the locked rho>0 probe, local GGUF backend ($0)",
+ "model": "Llama-3.1-8B",
+ "manifest": {
+  "format": "gguf",
+  "file": "Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf",
+  "shards": [
+   {
+    "file": "Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf",
+    "bytes": 4920739232,
+    "sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c"
+   }
+  ],
+  "gguf_general_metadata": {
+   "general.quantization_version": "2",
+   "general.file_type": "15",
+   "general.architecture": "llama",
+   "general.basename": "Meta-Llama-3.1",
+   "general.name": "Meta Llama 3.1 8B Instruct",
+   "general.finetune": "Instruct",
+   "general.type": "model",
+   "general.size_label": "8B",
+   "general.license": "llama3.1"
+  },
+  "runtime": "llama-cpp-python 0.3.35",
+  "n_ctx": 8192,
+  "n_threads": 4,
+  "max_tokens": 384,
+  "temperature": 0,
+  "response_format": "JSON schema grammar: config enum; <=6 citations restricted to supplied IDs; <=400-char explanation"
+ },
+ "probe": "W100-j7",
+ "selector": "sync_normal_delete",
+ "evidence_sha256": "bf0eb4b4ceb5494861c0cd788b8671b5578bf2e15b85321c7d22fca02e550ec8",
+ "seeds": [
+  4088,
+  4089,
+  4090,
+  4091,
+  4092
+ ],
+ "variants": [
+  "full",
+  "model_only"
+ ],
+ "system": "Select one allowed config to minimize SQLite write-transaction P95 commit latency. Return JSON with config (exact allowed name), cited_ids (evidence IDs), and explanation. Evidence contains measured training summaries and retrieval runs, not held-out test outcomes. Do not invent evidence.",
+ "temperature": 0,
+ "citation_cap": 6,
+ "source_sha256": "2779030a35ebc16f75d2465f1015b361834e40d8911e081c97f1302a32ebb976",
+ "started_utc_ns": 1798157281225358206
+}

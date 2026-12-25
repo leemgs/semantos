@@ -14,13 +14,13 @@ python3 code/evaluation/reproduce_paper.py
 The script copies `code/evaluation/results/` to a temporary directory, reruns
 every analysis on the raw logs, and compares the regenerated LaTeX tables
 byte for byte with the files the paper includes. It also recomputes the
-numbers quoted in the text. Expected output: `236 of 236 checks passed`
+numbers quoted in the text. Expected output: `242 of 242 checks passed`
 (about 20 seconds on a laptop CPU; no GPU, no API key, no network).
 
 The released data files are documented in [`DATA_CARD.md`](DATA_CARD.md) and
 verified offline by `python3 scripts/audit_semantos_data.py --check` (SHA-256
 manifest `data/MANIFEST_SHA256.csv`, audit `data/dataset_audit.json`, tests
-`code/tests/test_data_audit.py`): 226 files, 35,168 rows, zero JSONL/JSON
+`code/tests/test_data_audit.py`): 234 files, 35,198 rows, zero JSONL/JSON
 parse errors, zero NaN/Infinity tokens, zero ragged CSV rows, and 0 independent
 non-author responses to the 86-item kit.
 
@@ -41,6 +41,7 @@ non-author responses to the 86-item kit.
 | Table 43 and Appendix O: block-level counter-defaults and power of the held-out replay (kernel 3/20 and SQLite 3/10 blocks favour the alternative; MDE80 127%/37%; 20% effect needs 733 kernel or 30 SQLite blocks; 7%/33% power at the measured grid) | committed block logs under `results/controlled-2026-09-26/` and `results/domain-sqlite/` | `scope_power_analysis.py --out results/scope-power`; tests in `code/tests/test_r3_robustness.py` |
 | Tables 49 and 57 and Appendices S.2/U.1: proxy calibration (blind 60 sens 46.7%, spec 86.7%; PV correction 0.381+0.397p; RG only for p in [13.3%,46.7%]; all 15 rankings hold) and the overstatement/gate-rule ablation ladder (97 claims 41/28/35/22; blind 60 30/3/0/27 -> 25/0/5/30; judges union 18/28 -> 14/16) | released label sheets (`paper/second-`, `third-`, `fourth-annotator-labels.csv`, `annotation-variant-blind/`, `annotation-round3/`), `results/gate-paraphrase/`, saved records | `proxy_calibration.py --out results/proxy-calibration`; `rule_ablation.py --out results/rule-ablation`; tests in `code/tests/test_r3_robustness.py` |
 | Table 71 and Appendix Y: surface perturbations of the 432-statement benchmark (10 label-preserving variants identical), nested source/template hold-out(theta=0 on all 6/27 folds) and the Task B re-reading anatomy (2 duplicate groups; 9/10 gate-reread disagreements on human-boundary items) | `results/gate-stress/` benchmark sources, `paper/annotation-blind-extension/`, `results/blind-extension/`, `results/gate-paraphrase/` | `structural_robustness.py --out results/structural-robustness`; tests in `code/tests/test_r3_robustness.py` |
+| Table 73 and Appendix Z: open-weight 3A audit (H3B-V; $0, non-commercial, three 4-bit GGUF models, 15 full-evidence answers, not the hosted six-model roster, not human labels): 15/15 valid and all choosing `sync_off_wal`, a* = sync_off_wal, V(a*) = +16.99% [11.46, 22.52], 27/30 blocks, PASS; no-evidence 10/15 valid (Llama-3.1-8B 5/5 invalid, invented citations); automatic checks 5/15 overstated (Phi-4), 0 range/unsupported/contrary, 85 retrieval citations | `code/evaluation/results/r6-conflict-models-local/` (`records.jsonl`, `summary.json`, `rescore-local-summary.json`, `verification.json`, `run_meta.json`) | `r6_local_models.py run-3a` / `score-3a`; `r6_tables.py` (Table 73); tests in `code/tests/test_r6_audit.py` |
 | Table 24 and Appendix I.1: reliance non-estimability cause and independent units (5/5 vs 0/5, Fisher p=0.0079; 24 seeds = 13 explanation units = 5 models; 1/13 CP 0.2-36.0%; 1/5 CP 0.5-71.6%; ICC 1.0; redesign A 2/23, B 1/28) | `results/model-audit-*/records.json`, `results/reliance-redesign/`, `results/reliance-power/` | `reliance_cluster_audit.py --out results/reliance-cluster`; tests in `code/tests/test_novelty_audits.py` |
 | Table 3: claim taxonomy (16/28 local all variants, 7/8 local full context, 25/69 hosted full context, 32/77 overall, 41/97) | `model-audit-summary/claim-audit.json` | `claim_taxonomy.py` |
 | Table 4 and Figure 1: example misstatements | `claim-audit.json`, `model-audit-api-deepseek-v3.2/records.json` (seed 4089) | — |

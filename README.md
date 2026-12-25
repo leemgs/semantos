@@ -30,6 +30,29 @@ provenance, 0 independent non-author responses to the 86-item kit).
 
 ## Latest additions (2026-12-25)
 
+- **R6 3A open-weight audit (H3B-V) on the locked conflict probe
+  (2026-12-25, fourteenth pass).** A `$0` open-weight substitute for the
+  unexecuted hosted 3A arm: Qwen2.5-7B-Instruct, Llama-3.1-8B-Instruct and
+  Phi-4 (4-bit GGUF, llama.cpp 0.3.35, two T4 GPUs; seeds 4088-4092 x full /
+  no-evidence = 30 calls) on the locked W100-j7 evidence. All 15
+  full-evidence answers are valid and depart to `sync_off_wal`: a* =
+  sync_off_wal, V(a*) = +16.99% (95% t CI +11.46 to +22.52; 27/30 held-out
+  blocks), H3B-V PASS by the pre-registered rule. The no-evidence arm has
+  10/15 valid answers (Llama-3.1-8B 5/5 invalid: invented URL citations);
+  automatic explanation checks flag 5/15 overstated (all Phi-4), 0 range
+  errors, 0 unsupported numbers, 0 contrary citations and 85 retrieval
+  citations (automatic checks, not human labels). a* is not the
+  evidence-designated alternative `sync_normal_wal` (V = +10.20% [1.88,
+  18.52]) but a third setting (block minimum in 4 of 8 retrieval blocks, run
+  mean 98.09 us). Open-weight, non-commercial, $0; three models / 15
+  full-evidence answers; not the hosted six-model roster. New results in
+  `code/evaluation/results/r6-conflict-models-local/`, table
+  `paper/r6-conflict-3a.tex` (Appendix Z, Table 73) and deviations in
+  `paper/results/r6_prereg_DEVIATIONS.md`; `r6_local_models.py run-3a`
+  done-set fix (it keyed on `(variant, seed)` only) with a regression test.
+  78 pages; body ends on page 8; 242/242 reproduce checks; 211 tests; dataset
+  manifest 234 files (35,198 rows, 27,505,098 bytes); abstract 200 words.
+
 - **R6 second-host positive-regret regime and R6-reliance evidence family
   (2026-12-25, thirteenth pass).** Pre-registered and run with local `$0`
   computation only (no paid or hosted model call: the hosted arm returned
@@ -49,11 +72,11 @@ provenance, 0 independent non-author responses to the 86-item kit).
   `r6_conflict_probe.py`, `r6_conflict_probe_v2.py`, `r6_conflict_models.py`,
   `r6_reliance_run.py`, `r6_tables.py`, `r6_local_models.py` (free-GPU
   runner) and `r6_free_gpu.ipynb`; `paper/results/r6_prereg_*` (protocol v1,
-  amendment v2, locks, deviations); Appendix Z (Tables 71-73); tables
+  amendment v2, locks, deviations); Appendix Z (Tables 71-74); tables
   `r6-conflict-phase1.tex`, `r6-conflict-phase2.tex`,
-  `r6-reliance-family.tex`; `code/tests/test_r6_audit.py`. 76 pages, body ends
-  on page 8 (line 661); 236/236 reproduce checks; 200 tests; dataset manifest
-  226 files (35,168 rows, 27,362,492 bytes); abstract 200 words.
+  `r6-conflict-3a.tex`, `r6-reliance-family.tex`; `code/tests/test_r6_audit.py`. 78 pages, body ends
+  on page 8; 242/242 reproduce checks; 211 tests; dataset manifest
+  234 files (35,198 rows, 27,505,098 bytes); abstract 200 words.
 
 ## Latest additions (2026-12-24)
 
@@ -173,8 +196,8 @@ provenance, 0 independent non-author responses to the 86-item kit).
   experiment, human response or label was created.
 
 - **Data & Artifact Card and offline dataset audit (2026-12-23).**
-  [DATA_CARD.md](DATA_CARD.md) documents every released data file (226 files,
-  35,168 rows, 27,362,492 bytes) with a SHA-256 manifest
+  [DATA_CARD.md](DATA_CARD.md) documents every released data file (234 files,
+  35,198 rows, 27,505,098 bytes) with a SHA-256 manifest
   (`data/MANIFEST_SHA256.csv`), a machine-readable audit
   (`data/dataset_audit.json`), hygiene checks (0 JSONL/JSON parse errors,
   0 NaN/Infinity tokens, 0 ragged CSV rows), exact corpus counts (8,000
@@ -246,15 +269,15 @@ provenance, 0 independent non-author responses to the 86-item kit).
 
 ```bash
 python3 scripts/audit_semantos_data.py --check        # manifest, hygiene, 0 kit responses
-cd code && python3 -m pytest -q                       # 200 passed
-python3 code/evaluation/reproduce_paper.py            # 236 of 236 checks passed
-python3 scripts/check_pdf_anonymity.py paper/main.pdf # text, metadata, links clean (76 pages)
+cd code && python3 -m pytest -q                       # 211 passed
+python3 code/evaluation/reproduce_paper.py            # 242 of 242 checks passed
+python3 scripts/check_pdf_anonymity.py paper/main.pdf # text, metadata, links clean (78 pages)
 ```
 
 The LaTeX build passes `make check` (0 overfull boxes, no undefined references,
 anonymity clean) and `make pubcheck` (official `aclpubcheck` on a `[final]`
 build: All Clear). The anonymous release builder scans every released text file
-(`python3 scripts/make_anonymous_release.py --out <new-dir>`: 498 files, no
+(`python3 scripts/make_anonymous_release.py --out <new-dir>`: 508 files, no
 identifying content).
 
 ## Quick start
@@ -263,9 +286,9 @@ Python 3.10+ with `numpy`, `scipy` and `matplotlib`:
 
 ```bash
 pip install numpy scipy matplotlib
-python3 scripts/audit_semantos_data.py --check   # 226 files, hygiene clean, 0 kit responses
-python3 code/evaluation/reproduce_paper.py    # 236 of 236 checks passed (~35 s, CPU, no API key)
-cd code && python3 -m pytest -q               # 200 passed
+python3 scripts/audit_semantos_data.py --check   # 234 files, hygiene clean, 0 kit responses
+python3 code/evaluation/reproduce_paper.py    # 242 of 242 checks passed (~35 s, CPU, no API key)
+cd code && python3 -m pytest -q               # 211 passed
 ```
 
 The reproduction script copies `code/evaluation/results/` to a temporary
