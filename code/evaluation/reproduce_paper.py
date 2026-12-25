@@ -1702,6 +1702,40 @@ def main():
               and '4 differed from the released files before the neutral renaming' in pl_tex
               and 'dba6c4cd' in pl_tex and '123e8810' in pl_tex and 'aa01ffea' in pl_tex and '5488558a' in pl_tex)
 
+        # R13 errata consistency: pooled selector regret, citation denominators, Task B raters, 0/27 bound
+        prom_13 = json.loads((res/'model-audit-summary/promise-audit.json').read_text())['answers']
+        ck13 = json.loads((res/'gate-modes/summary.json').read_text())['sets']
+        be13 = json.loads((res/'blind-extension/summary.json').read_text())['taskb']
+        b13 = ''.join((PAPER/f).read_text() for f in ('040-protocol.tex', '050-results.tex', '060-discussion.tex', '100-conclusion.tex'))
+        a13 = (PAPER/'110-appendix.tex').read_text()
+        l13 = (PAPER/'090-limitations.tex').read_text()
+        kp13 = sp['kernel']['pooled20']
+        check('R13 kernel grid: selector lowest on pooled mean P95 (rho=0), block winner 17/20 (error 3/20), rival wins 3/20 and is worse on paired mean 162.4 +/- 90.3%',
+              (kp13['mean_pct'], kp13['half_pct'], kp13['alt_better_blocks']) == (162.38, 90.31, 3)
+              and kp13['ci_pct'] == [72.1, 252.7]
+              and 'mean P95 is lowest ($\\rho=0$; Table~\\ref{tab:regime-comparison})' in b13
+              and 'block winner in 17/20 blocks (block-level selector error 3/20)' in b13
+              and '$162.4\\pm90.3\\%$ (Table~\\ref{tab:scope-power})' in b13
+              and 'negative measured regret' not in a13 and 'pooled mean P95 is the lowest ($\\rho=0$)' in a13)
+        check('R13 citation denominators: 285 = 260 retrieval + 25 training-table; 252/260 = 96.9% (88.4% of 285); no 252 (97%)',
+              (prom_13['retrieval_chosen'], prom_13['retrieval_citations'], prom_13['cited_training_table']) == (252, 260, 25)
+              and 'have 285 citations: 260 retrieval runs (252, 96.9\\%, of the chosen configuration; 88.4\\% of all 285;' in b13
+              and '25 training-table items' in b13 and '252 (97\\%)' not in b13)
+        check('R13 Task B raters: first non-author 14, second author 19, gate flags 15, gate agreement 26/27 (kappa 0.93) and 17/27 (kappa 0.22); 0/27 CP 12.8% (Wilson 12.5%)',
+              (be13['iaa_first_vs_second']['first_yes'], be13['iaa_first_vs_second']['second_yes']) == (14, 19)
+              and ck13['sqlite_taskb_first']['detection']['flagged'] == 15
+              and ck13['sqlite_taskb_second']['detection']['flagged'] == 15
+              and (be13['gate_vs_first']['accuracy_count'], be13['gate_vs_second']['accuracy_count']) == (26, 17)
+              and 'the second (author) reading flags 19 of 27 against 14 by the first non-author annotator; the gate flags 15' in b13
+              and 'gate flags 19 against 14' not in b13
+              and 'the 0/27 blind cell has a Clopper--Pearson 95\\% upper bound of 12.8\\% (Wilson 12.5\\%)' in a13
+              and round(100 * ck13['blind60']['abstain']['served_error_rate']['cp95'][1], 1) == 12.8)
+        check('R13 Limitations 2.c: appendix-only result clauses removed; no % or kappa in Limitations',
+              'splitting the table itself changed one local model' not in l13
+              and 'on the unseen items agreement is higher' not in l13
+              and 'trails the literal gate on a few blind items' not in l13
+              and '\\%' not in l13 and '\\kappa' not in l13)
+
         if a.keep:
             if a.keep.exists():
                 shutil.rmtree(a.keep)

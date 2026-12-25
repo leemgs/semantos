@@ -845,7 +845,7 @@ Agreeing-evidence free choice & --- & --- \\
 \end{table*}
 
 \paragraph{Regime boundary across model families.}
-Table~\ref{tab:regime-comparison} lists every measured regime and model family with selector error or regret, departure, decision value, one-sidedness, claim errors and label source (\texttt{regime\_comparison.py}; committed records only). The boundary is sharp. In the kernel main audit the selector is held-out optimal in 17/20 blocks and the five departures lose ($-145\pm125\%$ at 5\,ms, $-180\pm156\%$ at 8\,ms); I1 4\,ms has block-level selector error in 5/10 blocks, yet its modal departure still loses on the paired mean ($-171\pm201\%$; $V$ 95\% interval $[-372.1,+29.5]$); SQLite JSON follows the runs in 21/27 answers with $V$ 95\% interval $[-47.3,+6.1]$; the same SQLite grid changes the departure rate with the evidence format (10/30 prose logs, 0/28 logs plus docs, 0/30 docs, 15/30 neutral excerpts); across agreeing-evidence free choices 405/410 answers match the selector. Only the pre-locked second-host conflict (W100-j7, $\rho=21.56\%$, bootstrap 95\% CI 17.96--25.26) has positive regret: the three open-weight models depart in 15/15 answers to \texttt{sync\_off\_wal} with $V=+16.99\%$ [11.46, 22.52] and K-EXAONE (5/5) to \texttt{sync\_normal\_wal} with $V=+10.20\%$ [1.88, 18.52]; the hosted six-model roster was not audited there. Six pre-registered first-host probes reached at most 7.48\% and only one of 24 amended candidates qualified, so positive regret is rare enough that it had to be searched and locked before the audit.
+Table~\ref{tab:regime-comparison} lists every measured regime and model family with selector error or regret, departure, decision value, one-sidedness, claim errors and label source (\texttt{regime\_comparison.py}; committed records only). The boundary is sharp. In the kernel main audit the selector has the lowest mean held-out P95 ($\rho=0$; block winner in 17/20 blocks, block-level selector error 3/20) and the five departures lose ($-145\pm125\%$ at 5\,ms, $-180\pm156\%$ at 8\,ms); I1 4\,ms has block-level selector error in 5/10 blocks, yet its modal departure still loses on the paired mean ($-171\pm201\%$; $V$ 95\% interval $[-372.1,+29.5]$); SQLite JSON follows the runs in 21/27 answers with $V$ 95\% interval $[-47.3,+6.1]$; the same SQLite grid changes the departure rate with the evidence format (10/30 prose logs, 0/28 logs plus docs, 0/30 docs, 15/30 neutral excerpts); across agreeing-evidence free choices 405/410 answers match the selector. Only the pre-locked second-host conflict (W100-j7, $\rho=21.56\%$, bootstrap 95\% CI 17.96--25.26) has positive regret: the three open-weight models depart in 15/15 answers to \texttt{sync\_off\_wal} with $V=+16.99\%$ [11.46, 22.52] and K-EXAONE (5/5) to \texttt{sync\_normal\_wal} with $V=+10.20\%$ [1.88, 18.52]; the hosted six-model roster was not audited there. Six pre-registered first-host probes reached at most 7.48\% and only one of 24 amended candidates qualified, so positive regret is rare enough that it had to be searched and locked before the audit.
 
 \begin{table*}[t]
 \centering\footnotesize\setlength{\tabcolsep}{2.5pt}
@@ -855,11 +855,15 @@ Table~\ref{tab:regime-comparison} lists every measured regime and model family w
 \end{table*}
 
 \paragraph{Reading the map.}
-Decision value tracks the selector's error, not rationale quality: the kernel
-grid has block-level selector error 3/20 but a negative measured regret (the
-selector is held-out best in 17/20 blocks), and the only regime with a
-systematic conflict (SQLite) has the selector better on the held-out grid
-(7/10 blocks; $V$ upper bound $+6.1\%$). Citation validity stays at 100\% in
+Decision value tracks the selector's error, not rationale quality: on the kernel
+grid the selector's pooled mean P95 is the lowest ($\rho=0$), although it is
+the block winner in only 17/20 blocks (block-level selector error 3/20) and the
+rival that wins the other 3/20 is worse on the paired mean by
+$162.4\pm90.3\%$ (95\% CI $72.1$--$252.7\%$; Table~\ref{tab:scope-power}); the
+measured value of the modal departure is negative ($-145\pm125\%$ at 5\,ms,
+$-180\pm156\%$ at 8\,ms). The only regime with a systematic conflict (SQLite)
+has the selector better on the held-out grid (7/10 blocks; $V$ upper bound
+$+6.1\%$). Citation validity stays at 100\% in
 every regime that cites (50/50, 27/27, 90/90, 59/59), while one-sidedness
 (46/50; 27/30 in I1; 23/27) and claim misstatement (41/97; 13/21) persist across regimes:
 the three promises are decoupled not only when $\varepsilon=0$ but in every
@@ -1181,7 +1185,7 @@ The independent consistency reader finds no residual numeric, unit, range or att
 
 \begin{table*}[t]
 \centering\footnotesize\setlength{\tabcolsep}{2.5pt}
-\caption{Repair versus abstain/flag-only deployment of the frozen verifier gate on labelled sets. (A) Shared detection operating point (identical in both modes): TP/FP/FN/TN against the labels in each row's sense with exact Clopper--Pearson 95\% intervals for recall, precision (PPV) and false-flag rate (FPR), and $F_1$ of the flag decision. (B) Deployment outcome: flag-only serves gate-passed rationales unedited and withholds flagged ones for review (served/n, coverage, and misstatement among served with Clopper--Pearson 95\% interval; the 0/27 blind cell has a Wilson 95\% upper bound of 12.5\%, Appendix~\ref{app:promises}); repair edits flagged rationales, re-checks them, blocks unrepairable ones (unsupported numbers) and serves the rest (repaired/blocked). Generated by \texttt{gate\_mode\_evaluation.py}.}
+\caption{Repair versus abstain/flag-only deployment of the frozen verifier gate on labelled sets. (A) Shared detection operating point (identical in both modes): TP/FP/FN/TN against the labels in each row's sense with exact Clopper--Pearson 95\% intervals for recall, precision (PPV) and false-flag rate (FPR), and $F_1$ of the flag decision. (B) Deployment outcome: flag-only serves gate-passed rationales unedited and withholds flagged ones for review (served/n, coverage, and misstatement among served with Clopper--Pearson 95\% interval; the 0/27 blind cell has a Clopper--Pearson 95\% upper bound of 12.8\% (Wilson 12.5\%), Appendix~\ref{app:promises}); repair edits flagged rationales, re-checks them, blocks unrepairable ones (unsupported numbers) and serves the rest (repaired/blocked). Generated by \texttt{gate\_mode\_evaluation.py}.}
 \label{tab:gate-modes}
 \begin{adjustbox}{max width=\textwidth}
 \input{gate-modes.tex}
