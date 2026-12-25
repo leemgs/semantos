@@ -1,4 +1,4 @@
-"""Checks for the R13 errata pass on #410 Semantos.
+"""Checks for the R13 errata pass on paper #410.
 
 Every asserted number is recomputed from the committed raw records and
 summaries (no new model call, no new label, no paid API; nothing under
