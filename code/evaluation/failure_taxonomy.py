@@ -225,17 +225,19 @@ def tex(out):
         ('Value, range and ordering errors',
          f"{m['wrong_total']}/{d['misstated_total']} wrong values ({m['local_wrong']} local, {m['hosted_wrong']} hosted: "
          f"range {m['hosted_range']}, extremum/ordering {m['hosted_extremum_or_ordering']}); "
-         f"unit/source {m['unit'] + m['source']} ({m['unit']}+{m['source']}), all local",
+         f"unit/source {m['unit'] + m['source']} ({m['unit']} unit + {m['source']} source), all local; "
+         f"19 over + 18 wrong + 4 unit/source = 41",
          r'Prop.~2(iii), 4: the numbers exist; refutation needs aggregation over uncited items'),
-        ('Invented prior (no evidence)',
-         f"{m['unsupported_prior']} unsupported priors, all local no-evidence answers",
+        ('Invented prior (no evidence; additional, not in the 41)',
+         f"{m['unsupported_prior']} unsupported priors, all local no-evidence answers, not counted in the 41",
          r'Outside $E$: not auditable against evidence and excluded from the entailment checks'),
         ('One-sided presentation (selective grounding)',
          f"{s['one_sided_and_optimal']}/{s['optimal_choice']} optimal answers one-sided; "
          f"{s['retrieval_chosen']}/{s['retrieval_citations']} retrieval citations of chosen config; "
          f"{s['retrieval_first_half']}/{s['retrieval_citations']} first half",
          f"Prop.~3: free choice does not identify decision-conditioned citation; assignment does "
-         f"({a['kept_all']}/{a['valid_all']} kept; {a['worse_runs_of_assigned']}/{a['worse_runs']} runs of assigned under \\emph{{worse}})"),
+         f"({a['worse_kept'] + a['worse_open_valid']}/{a['worse_valid'] + a['worse_open_valid']} worse-arm kept; "
+         f"{a['kept_all']}/{a['valid_all']} incl.\\ best; {a['worse_runs_of_assigned']}/{a['worse_runs']} runs of assigned under \\emph{{worse}})"),
         ('Uncited remainder',
          f"deleting 40 retrieval items changes {s['no_retrieval_pairs'] - s['no_retrieval_same']}/{s['no_retrieval_pairs']} choices "
          f"while they receive {s['retrieval_citations']}/{s['retrieval_citations'] + s['cited_training_table']} citations",

@@ -1288,8 +1288,9 @@ def main():
         abs_txt = abs_src.replace('\\begin{abstract}', '').replace('\\end{abstract}', '')
         abs_txt = abs_txt.replace('$\\varepsilon>0$', 'ε>0').replace('\\%', '%').replace('$\\rho>0$', 'ρ>0').replace('--', '–').replace('$\\kappa=0.90$', 'κ=0.90').replace('~', ' ').replace('\\', '')
         abs_words = len(abs_txt.split())
-        check('Abstract stays within 200 words and states the C1-C3 and R6 fixes: nine of ten, 41/97 (full-context 32/77), matches the literal gate, second-host rho=21.6%',
-              abs_words <= 200 and all(t in abs_src for t in ('nine of ten models reproduce', '41/97 audited claims (full-context 32/77)', 'nine of ten models reproduce the selector', 'matches the literal gate', '\\rho=21.6\\%', '18.0--25.3', '+17.0\\%')), f'{abs_words} words')
+        check('Abstract stays within 200 words and states the C1-C3 and R6 fixes: nine of ten, 41/97 (full-context 32/77), the two-tier router equals the literal gate (structural layer alone 54/60, 3 abstentions), second-host rho=21.6%',
+              abs_words <= 200 and all(t in abs_src for t in ('nine of ten models reproduce', '41/97 audited claims (full-context 32/77)', 'nine of ten models reproduce the selector', 'the two-tier router equals the literal gate', 'it alone scores 54/60', '33/38', '\\rho=21.6\\%', '18.0--25.3', '+17.0\\%'))
+              and 'matches the literal gate' not in abs_src, f'{abs_words} words')
         check('W4 summary fixes: modal departure bounds +6.1% (all but I1) or +29.5% (I1 4 ms) in abstract, conclusion and discussion; 46/50 answers vs 252/260 cited runs; Table 81 source; I1 interval in Appendix O.1',
               all(t in abs_src for t in ('46/50 answers; 252/260 cited runs', '+6.1\\%$, or $+29.5\\%$ for I1 at 4\\,ms'))
               and all(t in (PAPER/'100-conclusion.tex').read_text() for t in ('all but I1', '$+29.5\\%$ (I1 4\\,ms)'))
@@ -1557,7 +1558,7 @@ def main():
               (' & yes' in wtex['probe-amendment.tex'] and wtex['probe-amendment.tex'].count(' & no') == 23) and 'W100-j7 & 7,8 & N/D & N/W & 22.23 & [17.20, 27.59] & yes' in wtex['probe-amendment.tex']
               and 'Candidate & Blocks' in wtex['probe-amendment.tex']
               and all(t in read3 for t in ('2026-12-24 15:14:50 UTC', '15:17:24 UTC', '15:17:30--15:17:38 UTC', 'tab:probe-amendment',
-                                           '14 are conflict probes and only \\texttt{W100-j7} qualifies')))
+                                           '14 are conflict probes and only \\texttt{W100-j7} (the W100 workload with the training table from blocks 7 and 8) qualifies')))
         check('W6 table and definitions: one-sided formal definition, no-cap answer (9.03 mean, 256/256, 128/256, Gemini 50/50 mean 11.0), headline numbers with source tables (50/50, 45/50, 41/97, 22/97, 21.56%, 27/30 blocks, 10.20%, 57/60, 26/27, 32/38)',
               all(t in read3 for t in ('\\mathrm{one-sided}(a,C)', '9.03', '256/256', '128 of 256', 'mean 11.0',
                                        'tab:headline-numbers', 'Headline Numbers and Source Tables'))
@@ -1852,6 +1853,46 @@ def main():
                                          'the reported $V(a)$ is the mean over blocks'))
               and 'in tables its percent is the block-paired mean' in (PAPER/'notation.tex').read_text()
               and 'Kernel pooled 20' not in sp15 and 'Kernel pooled & 20 & 162.4' in sp15)
+
+        # R16 errata (R15 independent blind-review objective errors O1-O7)
+        vb16 = json.loads((res/'model-audit-summary/variant-blind.json').read_text())
+        asg16 = json.loads((res/'assigned-choice/summary.json').read_text())['conditions']
+        ap16 = audit['annotator_panel']
+        ft16 = ft['mechanisms']
+        ft_tex16 = (PAPER/'failure-taxonomy.tex').read_text()
+        check('R16 O2: 15 text-evidence items in the blind 60 sample, 7/15 misstated; section 5.5 states the 88 explanations were AI-read only and 15 were in the blind 60 sample',
+              (vb16['by_source']['text']['n'], vb16['by_source']['text']['positive']) == (15, 7)
+              and all(t in b14 for t in ('the 88 text-evidence explanations were AI-read only',
+                                         '15 text-evidence items were in the blind 60 sample (7/15 misstated')))
+        check('R16 O3: assigned 89/89 kept = 30 best + 29 worse + 30 worse-invited; worse arms 59/59; section 5.5 separates the denominators',
+              asg16['assign_best']['answers'] == 30 and asg16['assign_worse']['answers'] == 29 and asg16['assign_worse_open']['answers'] == 30
+              and sum(v['kept_assigned'] for v in asg16.values()) == 89 and sum(v['answers'] for v in asg16.values()) == 89
+              and asg16['assign_worse']['kept_assigned'] + asg16['assign_worse_open']['kept_assigned'] == 59
+              and 'assigned worse is kept in 59/59 answers (89/89 including assigned-best)' in b14
+              and 'assigned worse is kept in 89/89' not in b14)
+        check('R16 O4: verified label is the strict 3-of-4 majority for 91 claims and tied on 6 (all 6 include it); section 4 cites Appendices C and X (Table 73), not Appendix R',
+              (ap16['strict_majority_items'], ap16['tied_items'], ap16['verified_in_top_label_set']) == (91, 6, 97)
+              and '91 3-of-4 majorities, 6 ties; Appendices~\\ref{app:prompt}, \\ref{app:disagreement}' in b14
+              and 'Appendix~\\ref{app:boundary}).' not in (PAPER/'040-protocol.tex').read_text())
+        check('R16 O5: AUROC 0.972 is in Appendix Y text (not Table 89); section 5.6 cites app:para for the router and defines the two-tier router',
+              abs(gp['router']['auc_paraphrase_vs_clean_by_measure']['char_cos'] - 0.9722) < 0.001
+              and 'A lexical router (AUROC 0.972; Appendix~\\ref{app:para})' in b14
+              and '(the two-tier router; Table~\\ref{tab:gate-boundary})' in b14
+              and 'A lexical router (AUROC 0.972) routes above' not in b14)
+        check('R16 O6: 41 = 19 overstatements + 18 wrong values + 4 unit/source; 4 invented priors are additional and not counted; Table 43 relabeled',
+              (ft16['all_verdicts']['overstated'], ft16['all_verdicts']['wrong'],
+               ft16['all_verdicts']['wrong unit'] + ft16['all_verdicts']['wrong attribution'],
+               ft16['all_verdicts']['unsupported prior']) == (19, 18, 4, 4)
+              and 19 + 18 + 4 == ft16['total_misstated'] == 41
+              and '$41=19$ overstatements' in b14 and 'they are additional, not counted in the 41' in b14
+              and all(t in a14 for t in ('19 overstated + 18 wrong values + 4 unit/source = 41', 'not counted in the 41'))
+              and 'Invented prior (no evidence; additional, not in the 41)' in ft_tex16
+              and 'not counted in the 41' in ft_tex16)
+        check('R16 O7: label-boundary strictest rung local-vs-hosted gap 4/8 vs 11/52, Fisher p=0.098 (not significant); section 5.3 and U.2 qualify the direction',
+              abs(lr['strictest']['fisher_p'] - 0.0982) < 1e-4 and lr['strictest']['local_full'] == [4, 8]
+              and lr['strictest']['hosted_open_full'] == [11, 52]
+              and 'the local-vs-hosted gap keeps direction only (not significant at the strictest rung; 4/8 vs.\\ 11/52, Fisher $p=0.098$' in b14
+              and 'Fisher $p=0.098$, not significant' in a14)
 
         if a.keep:
             if a.keep.exists():
