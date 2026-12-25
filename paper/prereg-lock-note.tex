@@ -1,0 +1,22 @@
+% generated from paper/results/prereg_LOCK*.sha256 and prereg_LOCK_HISTORY.json by prereg_lock_audit.py
+\begin{adjustbox}{max width=\textwidth}
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth}lll>{\raggedright\arraybackslash}p{0.42\textwidth}@{}}
+\toprule
+Locked file (current path) & Locked SHA-256 & Before renaming & Current & What changed and why (rules changed: no) \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{(A) First lock: 6 entries; 4 differed from the released files before the neutral renaming}} \\
+\texttt{prereg\_protocol.md} & \texttt{dba6c4cd\ldots} & \texttt{985aaa7f\ldots} & \texttt{123e8810\ldots} & Two-token de-identification scrub before analysis (repository path in the Base-commit line; venue name in the Budget line) and a title spelling fix; later the neutral renaming of internal file and result names. No candidate, rule, endpoint or statistic changed; the intermediate scrub hash 887c18a3 is recorded in prereg\_DEVIATIONS.md. \\
+\texttt{conflict\_common.py} & \texttt{f7bb5559\ldots} & \texttt{025cac98\ldots} & \texttt{9b1b105c\ldots} & Docstring project-name spelling (one word, before analysis); later neutral helper and file names and the ledger directory rename. No function logic changed. \\
+\texttt{sqlite\_measure.py} & \texttt{51008176\ldots} & \texttt{2abf8560\ldots} & \texttt{92be1f8d\ldots} & One-line int() cast of the child-process CLI arguments after a first-run TypeError crash (recorded in prereg\_DEVIATIONS.md); later neutral file names. Measurement protocol unchanged. \\
+\texttt{conflict\_probe.py} & \texttt{14bb9fa7\ldots} & \texttt{7c50dec8\ldots} & \texttt{c7daee2b\ldots} & retrieval\_items() reads r.get('transactions', 200) instead of r['transactions'] after a KeyError on the original-host rows (recorded in prereg\_DEVIATIONS.md); later neutral file names. Candidate definitions and statistics unchanged. \\
+\texttt{conflict\_models.py} & \texttt{78fd0848\ldots} & \texttt{78fd0848\ldots} & \texttt{d19b1442\ldots} & Unchanged before the neutral renaming; later file and import names only. \\
+\texttt{reliance\_family\_run.py} & \texttt{cb378c06\ldots} & \texttt{cb378c06\ldots} & \texttt{87030c99\ldots} & Unchanged before the neutral renaming; later file and import names only. \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{(B) Amended lock (pre-locked): 2 entries; both matched the released files before the renaming}} \\
+\texttt{prereg\_protocol\_v2.md} & \texttt{aa01ffea\ldots} & \texttt{aa01ffea\ldots} & \texttt{5488558a\ldots} & Neutral file and result names only. \\
+\texttt{conflict\_probe\_v2.py} & \texttt{4d7a340c\ldots} & \texttt{4d7a340c\ldots} & \texttt{16fe6539\ldots} & Neutral file and import names only. \\
+\bottomrule
+\end{tabular}
+}
+\end{adjustbox}

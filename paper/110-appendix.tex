@@ -402,6 +402,16 @@ Splitting the table leaves every hosted model's choice unchanged but turns bf16 
 \end{adjustbox}
 \end{table}
 
+\paragraph{Minimum detectable effect and required sample.}
+\texttt{reliance\_mde\_audit.py} converts these power figures into minimum detectable effects (MDE$_{80}$, the smallest reliance effect $\delta$ whose exact two-sided McNemar power reaches 80\%) and required sample sizes from the committed summaries only (Table~\ref{tab:reliance-mde}). At the realized five-seed design power is 0\% for every $\delta$ and MDE$_{80}$ is unattainable; with the measured ICC 1.0 and design effect 4.8 the 24 estimable seeds are 5.0 effective pairs. Even treating the 24 seeds as independent, MDE$_{80}$ is 31\% with a quiet uncited arm (47\% at a 10\% uncited-change rate), while the 13 explanation units reach only 54\%/72\%. The observed descriptive effect (5/24 = 20.8\%) needs 37 independent pairs per model at 0\% uncited change (79 at 10\%; Table~\ref{tab:reliance-power} spans 5--30 points: 157/78/52/39/31/25 and 817/249/129/84/60/46). The 84-template reliance family is designed for 84 independent templates (MDE$_{80}$ 9\%/20\%); the 12-template family-level pilot shows a structural caveat: 5 of 12 full answers cite all four table items, leaving no same-kind uncited table control, and if that rate held only 49 of 84 templates would be table-estimable (MDE$_{80}$ 16\%/29\%). Guaranteed estimability therefore needs more items of each kind than the citation cap (seven at cap six) or a per-kind citation limit.
+
+\begin{table*}[t]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Minimum detectable effect and required sample size for the reliance test (\texttt{reliance\_mde\_audit.py}; exact two-sided McNemar, $\alpha=0.05$, 80\% power). (A) The realized design (5 seeds per model; 24 pooled estimable seeds; 13 explanation units) and the 84-template reliance family: pairs, effective $n$, MDE$_{80}$ $\delta$ at 0\%/10\% uncited change, and power at the observed 20.8\% effect. (B) Observed effect and required pairs. (C) Structural estimability. No new call, label or reading.}
+\label{tab:reliance-mde}
+\input{reliance-mde.tex}
+\end{table*}
+
 \subsection{Reliance: Non-Estimability Cause, Independent Units and Effective-Sample Bounds}
 \label{app:relianceunits}
 
@@ -834,6 +844,16 @@ Agreeing-evidence free choice & --- & --- \\
 \end{adjustbox}
 \end{table*}
 
+\paragraph{Regime boundary across model families.}
+Table~\ref{tab:regime-comparison} lists every measured regime and model family with selector error or regret, departure, decision value, one-sidedness, claim errors and label source (\texttt{regime\_comparison.py}; committed records only). The boundary is sharp. In the kernel main audit the selector is held-out optimal in 17/20 blocks and the five departures lose ($-145\pm125\%$ at 5\,ms, $-180\pm156\%$ at 8\,ms); I1 4\,ms has block-level selector error in 5/10 blocks, yet its modal departure still loses on the paired mean ($-171\pm201\%$; $V$ 95\% interval $[-372.1,+29.5]$); SQLite JSON follows the runs in 21/27 answers with $V$ 95\% interval $[-47.3,+6.1]$; the same SQLite grid changes the departure rate with the evidence format (10/30 prose logs, 0/28 logs plus docs, 0/30 docs, 15/30 neutral excerpts); across agreeing-evidence free choices 405/410 answers match the selector. Only the pre-locked second-host conflict (W100-j7, $\rho=21.56\%$, bootstrap 95\% CI 17.96--25.26) has positive regret: the three open-weight models depart in 15/15 answers to \texttt{sync\_off\_wal} with $V=+16.99\%$ [11.46, 22.52] and K-EXAONE (5/5) to \texttt{sync\_normal\_wal} with $V=+10.20\%$ [1.88, 18.52]; the hosted six-model roster was not audited there. Six pre-registered first-host probes reached at most 7.48\% and only one of 24 amended candidates qualified, so positive regret is rare enough that it had to be searched and locked before the audit.
+
+\begin{table*}[t]
+\centering\footnotesize\setlength{\tabcolsep}{2.5pt}
+\caption{Regime-boundary comparison across all measured regimes and model families (\texttt{regime\_comparison.py}; committed records and summaries only). Sel.\ err.: held-out blocks where the selector is not the block winner; $\rho$: measured selector regret; departure: answers leaving the selector; $V$: held-out decision value of the modal departure in P95 percent (positive = better than the selector) with its 95\% interval; one-sided: answers whose retrieval citations are all of the chosen configuration (runs cited / all runs); claim errors: verified labels where human-labelled, otherwise automatic proxies; labels: the rater of the reading. The second-host block lists the pre-registered search, the three open-weight models, the free-API K-EXAONE family and the unaudited hosted roster; the reliance pilot is family-level deletion, not the matched-deletion design.}
+\label{tab:regime-comparison}
+\input{regime-comparison.tex}
+\end{table*}
+
 \paragraph{Reading the map.}
 Decision value tracks the selector's error, not rationale quality: the kernel
 grid has block-level selector error 3/20 but a negative measured regret (the
@@ -845,9 +865,11 @@ every regime that cites (50/50, 27/27, 90/90, 59/59), while one-sidedness
 the three promises are decoupled not only when $\varepsilon=0$ but in every
 measured $\varepsilon>0$ regime, and evidence format changes the departure
 rate (10/30 to 0/28 to 15/30) without changing the selector or the held-out
-grid. A positive-value regime remains unmeasured and is stated as a design
-requirement: a pre-registered conflict regime in which the selector's choice
-has a held-out paired interval excluding zero in the other direction.
+grid. After the second-host lock, one positive-regret regime is measured
+(W100-j7, $\rho=21.56\%$; Appendix~\ref{app:secondhost} and
+Table~\ref{tab:regime-comparison}): there departures carry positive held-out
+value for open-weight and K-EXAONE answers, whereas in every first-host regime
+above no positive value is measured.
 
 \paragraph{Where evidence changes the optimum, and the sample size of the replay.}
 \texttt{scope\_power\_analysis.py} reads the committed test-block logs (no new call) and reports, per held-out block, the paired percent change $d_b=100(\ell(a)-\ell(s))/\ell(s)$ of the modal departure $a$ against the selector $s$ (Table~\ref{tab:scope-power}). The alternative beats the selector in only \textbf{3 of 20} kernel blocks (5\,ms block 1: $-16.3\%$; 8\,ms blocks 1 and 6: $-18.4\%$ and $-7.3\%$; mean $-14.0\%$) and \textbf{3 of 10} SQLite blocks (blocks 2, 3 and 5: $-20.6\%$, $-0.0\%$ and $-4.8\%$; mean $-8.5\%$); on the remaining blocks the selector is better by $193.5\%$ (kernel) and $33.0\%$ (SQLite). Those blocks are the only places in the measured data where the evidence changes the optimum: the five Llama-3.1-8B answers that depart choose \texttt{s50000\_aone}, optimal in none, and the I1 4\,ms instance (alternative better in 5 of 10 blocks, by $29.6\%$, against selector wins of $372.1\%$) still loses $171.3\pm200.8\%$ on the paired mean (V 95\% interval $[-372.1,+29.5]\%$).
@@ -1126,6 +1148,17 @@ Table~\ref{tab:gate-stats} reports Wilson 95\% intervals for accuracy, TPR and F
 \caption{Rule-ablation ladder for the overstatement labels and gate rules (\texttt{rule\_ablation.py}; no new call or label). (A) The 97 claims relabelled by rule rung: misstated count and rate (Wilson 95\%), gate on the 97 claim fragments (TP/FP/FN; precision, recall, $F_1$, $\kappa$). (B) The blind 60 explanation sample under gate rule variants: TP/FP/FN/TN, precision, recall, $F_1$, $\kappa$, change in TP and FP against the frozen gate, and exact two-sided McNemar $p$. (C) The 27 SQLite Task B items (independent non-author labels) under the same variants. (D) The eight entailment judges per label rung: union acceptance (claim hypotheses; both hypothesis conditions), per-judge min/median/max, balanced-accuracy range and the number of misstatements accepted by a majority ($\ge5$ of 8).}
 \label{tab:rule-ablation}
 \input{rule-ablation.tex}
+\end{table*}
+
+\subsection{Label-Boundary Sensitivity Across Definitions}
+\label{app:labelboundary}
+\texttt{label\_boundary\_sensitivity.py} recomputes every headline claim result from the committed labels and summaries for seven labelings of the same 97 claims: the author-verified primary labels, each of the three blind non-author annotators (37, 38, 35), their majority (36/97), the strictest rung that excludes overstatements (22/97) and the expanded rule-checked set (47/118); Table~\ref{tab:label-boundary-full} reports the rate, model reach, local-vs-hosted gap, scale trend, judge acceptance and gate behaviour for each. Conclusions that hold in every rung: the misstatement rate stays above 20\% (22.7--42.3\%); the local-vs-hosted open-weight gap keeps its direction (4/8 vs.\ 11/52 under the strictest rung, Fisher $p=0.098$; 7/8 vs.\ 21/52, $p=0.020$ verified; 7/8 vs.\ 16/52, $p=0.004$ majority); the scale trend is negative in every rung ($\rho=-0.78$ verified, $-0.81$ majority, $-0.59$ strictest); the eight entailment judges still fail (balanced accuracy 0.44--0.68; their union accepts 16--29 of the 22--41 misstated claims). Two conclusions move: every model misstates at least one full-context claim under the verified and majority labels but only 6/10 under the strictest rung, and the literal gate's agreement falls under the strictest rung (TP 20, FP 19, $\kappa=0.52$) because the 19 overstatements it flags become non-misstatements there. The verified 41/97 and the blind-majority 36/97 differ by five claims on the parenthetical scope boundary and their exact McNemar contrast is $p=0.0625$ (Appendix~\ref{app:disagreement}).
+
+\begin{table*}[t]
+\centering\footnotesize\setlength{\tabcolsep}{2.5pt}
+\caption{Label-boundary sensitivity of the claim-misstatement results across seven labelings of the 97 audited claims (\texttt{label\_boundary\_sensitivity.py}; saved labels only). Misst./$n$ and rate with Wilson 95\% interval; Models: models with at least one misstated full-context claim (of 10); Local vs.\ open: misstated full-context claims of the four local models vs.\ the four hosted open-weight models; Scale $\rho$ ($p$): Spearman correlation of the model's full-context misstatement share with log parameters over the eight open-weight models; Judge BA: balanced-accuracy range over the eight attribution judges (claim hypotheses); Judge union: union over judges and both hypothesis conditions; Gate TP/FP/FN ($\kappa$) on the 97 claim fragments; the expanded row is a rule-checked sensitivity bound, not 118 human labels.}
+\label{tab:label-boundary-full}
+\input{label-boundary-full.tex}
 \end{table*}
 
 \subsection{Repair Mode versus Abstain/Flag-Only Deployment}
@@ -1543,7 +1576,7 @@ The second (author) reading of Task B labelled two groups of three byte-identica
 \label{app:secondhost}
 
 \paragraph{Protocol lock and deviations.}
-The protocol (candidate probes, qualification rule, Phase 2 sample size and the reliance evidence family) was committed before any measurement or API call; its hashes are in \texttt{paper/results/prereg\_LOCK.sha256}. A pre-locked amendment was fixed before its candidates were evaluated, and every deviation is listed in \texttt{paper/results/prereg\_DEVIATIONS.md}. No hosted or paid model call was made for these measurements: the pre-registered hosted arm could not be run (the configured key is not a chat-completions key) and the work continued on free local computation only.
+The protocol (candidate probes, qualification rule, Phase 2 sample size and the reliance evidence family) was committed before any measurement or API call; its hashes are in \texttt{paper/results/prereg\_LOCK.sha256} (first lock) and \texttt{prereg\_LOCK\_v2.sha256} (the pre-locked amendment). A pre-locked amendment was fixed before its candidates were evaluated, and every deviation is listed in \texttt{paper/results/prereg\_DEVIATIONS.md}. The lock files were not edited after the lock; eight locked files changed bytes after it, for reasons that are transparently recorded: two one-line code fixes logged in \texttt{prereg\_DEVIATIONS.md} (a child-process argument cast after a first-run crash and a missing-field fallback on the original-host rows), a two-token de-identification scrub of the protocol and a docstring spelling fix, and the neutral renaming of internal file names. Table~\ref{tab:prereg-history} lists the locked hash, the value before the neutral renaming and the current value of every entry with its reason; no candidate, rule, endpoint or statistic changed, and \texttt{prereg\_lock\_audit.py} checks every recorded hash against the released files. Model identifiers, revisions, runtimes and UTC run dates are listed in Table~\ref{tab:model-versions} (\texttt{model\_version\_table.py}). No hosted or paid model call was made for these measurements: the pre-registered hosted arm could not be run (the configured key is not a chat-completions key) and the work continued on free local computation only.
 
 \paragraph{Host H2 and the workloads.}
 \texttt{sqlite\_measure.py} repeats the SQLite protocol of Appendix~\ref{app:sqlite} on a second host---a four-vCPU container (AMD EPYC 9R45; kernel 6.12.123; Python 3.12.16; SQLite 3.46.1) against the original host's Intel i5-3570 (kernel 6.17.0; SQLite 3.45.1)---with the same four configurations, the same objective and the same block structure. Workload W10 is the original one (ten 100-byte rows per transaction); W100 writes 100 rows per transaction. On the original host the W10 test means are 47.4, 56.0, 141.1 and 1887.1\,$\mu$s (O/W, N/W, O/D, N/D); on H2 the W10 test means are 20.8, 20.5, 38.1 and 37.9\,$\mu$s and the W100 test means 82.9, 79.9, 88.0 and 100.0\,$\mu$s: the second host is faster, its two WAL settings are nearly tied, and only the DELETE settings fall behind.
@@ -1634,6 +1667,20 @@ As a free-API pilot on the frozen reliance evidence family (12 of 84 templates, 
 \input{reliance-3b-kexaone.tex}
 \end{adjustbox}
 \end{table}
+
+\begin{table*}[t]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Pre-registration lock hash history (\texttt{prereg\_lock\_audit.py}; the lock files were not edited). Locked SHA-256: value recorded in the lock file before any measurement; before renaming: hash of the file after the de-identification scrub and the two code fixes but before the neutral renaming; current: hash of the released file, checked against the file by the script. The first lock has 6 entries and 4 differed from the released files before the renaming; the amended lock has 2 and both matched. No rule, candidate, endpoint or statistic changed.}
+\label{tab:prereg-history}
+\input{prereg-lock-note.tex}
+\end{table*}
+
+\begin{table*}[t]
+\centering\footnotesize\setlength{\tabcolsep}{2.5pt}
+\caption{Model identifiers, revisions, runtimes and UTC run dates (\texttt{model\_version\_table.py}; plan, record and summary files only). Local weights are hashed GGUF files (first-shard SHA-256 truncated); hosted models expose no immutable snapshot, so the routed providers and any reported system fingerprint are shown; the eight attribution judges carry pinned Hugging Face revisions; the four multi-LLM cross-check judges used free routes on 2026-12-18.}
+\label{tab:model-versions}
+\input{model-versions.tex}
+\end{table*}
 
 \begin{table}[t]
 \centering\footnotesize\setlength{\tabcolsep}{2.5pt}

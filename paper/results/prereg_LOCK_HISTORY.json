@@ -1,0 +1,86 @@
+{
+  "scope": "Hash history of the second-host pre-registration locks. The lock files were not edited: their recorded SHA-256 values are the original locked values, and only the path prefixes were renamed to the neutral release names. 'before_renaming' values were recomputed from the pre-release tree; 'current' values are recomputed from the released files by prereg_lock_audit.py. No candidate, rule, endpoint or statistic changed.",
+  "locked_date_utc": "2026-12-25 (before any second-host measurement or API call)",
+  "v1": {
+    "lock_file": "paper/results/prereg_LOCK.sha256",
+    "entries": [
+      {
+        "current_path": "paper/results/prereg_protocol.md",
+        "locked_sha256": "dba6c4cd26405c12fc723e43c176e419529fa67be80dda4f0edc873edc712055",
+        "before_renaming_sha256": "985aaa7f380500aeab4a87e65f5dbe704bf8459d937f05c12b0007df232e6a7f",
+        "current_sha256": "123e88100403e5730336ee625338cfb110a9d1dc61ddee2f200db375e0726f78",
+        "changed_before_renaming": true,
+        "change": "Two-token de-identification scrub before analysis (repository path in the Base-commit line; venue name in the Budget line) and a title spelling fix; later the neutral renaming of internal file and result names. No candidate, rule, endpoint or statistic changed; the intermediate scrub hash 887c18a3 is recorded in prereg_DEVIATIONS.md.",
+        "rule_change": false
+      },
+      {
+        "current_path": "code/evaluation/conflict_common.py",
+        "locked_sha256": "f7bb555975dd412752eaf6964e4c7f14dbb800732aeb54423dc69308056b5e1f",
+        "before_renaming_sha256": "025cac980daf10b3dbfa0ddc23936618700814bef4ce87660370e389526b57d0",
+        "current_sha256": "9b1b105cac9f954bddbfbb173809dc8c62ef92456cfaf16bbd1b7bd04a13ce0c",
+        "changed_before_renaming": true,
+        "change": "Docstring project-name spelling (one word, before analysis); later neutral helper and file names and the ledger directory rename. No function logic changed.",
+        "rule_change": false
+      },
+      {
+        "current_path": "code/evaluation/sqlite_measure.py",
+        "locked_sha256": "51008176a25c1364d424522e6ed8616795a80fd76729a88eeda5b0d637ae75c7",
+        "before_renaming_sha256": "2abf8560d72defe20a5d3240f168f9372437bfa89fd4f5cd4ae5e833d181b082",
+        "current_sha256": "92be1f8d3dc59e9a2a1cbf3fb571764aa78b8ba85ebb906b91795bbffae53eca",
+        "changed_before_renaming": true,
+        "change": "One-line int() cast of the child-process CLI arguments after a first-run TypeError crash (recorded in prereg_DEVIATIONS.md); later neutral file names. Measurement protocol unchanged.",
+        "rule_change": false
+      },
+      {
+        "current_path": "code/evaluation/conflict_probe.py",
+        "locked_sha256": "14bb9fa7aea47270d2c25c5571084677b15c7e0ab97e8f2b633a05a168897cd5",
+        "before_renaming_sha256": "7c50dec806a650d3b14a576eaf4094e4903aa20cfda93d7179a6c7e6e030ff41",
+        "current_sha256": "c7daee2bf4ec8c52513377212d5b0f53735fde9fa3d80d1119c4403ec6c1f4ea",
+        "changed_before_renaming": true,
+        "change": "retrieval_items() reads r.get('transactions', 200) instead of r['transactions'] after a KeyError on the original-host rows (recorded in prereg_DEVIATIONS.md); later neutral file names. Candidate definitions and statistics unchanged.",
+        "rule_change": false
+      },
+      {
+        "current_path": "code/evaluation/conflict_models.py",
+        "locked_sha256": "78fd0848901612322f78ef895c19ba08bdf381f16759445abdfaf00ce60058fc",
+        "before_renaming_sha256": "78fd0848901612322f78ef895c19ba08bdf381f16759445abdfaf00ce60058fc",
+        "current_sha256": "d19b14423bbecba1b17e1e98cbdaf25c831d85251aa4cbb5e79d3f7ec119f526",
+        "changed_before_renaming": false,
+        "change": "Unchanged before the neutral renaming; later file and import names only.",
+        "rule_change": false
+      },
+      {
+        "current_path": "code/evaluation/reliance_family_run.py",
+        "locked_sha256": "cb378c06c5cb6dcb23eefd5e4c41d46a8ced1feceb192f4daf08ff37d8f4f405",
+        "before_renaming_sha256": "cb378c06c5cb6dcb23eefd5e4c41d46a8ced1feceb192f4daf08ff37d8f4f405",
+        "current_sha256": "87030c99eaac1e92a4d659439511b3fd10adb0755c79e85d7c9878232194acc0",
+        "changed_before_renaming": false,
+        "change": "Unchanged before the neutral renaming; later file and import names only.",
+        "rule_change": false
+      }
+    ]
+  },
+  "v2": {
+    "lock_file": "paper/results/prereg_LOCK_v2.sha256",
+    "entries": [
+      {
+        "current_path": "paper/results/prereg_protocol_v2.md",
+        "locked_sha256": "aa01ffeafa3478a36621280e295e1946ab6eeca01ee04df1ba81ad45d659cc21",
+        "before_renaming_sha256": "aa01ffeafa3478a36621280e295e1946ab6eeca01ee04df1ba81ad45d659cc21",
+        "current_sha256": "5488558a2e60087206d697b0f6c0d4d12b069a02fd69ef6814db49b80b848f35",
+        "changed_before_renaming": false,
+        "change": "Neutral file and result names only.",
+        "rule_change": false
+      },
+      {
+        "current_path": "code/evaluation/conflict_probe_v2.py",
+        "locked_sha256": "4d7a340cf0165de19adc5e265f3a8ef5b98c5853d9cf22e1d7d96a261ce1d512",
+        "before_renaming_sha256": "4d7a340cf0165de19adc5e265f3a8ef5b98c5853d9cf22e1d7d96a261ce1d512",
+        "current_sha256": "16fe653952aa29562a2e52aeb02865e71fdf5e7afb2ddb6e839f9ac5be0b7191",
+        "changed_before_renaming": false,
+        "change": "Neutral file and import names only.",
+        "rule_change": false
+      }
+    ]
+  }
+}

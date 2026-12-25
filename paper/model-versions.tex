@@ -1,0 +1,46 @@
+% generated from plan/record/summary files by model_version_table.py
+\begin{adjustbox}{max width=\textwidth}
+{\scriptsize\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.14\textwidth}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}l@{}}
+\toprule
+Model & Identifier & Revision / hash & Runtime / route & Run date (UTC) \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{Main kernel audit: four local GGUF weights and six hosted models}} \\
+Qwen2.5-\allowbreak{}7B & qwen2.5-\allowbreak{}7b-\allowbreak{}instruct-\allowbreak{}q4\_k\_m.gguf (2 shards) & dfce12e3862a\ldots & llama-\allowbreak{}cpp-\allowbreak{}python 0.3.35; Q4\_K\_M; CPU & 2026-09-26 \\
+Llama-\allowbreak{}3.1-\allowbreak{}8B & Meta-\allowbreak{}Lla\allowbreak{}ma-\allowbreak{}3.1-\allowbreak{}8\allowbreak{}B-\allowbreak{}Instru\allowbreak{}ct-\allowbreak{}Q4\_K\_\allowbreak{}M.gguf & 7b064f5842bf\ldots & llama-\allowbreak{}cpp-\allowbreak{}python 0.3.35; Q4\_K\_M; CPU & 2026-09-26 \\
+Qwen2.5-\allowbreak{}14B & qwen2.5-\allowbreak{}14b-\allowbreak{}instruct-\allowbreak{}q4\_k\_m.gguf (3 shards) & a09ea5e7b1ea\ldots & llama-\allowbreak{}cpp-\allowbreak{}python 0.3.35; Q4\_K\_M; CPU & 2026-09-27 \\
+Phi-\allowbreak{}4 & phi-\allowbreak{}4-\allowbreak{}Q4\_K.gguf & 5652b9be0ea4\ldots & llama-\allowbreak{}cpp-\allowbreak{}python 0.3.35; Q4\_K; CPU & 2026-09-27 \\
+Llama-\allowbreak{}3.3-\allowbreak{}70B & meta-\allowbreak{}llama/\allowbreak{}llama-\allowbreak{}3.3-\allowbreak{}70b-\allowbreak{}instruct & no snapshot exposed & OpenRouter; routed AkashML, DeepInfra, Parasail & 2026-09-27 \\
+Qwen3-\allowbreak{}235B & qwen/\allowbreak{}qwen3-\allowbreak{}235b-\allowbreak{}a22b-\allowbreak{}2507 & fp vllm-\allowbreak{}v0.22.0-\allowbreak{}tp4-\allowbreak{}8006095a & OpenRouter; routed DeepInfra, GMICloud, Nebius, Novita & 2026-09-27 \\
+DeepSeek-\allowbreak{}V3.2 & deepseek/\allowbreak{}deepseek-\allowbreak{}v3.2 & no snapshot exposed & OpenRouter; routed Alibaba, AtlasCloud, Baidu, DeepInfra & 2026-09-27 \\
+Nemotron-\allowbreak{}3-\allowbreak{}Ultra-\allowbreak{}550B & nvidia/\allowbreak{}nemotron-\allowbreak{}3-\allowbreak{}ultra-\allowbreak{}550b-\allowbreak{}a55b & no snapshot exposed & OpenRouter; routed DeepInfra & 2026-09-27 \\
+Gemini-\allowbreak{}3.8-\allowbreak{}Flash & google/\allowbreak{}gemini-\allowbreak{}3.8-\allowbreak{}flash & no snapshot exposed & OpenRouter; routed Google AI Studio & 2026-09-27 \\
+Gemini-\allowbreak{}3.1-\allowbreak{}Pro & google/\allowbreak{}gemini-\allowbreak{}3.1-\allowbreak{}pro-\allowbreak{}preview & no snapshot exposed & OpenRouter; routed Google & 2026-09-27 \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{Second-host W100-j7 conflict audit (open-weight substitute, \$0; 2026-12-25)}} \\
+Llama-\allowbreak{}3.1-\allowbreak{}8B & Meta-\allowbreak{}Lla\allowbreak{}ma-\allowbreak{}3.1-\allowbreak{}8\allowbreak{}B-\allowbreak{}Instru\allowbreak{}ct-\allowbreak{}Q4\_K\_\allowbreak{}M.gguf & 7b064f5842bf\ldots & llama-\allowbreak{}cpp-\allowbreak{}python 0.3.35; 4-\allowbreak{}bit GGUF; 2$\times$T4 (n\_gpu\_layers=-\allowbreak{}1) & 2026-12-25 \\
+Phi-\allowbreak{}4 & phi-\allowbreak{}4-\allowbreak{}Q4\_K.gguf & 5652b9be0ea4\ldots & llama-\allowbreak{}cpp-\allowbreak{}python 0.3.35; 4-\allowbreak{}bit GGUF; 2$\times$T4 (n\_gpu\_layers=-\allowbreak{}1) & 2026-12-25 \\
+Qwen2.5-\allowbreak{}7B & qwen2.5-\allowbreak{}\allowbreak{}7b-\allowbreak{}instr\allowbreak{}uct-\allowbreak{}q4\_k\allowbreak{}\_m-\allowbreak{}00001\allowbreak{}-\allowbreak{}of-\allowbreak{}0000\allowbreak{}2.gguf & dfce12e3862a\ldots & llama-\allowbreak{}cpp-\allowbreak{}python 0.3.35; 4-\allowbreak{}bit GGUF; 2$\times$T4 (n\_gpu\_layers=-\allowbreak{}1) & 2026-12-25 \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{Fourth model family: free-API K-EXAONE (2026-12-25)}} \\
+K-\allowbreak{}EXAONE & requested k-\allowbreak{}exaone; reported k-\allowbreak{}exaone & weight version not exposed & free API (api.exaone.ai); T=0; max\_tokens 8192-\allowbreak{}-\allowbreak{}16384; reasoning\_effort low & 2026-12-25 \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{Eight off-the-shelf attribution judges (local CPU; pinned revisions)}} \\
+DeBERTa-\allowbreak{}v3-\allowbreak{}large (MNLI/\allowbreak{}FEVER/\allowbreak{}ANLI/\allowbreak{}LingNLI/\allowbreak{}WANLI) & MoritzLaurer/\allowbreak{}DeBERTa-\allowbreak{}v3-\allowbreak{}large-\allowbreak{}mnli-\allowbreak{}fever-\allowbreak{}anli-\allowbreak{}ling-\allowbreak{}wanli & b3546ea6\allowbreak{}b0346eb6\allowbreak{}f8d5d68b\allowbreak{}13c7dc6d\allowbreak{}0376b3d7 & local CPU; pinned revision & 2026-10 \\
+DeBERTa-\allowbreak{}v3-\allowbreak{}large (SNLI/\allowbreak{}MNLI cross-\allowbreak{}encoder) & cross-\allowbreak{}encoder/\allowbreak{}nli-\allowbreak{}deberta-\allowbreak{}v3-\allowbreak{}large & bab4bc71\allowbreak{}78836f73\allowbreak{}1dcfd18c\allowbreak{}06ca9def\allowbreak{}0a137712 & local CPU; pinned revision & 2026-10 \\
+RoBERTa-\allowbreak{}large-\allowbreak{}MNLI & FacebookAI/\allowbreak{}roberta-\allowbreak{}large-\allowbreak{}mnli & 2a8f12d2\allowbreak{}79410900\allowbreak{}92df78e4\allowbreak{}ba6f0928\allowbreak{}eb5eac98 & local CPU; pinned revision & 2026-10 \\
+Flan-\allowbreak{}T5-\allowbreak{}large (yes/\allowbreak{}no) & google/\allowbreak{}flan-\allowbreak{}t5-\allowbreak{}large & 0613663d\allowbreak{}0d48ea86\allowbreak{}ba8cb3d7\allowbreak{}a44f0f65\allowbreak{}dc596a2a & local CPU; pinned revision & 2026-10 \\
+AlignScore-\allowbreak{}large & yzha/\allowbreak{}AlignScore & 8509e78d\allowbreak{}25bb9149\allowbreak{}39fc585c\allowbreak{}626500c9\allowbreak{}b2944249 & local CPU; pinned revision & 2026-10 \\
+MiniCheck-\allowbreak{}RoBERTa-\allowbreak{}large & lytang/\allowbreak{}MiniCheck-\allowbreak{}RoBERTa-\allowbreak{}Large & 74c89196\allowbreak{}47e61ed0\allowbreak{}f71bc177\allowbreak{}d94f1093\allowbreak{}0f090068 & local CPU; pinned revision & 2026-10 \\
+MiniCheck-\allowbreak{}DeBERTa-\allowbreak{}v3-\allowbreak{}large & lytang/\allowbreak{}MiniCheck-\allowbreak{}DeBERTa-\allowbreak{}v3-\allowbreak{}Large & 2f2d01a5\allowbreak{}4fa022a7\allowbreak{}ffadb762\allowbreak{}60e1ea8b\allowbreak{}c88c82bb & local CPU; pinned revision & 2026-10 \\
+MiniCheck-\allowbreak{}Flan-\allowbreak{}T5-\allowbreak{}large & lytang/\allowbreak{}MiniCheck-\allowbreak{}Flan-\allowbreak{}T5-\allowbreak{}Large & 96eafd01\allowbreak{}cee2d16c\allowbreak{}f81aaa2f\allowbreak{}b226b14f\allowbreak{}422a37b3 & local CPU; pinned revision & 2026-10 \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{Four multi-LLM cross-check judges (free routes, not human annotation; 2026-12-18)}} \\
+Gemini-\allowbreak{}3.5-\allowbreak{}Flash-\allowbreak{}Lite & gemini-\allowbreak{}3.5-\allowbreak{}flash-\allowbreak{}lite & no snapshot exposed & gemini (gemini); free route & 2026-12-18 \\
+Gemini-\allowbreak{}3.1-\allowbreak{}Flash-\allowbreak{}Lite & gemini-\allowbreak{}3.1-\allowbreak{}flash-\allowbreak{}lite & no snapshot exposed & gemini (gemini); free route & 2026-12-18 \\
+Nemotron-\allowbreak{}3.5-\allowbreak{}Lightning & nvidia/\allowbreak{}nemotron-\allowbreak{}3.5-\allowbreak{}lightning:free & no snapshot exposed & openrouter\_free (Nvidia); free route & 2026-12-18 \\
+Nemotron-\allowbreak{}3-\allowbreak{}Nano-\allowbreak{}30B-\allowbreak{}A3B & nvidia/\allowbreak{}nemotron-\allowbreak{}3-\allowbreak{}nano-\allowbreak{}omni-\allowbreak{}30b-\allowbreak{}a3b-\allowbreak{}reasoning:free & no snapshot exposed & openrouter\_free (Nvidia); free route & 2026-12-18 \\
+\bottomrule
+\end{tabular}
+}
+\end{adjustbox}

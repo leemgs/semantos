@@ -1573,6 +1573,135 @@ def main():
         check('C2b wording: the three evidence conditions (full, no graph and no retrieval) replace the ambiguous three variants; no all three variants remains in the body',
               'all three variants' not in body_r3 and 'under all three evidence conditions (full, no graph and no retrieval)' in body_r3)
 
+        # R12: label-boundary sensitivity, reliance MDE, regime comparison, lock history, model versions
+        run('label_boundary_sensitivity.py', '--results', res, '--paper', PAPER,
+            '--out', tmp/'label-boundary/summary.json', '--tex', tmp/'label-boundary.tex',
+            '--tex-full', tmp/'label-boundary-full.tex')
+        same_file('Label-boundary body table', tmp/'label-boundary.tex', 'label-boundary.tex')
+        same_file('Label-boundary appendix table', tmp/'label-boundary-full.tex', 'label-boundary-full.tex')
+        lb = json.loads((tmp/'label-boundary/summary.json').read_text())
+        lr = lb['rungs']
+        check('Label-boundary sensitivity: verified 41, annotators 37/38/35, majority 36, strictest 22, expanded 47/118; models 10/10/6; judge union 28/41, 28/36, 16/22; gate 39/0/2, 34/5/2, 20/19/2 (kappa .96/.85/.52); strictest Wilson 15.5-32.0',
+              (lr['verified']['misstated'], lr['annotator1']['misstated'], lr['annotator2']['misstated'],
+               lr['annotator3']['misstated'], lr['majority']['misstated'], lr['strictest']['misstated'],
+               lb['expanded']['misstated'], lb['expanded']['n']) == (41, 37, 38, 35, 36, 22, 47, 118)
+              and (lr['verified']['models_ge1_full'], lr['majority']['models_ge1_full'],
+                   lr['strictest']['models_ge1_full']) == (10, 10, 6)
+              and (lr['verified']['judge_union_both'], lr['majority']['judge_union_both'],
+                   lr['strictest']['judge_union_both']) == (28, 28, 16)
+              and (lr['verified']['gate_tp'], lr['verified']['gate_fp'], lr['verified']['gate_fn']) == (39, 0, 2)
+              and (lr['majority']['gate_tp'], lr['majority']['gate_fp'], lr['majority']['gate_fn']) == (34, 5, 2)
+              and (lr['strictest']['gate_tp'], lr['strictest']['gate_fp'], lr['strictest']['gate_fn']) == (20, 19, 2)
+              and [round(100 * x, 1) for x in lr['strictest']['wilson95']] == [15.5, 32.0]
+              and [round(lr[k]['gate_kappa'], 2) for k in ('verified', 'majority', 'strictest')] == [0.96, 0.85, 0.52],
+              str(lr['strictest']))
+        check('Label-boundary directions: rate >20% in every rung; local-vs-hosted gap and negative scale trend persist (verified -0.78, majority -0.81, strictest -0.59); judge BA 0.44-0.68',
+              all(round(100 * lr[k]['rate'], 1) >= 20.0 for k in ('verified', 'annotator1', 'annotator2', 'annotator3', 'majority', 'strictest'))
+              and (lr['verified']['spearman_rho'], lr['majority']['spearman_rho'], lr['strictest']['spearman_rho']) == (-0.784, -0.809, -0.594)
+              and lr['strictest']['judge_ba_claim'] == [0.4389, 0.5701]
+              and lr['verified']['judge_ba_claim'] == [0.473, 0.678])
+        body_lb = ''.join((PAPER/f).read_text() for f in ('005-abstract.tex', '010-introduction.tex', '050-results.tex',
+                                                           '060-discussion.tex', '100-conclusion.tex'))
+        read_lb = (PAPER/'110-appendix.tex').read_text()
+        check('Paper quotes the label-boundary sensitivity: 22--41/97, majority 36/97, strictest 22/97, tab:label-boundary, label-boundary.tex, tab:label-boundary-full, app:labelboundary, 22.7%, 15.5--32.0, 0.44--0.68, 6/10, kappa=0.52',
+              all(t in body_lb for t in ('22--41/97', 'blind non-author majority 36/97', 'strictest rung 22/97',
+                                          'tab:label-boundary', '22.7\\%', '15.5--32.0', '0.44--0.68', '6/10', '0.52'))
+              and all(t in read_lb for t in ('app:labelboundary', 'tab:label-boundary', 'label-boundary-full.tex',
+                                              'label\\_boundary\\_sensitivity.py', '22.7--42.3\\%', '16--29 of the 22--41')))
+
+        run('reliance_mde_audit.py', '--results', res, '--out', tmp/'reliance-mde/summary.json',
+            '--tex', tmp/'reliance-mde.tex')
+        same_file('Reliance MDE table', tmp/'reliance-mde.tex', 'reliance-mde.tex')
+        md = json.loads((tmp/'reliance-mde/summary.json').read_text())
+        dr = md['designs']
+        check('Reliance MDE: n=5 unattainable and power 0; pooled 24 effective n 5 (ICC 1.0, deff 4.8) MDE 31%/47%; units 13 54%/72%; 84-template 9%/20%; 49/84 16%/29%; observed 20.8% needs 37/79 pairs',
+              (dr[0]['mde80_p01_0'], dr[0]['mde80_p01_10'], dr[0]['power_obs_p01_0']) == (None, None, 0.0)
+              and (dr[1]['units'], dr[1]['effective_n'], dr[1]['mde80_p01_0'], dr[1]['mde80_p01_10'],
+                   dr[1]['power_obs_p01_0'], dr[1]['power_obs_p01_10']) == (24, 5.0, 0.31, 0.465, 0.3832, 0.2463)
+              and (dr[2]['units'], dr[2]['mde80_p01_0'], dr[2]['mde80_p01_10']) == (13, 0.54, 0.718)
+              and (dr[3]['units'], dr[3]['mde80_p01_0'], dr[3]['mde80_p01_10']) == (84, 0.093, 0.2)
+              and (dr[4]['units'], dr[4]['mde80_p01_0'], dr[4]['mde80_p01_10']) == (49, 0.157, 0.286)
+              and md['required_n_for_observed_effect'] == {'p01_0': 37, 'p01_10': 79}
+              and md['observed']['min_attainable_two_sided_p_n5'] == 0.0625
+              and md['family']['pilot_answers_citing_all_table_items'] == 5
+              and md['family']['est_if_rate'] == 49, str(dr[1]))
+        body_md = ''.join((PAPER/f).read_text() for f in ('005-abstract.tex', '050-results.tex', '100-conclusion.tex'))
+        read_md = (PAPER/'110-appendix.tex').read_text()
+        check('Paper quotes the reliance MDE: MDE$_{80}$ unattainable, 31%, 47%, 54%, 37 independent pairs, 9%/20%, 16%/29%, 49/84, tab:reliance-mde, reliance-mde.tex, reliance_mde_audit.py',
+              all(t in body_md for t in ('MDE$_{80}$ unattainable', '31\\%', '47\\%', '54\\%', '37 independent pairs',
+                                          '9\\%/20\\%', '16\\%/29\\%', '49/84', 'tab:reliance-mde'))
+              and all(t in read_md for t in ('tab:reliance-mde', 'reliance-mde.tex', 'reliance\\_mde\\_audit.py',
+                                              '49 of 84 templates', 'MDE$_{80}$')))
+
+        run('regime_comparison.py', '--results', res, '--out', tmp/'regime-comparison/summary.json',
+            '--tex', tmp/'regime-boundary.tex', '--tex-full', tmp/'regime-comparison.tex')
+        same_file('Regime comparison table', tmp/'regime-comparison.tex', 'regime-comparison.tex')
+        rgc = json.loads((tmp/'regime-comparison/summary.json').read_text())
+        rc_chk = rgc['checks']
+        check('Regime comparison: 8 body rows, 30 appendix rows; kernel local/hosted/all 20/30/50 answers, 15/30/45 optimal, 20/26/46 one-sided, 110/142/252 of 110/150/260 runs; claims 7/8 vs 25/69; SQLite 27/23 one-sided',
+              len(rgc['body_rows']) == 8 and len(rgc['full_rows']) == 30
+              and (rc_chk['kernel_full']['local']['n'], rc_chk['kernel_full']['hosted']['n'], rc_chk['kernel_full']['all']['n']) == (20, 30, 50)
+              and (rc_chk['kernel_full']['local']['optimal'], rc_chk['kernel_full']['hosted']['optimal'], rc_chk['kernel_full']['all']['optimal']) == (15, 30, 45)
+              and (rc_chk['kernel_full']['local']['one_sided'], rc_chk['kernel_full']['hosted']['one_sided'], rc_chk['kernel_full']['all']['one_sided']) == (20, 26, 46)
+              and (rc_chk['kernel_full']['all']['retrieval_chosen'], rc_chk['kernel_full']['all']['retrieval_citations']) == (252, 260)
+              and rc_chk['kernel_full']['claims']['local']['full'] == [7, 8] and rc_chk['kernel_full']['claims']['hosted']['full'] == [25, 69]
+              and (rc_chk['sqlite_conflict']['n'], rc_chk['sqlite_conflict']['one_sided']) == (27, 23)
+              and (rc_chk['w100']['rho'], rc_chk['w100']['V_O_W'], rc_chk['w100']['V_N_W']) == (21.562, 16.986, 10.202)
+              and rc_chk['w100']['local_3a']['n'] == 15 and rc_chk['w100']['kexaone']['n'] == 5)
+        check('Paper quotes the regime comparison: tab:regime-comparison, regime-comparison.tex, regime-boundary finding in Abstract/Intro/Results/Discussion, regime_comparison.py, 21.56%/17.96--25.26, +16.99%, +10.20%, 27/30, 25/30',
+              all(t in body_r3 for t in ('regime-boundary', 'Table~\\ref{tab:regime-comparison}', '+17.0\\%', '+10.2\\%',
+                                          '17.96--25.26', '21.56\\%', '15/15', '5/5'))
+              and all(t in read3 for t in ('tab:regime-comparison', 'regime-comparison.tex', 'regime\\_comparison.py',
+                                            '17.96--25.26', '+16.99\\%', '+10.20\\%', '27/30 held-out blocks', '25/30 held-out blocks'))
+              and 'regime-boundary finding' in (PAPER/'060-discussion.tex').read_text().lower())
+
+        run('model_version_table.py', '--results', res, '--out', tmp/'model-versions/summary.json',
+            '--tex', tmp/'model-versions.tex')
+        same_file('Model-version table', tmp/'model-versions.tex', 'model-versions.tex')
+        mv = json.loads((tmp/'model-versions/summary.json').read_text())
+        check('Model-version table: 10 main, 3 second-host, K-EXAONE, 8 judges, 4 cross-check rows; exact slugs and dates; no snapshot for hosted; pinned revisions',
+              (len(mv['main']), len(mv['second_host']), len(mv['kexaone']), len(mv['judges']), len(mv['crosscheck'])) == (10, 3, 1, 8, 4)
+              and [r['ident'] for r in mv['main'] if r['group'] == 'main'][4:] ==
+                  ['meta-llama/llama-3.3-70b-instruct', 'qwen/qwen3-235b-a22b-2507', 'deepseek/deepseek-v3.2',
+                   'nvidia/nemotron-3-ultra-550b-a55b', 'google/gemini-3.8-flash', 'google/gemini-3.1-pro-preview']
+              and {r['date'] for r in mv['main']} == {'2026-09-26', '2026-09-27'}
+              and {r['date'] for r in mv['second_host']} == {'2026-12-25'}
+              and mv['kexaone'][0]['date'] == '2026-12-25'
+              and {r['date'] for r in mv['crosscheck']} == {'2026-12-18'}
+              and sum(r['rev'] == 'no snapshot exposed' for r in mv['main'][4:]) == 5
+              and any(r['rev'].startswith('fp ') for r in mv['main'][4:])
+              and len({r['rev'] for r in mv['judges']}) == 8, str([r['ident'] for r in mv['main']]))
+        mv_tex = (PAPER/'model-versions.tex').read_text()
+        check('Paper quotes the model-version table: tab:model-versions, model-versions.tex, model_version_table.py, exact hosted slugs, 2026-09-26, 2026-12-25, pinned revisions',
+              all(t in read3 for t in ('tab:model-versions', 'model-versions.tex', 'model\\_version\\_table.py',
+                                        'pinned Hugging Face revisions'))
+              and all(t in mv_tex for t in ('google/\\allowbreak{}gemini-\\allowbreak{}3.1-\\allowbreak{}pro-\\allowbreak{}preview',
+                                             'nvidia/\\allowbreak{}nemotron-\\allowbreak{}3-\\allowbreak{}ultra-\\allowbreak{}550b-\\allowbreak{}a55b',
+                                             'qwen/\\allowbreak{}qwen3-\\allowbreak{}235b-\\allowbreak{}a22b-\\allowbreak{}2507',
+                                             'deepseek/\\allowbreak{}deepseek-\\allowbreak{}v3.2',
+                                             'meta-\\allowbreak{}llama/\\allowbreak{}llama-\\allowbreak{}3.3-\\allowbreak{}70b-\\allowbreak{}instruct',
+                                             'no snapshot exposed', '2026-09-26', '2026-12-25', 'b3546ea6', '2026-12-18'))
+              and 'Table~\\ref{tab:model-versions}' in (PAPER/'040-protocol.tex').read_text())
+
+        run('prereg_lock_audit.py', '--root', PAPER.parent, '--out', tmp/'prereg-lock/summary.json',
+            '--tex', tmp/'prereg-lock-note.tex')
+        same_file('Pre-registration lock history table', tmp/'prereg-lock-note.tex', 'prereg-lock-note.tex')
+        pl = json.loads((tmp/'prereg-lock/summary.json').read_text())
+        v1, v2 = pl['versions']['v1'], pl['versions']['v2']
+        check('Lock history: v1 6 entries (4 differed before renaming, 2 after; 0 rule changes), v2 2 entries (0 before renaming, 2 after); all current hashes match; locked hashes unchanged',
+              (v1['locked_entries'], v1['changed_before_renaming'], v1['changed_after_renaming_only'],
+               v1['current_mismatch_with_lock'], v1['rule_changes']) == (6, 4, 2, 6, 0)
+              and (v2['locked_entries'], v2['changed_before_renaming'],
+                   v2['current_mismatch_with_lock'], v2['rule_changes']) == (2, 0, 2, 0)
+              and all(r['lock_matches'] and r['current_matches'] for r in v1['entries'] + v2['entries']))
+        pl_tex = (PAPER/'prereg-lock-note.tex').read_text()
+        check('Paper quotes the lock history: tab:prereg-history, prereg-lock-note.tex, prereg_lock_audit.py, 4 differed before renaming, no candidate/rule/endpoint changed, prereg_LOCK_v2.sha256',
+              all(t in read3 for t in ('tab:prereg-history', 'prereg-lock-note.tex', 'prereg\\_lock\\_audit.py',
+                                        'no candidate, rule, endpoint or statistic changed',
+                                        'prereg\\_LOCK\\_v2.sha256', 'two one-line code fixes'))
+              and '4 differed from the released files before the neutral renaming' in pl_tex
+              and 'dba6c4cd' in pl_tex and '123e8810' in pl_tex and 'aa01ffea' in pl_tex and '5488558a' in pl_tex)
+
         if a.keep:
             if a.keep.exists():
                 shutil.rmtree(a.keep)
