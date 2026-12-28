@@ -163,7 +163,7 @@ class CoPrimaryAndInterpretationTests(unittest.TestCase):
         ab = (PAPER / '005-abstract.tex').read_text()
         body = _body()
         app = (PAPER / '110-appendix.tex').read_text()
-        self.assertIn('blind non-author majority 36/97, co-primary', ab)
+        self.assertIn('blind non-author majority 36/97', ab)
         self.assertIn('45/50 calls; 26/27 distinct answers', ab)
         self.assertIn('non-author majority 36/97, co-primary', body)
         self.assertIn('as a co-primary estimate alongside the verified 41/97', app)

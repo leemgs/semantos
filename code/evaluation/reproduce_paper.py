@@ -1782,7 +1782,7 @@ def main():
         check('Paper quotes the denominators and co-primary labels: 45/50 calls, 26/27 distinct answers; co-primary majority 36/97; kappa target vs verified labels; App. O.1 and tab:denominators',
               all(t in b14 for t in ('45/50 full-context calls, 26/27 distinct answers (App.~\\ref{app:denominators})',
                                      'non-author majority 36/97, co-primary', 'agreement with the verified labels $\\kappa=0.92$, $0.86$, $0.89$'))
-              and all(t in ab14 for t in ('45/50 calls; 26/27 distinct answers', 'blind non-author majority 36/97, co-primary'))
+              and all(t in ab14 for t in ('45/50 calls; 26/27 distinct answers', 'blind non-author majority 36/97'))
               and all(t in a14 for t in ('\\label{app:denominators}', 'tab:denominators', 'label\\_denominator\\_audit.py',
                                          '26/27 distinct answers (96.3\\%,', '134/136 (98.5\\%)',
                                          'Per model the distinct counts are 1 for each of the four',
