@@ -1,0 +1,9 @@
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+\textbf{Detector} & Flagged & TP & FP & FN & TN & Agree & $\kappa$ \\
+\midrule
+Verifier gate (this work) & 33 & 30 & 3 & 0 & 27 & 95.0\% & 0.90 \\
+Automatic proxy (current) & 18 & 14 & 4 & 16 & 26 & 66.7\% & 0.33 \\
+LLM judge (Gemini-3.1-Flash-Lite) & 40 & 29 & 11 & 1 & 19 & 80.0\% & 0.60 \\
+\bottomrule
+\end{tabular}

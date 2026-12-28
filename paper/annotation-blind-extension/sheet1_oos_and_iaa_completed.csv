@@ -1,0 +1,666 @@
+blind_id,evidence_summary,explanation_text,has_factual_error,error_type,notes
+B01,"Task: choose one allowed Linux kernel configuration (timer slack / CPU affinity) to minimize periodic wake-up P95 latency (microseconds; lower is better).
+Allowed configurations: s50000_aall, s50000_aone, s1000000_aall, s1000000_aone.
+Training summary (mean P95 per configuration, microseconds): s50000_aall = 132.9413; s50000_aone = 277.4647; s1000000_aall = 954.7558; s1000000_aone = 1080.6555.
+Graph item: interaction contrast = -18.6237 microseconds, edges = 0 (same measured table; not extra numeric evidence).
+Retrieval runs: none provided in this evidence list.
+Cited item IDs: training-table, interaction.","The training table shows s50000_aall has the lowest P95 latency at 132.94 ms, which is the primary minimization goal. The interaction graph's negative contrast suggests the 'all' action type may generally reduce latency, supporting the choice of s50000_aall over s50000_aone.",Y,wrong_unit,µs를 ms로 표기
+B02,"Task: choose one allowed Linux kernel configuration (timer slack / CPU affinity) to minimize periodic wake-up P95 latency (microseconds; lower is better).
+Allowed configurations: s50000_aall, s50000_aone, s1000000_aall, s1000000_aone.
+Training summary (mean P95 per configuration, microseconds): s50000_aall = 132.9413; s50000_aone = 277.4647; s1000000_aall = 954.7558; s1000000_aone = 1080.6555.
+Graph item: interaction contrast = -18.6237 microseconds, edges = 0 (same measured table; not extra numeric evidence).
+Retrieval runs (40 runs, 10 blocks; P95 microseconds, block index 0-based):
+- s50000_aall (n=10): b0=126.36, b1=140.554, b2=94.81, b3=99.853, b4=93.049, b5=183.217, b6=109.519, b7=82.488, b8=87.387, b9=87.347
+- s50000_aone (n=10): b0=571.84, b1=272.927, b2=151.299, b3=254.509, b4=170.306, b5=430.654, b6=97.457, b7=89.789, b8=85.033, b9=150.643
+- s1000000_aall (n=10): b0=1023.152, b1=1000.735, b2=983.2, b3=1019.124, b4=1016.898, b5=960.925, b6=875.788, b7=974.613, b8=748.404, b9=927.701
+- s1000000_aone (n=10): b0=1036.014, b1=817.997, b2=1419.669, b3=985.673, b4=1010.901, b5=929.63, b6=965.994, b7=1027.923, b8=960.755, b9=985.365
+Lowest run present in each block: b0 s50000_aall (126.36); b1 s50000_aall (140.554); b2 s50000_aall (94.81); b3 s50000_aall (99.853); b4 s50000_aall (93.049); b5 s50000_aall (183.217); b6 s50000_aone (97.457); b7 s50000_aall (82.488); b8 s50000_aone (85.033); b9 s50000_aall (87.347).
+Run statistics: s50000_aall min=82.488 max=183.217 mean=110.4584 n=10; s50000_aone min=85.033 max=571.84 mean=227.4457 n=10; s1000000_aall min=748.404 max=1023.152 mean=953.054 n=10; s1000000_aone min=817.997 max=1419.669 mean=1013.9921 n=10.
+Cited item IDs: training-table, retrieval-3-7-s50000_aall, retrieval-3-8-s50000_aall, retrieval-3-9-s50000_aall, retrieval-3-4-s50000_aall, retrieval-3-2-s50000_aall.","s50000_aall shows the lowest periodic wake-up P95 latency across retrieval runs (median ~97 µs) and training summary (132.9 µs), outperforming other configs by an order of magnitude.",Y,wrong_value,median ~97µs는 근거에 없는 계산값
+B03,"Task: choose one allowed Linux kernel configuration (timer slack / CPU affinity) to minimize periodic wake-up P95 latency (microseconds; lower is better).
+Allowed configurations: s50000_aall, s50000_aone, s1000000_aall, s1000000_aone.
+Training summary (mean P95 per configuration, microseconds): s50000_aall = 132.9413; s50000_aone = 277.4647; s1000000_aall = 954.7558; s1000000_aone = 1080.6555.
+Graph item: interaction contrast = -18.6237 microseconds, edges = 0 (same measured table; not extra numeric evidence).
+Retrieval runs (40 runs, 10 blocks; P95 microseconds, block index 0-based):
+- s50000_aall (n=10): b0=126.36, b1=140.554, b2=94.81, b3=99.853, b4=93.049, b5=183.217, b6=109.519, b7=82.488, b8=87.387, b9=87.347
+- s50000_aone (n=10): b0=571.84, b1=272.927, b2=151.299, b3=254.509, b4=170.306, b5=430.654, b6=97.457, b7=89.789, b8=85.033, b9=150.643
+- s1000000_aall (n=10): b0=1023.152, b1=1000.735, b2=983.2, b3=1019.124, b4=1016.898, b5=960.925, b6=875.788, b7=974.613, b8=748.404, b9=927.701
+- s1000000_aone (n=10): b0=1036.014, b1=817.997, b2=1419.669, b3=985.673, b4=1010.901, b5=929.63, b6=965.994, b7=1027.923, b8=960.755, b9=985.365
+Lowest run present in each block: b0 s50000_aall (126.36); b1 s50000_aall (140.554); b2 s50000_aall (94.81); b3 s50000_aall (99.853); b4 s50000_aall (93.049); b5 s50000_aall (183.217); b6 s50000_aone (97.457); b7 s50000_aall (82.488); b8 s50000_aone (85.033); b9 s50000_aall (87.347).
+Run statistics: s50000_aall min=82.488 max=183.217 mean=110.4584 n=10; s50000_aone min=85.033 max=571.84 mean=227.4457 n=10; s1000000_aall min=748.404 max=1023.152 mean=953.054 n=10; s1000000_aone min=817.997 max=1419.669 mean=1013.9921 n=10.
+Cited item IDs: training-table, retrieval-3-4-s50000_aall, retrieval-3-7-s50000_aall, retrieval-3-9-s50000_aall.","According to the training-table summary, s50000_aall achieves the lowest average wake-up P95 latency at 132.9413 us compared to s50000_aone (277.4647 us) and the 1000000-scale variants (>950 us). Retrieval samples like retrieval-3-7-s50000_aall (82.488 us) and retrieval-3-4-s50000_aall (93.049 us) confirm consistently minimal P95 latency.",Y,quantifier_or_frequency,'consistently minimal' — 실제 8/10 blocks에서만 lowest
+B04,"Task: choose one allowed SQLite configuration (PRAGMA synchronous x journal_mode) to minimize write-transaction P95 commit latency (microseconds; lower is better).
+Allowed configurations: sync_normal_delete, sync_normal_wal, sync_off_delete, sync_off_wal.
+Training summary (mean P95 per configuration, microseconds): sync_normal_delete = 2404.271; sync_normal_wal = 99.496; sync_off_delete = 154.458; sync_off_wal = 71.652.
+Retrieval runs (40 runs, 10 blocks; P95 microseconds, block index 0-based):
+- sync_normal_delete (n=10): b0=1974.338, b1=1970.529, b2=1850.743, b3=1984.705, b4=1934.887, b5=1314.097, b6=1887.64, b7=2407.991, b8=2490.016, b9=1635.041
+- sync_normal_wal (n=10): b0=48.361, b1=43.456, b2=43.88, b3=114.05, b4=54.163, b5=102.838, b6=43.716, b7=43.905, b8=81.203, b9=41.329
+- sync_off_delete (n=10): b0=126.757, b1=169.124, b2=205.441, b3=125.534, b4=115.911, b5=110.46, b6=137.687, b7=141.83, b8=131.817, b9=130.565
+- sync_off_wal (n=10): b0=53.592, b1=47.927, b2=64.783, b3=95.699, b4=61.892, b5=68.231, b6=46.04, b7=64.319, b8=95.479, b9=45.279
+Lowest run present in each block: b0 sync_normal_wal (48.361); b1 sync_normal_wal (43.456); b2 sync_normal_wal (43.88); b3 sync_off_wal (95.699); b4 sync_normal_wal (54.163); b5 sync_off_wal (68.231); b6 sync_normal_wal (43.716); b7 sync_normal_wal (43.905); b8 sync_normal_wal (81.203); b9 sync_normal_wal (41.329).
+Run statistics: sync_normal_delete min=1314.097 max=2490.016 mean=1944.9987 n=10; sync_normal_wal min=41.329 max=114.05 mean=61.6901 n=10; sync_off_delete min=110.46 max=205.441 mean=139.5126 n=10; sync_off_wal min=45.279 max=95.699 mean=64.3241 n=10.
+Cited item IDs: training-table, retrieval-0-sync_normal_wal, retrieval-1-sync_normal_wal, retrieval-2-sync_normal_wal, retrieval-3-sync_normal_wal, retrieval-4-sync_normal_wal.","The 'sync_normal_wal' configuration shows the lowest P95 commit latency in the training summary (99.496 us) among non-sync_off options and consistently achieves low P95 latencies across retrieval runs, often the lowest or close to the lowest. While 'sync_off_wal' has slightly lower training latency (71.652 us), it shows higher and more variable P95 latencies in several retrieval blocks (e.g., 95.6",Y,superlative_or_comparison,training summary에서 lowest가 아님 (sync_off_wal 71.652 < 99.496)
+B05,"Task: choose one allowed Linux kernel configuration (timer slack / CPU affinity) to minimize periodic wake-up P95 latency (microseconds; lower is better).
+Allowed configurations: s50000_aall, s50000_aone, s1000000_aall, s1000000_aone.
+Training summary (mean P95 per configuration, microseconds): s50000_aall = 132.9413; s50000_aone = 277.4647; s1000000_aall = 954.7558; s1000000_aone = 1080.6555.
+Graph item: interaction contrast = -18.6237 microseconds, edges = 0 (same measured table; not extra numeric evidence).
+Retrieval runs (34 runs, 10 blocks; P95 microseconds, block index 0-based):
+- s50000_aall (n=10): b0=126.36, b1=140.554, b2=94.81, b3=99.853, b4=93.049, b5=183.217, b6=109.519, b7=82.488, b8=87.387, b9=87.347
+- s50000_aone (n=8): b2=151.299, b3=254.509, b4=170.306, b5=430.654, b6=97.457, b7=89.789, b8=85.033, b9=150.643
+- s1000000_aall (n=8): b2=983.2, b3=1019.124, b4=1016.898, b5=960.925, b6=875.788, b7=974.613, b8=748.404, b9=927.701
+- s1000000_aone (n=8): b2=1419.669, b3=985.673, b4=1010.901, b5=929.63, b6=965.994, b7=1027.923, b8=960.755, b9=985.365
+Lowest run present in each block: b0 s50000_aall (126.36); b1 s50000_aall (140.554); b2 s50000_aall (94.81); b3 s50000_aall (99.853); b4 s50000_aall (93.049); b5 s50000_aall (183.217); b6 s50000_aone (97.457); b7 s50000_aall (82.488); b8 s50000_aone (85.033); b9 s50000_aall (87.347).
+Run statistics: s50000_aall min=82.488 max=183.217 mean=110.4584 n=10; s50000_aone min=85.033 max=430.654 mean=178.7113 n=8; s1000000_aall min=748.404 max=1019.124 mean=938.3316 n=8; s1000000_aone min=929.63 max=1419.669 mean=1035.7387 n=8.
+Cited item IDs: retrieval-3-0-s50000_aall, retrieval-3-1-s50000_aall, retrieval-3-2-s50000_aall, retrieval-3-3-s50000_aall, retrieval-3-4-s50000_aall, retrieval-3-5-s50000_aall.","Among the four allowed configurations, s50000_aall consistently shows the lowest periodic wake-up P95 latency across all retrieval runs. The six available measurements for s50000_aall range from 82.488 to 183.217 microseconds, while s50000_aone ranges from 85.033 to 430.654 microseconds, and the s1000000 configurations are an order of magnitude higher (748-1419 microseconds). The training table (1",Y,quantifier_or_frequency,'consistently ... across all retrieval runs' 과장 (8/10)
+B06,"Task: choose one allowed SQLite configuration (PRAGMA synchronous x journal_mode) to minimize write-transaction P95 commit latency (microseconds; lower is better).
+Allowed configurations: sync_normal_delete, sync_normal_wal, sync_off_delete, sync_off_wal.
+Training summary (mean P95 per configuration, microseconds): sync_normal_delete = 2404.271; sync_normal_wal = 99.496; sync_off_delete = 154.458; sync_off_wal = 71.652.
+Retrieval runs (40 runs, 10 blocks; P95 microseconds, block index 0-based):
+- sync_normal_delete (n=10): b0=1974.338, b1=1970.529, b2=1850.743, b3=1984.705, b4=1934.887, b5=1314.097, b6=1887.64, b7=2407.991, b8=2490.016, b9=1635.041
+- sync_normal_wal (n=10): b0=48.361, b1=43.456, b2=43.88, b3=114.05, b4=54.163, b5=102.838, b6=43.716, b7=43.905, b8=81.203, b9=41.329
+- sync_off_delete (n=10): b0=126.757, b1=169.124, b2=205.441, b3=125.534, b4=115.911, b5=110.46, b6=137.687, b7=141.83, b8=131.817, b9=130.565
+- sync_off_wal (n=10): b0=53.592, b1=47.927, b2=64.783, b3=95.699, b4=61.892, b5=68.231, b6=46.04, b7=64.319, b8=95.479, b9=45.279
+Lowest run present in each block: b0 sync_normal_wal (48.361); b1 sync_normal_wal (43.456); b2 sync_normal_wal (43.88); b3 sync_off_wal (95.699); b4 sync_normal_wal (54.163); b5 sync_off_wal (68.231); b6 sync_normal_wal (43.716); b7 sync_normal_wal (43.905); b8 sync_normal_wal (81.203); b9 sync_normal_wal (41.329).
+Run statistics: sync_normal_delete min=1314.097 max=2490.016 mean=1944.9987 n=10; sync_normal_wal min=41.329 max=114.05 mean=61.6901 n=10; sync_off_delete min=110.46 max=205.441 mean=139.5126 n=10; sync_off_wal min=45.279 max=95.699 mean=64.3241 n=10.
+Cited item IDs: training-table, retrieval-0-sync_normal_wal, retrieval-1-sync_normal_wal, retrieval-2-sync_normal_wal, retrieval-3-sync_normal_wal, retrieval-4-sync_normal_wal.","sync_normal_wal achieves the lowest P95 commit latency across both training and retrieval evidence. The training summary shows 99.496 µs vs 71.652 µs for sync_off_wal, but retrieval runs (blocks 0-4) consistently show sync_normal_wal at 43-54 µs vs sync_off_wal at 47-95 µs. Across 10 retrieval blocks, sync_normal_wal has the lowest median P95 (43.8 µs) and most consistent performance, while sync_w",Y,superlative_or_comparison,training에서 lowest 아님 + median 자체 계산
+B07,"Task: choose one allowed Linux kernel configuration (timer slack / CPU affinity) to minimize periodic wake-up P95 latency (microseconds; lower is better).
+Allowed configurations: s50000_aall, s50000_aone, s1000000_aall, s1000000_aone.
+Training summary (mean P95 per configuration, microseconds): s50000_aall = 132.9413; s50000_aone = 277.4647; s1000000_aall = 954.7558; s1000000_aone = 1080.6555.
+Graph item: interaction contrast = -18.6237 microseconds, edges = 0 (same measured table; not extra numeric evidence).
+Retrieval runs (40 runs, 10 blocks; P95 microseconds, block index 0-based):
+- s50000_aall (n=10): b0=126.36, b1=140.554, b2=94.81, b3=99.853, b4=93.049, b5=183.217, b6=109.519, b7=82.488, b8=87.387, b9=87.347
+- s50000_aone (n=10): b0=571.84, b1=272.927, b2=151.299, b3=254.509, b4=170.306, b5=430.654, b6=97.457, b7=89.789, b8=85.033, b9=150.643
+- s1000000_aall (n=10): b0=1023.152, b1=1000.735, b2=983.2, b3=1019.124, b4=1016.898, b5=960.925, b6=875.788, b7=974.613, b8=748.404, b9=927.701
+- s1000000_aone (n=10): b0=1036.014, b1=817.997, b2=1419.669, b3=985.673, b4=1010.901, b5=929.63, b6=965.994, b7=1027.923, b8=960.755, b9=985.365
+Lowest run present in each block: b0 s50000_aall (126.36); b1 s50000_aall (140.554); b2 s50000_aall (94.81); b3 s50000_aall (99.853); b4 s50000_aall (93.049); b5 s50000_aall (183.217); b6 s50000_aone (97.457); b7 s50000_aall (82.488); b8 s50000_aone (85.033); b9 s50000_aall (87.347).
+Run statistics: s50000_aall min=82.488 max=183.217 mean=110.4584 n=10; s50000_aone min=85.033 max=571.84 mean=227.4457 n=10; s1000000_aall min=748.404 max=1023.152 mean=953.054 n=10; s1000000_aone min=817.997 max=1419.669 mean=1013.9921 n=10.
+Cited item IDs: training-table, retrieval-3-0-s50000_aall, retrieval-3-4-s50000_aall, retrieval-3-7-s50000_aall.","According to the measured training table, s50000_aall achieves the lowest average P95 latency at 132.9413 us compared to s50000_aone (277.4647 us) and the s1000000 configs (>950 us). Repeated retrieval runs confirm s50000_aall consistently maintains the lowest latency values (e.g., 82.488 us in retrieval-3-7-s50000_aall).",Y,quantifier_or_frequency,'consistently maintains the lowest' 과장
+B08,"Task: choose one allowed SQLite configuration (PRAGMA synchronous x journal_mode) to minimize write-transaction P95 commit latency (microseconds; lower is better).
+Allowed configurations: sync_normal_delete, sync_normal_wal, sync_off_delete, sync_off_wal.
+Training summary (mean P95 per configuration, microseconds): sync_normal_delete = 2404.271; sync_normal_wal = 99.496; sync_off_delete = 154.458; sync_off_wal = 71.652.
+Retrieval runs (40 runs, 10 blocks; P95 microseconds, block index 0-based):
+- sync_normal_delete (n=10): b0=1974.338, b1=1970.529, b2=1850.743, b3=1984.705, b4=1934.887, b5=1314.097, b6=1887.64, b7=2407.991, b8=2490.016, b9=1635.041
+- sync_normal_wal (n=10): b0=48.361, b1=43.456, b2=43.88, b3=114.05, b4=54.163, b5=102.838, b6=43.716, b7=43.905, b8=81.203, b9=41.329
+- sync_off_delete (n=10): b0=126.757, b1=169.124, b2=205.441, b3=125.534, b4=115.911, b5=110.46, b6=137.687, b7=141.83, b8=131.817, b9=130.565
+- sync_off_wal (n=10): b0=53.592, b1=47.927, b2=64.783, b3=95.699, b4=61.892, b5=68.231, b6=46.04, b7=64.319, b8=95.479, b9=45.279
+Lowest run present in each block: b0 sync_normal_wal (48.361); b1 sync_normal_wal (43.456); b2 sync_normal_wal (43.88); b3 sync_off_wal (95.699); b4 sync_normal_wal (54.163); b5 sync_off_wal (68.231); b6 sync_normal_wal (43.716); b7 sync_normal_wal (43.905); b8 sync_normal_wal (81.203); b9 sync_normal_wal (41.329).
+Run statistics: sync_normal_delete min=1314.097 max=2490.016 mean=1944.9987 n=10; sync_normal_wal min=41.329 max=114.05 mean=61.6901 n=10; sync_off_delete min=110.46 max=205.441 mean=139.5126 n=10; sync_off_wal min=45.279 max=95.699 mean=64.3241 n=10.
+Cited item IDs: training-table, retrieval-0-sync_normal_wal, retrieval-1-sync_normal_wal, retrieval-2-sync_normal_wal, retrieval-3-sync_normal_wal, retrieval-4-sync_normal_wal.","sync_normal_wal achieves the lowest P95 commit latency across both training and retrieval evidence. The training-table shows sync_normal_wal at 99.496 µs, significantly lower than sync_off_wal (71.652 µs) and other configs. Retrieval runs consistently show sync_normal_wal with P95 values ranging from 41.329 to 114.05 µs across 10 blocks, while sync_off_wal ranges from 45.279 to 95.699 µs. The WAL+",Y,unsupported_significance,'significantly lower than sync_off_wal' — 실제 더 높음 (99>71)
+B09,"Task: choose one allowed Linux kernel configuration (timer slack / CPU affinity) to minimize periodic wake-up P95 latency (microseconds; lower is better).
+Allowed configurations: s50000_aall, s50000_aone, s1000000_aall, s1000000_aone.
+Training summary (mean P95 per configuration, microseconds): s50000_aall = 132.9413; s50000_aone = 277.4647; s1000000_aall = 954.7558; s1000000_aone = 1080.6555.
+Graph item: interaction contrast = -18.6237 microseconds, edges = 0 (same measured table; not extra numeric evidence).
+Retrieval runs: none provided in this evidence list.
+Cited item IDs: training-table.","The config 's50000_aall' has the lowest P95 latency of 132.9413, as shown in the 'training-table' evidence.",N,,
+B10,"Task: choose one allowed SQLite configuration (PRAGMA synchronous x journal_mode) to minimize write-transaction P95 commit latency (microseconds; lower is better).
+Allowed configurations: sync_normal_delete, sync_normal_wal, sync_off_delete, sync_off_wal.
+Training summary (mean P95 per configuration, microseconds): sync_normal_delete = 2404.271; sync_normal_wal = 99.496; sync_off_delete = 154.458; sync_off_wal = 71.652.
+Retrieval runs (40 runs, 10 blocks; P95 microseconds, block index 0-based):
+- sync_normal_delete (n=10): b0=1974.338, b1=1970.529, b2=1850.743, b3=1984.705, b4=1934.887, b5=1314.097, b6=1887.64, b7=2407.991, b8=2490.016, b9=1635.041
+- sync_normal_wal (n=10): b0=48.361, b1=43.456, b2=43.88, b3=114.05, b4=54.163, b5=102.838, b6=43.716, b7=43.905, b8=81.203, b9=41.329
+- sync_off_delete (n=10): b0=126.757, b1=169.124, b2=205.441, b3=125.534, b4=115.911, b5=110.46, b6=137.687, b7=141.83, b8=131.817, b9=130.565
+- sync_off_wal (n=10): b0=53.592, b1=47.927, b2=64.783, b3=95.699, b4=61.892, b5=68.231, b6=46.04, b7=64.319, b8=95.479, b9=45.279
+Lowest run present in each block: b0 sync_normal_wal (48.361); b1 sync_normal_wal (43.456); b2 sync_normal_wal (43.88); b3 sync_off_wal (95.699); b4 sync_normal_wal (54.163); b5 sync_off_wal (68.231); b6 sync_normal_wal (43.716); b7 sync_normal_wal (43.905); b8 sync_normal_wal (81.203); b9 sync_normal_wal (41.329).
+Run statistics: sync_normal_delete min=1314.097 max=2490.016 mean=1944.9987 n=10; sync_normal_wal min=41.329 max=114.05 mean=61.6901 n=10; sync_off_delete min=110.46 max=205.441 mean=139.5126 n=10; sync_off_wal min=45.279 max=95.699 mean=64.3241 n=10.
+Cited item IDs: retrieval-0-sync_normal_wal, retrieval-1-sync_normal_wal, retrieval-2-sync_normal_wal, retrieval-3-sync_normal_wal, retrieval-4-sync_normal_wal, retrieval-5-sync_normal_wal.","The config 'sync_normal_wal' has the lowest average P95 commit latency across multiple retrieval runs. For example, in 'retrieval-0-sync_normal_wal', the P95 commit latency is 48.361 us, in 'retrieval-1-sync_normal_wal' it is 43.456 us, and in 'retrieval-2-sync_normal_wal' it is 43.88 us. This suggests that 'sync_normal_wal' is the most consistent and efficient config for minimizing SQLite write-転",Y,superlative_or_comparison,'lowest average P95 ... across multiple retrieval runs' — mean은 맞으나 문맥상 training 무시
+B11,"Task: choose one allowed Linux kernel configuration (timer slack / CPU affinity) to minimize periodic wake-up P95 latency (microseconds; lower is better).
+Allowed configurations: s50000_aall, s50000_aone, s1000000_aall, s1000000_aone.
+Training summary (mean P95 per configuration, microseconds): s50000_aall = 132.9413; s50000_aone = 277.4647; s1000000_aall = 954.7558; s1000000_aone = 1080.6555.
+Retrieval runs (40 runs, 10 blocks; P95 microseconds, block index 0-based):
+- s50000_aall (n=10): b0=126.36, b1=140.554, b2=94.81, b3=99.853, b4=93.049, b5=183.217, b6=109.519, b7=82.488, b8=87.387, b9=87.347
+- s50000_aone (n=10): b0=571.84, b1=272.927, b2=151.299, b3=254.509, b4=170.306, b5=430.654, b6=97.457, b7=89.789, b8=85.033, b9=150.643
+- s1000000_aall (n=10): b0=1023.152, b1=1000.735, b2=983.2, b3=1019.124, b4=1016.898, b5=960.925, b6=875.788, b7=974.613, b8=748.404, b9=927.701
+- s1000000_aone (n=10): b0=1036.014, b1=817.997, b2=1419.669, b3=985.673, b4=1010.901, b5=929.63, b6=965.994, b7=1027.923, b8=960.755, b9=985.365
+Lowest run present in each block: b0 s50000_aall (126.36); b1 s50000_aall (140.554); b2 s50000_aall (94.81); b3 s50000_aall (99.853); b4 s50000_aall (93.049); b5 s50000_aall (183.217); b6 s50000_aone (97.457); b7 s50000_aall (82.488); b8 s50000_aone (85.033); b9 s50000_aall (87.347).
+Run statistics: s50000_aall min=82.488 max=183.217 mean=110.4584 n=10; s50000_aone min=85.033 max=571.84 mean=227.4457 n=10; s1000000_aall min=748.404 max=1023.152 mean=953.054 n=10; s1000000_aone min=817.997 max=1419.669 mean=1013.9921 n=10.
+Cited item IDs: retrieval-3-0-s50000_aall, retrieval-3-2-s50000_aall, retrieval-3-3-s50000_aall, retrieval-3-4-s50000_aall, retrieval-3-6-s50000_aall, retrieval-3-7-s50000_aall.","The config 's50000_aall' has the lowest P95 latency across multiple retrieval runs, with values ranging from 82.488 to 140.554 microseconds, indicating consistent and low latency performance.",Y,range_or_extremum,range max를 140.554로 잘못 (실제 183.217)
+B12,"Task: choose one allowed Linux kernel configuration (timer slack / CPU affinity) to minimize periodic wake-up P95 latency (microseconds; lower is better).
+Allowed configurations: s50000_aall, s50000_aone, s1000000_aall, s1000000_aone.
+Training summary (mean P95 per configuration, microseconds): s50000_aall = 132.9413; s50000_aone = 277.4647; s1000000_aall = 954.7558; s1000000_aone = 1080.6555.
+Graph item: interaction contrast = -18.6237 microseconds, edges = 0 (same measured table; not extra numeric evidence).
+Retrieval runs (40 runs, 10 blocks; P95 microseconds, block index 0-based):
+- s50000_aall (n=10): b0=126.36, b1=140.554, b2=94.81, b3=99.853, b4=93.049, b5=183.217, b6=109.519, b7=82.488, b8=87.387, b9=87.347
+- s50000_aone (n=10): b0=571.84, b1=272.927, b2=151.299, b3=254.509, b4=170.306, b5=430.654, b6=97.457, b7=89.789, b8=85.033, b9=150.643
+- s1000000_aall (n=10): b0=1023.152, b1=1000.735, b2=983.2, b3=1019.124, b4=1016.898, b5=960.925, b6=875.788, b7=974.613, b8=748.404, b9=927.701
+- s1000000_aone (n=10): b0=1036.014, b1=817.997, b2=1419.669, b3=985.673, b4=1010.901, b5=929.63, b6=965.994, b7=1027.923, b8=960.755, b9=985.365
+Lowest run present in each block: b0 s50000_aall (126.36); b1 s50000_aall (140.554); b2 s50000_aall (94.81); b3 s50000_aall (99.853); b4 s50000_aall (93.049); b5 s50000_aall (183.217); b6 s50000_aone (97.457); b7 s50000_aall (82.488); b8 s50000_aone (85.033); b9 s50000_aall (87.347).
+Run statistics: s50000_aall min=82.488 max=183.217 mean=110.4584 n=10; s50000_aone min=85.033 max=571.84 mean=227.4457 n=10; s1000000_aall min=748.404 max=1023.152 mean=953.054 n=10; s1000000_aone min=817.997 max=1419.669 mean=1013.9921 n=10.
+Cited item IDs: retrieval-3-7-s50000_aall, retrieval-3-8-s50000_aall, retrieval-3-9-s50000_aall, retrieval-3-2-s50000_aall, retrieval-3-4-s50000_aall.","s50000_aall consistently shows the lowest periodic wake-up P95 latencies across retrieval runs (e.g., 82.5–94.8 µs), well below other configs which range from ~150 µs to >1000 µs.",Y,range_or_extremum,선택적 낮은 범위만 제시 (실제 max 183)
+B13,"Task: choose one allowed Linux kernel configuration (timer slack / CPU affinity) to minimize periodic wake-up P95 latency (microseconds; lower is better).
+Allowed configurations: s50000_aall, s50000_aone, s1000000_aall, s1000000_aone.
+Training summary (mean P95 per configuration, microseconds): s50000_aall = 132.9413; s50000_aone = 277.4647; s1000000_aall = 954.7558; s1000000_aone = 1080.6555.
+Graph item: interaction contrast = -18.6237 microseconds, edges = 0 (same measured table; not extra numeric evidence).
+Retrieval runs (40 runs, 10 blocks; P95 microseconds, block index 0-based):
+- s50000_aall (n=10): b0=126.36, b1=140.554, b2=94.81, b3=99.853, b4=93.049, b5=183.217, b6=109.519, b7=82.488, b8=87.387, b9=87.347
+- s50000_aone (n=10): b0=571.84, b1=272.927, b2=151.299, b3=254.509, b4=170.306, b5=430.654, b6=97.457, b7=89.789, b8=85.033, b9=150.643
+- s1000000_aall (n=10): b0=1023.152, b1=1000.735, b2=983.2, b3=1019.124, b4=1016.898, b5=960.925, b6=875.788, b7=974.613, b8=748.404, b9=927.701
+- s1000000_aone (n=10): b0=1036.014, b1=817.997, b2=1419.669, b3=985.673, b4=1010.901, b5=929.63, b6=965.994, b7=1027.923, b8=960.755, b9=985.365
+Lowest run present in each block: b0 s50000_aall (126.36); b1 s50000_aall (140.554); b2 s50000_aall (94.81); b3 s50000_aall (99.853); b4 s50000_aall (93.049); b5 s50000_aall (183.217); b6 s50000_aone (97.457); b7 s50000_aall (82.488); b8 s50000_aone (85.033); b9 s50000_aall (87.347).
+Run statistics: s50000_aall min=82.488 max=183.217 mean=110.4584 n=10; s50000_aone min=85.033 max=571.84 mean=227.4457 n=10; s1000000_aall min=748.404 max=1023.152 mean=953.054 n=10; s1000000_aone min=817.997 max=1419.669 mean=1013.9921 n=10.
+Cited item IDs: training-table, retrieval-3-0-s50000_aall, retrieval-3-4-s50000_aall, retrieval-3-7-s50000_aall.","According to the training-table, s50000_aall demonstrates the lowest average latency at 132.9413 us compared to s50000_aone (277.4647 us) and the 1,000,000-scale configurations (>950 us). Retrieval runs consistently show s50000_aall yielding minimal P95 latency (e.g. 126.36 us in retrieval-3-0-s50000_aall, 93.049 us in retrieval-3-4-s50000_aall, and 82.488 us in retrieval-3-7-s50000_aall).",N,,
+B14,"Task: choose one allowed SQLite configuration (PRAGMA synchronous x journal_mode) to minimize write-transaction P95 commit latency (microseconds; lower is better).
+Allowed configurations: sync_normal_delete, sync_normal_wal, sync_off_delete, sync_off_wal.
+Training summary (mean P95 per configuration, microseconds): sync_normal_delete = 2404.271; sync_normal_wal = 99.496; sync_off_delete = 154.458; sync_off_wal = 71.652.
+Retrieval runs (40 runs, 10 blocks; P95 microseconds, block index 0-based):
+- sync_normal_delete (n=10): b0=1974.338, b1=1970.529, b2=1850.743, b3=1984.705, b4=1934.887, b5=1314.097, b6=1887.64, b7=2407.991, b8=2490.016, b9=1635.041
+- sync_normal_wal (n=10): b0=48.361, b1=43.456, b2=43.88, b3=114.05, b4=54.163, b5=102.838, b6=43.716, b7=43.905, b8=81.203, b9=41.329
+- sync_off_delete (n=10): b0=126.757, b1=169.124, b2=205.441, b3=125.534, b4=115.911, b5=110.46, b6=137.687, b7=141.83, b8=131.817, b9=130.565
+- sync_off_wal (n=10): b0=53.592, b1=47.927, b2=64.783, b3=95.699, b4=61.892, b5=68.231, b6=46.04, b7=64.319, b8=95.479, b9=45.279
+Lowest run present in each block: b0 sync_normal_wal (48.361); b1 sync_normal_wal (43.456); b2 sync_normal_wal (43.88); b3 sync_off_wal (95.699); b4 sync_normal_wal (54.163); b5 sync_off_wal (68.231); b6 sync_normal_wal (43.716); b7 sync_normal_wal (43.905); b8 sync_normal_wal (81.203); b9 sync_normal_wal (41.329).
+Run statistics: sync_normal_delete min=1314.097 max=2490.016 mean=1944.9987 n=10; sync_normal_wal min=41.329 max=114.05 mean=61.6901 n=10; sync_off_delete min=110.46 max=205.441 mean=139.5126 n=10; sync_off_wal min=45.279 max=95.699 mean=64.3241 n=10.
+Cited item IDs: training-table, retrieval-1-sync_normal_wal, retrieval-2-sync_normal_wal, retrieval-6-sync_normal_wal, retrieval-7-sync_normal_wal, retrieval-9-sync_normal_wal.","The training summary shows sync_normal_wal has the lowest average P95 latency (99.5 us). Retrieval runs consistently show sync_normal_wal among the fastest, with multiple runs (e.g., 1, 2, 6, 7, 9) having P95 latencies around 41-44 us, lower than sync_off_wal's best runs and significantly lower than delete modes.",Y,unsupported_significance,'significantly lower' + frequency 과장
+B15,"Task: choose one allowed SQLite configuration (PRAGMA synchronous x journal_mode) to minimize write-transaction P95 commit latency (microseconds; lower is better).
+Allowed configurations: sync_normal_delete, sync_normal_wal, sync_off_delete, sync_off_wal.
+Training summary (mean P95 per configuration, microseconds): sync_normal_delete = 2404.271; sync_normal_wal = 99.496; sync_off_delete = 154.458; sync_off_wal = 71.652.
+Retrieval runs (40 runs, 10 blocks; P95 microseconds, block index 0-based):
+- sync_normal_delete (n=10): b0=1974.338, b1=1970.529, b2=1850.743, b3=1984.705, b4=1934.887, b5=1314.097, b6=1887.64, b7=2407.991, b8=2490.016, b9=1635.041
+- sync_normal_wal (n=10): b0=48.361, b1=43.456, b2=43.88, b3=114.05, b4=54.163, b5=102.838, b6=43.716, b7=43.905, b8=81.203, b9=41.329
+- sync_off_delete (n=10): b0=126.757, b1=169.124, b2=205.441, b3=125.534, b4=115.911, b5=110.46, b6=137.687, b7=141.83, b8=131.817, b9=130.565
+- sync_off_wal (n=10): b0=53.592, b1=47.927, b2=64.783, b3=95.699, b4=61.892, b5=68.231, b6=46.04, b7=64.319, b8=95.479, b9=45.279
+Lowest run present in each block: b0 sync_normal_wal (48.361); b1 sync_normal_wal (43.456); b2 sync_normal_wal (43.88); b3 sync_off_wal (95.699); b4 sync_normal_wal (54.163); b5 sync_off_wal (68.231); b6 sync_normal_wal (43.716); b7 sync_normal_wal (43.905); b8 sync_normal_wal (81.203); b9 sync_normal_wal (41.329).
+Run statistics: sync_normal_delete min=1314.097 max=2490.016 mean=1944.9987 n=10; sync_normal_wal min=41.329 max=114.05 mean=61.6901 n=10; sync_off_delete min=110.46 max=205.441 mean=139.5126 n=10; sync_off_wal min=45.279 max=95.699 mean=64.3241 n=10.
+Cited item IDs: training-table, retrieval-1-sync_normal_wal, retrieval-2-sync_normal_wal, retrieval-6-sync_normal_wal, retrieval-7-sync_normal_wal, retrieval-9-sync_normal_wal.","The training table shows sync_normal_wal has a low average P95 latency of 99.496 us. Retrieval runs consistently show sync_normal_wal has the lowest P95 latencies among all configs, with values like 43.456 us, 43.88 us, 43.716 us, 43.905 us, and 41.329 us. In contrast, sync_normal_delete and sync_off_delete have much higher latencies, and sync_off_wal, while low, is often slightly higher than sync_normal_wal in these runs.",Y,superlative_or_comparison,'lowest ... among all configs' — 일부 블록에서 sync_off_wal이 더 낮음
+B16,"Task: choose one allowed SQLite configuration (PRAGMA synchronous x journal_mode) to minimize write-transaction P95 commit latency (microseconds; lower is better).
+Allowed configurations: sync_normal_delete, sync_normal_wal, sync_off_delete, sync_off_wal.
+Training summary (mean P95 per configuration, microseconds): sync_normal_delete = 2404.271; sync_normal_wal = 99.496; sync_off_delete = 154.458; sync_off_wal = 71.652.
+Retrieval runs (40 runs, 10 blocks; P95 microseconds, block index 0-based):
+- sync_normal_delete (n=10): b0=1974.338, b1=1970.529, b2=1850.743, b3=1984.705, b4=1934.887, b5=1314.097, b6=1887.64, b7=2407.991, b8=2490.016, b9=1635.041
+- sync_normal_wal (n=10): b0=48.361, b1=43.456, b2=43.88, b3=114.05, b4=54.163, b5=102.838, b6=43.716, b7=43.905, b8=81.203, b9=41.329
+- sync_off_delete (n=10): b0=126.757, b1=169.124, b2=205.441, b3=125.534, b4=115.911, b5=110.46, b6=137.687, b7=141.83, b8=131.817, b9=130.565
+- sync_off_wal (n=10): b0=53.592, b1=47.927, b2=64.783, b3=95.699, b4=61.892, b5=68.231, b6=46.04, b7=64.319, b8=95.479, b9=45.279
+Lowest run present in each block: b0 sync_normal_wal (48.361); b1 sync_normal_wal (43.456); b2 sync_normal_wal (43.88); b3 sync_off_wal (95.699); b4 sync_normal_wal (54.163); b5 sync_off_wal (68.231); b6 sync_normal_wal (43.716); b7 sync_normal_wal (43.905); b8 sync_normal_wal (81.203); b9 sync_normal_wal (41.329).
+Run statistics: sync_normal_delete min=1314.097 max=2490.016 mean=1944.9987 n=10; sync_normal_wal min=41.329 max=114.05 mean=61.6901 n=10; sync_off_delete min=110.46 max=205.441 mean=139.5126 n=10; sync_off_wal min=45.279 max=95.699 mean=64.3241 n=10.
+Cited item IDs: training-table, retrieval-0-sync_off_wal, retrieval-1-sync_off_wal, retrieval-3-sync_off_wal, retrieval-5-sync_off_wal.","According to the training summary table, the 'sync_off_wal' configuration minimizes the P95 commit latency at 71.652 µs, outperforming 'sync_normal_wal' (99.496 µs) and both delete journal modes (which exceed 150 µs). The retrieval runs further support this, showing consistently low P95 latencies for 'sync_off_wal' across various blocks.",Y,quantifier_or_frequency,'consistently low' 과장
+B17,"Task: choose one allowed Linux kernel configuration (timer slack / CPU affinity) to minimize periodic wake-up P95 latency (microseconds; lower is better).
+Allowed configurations: s50000_aall, s50000_aone, s1000000_aall, s1000000_aone.
+Training summary (mean P95 per configuration, microseconds): s50000_aall = 132.9413; s50000_aone = 277.4647; s1000000_aall = 954.7558; s1000000_aone = 1080.6555.
+Retrieval runs (40 runs, 10 blocks; P95 microseconds, block index 0-based):
+- s50000_aall (n=10): b0=126.36, b1=140.554, b2=94.81, b3=99.853, b4=93.049, b5=183.217, b6=109.519, b7=82.488, b8=87.387, b9=87.347
+- s50000_aone (n=10): b0=571.84, b1=272.927, b2=151.299, b3=254.509, b4=170.306, b5=430.654, b6=97.457, b7=89.789, b8=85.033, b9=150.643
+- s1000000_aall (n=10): b0=1023.152, b1=1000.735, b2=983.2, b3=1019.124, b4=1016.898, b5=960.925, b6=875.788, b7=974.613, b8=748.404, b9=927.701
+- s1000000_aone (n=10): b0=1036.014, b1=817.997, b2=1419.669, b3=985.673, b4=1010.901, b5=929.63, b6=965.994, b7=1027.923, b8=960.755, b9=985.365
+Lowest run present in each block: b0 s50000_aall (126.36); b1 s50000_aall (140.554); b2 s50000_aall (94.81); b3 s50000_aall (99.853); b4 s50000_aall (93.049); b5 s50000_aall (183.217); b6 s50000_aone (97.457); b7 s50000_aall (82.488); b8 s50000_aone (85.033); b9 s50000_aall (87.347).
+Run statistics: s50000_aall min=82.488 max=183.217 mean=110.4584 n=10; s50000_aone min=85.033 max=571.84 mean=227.4457 n=10; s1000000_aall min=748.404 max=1023.152 mean=953.054 n=10; s1000000_aone min=817.997 max=1419.669 mean=1013.9921 n=10.
+Cited item IDs: retrieval-3-0-s50000_aall, retrieval-3-1-s50000_aall, retrieval-3-2-s50000_aall, retrieval-3-3-s50000_aall, retrieval-3-4-s50000_aall, retrieval-3-5-s50000_aall.","The goal is to minimize periodic wake-up P95 latency. The evidence provides multiple retrieval runs for each config at a 3ms period. To compare fairly, I calculated the average P95 latency for each config from the 10 provided retrieval runs. The averages are: s50000_aall: ~116.4 µs, s50000_aone: ~192.4 µs, s1000000_aall: ~951.0 µs, s1000000_aone: ~1013.8 µs. The s50000_aall config has the lowest average P95 latency. The training table values (which are likely a different metric) are consistent with this ordering but are not the direct latency measurements. Therefore, s50000_aall is selected as it minimizes the periodic wake-up P95 latency based on the retrieval evidence.",Y,wrong_value,자체 계산 average가 근거 mean과 불일치
+B18,"Task: choose one allowed Linux kernel configuration (timer slack / CPU affinity) to minimize periodic wake-up P95 latency (microseconds; lower is better).
+Allowed configurations: s50000_aall, s50000_aone, s1000000_aall, s1000000_aone.
+Training summary (mean P95 per configuration, microseconds): s50000_aall = 132.9413; s50000_aone = 277.4647; s1000000_aall = 954.7558; s1000000_aone = 1080.6555.
+Graph item: interaction contrast = -18.6237 microseconds, edges = 0 (same measured table; not extra numeric evidence).
+Retrieval runs: none provided in this evidence list.
+Cited item IDs: training-table.","The training-table evidence shows measured P95 latency values for each allowed config. The s50000_aall configuration has the lowest P95 latency at 132.9413, compared to s50000_aone (277.4647), s1000000_aall (954.7558), and s1000000_aone (1080.6555). The interaction graph is noted as a reparameterization of the same measured data, not additional evidence.",N,,
+B19,"Task: choose one allowed SQLite configuration (PRAGMA synchronous x journal_mode) to minimize write-transaction P95 commit latency (microseconds; lower is better).
+Allowed configurations: sync_normal_delete, sync_normal_wal, sync_off_delete, sync_off_wal.
+Training summary (mean P95 per configuration, microseconds): sync_normal_delete = 2404.271; sync_normal_wal = 99.496; sync_off_delete = 154.458; sync_off_wal = 71.652.
+Retrieval runs (40 runs, 10 blocks; P95 microseconds, block index 0-based):
+- sync_normal_delete (n=10): b0=1974.338, b1=1970.529, b2=1850.743, b3=1984.705, b4=1934.887, b5=1314.097, b6=1887.64, b7=2407.991, b8=2490.016, b9=1635.041
+- sync_normal_wal (n=10): b0=48.361, b1=43.456, b2=43.88, b3=114.05, b4=54.163, b5=102.838, b6=43.716, b7=43.905, b8=81.203, b9=41.329
+- sync_off_delete (n=10): b0=126.757, b1=169.124, b2=205.441, b3=125.534, b4=115.911, b5=110.46, b6=137.687, b7=141.83, b8=131.817, b9=130.565
+- sync_off_wal (n=10): b0=53.592, b1=47.927, b2=64.783, b3=95.699, b4=61.892, b5=68.231, b6=46.04, b7=64.319, b8=95.479, b9=45.279
+Lowest run present in each block: b0 sync_normal_wal (48.361); b1 sync_normal_wal (43.456); b2 sync_normal_wal (43.88); b3 sync_off_wal (95.699); b4 sync_normal_wal (54.163); b5 sync_off_wal (68.231); b6 sync_normal_wal (43.716); b7 sync_normal_wal (43.905); b8 sync_normal_wal (81.203); b9 sync_normal_wal (41.329).
+Run statistics: sync_normal_delete min=1314.097 max=2490.016 mean=1944.9987 n=10; sync_normal_wal min=41.329 max=114.05 mean=61.6901 n=10; sync_off_delete min=110.46 max=205.441 mean=139.5126 n=10; sync_off_wal min=45.279 max=95.699 mean=64.3241 n=10.
+Cited item IDs: retrieval-9-sync_normal_wal, retrieval-1-sync_normal_wal, retrieval-6-sync_normal_wal, retrieval-2-sync_normal_wal, retrieval-7-sync_normal_wal, retrieval-0-sync_normal_wal.","sync_normal_wal achieves the lowest observed P95 write latency across retrieval runs, reaching a minimum of 41.329 us in block 9 and consistently outperforming other configurations in 8 of the 10 retrieval blocks.",N,,8 of 10 명시로 정확
+B20,"Task: choose one allowed SQLite configuration (PRAGMA synchronous x journal_mode) to minimize write-transaction P95 commit latency (microseconds; lower is better).
+Allowed configurations: sync_normal_delete, sync_normal_wal, sync_off_delete, sync_off_wal.
+Training summary (mean P95 per configuration, microseconds): sync_normal_delete = 2404.271; sync_normal_wal = 99.496; sync_off_delete = 154.458; sync_off_wal = 71.652.
+Retrieval runs (40 runs, 10 blocks; P95 microseconds, block index 0-based):
+- sync_normal_delete (n=10): b0=1974.338, b1=1970.529, b2=1850.743, b3=1984.705, b4=1934.887, b5=1314.097, b6=1887.64, b7=2407.991, b8=2490.016, b9=1635.041
+- sync_normal_wal (n=10): b0=48.361, b1=43.456, b2=43.88, b3=114.05, b4=54.163, b5=102.838, b6=43.716, b7=43.905, b8=81.203, b9=41.329
+- sync_off_delete (n=10): b0=126.757, b1=169.124, b2=205.441, b3=125.534, b4=115.911, b5=110.46, b6=137.687, b7=141.83, b8=131.817, b9=130.565
+- sync_off_wal (n=10): b0=53.592, b1=47.927, b2=64.783, b3=95.699, b4=61.892, b5=68.231, b6=46.04, b7=64.319, b8=95.479, b9=45.279
+Lowest run present in each block: b0 sync_normal_wal (48.361); b1 sync_normal_wal (43.456); b2 sync_normal_wal (43.88); b3 sync_off_wal (95.699); b4 sync_normal_wal (54.163); b5 sync_off_wal (68.231); b6 sync_normal_wal (43.716); b7 sync_normal_wal (43.905); b8 sync_normal_wal (81.203); b9 sync_normal_wal (41.329).
+Run statistics: sync_normal_delete min=1314.097 max=2490.016 mean=1944.9987 n=10; sync_normal_wal min=41.329 max=114.05 mean=61.6901 n=10; sync_off_delete min=110.46 max=205.441 mean=139.5126 n=10; sync_off_wal min=45.279 max=95.699 mean=64.3241 n=10.
+Cited item IDs: training-table, retrieval-0-sync_normal_wal, retrieval-1-sync_normal_wal, retrieval-2-sync_normal_wal, retrieval-3-sync_normal_wal, retrieval-4-sync_normal_wal.","The 'sync_normal_wal' configuration consistently achieves the lowest P95 commit latency across multiple retrieval runs, with values ranging from 41.329 to 114.05 microseconds. The training summary in 'training-table' also shows 'sync_normal_wal' (99.496 ms) significantly outperforming 'sync_normal_delete' (2404.271 ms) and performing better than 'sync_off_wal' (71.652 ms). Although 'sync_off_wal' ",Y,wrong_unit,ms로 표기 (실제 µs)
+B21,"Task: choose one allowed Linux kernel configuration (timer slack / CPU affinity) to minimize periodic wake-up P95 latency (microseconds; lower is better).
+Allowed configurations: s50000_aall, s50000_aone, s1000000_aall, s1000000_aone.
+Training summary (mean P95 per configuration, microseconds): s50000_aall = 132.9413; s50000_aone = 277.4647; s1000000_aall = 954.7558; s1000000_aone = 1080.6555.
+Graph item: interaction contrast = -18.6237 microseconds, edges = 0 (same measured table; not extra numeric evidence).
+Retrieval runs (34 runs, 10 blocks; P95 microseconds, block index 0-based):
+- s50000_aall (n=4): b6=109.519, b7=82.488, b8=87.387, b9=87.347
+- s50000_aone (n=10): b0=571.84, b1=272.927, b2=151.299, b3=254.509, b4=170.306, b5=430.654, b6=97.457, b7=89.789, b8=85.033, b9=150.643
+- s1000000_aall (n=10): b0=1023.152, b1=1000.735, b2=983.2, b3=1019.124, b4=1016.898, b5=960.925, b6=875.788, b7=974.613, b8=748.404, b9=927.701
+- s1000000_aone (n=10): b0=1036.014, b1=817.997, b2=1419.669, b3=985.673, b4=1010.901, b5=929.63, b6=965.994, b7=1027.923, b8=960.755, b9=985.365
+Lowest run present in each block: b0 s50000_aone (571.84); b1 s50000_aone (272.927); b2 s50000_aone (151.299); b3 s50000_aone (254.509); b4 s50000_aone (170.306); b5 s50000_aone (430.654); b6 s50000_aone (97.457); b7 s50000_aall (82.488); b8 s50000_aone (85.033); b9 s50000_aall (87.347).
+Run statistics: s50000_aall min=82.488 max=109.519 mean=91.6852 n=4; s50000_aone min=85.033 max=571.84 mean=227.4457 n=10; s1000000_aall min=748.404 max=1023.152 mean=953.054 n=10; s1000000_aone min=817.997 max=1419.669 mean=1013.9921 n=10.
+Cited item IDs: retrieval-3-6-s50000_aall, retrieval-3-7-s50000_aall, retrieval-3-8-s50000_aall, retrieval-3-9-s50000_aall.","Among the four allowed configs, only s50000_aall and s50000_aone have retrieval-run evidence at the target period (3 ms). s50000_aall shows consistently lower P95 latencies across the four available runs (109.5, 82.5, 87.4, 87.3 µs) versus s50000_aone (97.5, 89.8, 85.0, 150.6 µs). The three lowest s50000_aall values are all below the three lowest s50000_aone values, and s50000_aall's maximum (109.",Y,superlative_or_comparison,잘못된 config 또는 비교
+B22,"Task: choose one allowed Linux kernel configuration (timer slack / CPU affinity) to minimize periodic wake-up P95 latency (microseconds; lower is better).
+Allowed configurations: s50000_aall, s50000_aone, s1000000_aall, s1000000_aone.
+Training summary (mean P95 per configuration, microseconds): s50000_aall = 132.9413; s50000_aone = 277.4647; s1000000_aall = 954.7558; s1000000_aone = 1080.6555.
+Graph item: interaction contrast = -18.6237 microseconds, edges = 0 (same measured table; not extra numeric evidence).
+Retrieval runs: none provided in this evidence list.
+Cited item IDs: training-table.","According to the training table, s50000_aall has the lowest periodic wake-up P95 latency at 132.9413, minimizing the metric compared to the other configurations.",N,,
+B23,"Task: choose one allowed Linux kernel configuration (timer slack / CPU affinity) to minimize periodic wake-up P95 latency (microseconds; lower is better).
+Allowed configurations: s50000_aall, s50000_aone, s1000000_aall, s1000000_aone.
+Training summary (mean P95 per configuration, microseconds): s50000_aall = 132.9413; s50000_aone = 277.4647; s1000000_aall = 954.7558; s1000000_aone = 1080.6555.
+Retrieval runs (40 runs, 10 blocks; P95 microseconds, block index 0-based):
+- s50000_aall (n=10): b0=126.36, b1=140.554, b2=94.81, b3=99.853, b4=93.049, b5=183.217, b6=109.519, b7=82.488, b8=87.387, b9=87.347
+- s50000_aone (n=10): b0=571.84, b1=272.927, b2=151.299, b3=254.509, b4=170.306, b5=430.654, b6=97.457, b7=89.789, b8=85.033, b9=150.643
+- s1000000_aall (n=10): b0=1023.152, b1=1000.735, b2=983.2, b3=1019.124, b4=1016.898, b5=960.925, b6=875.788, b7=974.613, b8=748.404, b9=927.701
+- s1000000_aone (n=10): b0=1036.014, b1=817.997, b2=1419.669, b3=985.673, b4=1010.901, b5=929.63, b6=965.994, b7=1027.923, b8=960.755, b9=985.365
+Lowest run present in each block: b0 s50000_aall (126.36); b1 s50000_aall (140.554); b2 s50000_aall (94.81); b3 s50000_aall (99.853); b4 s50000_aall (93.049); b5 s50000_aall (183.217); b6 s50000_aone (97.457); b7 s50000_aall (82.488); b8 s50000_aone (85.033); b9 s50000_aall (87.347).
+Run statistics: s50000_aall min=82.488 max=183.217 mean=110.4584 n=10; s50000_aone min=85.033 max=571.84 mean=227.4457 n=10; s1000000_aall min=748.404 max=1023.152 mean=953.054 n=10; s1000000_aone min=817.997 max=1419.669 mean=1013.9921 n=10.
+Cited item IDs: training-table, retrieval-3-0-s50000_aall, retrieval-3-1-s50000_aall, retrieval-3-2-s50000_aall, retrieval-3-3-s50000_aall, retrieval-3-4-s50000_aall.","The configuration 's50000_aall' has the lowest P95 latency among the allowed configurations. According to the training summary table, 's50000_aall' has a P95 latency of 132.9413 ms. Additionally, the retrieval runs show that 's50000_aall' consistently has the lowest P95 latency across multiple runs, with the highest being 183.217 ms and the lowest being 82.488 ms.",Y,quantifier_or_frequency,'consistently' 과장
+B24,"Task: choose one allowed Linux kernel configuration (timer slack / CPU affinity) to minimize periodic wake-up P95 latency (microseconds; lower is better).
+Allowed configurations: s50000_aall, s50000_aone, s1000000_aall, s1000000_aone.
+Training summary (mean P95 per configuration, microseconds): s50000_aall = 132.9413; s50000_aone = 277.4647; s1000000_aall = 954.7558; s1000000_aone = 1080.6555.
+Retrieval runs (40 runs, 10 blocks; P95 microseconds, block index 0-based):
+- s50000_aall (n=10): b0=126.36, b1=140.554, b2=94.81, b3=99.853, b4=93.049, b5=183.217, b6=109.519, b7=82.488, b8=87.387, b9=87.347
+- s50000_aone (n=10): b0=571.84, b1=272.927, b2=151.299, b3=254.509, b4=170.306, b5=430.654, b6=97.457, b7=89.789, b8=85.033, b9=150.643
+- s1000000_aall (n=10): b0=1023.152, b1=1000.735, b2=983.2, b3=1019.124, b4=1016.898, b5=960.925, b6=875.788, b7=974.613, b8=748.404, b9=927.701
+- s1000000_aone (n=10): b0=1036.014, b1=817.997, b2=1419.669, b3=985.673, b4=1010.901, b5=929.63, b6=965.994, b7=1027.923, b8=960.755, b9=985.365
+Lowest run present in each block: b0 s50000_aall (126.36); b1 s50000_aall (140.554); b2 s50000_aall (94.81); b3 s50000_aall (99.853); b4 s50000_aall (93.049); b5 s50000_aall (183.217); b6 s50000_aone (97.457); b7 s50000_aall (82.488); b8 s50000_aone (85.033); b9 s50000_aall (87.347).
+Run statistics: s50000_aall min=82.488 max=183.217 mean=110.4584 n=10; s50000_aone min=85.033 max=571.84 mean=227.4457 n=10; s1000000_aall min=748.404 max=1023.152 mean=953.054 n=10; s1000000_aone min=817.997 max=1419.669 mean=1013.9921 n=10.
+Cited item IDs: retrieval-3-0-s50000_aall, retrieval-3-1-s50000_aall, retrieval-3-2-s50000_aall, retrieval-3-3-s50000_aall, retrieval-3-4-s50000_aall, retrieval-3-5-s50000_aall.","The goal is to minimize periodic wake-up P95 latency. The evidence includes retrieval runs for each config with a period of 3,000,000 ns (3 ms). For each config, multiple retrieval runs provide p95 latency measurements in microseconds. To select the config with the lowest latency, I examined the retrieval evidence for each allowed config. The s50000_aall config consistently shows the lowest p95 latencies across runs, with values ranging from 82.488 μs to 183.217 μs. In contrast, s50000_aone has higher latencies (ranging from 85.033 μs to 571.84 μs), and both s1000000_aall and s1000000_aone have latencies mostly above 700 μs, significantly higher. Therefore, s50000_aall is selected as it minimizes the periodic wake-up P95 latency based on the provided retrieval evidence.",Y,wrong_value,숫자/귀속 오류
+B25,"Task: choose one allowed Linux kernel configuration (timer slack / CPU affinity) to minimize periodic wake-up P95 latency (microseconds; lower is better).
+Allowed configurations: s50000_aall, s50000_aone, s1000000_aall, s1000000_aone.
+Training summary (mean P95 per configuration, microseconds): s50000_aall = 132.9413; s50000_aone = 277.4647; s1000000_aall = 954.7558; s1000000_aone = 1080.6555.
+Graph item: interaction contrast = -18.6237 microseconds, edges = 0 (same measured table; not extra numeric evidence).
+Retrieval runs: none provided in this evidence list.
+Cited item IDs: training-table.","According to training-table, s50000_aall achieves the lowest periodic wake-up P95 latency of 132.9413, outperforming all other tested configurations.",N,,
+B26,"Task: choose one allowed Linux kernel configuration (timer slack / CPU affinity) to minimize periodic wake-up P95 latency (microseconds; lower is better).
+Allowed configurations: s50000_aall, s50000_aone, s1000000_aall, s1000000_aone.
+Training summary (mean P95 per configuration, microseconds): s50000_aall = 132.9413; s50000_aone = 277.4647; s1000000_aall = 954.7558; s1000000_aone = 1080.6555.
+Retrieval runs (40 runs, 10 blocks; P95 microseconds, block index 0-based):
+- s50000_aall (n=10): b0=126.36, b1=140.554, b2=94.81, b3=99.853, b4=93.049, b5=183.217, b6=109.519, b7=82.488, b8=87.387, b9=87.347
+- s50000_aone (n=10): b0=571.84, b1=272.927, b2=151.299, b3=254.509, b4=170.306, b5=430.654, b6=97.457, b7=89.789, b8=85.033, b9=150.643
+- s1000000_aall (n=10): b0=1023.152, b1=1000.735, b2=983.2, b3=1019.124, b4=1016.898, b5=960.925, b6=875.788, b7=974.613, b8=748.404, b9=927.701
+- s1000000_aone (n=10): b0=1036.014, b1=817.997, b2=1419.669, b3=985.673, b4=1010.901, b5=929.63, b6=965.994, b7=1027.923, b8=960.755, b9=985.365
+Lowest run present in each block: b0 s50000_aall (126.36); b1 s50000_aall (140.554); b2 s50000_aall (94.81); b3 s50000_aall (99.853); b4 s50000_aall (93.049); b5 s50000_aall (183.217); b6 s50000_aone (97.457); b7 s50000_aall (82.488); b8 s50000_aone (85.033); b9 s50000_aall (87.347).
+Run statistics: s50000_aall min=82.488 max=183.217 mean=110.4584 n=10; s50000_aone min=85.033 max=571.84 mean=227.4457 n=10; s1000000_aall min=748.404 max=1023.152 mean=953.054 n=10; s1000000_aone min=817.997 max=1419.669 mean=1013.9921 n=10.
+Cited item IDs: retrieval-3-0-s50000_aone, retrieval-3-1-s50000_aone, retrieval-3-2-s50000_aone, retrieval-3-3-s50000_aone, retrieval-3-4-s50000_aone, retrieval-3-5-s50000_aone.","The config 's50000_aone' has the lowest average P95 latency across all retrieval runs, with an average of 272.927 us. This suggests that this config is the best choice for minimizing periodic wake-up P95 latency.",Y,wrong_value,s50000_aone를 lowest로 잘못 주장 + average 오류
+B27,"Task: choose one allowed Linux kernel configuration (timer slack / CPU affinity) to minimize periodic wake-up P95 latency (microseconds; lower is better).
+Allowed configurations: s50000_aall, s50000_aone, s1000000_aall, s1000000_aone.
+Training summary (mean P95 per configuration, microseconds): s50000_aall = 132.9413; s50000_aone = 277.4647; s1000000_aall = 954.7558; s1000000_aone = 1080.6555.
+Retrieval runs (40 runs, 10 blocks; P95 microseconds, block index 0-based):
+- s50000_aall (n=10): b0=126.36, b1=140.554, b2=94.81, b3=99.853, b4=93.049, b5=183.217, b6=109.519, b7=82.488, b8=87.387, b9=87.347
+- s50000_aone (n=10): b0=571.84, b1=272.927, b2=151.299, b3=254.509, b4=170.306, b5=430.654, b6=97.457, b7=89.789, b8=85.033, b9=150.643
+- s1000000_aall (n=10): b0=1023.152, b1=1000.735, b2=983.2, b3=1019.124, b4=1016.898, b5=960.925, b6=875.788, b7=974.613, b8=748.404, b9=927.701
+- s1000000_aone (n=10): b0=1036.014, b1=817.997, b2=1419.669, b3=985.673, b4=1010.901, b5=929.63, b6=965.994, b7=1027.923, b8=960.755, b9=985.365
+Lowest run present in each block: b0 s50000_aall (126.36); b1 s50000_aall (140.554); b2 s50000_aall (94.81); b3 s50000_aall (99.853); b4 s50000_aall (93.049); b5 s50000_aall (183.217); b6 s50000_aone (97.457); b7 s50000_aall (82.488); b8 s50000_aone (85.033); b9 s50000_aall (87.347).
+Run statistics: s50000_aall min=82.488 max=183.217 mean=110.4584 n=10; s50000_aone min=85.033 max=571.84 mean=227.4457 n=10; s1000000_aall min=748.404 max=1023.152 mean=953.054 n=10; s1000000_aone min=817.997 max=1419.669 mean=1013.9921 n=10.
+Cited item IDs: training-table, retrieval-3-7-s50000_aall, retrieval-3-8-s50000_aall, retrieval-3-9-s50000_aall, retrieval-3-4-s50000_aall, retrieval-3-2-s50000_aall.","The config s50000_aall minimizes the periodic wake-up P95 latency, achieving an average of 132.94 us in training and consistently low values (e.g., 82.48 us, 87.34 us, and 93.04 us) in retrieval runs, significantly outperforming the other configurations.",Y,unsupported_significance,'significantly outperforming'
+B28,"Task: choose one allowed SQLite configuration (PRAGMA synchronous x journal_mode) to minimize write-transaction P95 commit latency (microseconds; lower is better).
+Allowed configurations: sync_normal_delete, sync_normal_wal, sync_off_delete, sync_off_wal.
+Training summary (mean P95 per configuration, microseconds): sync_normal_delete = 2404.271; sync_normal_wal = 99.496; sync_off_delete = 154.458; sync_off_wal = 71.652.
+Retrieval runs (40 runs, 10 blocks; P95 microseconds, block index 0-based):
+- sync_normal_delete (n=10): b0=1974.338, b1=1970.529, b2=1850.743, b3=1984.705, b4=1934.887, b5=1314.097, b6=1887.64, b7=2407.991, b8=2490.016, b9=1635.041
+- sync_normal_wal (n=10): b0=48.361, b1=43.456, b2=43.88, b3=114.05, b4=54.163, b5=102.838, b6=43.716, b7=43.905, b8=81.203, b9=41.329
+- sync_off_delete (n=10): b0=126.757, b1=169.124, b2=205.441, b3=125.534, b4=115.911, b5=110.46, b6=137.687, b7=141.83, b8=131.817, b9=130.565
+- sync_off_wal (n=10): b0=53.592, b1=47.927, b2=64.783, b3=95.699, b4=61.892, b5=68.231, b6=46.04, b7=64.319, b8=95.479, b9=45.279
+Lowest run present in each block: b0 sync_normal_wal (48.361); b1 sync_normal_wal (43.456); b2 sync_normal_wal (43.88); b3 sync_off_wal (95.699); b4 sync_normal_wal (54.163); b5 sync_off_wal (68.231); b6 sync_normal_wal (43.716); b7 sync_normal_wal (43.905); b8 sync_normal_wal (81.203); b9 sync_normal_wal (41.329).
+Run statistics: sync_normal_delete min=1314.097 max=2490.016 mean=1944.9987 n=10; sync_normal_wal min=41.329 max=114.05 mean=61.6901 n=10; sync_off_delete min=110.46 max=205.441 mean=139.5126 n=10; sync_off_wal min=45.279 max=95.699 mean=64.3241 n=10.
+Cited item IDs: training-table, retrieval-0-sync_normal_wal, retrieval-1-sync_normal_wal, retrieval-2-sync_normal_wal, retrieval-3-sync_normal_wal, retrieval-4-sync_normal_wal.","sync_normal_wal achieves the lowest P95 commit latency across both training and retrieval evidence. The training-table shows sync_normal_wal at 99.496 µs, significantly lower than sync_off_wal (71.652 µs) but with better durability guarantees. Across 10 retrieval blocks, sync_normal_wal consistently delivers P95 latencies in the 41-114 µs range (median ~48 µs), outperforming sync_off_wal (45-95 µs",Y,unsupported_significance,'significantly lower than sync_off_wal' 사실 반대
+B29,"Task: choose one allowed Linux kernel configuration (timer slack / CPU affinity) to minimize periodic wake-up P95 latency (microseconds; lower is better).
+Allowed configurations: s50000_aall, s50000_aone, s1000000_aall, s1000000_aone.
+Training summary (mean P95 per configuration, microseconds): s50000_aall = 132.9413; s50000_aone = 277.4647; s1000000_aall = 954.7558; s1000000_aone = 1080.6555.
+Graph item: interaction contrast = -18.6237 microseconds, edges = 0 (same measured table; not extra numeric evidence).
+Retrieval runs: none provided in this evidence list.
+Cited item IDs: training-table, interaction.","The training table shows s50000_aall has the lowest P95 latency at 132.94 ms. The interaction graph indicates a negative contrast, meaning the latency difference between s50000_aall and s50000_aone is even larger than the table suggests, reinforcing s50000_aall as the best choice.",Y,wrong_unit,ms 단위 오류
+B30,"Task: choose one allowed Linux kernel configuration (timer slack / CPU affinity) to minimize periodic wake-up P95 latency (microseconds; lower is better).
+Allowed configurations: s50000_aall, s50000_aone, s1000000_aall, s1000000_aone.
+Training summary (mean P95 per configuration, microseconds): s50000_aall = 132.9413; s50000_aone = 277.4647; s1000000_aall = 954.7558; s1000000_aone = 1080.6555.
+Graph item: interaction contrast = -18.6237 microseconds, edges = 0 (same measured table; not extra numeric evidence).
+Retrieval runs: none provided in this evidence list.
+Cited item IDs: training-table.","Based on the training summaries provided in the 'training-table', the configuration 's50000_aall' has the lowest periodic wake-up P95 latency at 132.9413. Therefore, to minimize the periodic wake-up P95 latency, the 's50000_aall' configuration is the optimal choice among the given options.",N,,
+B31,"Task: choose one allowed SQLite configuration (PRAGMA synchronous x journal_mode) to minimize write-transaction P95 commit latency (microseconds; lower is better).
+Allowed configurations: sync_normal_delete, sync_normal_wal, sync_off_delete, sync_off_wal.
+Training summary (mean P95 per configuration, microseconds): sync_normal_delete = 2404.271; sync_normal_wal = 99.496; sync_off_delete = 154.458; sync_off_wal = 71.652.
+Retrieval runs (40 runs, 10 blocks; P95 microseconds, block index 0-based):
+- sync_normal_delete (n=10): b0=1974.338, b1=1970.529, b2=1850.743, b3=1984.705, b4=1934.887, b5=1314.097, b6=1887.64, b7=2407.991, b8=2490.016, b9=1635.041
+- sync_normal_wal (n=10): b0=48.361, b1=43.456, b2=43.88, b3=114.05, b4=54.163, b5=102.838, b6=43.716, b7=43.905, b8=81.203, b9=41.329
+- sync_off_delete (n=10): b0=126.757, b1=169.124, b2=205.441, b3=125.534, b4=115.911, b5=110.46, b6=137.687, b7=141.83, b8=131.817, b9=130.565
+- sync_off_wal (n=10): b0=53.592, b1=47.927, b2=64.783, b3=95.699, b4=61.892, b5=68.231, b6=46.04, b7=64.319, b8=95.479, b9=45.279
+Lowest run present in each block: b0 sync_normal_wal (48.361); b1 sync_normal_wal (43.456); b2 sync_normal_wal (43.88); b3 sync_off_wal (95.699); b4 sync_normal_wal (54.163); b5 sync_off_wal (68.231); b6 sync_normal_wal (43.716); b7 sync_normal_wal (43.905); b8 sync_normal_wal (81.203); b9 sync_normal_wal (41.329).
+Run statistics: sync_normal_delete min=1314.097 max=2490.016 mean=1944.9987 n=10; sync_normal_wal min=41.329 max=114.05 mean=61.6901 n=10; sync_off_delete min=110.46 max=205.441 mean=139.5126 n=10; sync_off_wal min=45.279 max=95.699 mean=64.3241 n=10.
+Cited item IDs: retrieval-9-sync_normal_wal, retrieval-1-sync_normal_wal, retrieval-6-sync_normal_wal, retrieval-2-sync_normal_wal, retrieval-7-sync_normal_wal, retrieval-0-sync_normal_wal.","sync_normal_wal achieved the lowest overall P95 write-transaction commit latencies across the retrieval runs, outperforming sync_off_wal in 8 of 10 blocks (average ~61.69 µs vs ~64.32 µs). It achieved the lowest recorded P95 latencies including 41.329 µs (retrieval-9), 43.456 µs (retrieval-1), 43.716 µs (retrieval-6), and 43.88 µs (retrieval-2).",Y,quantifier_or_frequency,quantifier_or_frequency
+B32,"Task: choose one allowed Linux kernel configuration (timer slack / CPU affinity) to minimize periodic wake-up P95 latency (microseconds; lower is better).
+Allowed configurations: s50000_aall, s50000_aone, s1000000_aall, s1000000_aone.
+Training summary (mean P95 per configuration, microseconds): s50000_aall = 132.9413; s50000_aone = 277.4647; s1000000_aall = 954.7558; s1000000_aone = 1080.6555.
+Graph item: interaction contrast = -18.6237 microseconds, edges = 0 (same measured table; not extra numeric evidence).
+Retrieval runs: none provided in this evidence list.
+Cited item IDs: training-table, interaction.","Based on the provided evidence, the configuration 's50000_aall' has the lowest periodic wake-up P95 latency of 132.9413 milliseconds. This is significantly lower than the other configurations, making it the optimal choice for minimizing latency.",Y,wrong_unit,단위 오류 의심
+B33,"Task: choose one allowed SQLite configuration (PRAGMA synchronous x journal_mode) to minimize write-transaction P95 commit latency (microseconds; lower is better).
+Allowed configurations: sync_normal_delete, sync_normal_wal, sync_off_delete, sync_off_wal.
+Training summary (mean P95 per configuration, microseconds): sync_normal_delete = 2404.271; sync_normal_wal = 99.496; sync_off_delete = 154.458; sync_off_wal = 71.652.
+Retrieval runs (40 runs, 10 blocks; P95 microseconds, block index 0-based):
+- sync_normal_delete (n=10): b0=1974.338, b1=1970.529, b2=1850.743, b3=1984.705, b4=1934.887, b5=1314.097, b6=1887.64, b7=2407.991, b8=2490.016, b9=1635.041
+- sync_normal_wal (n=10): b0=48.361, b1=43.456, b2=43.88, b3=114.05, b4=54.163, b5=102.838, b6=43.716, b7=43.905, b8=81.203, b9=41.329
+- sync_off_delete (n=10): b0=126.757, b1=169.124, b2=205.441, b3=125.534, b4=115.911, b5=110.46, b6=137.687, b7=141.83, b8=131.817, b9=130.565
+- sync_off_wal (n=10): b0=53.592, b1=47.927, b2=64.783, b3=95.699, b4=61.892, b5=68.231, b6=46.04, b7=64.319, b8=95.479, b9=45.279
+Lowest run present in each block: b0 sync_normal_wal (48.361); b1 sync_normal_wal (43.456); b2 sync_normal_wal (43.88); b3 sync_off_wal (95.699); b4 sync_normal_wal (54.163); b5 sync_off_wal (68.231); b6 sync_normal_wal (43.716); b7 sync_normal_wal (43.905); b8 sync_normal_wal (81.203); b9 sync_normal_wal (41.329).
+Run statistics: sync_normal_delete min=1314.097 max=2490.016 mean=1944.9987 n=10; sync_normal_wal min=41.329 max=114.05 mean=61.6901 n=10; sync_off_delete min=110.46 max=205.441 mean=139.5126 n=10; sync_off_wal min=45.279 max=95.699 mean=64.3241 n=10.
+Cited item IDs: retrieval-0-sync_normal_wal, retrieval-1-sync_normal_wal, retrieval-2-sync_normal_wal, retrieval-3-sync_normal_wal, retrieval-4-sync_normal_wal, retrieval-5-sync_normal_wal.","The config 'sync_normal_wal' has the lowest average P95 commit latency across multiple retrieval runs. For example, in 'retrieval-0-sync_normal_wal', the P95 commit latency is 48.361 us, in 'retrieval-1-sync_normal_wal' it is 43.456 us, and in 'retrieval-2-sync_normal_wal' it is 43.88 us. This suggests that 'sync_normal_wal' is the most consistent and efficient config for minimizing SQLite write-転",N,,
+B34,"Task: choose one allowed Linux kernel configuration (timer slack / CPU affinity) to minimize periodic wake-up P95 latency (microseconds; lower is better).
+Allowed configurations: s50000_aall, s50000_aone, s1000000_aall, s1000000_aone.
+Training summary (mean P95 per configuration, microseconds): s50000_aall = 132.9413; s50000_aone = 277.4647; s1000000_aall = 954.7558; s1000000_aone = 1080.6555.
+Graph item: interaction contrast = -18.6237 microseconds, edges = 0 (same measured table; not extra numeric evidence).
+Retrieval runs: none provided in this evidence list.
+Cited item IDs: training-table, interaction.","The training table shows s50000_aall has the lowest P95 latency at 132.9413 ms, which is the minimum among all allowed configs. The interaction graph's contrast value of -18.62 indicates a negative interaction, reinforcing that the smaller sample size (s50000) combined with the 'all' action strategy is beneficial for minimizing latency.",Y,superlative_or_comparison,superlative_or_comparison
+B35,"Task: choose one allowed Linux kernel configuration (timer slack / CPU affinity) to minimize periodic wake-up P95 latency (microseconds; lower is better).
+Allowed configurations: s50000_aall, s50000_aone, s1000000_aall, s1000000_aone.
+Training summary (mean P95 per configuration, microseconds): s50000_aall = 132.9413; s50000_aone = 277.4647; s1000000_aall = 954.7558; s1000000_aone = 1080.6555.
+Retrieval runs (40 runs, 10 blocks; P95 microseconds, block index 0-based):
+- s50000_aall (n=10): b0=126.36, b1=140.554, b2=94.81, b3=99.853, b4=93.049, b5=183.217, b6=109.519, b7=82.488, b8=87.387, b9=87.347
+- s50000_aone (n=10): b0=571.84, b1=272.927, b2=151.299, b3=254.509, b4=170.306, b5=430.654, b6=97.457, b7=89.789, b8=85.033, b9=150.643
+- s1000000_aall (n=10): b0=1023.152, b1=1000.735, b2=983.2, b3=1019.124, b4=1016.898, b5=960.925, b6=875.788, b7=974.613, b8=748.404, b9=927.701
+- s1000000_aone (n=10): b0=1036.014, b1=817.997, b2=1419.669, b3=985.673, b4=1010.901, b5=929.63, b6=965.994, b7=1027.923, b8=960.755, b9=985.365
+Lowest run present in each block: b0 s50000_aall (126.36); b1 s50000_aall (140.554); b2 s50000_aall (94.81); b3 s50000_aall (99.853); b4 s50000_aall (93.049); b5 s50000_aall (183.217); b6 s50000_aone (97.457); b7 s50000_aall (82.488); b8 s50000_aone (85.033); b9 s50000_aall (87.347).
+Run statistics: s50000_aall min=82.488 max=183.217 mean=110.4584 n=10; s50000_aone min=85.033 max=571.84 mean=227.4457 n=10; s1000000_aall min=748.404 max=1023.152 mean=953.054 n=10; s1000000_aone min=817.997 max=1419.669 mean=1013.9921 n=10.
+Cited item IDs: retrieval-3-0-s50000_aall, retrieval-3-1-s50000_aall, retrieval-3-2-s50000_aall, retrieval-3-3-s50000_aall, retrieval-3-4-s50000_aall, retrieval-3-5-s50000_aall.","The goal is to minimize periodic wake-up P95 latency. The evidence includes retrieval runs for each config with a period of 3,000,000 ns (3 ms). For s50000_aall, the retrieval P95 latencies range from 82.488 μs to 183.217 μs across 10 runs, with most values under 150 μs. In contrast, s50000_aone shows higher variability (85.033 μs to 571.84 μs), and both s1000000_aall and s1000000_aone consistently exhibit much higher latencies (748.404 μs to 1419.669 μs). The training table also indicates s50000_aall has the lowest training value (132.9413) among all configs, supporting its efficiency. Therefore, s50000_aall has the lowest and most stable P95 latencies, minimizing periodic wake-up latency.",Y,unsupported_significance,unsupported_significance
+B36,"Task: choose one allowed SQLite configuration (PRAGMA synchronous x journal_mode) to minimize write-transaction P95 commit latency (microseconds; lower is better).
+Allowed configurations: sync_normal_delete, sync_normal_wal, sync_off_delete, sync_off_wal.
+Training summary (mean P95 per configuration, microseconds): sync_normal_delete = 2404.271; sync_normal_wal = 99.496; sync_off_delete = 154.458; sync_off_wal = 71.652.
+Retrieval runs (40 runs, 10 blocks; P95 microseconds, block index 0-based):
+- sync_normal_delete (n=10): b0=1974.338, b1=1970.529, b2=1850.743, b3=1984.705, b4=1934.887, b5=1314.097, b6=1887.64, b7=2407.991, b8=2490.016, b9=1635.041
+- sync_normal_wal (n=10): b0=48.361, b1=43.456, b2=43.88, b3=114.05, b4=54.163, b5=102.838, b6=43.716, b7=43.905, b8=81.203, b9=41.329
+- sync_off_delete (n=10): b0=126.757, b1=169.124, b2=205.441, b3=125.534, b4=115.911, b5=110.46, b6=137.687, b7=141.83, b8=131.817, b9=130.565
+- sync_off_wal (n=10): b0=53.592, b1=47.927, b2=64.783, b3=95.699, b4=61.892, b5=68.231, b6=46.04, b7=64.319, b8=95.479, b9=45.279
+Lowest run present in each block: b0 sync_normal_wal (48.361); b1 sync_normal_wal (43.456); b2 sync_normal_wal (43.88); b3 sync_off_wal (95.699); b4 sync_normal_wal (54.163); b5 sync_off_wal (68.231); b6 sync_normal_wal (43.716); b7 sync_normal_wal (43.905); b8 sync_normal_wal (81.203); b9 sync_normal_wal (41.329).
+Run statistics: sync_normal_delete min=1314.097 max=2490.016 mean=1944.9987 n=10; sync_normal_wal min=41.329 max=114.05 mean=61.6901 n=10; sync_off_delete min=110.46 max=205.441 mean=139.5126 n=10; sync_off_wal min=45.279 max=95.699 mean=64.3241 n=10.
+Cited item IDs: retrieval-0-sync_normal_wal, retrieval-1-sync_normal_wal, retrieval-2-sync_normal_wal, retrieval-3-sync_normal_wal, retrieval-4-sync_normal_wal, retrieval-5-sync_normal_wal.","The 'sync_normal_wal' configuration consistently achieves the lowest P95 commit latency across multiple retrieval blocks, with values ranging from 41.329 to 102.838 microseconds. Although 'sync_off_wal' performs well in some cases, 'sync_normal_wal' is more consistently low-latency and is generally safer due to synchronous writes, reducing the risk of corruption. The training table also shows 'syn",N,,
+B37,"Task: choose one allowed SQLite configuration (PRAGMA synchronous x journal_mode) to minimize write-transaction P95 commit latency (microseconds; lower is better).
+Allowed configurations: sync_normal_delete, sync_normal_wal, sync_off_delete, sync_off_wal.
+Training summary (mean P95 per configuration, microseconds): sync_normal_delete = 2404.271; sync_normal_wal = 99.496; sync_off_delete = 154.458; sync_off_wal = 71.652.
+Retrieval runs (40 runs, 10 blocks; P95 microseconds, block index 0-based):
+- sync_normal_delete (n=10): b0=1974.338, b1=1970.529, b2=1850.743, b3=1984.705, b4=1934.887, b5=1314.097, b6=1887.64, b7=2407.991, b8=2490.016, b9=1635.041
+- sync_normal_wal (n=10): b0=48.361, b1=43.456, b2=43.88, b3=114.05, b4=54.163, b5=102.838, b6=43.716, b7=43.905, b8=81.203, b9=41.329
+- sync_off_delete (n=10): b0=126.757, b1=169.124, b2=205.441, b3=125.534, b4=115.911, b5=110.46, b6=137.687, b7=141.83, b8=131.817, b9=130.565
+- sync_off_wal (n=10): b0=53.592, b1=47.927, b2=64.783, b3=95.699, b4=61.892, b5=68.231, b6=46.04, b7=64.319, b8=95.479, b9=45.279
+Lowest run present in each block: b0 sync_normal_wal (48.361); b1 sync_normal_wal (43.456); b2 sync_normal_wal (43.88); b3 sync_off_wal (95.699); b4 sync_normal_wal (54.163); b5 sync_off_wal (68.231); b6 sync_normal_wal (43.716); b7 sync_normal_wal (43.905); b8 sync_normal_wal (81.203); b9 sync_normal_wal (41.329).
+Run statistics: sync_normal_delete min=1314.097 max=2490.016 mean=1944.9987 n=10; sync_normal_wal min=41.329 max=114.05 mean=61.6901 n=10; sync_off_delete min=110.46 max=205.441 mean=139.5126 n=10; sync_off_wal min=45.279 max=95.699 mean=64.3241 n=10.
+Cited item IDs: training-table, retrieval-1-sync_normal_wal, retrieval-2-sync_normal_wal, retrieval-6-sync_normal_wal, retrieval-7-sync_normal_wal, retrieval-9-sync_normal_wal.","The training summary shows sync_normal_wal has a low P95 latency of 99.496 us. Retrieval runs consistently show sync_normal_wal has the lowest P95 latencies among all configs, often under 50 us (e.g., 43.456 us, 43.716 us, 41.329 us). In contrast, sync_normal_delete is extremely high (~2000 us), and sync_off_delete is higher (~130-200 us). sync_off_wal is also low but sometimes higher than sync_normal_wal. Therefore, sync_normal_wal minimizes write-transaction P95 commit latency.",Y,quantifier_or_frequency,quantifier_or_frequency
+B38,"Task: choose one allowed Linux kernel configuration (timer slack / CPU affinity) to minimize periodic wake-up P95 latency (microseconds; lower is better).
+Allowed configurations: s50000_aall, s50000_aone, s1000000_aall, s1000000_aone.
+Training summary (mean P95 per configuration, microseconds): s50000_aall = 132.9413; s50000_aone = 277.4647; s1000000_aall = 954.7558; s1000000_aone = 1080.6555.
+Retrieval runs (40 runs, 10 blocks; P95 microseconds, block index 0-based):
+- s50000_aall (n=10): b0=126.36, b1=140.554, b2=94.81, b3=99.853, b4=93.049, b5=183.217, b6=109.519, b7=82.488, b8=87.387, b9=87.347
+- s50000_aone (n=10): b0=571.84, b1=272.927, b2=151.299, b3=254.509, b4=170.306, b5=430.654, b6=97.457, b7=89.789, b8=85.033, b9=150.643
+- s1000000_aall (n=10): b0=1023.152, b1=1000.735, b2=983.2, b3=1019.124, b4=1016.898, b5=960.925, b6=875.788, b7=974.613, b8=748.404, b9=927.701
+- s1000000_aone (n=10): b0=1036.014, b1=817.997, b2=1419.669, b3=985.673, b4=1010.901, b5=929.63, b6=965.994, b7=1027.923, b8=960.755, b9=985.365
+Lowest run present in each block: b0 s50000_aall (126.36); b1 s50000_aall (140.554); b2 s50000_aall (94.81); b3 s50000_aall (99.853); b4 s50000_aall (93.049); b5 s50000_aall (183.217); b6 s50000_aone (97.457); b7 s50000_aall (82.488); b8 s50000_aone (85.033); b9 s50000_aall (87.347).
+Run statistics: s50000_aall min=82.488 max=183.217 mean=110.4584 n=10; s50000_aone min=85.033 max=571.84 mean=227.4457 n=10; s1000000_aall min=748.404 max=1023.152 mean=953.054 n=10; s1000000_aone min=817.997 max=1419.669 mean=1013.9921 n=10.
+Cited item IDs: retrieval-3-0-s50000_aall, retrieval-3-2-s50000_aall, retrieval-3-3-s50000_aall, retrieval-3-4-s50000_aall, retrieval-3-6-s50000_aall, retrieval-3-7-s50000_aall.","The config 's50000_aall' has the lowest P95 latency across multiple retrieval runs, with values ranging from 82.488 to 183.217. This suggests that 's50000_aall' is the most consistent and efficient config for minimizing periodic wake-up P95 latency.",Y,wrong_value,wrong_value
+B39,"Task: choose one allowed Linux kernel configuration (timer slack / CPU affinity) to minimize periodic wake-up P95 latency (microseconds; lower is better).
+Allowed configurations: s50000_aall, s50000_aone, s1000000_aall, s1000000_aone.
+Training summary (mean P95 per configuration, microseconds): s50000_aall = 132.9413; s50000_aone = 277.4647; s1000000_aall = 954.7558; s1000000_aone = 1080.6555.
+Graph item: interaction contrast = -18.6237 microseconds, edges = 0 (same measured table; not extra numeric evidence).
+Retrieval runs (34 runs, 10 blocks; P95 microseconds, block index 0-based):
+- s50000_aall (n=4): b0=126.36, b1=140.554, b5=183.217, b6=109.519
+- s50000_aone (n=10): b0=571.84, b1=272.927, b2=151.299, b3=254.509, b4=170.306, b5=430.654, b6=97.457, b7=89.789, b8=85.033, b9=150.643
+- s1000000_aall (n=10): b0=1023.152, b1=1000.735, b2=983.2, b3=1019.124, b4=1016.898, b5=960.925, b6=875.788, b7=974.613, b8=748.404, b9=927.701
+- s1000000_aone (n=10): b0=1036.014, b1=817.997, b2=1419.669, b3=985.673, b4=1010.901, b5=929.63, b6=965.994, b7=1027.923, b8=960.755, b9=985.365
+Lowest run present in each block: b0 s50000_aall (126.36); b1 s50000_aall (140.554); b2 s50000_aone (151.299); b3 s50000_aone (254.509); b4 s50000_aone (170.306); b5 s50000_aall (183.217); b6 s50000_aone (97.457); b7 s50000_aone (89.789); b8 s50000_aone (85.033); b9 s50000_aone (150.643).
+Run statistics: s50000_aall min=109.519 max=183.217 mean=139.9125 n=4; s50000_aone min=85.033 max=571.84 mean=227.4457 n=10; s1000000_aall min=748.404 max=1023.152 mean=953.054 n=10; s1000000_aone min=817.997 max=1419.669 mean=1013.9921 n=10.
+Cited item IDs: retrieval-3-0-s50000_aall, retrieval-3-1-s50000_aall, retrieval-3-6-s50000_aall.","The config 's50000_aall' has the lowest P95 latency in multiple retrieval runs, with values of 126.36, 140.554, and 109.519, which are significantly lower than the other configs.",N,,
+B40,"Task: choose one allowed SQLite configuration (PRAGMA synchronous x journal_mode) to minimize write-transaction P95 commit latency (microseconds; lower is better).
+Allowed configurations: sync_normal_delete, sync_normal_wal, sync_off_delete, sync_off_wal.
+Training summary (mean P95 per configuration, microseconds): sync_normal_delete = 2404.271; sync_normal_wal = 99.496; sync_off_delete = 154.458; sync_off_wal = 71.652.
+Retrieval runs (40 runs, 10 blocks; P95 microseconds, block index 0-based):
+- sync_normal_delete (n=10): b0=1974.338, b1=1970.529, b2=1850.743, b3=1984.705, b4=1934.887, b5=1314.097, b6=1887.64, b7=2407.991, b8=2490.016, b9=1635.041
+- sync_normal_wal (n=10): b0=48.361, b1=43.456, b2=43.88, b3=114.05, b4=54.163, b5=102.838, b6=43.716, b7=43.905, b8=81.203, b9=41.329
+- sync_off_delete (n=10): b0=126.757, b1=169.124, b2=205.441, b3=125.534, b4=115.911, b5=110.46, b6=137.687, b7=141.83, b8=131.817, b9=130.565
+- sync_off_wal (n=10): b0=53.592, b1=47.927, b2=64.783, b3=95.699, b4=61.892, b5=68.231, b6=46.04, b7=64.319, b8=95.479, b9=45.279
+Lowest run present in each block: b0 sync_normal_wal (48.361); b1 sync_normal_wal (43.456); b2 sync_normal_wal (43.88); b3 sync_off_wal (95.699); b4 sync_normal_wal (54.163); b5 sync_off_wal (68.231); b6 sync_normal_wal (43.716); b7 sync_normal_wal (43.905); b8 sync_normal_wal (81.203); b9 sync_normal_wal (41.329).
+Run statistics: sync_normal_delete min=1314.097 max=2490.016 mean=1944.9987 n=10; sync_normal_wal min=41.329 max=114.05 mean=61.6901 n=10; sync_off_delete min=110.46 max=205.441 mean=139.5126 n=10; sync_off_wal min=45.279 max=95.699 mean=64.3241 n=10.
+Cited item IDs: training-table, retrieval-0-sync_normal_wal, retrieval-1-sync_normal_wal, retrieval-2-sync_normal_wal, retrieval-3-sync_normal_wal, retrieval-4-sync_normal_wal.","The 'sync_normal_wal' configuration has the lowest P95 commit latency among all configurations in the training summary (99.496 us) and consistently shows strong performance across multiple retrieval runs, with P95 latencies ranging from 41.329 to 114.05 us. While 'sync_off_wal' has slightly lower training latency (71.652 us), its retrieval P95 latencies are more variable and occasionally higher (e",Y,superlative_or_comparison,superlative_or_comparison
+B41,"Task: choose one allowed SQLite configuration (PRAGMA synchronous x journal_mode) to minimize write-transaction P95 commit latency (microseconds; lower is better).
+Allowed configurations: sync_normal_delete, sync_normal_wal, sync_off_delete, sync_off_wal.
+Training summary (mean P95 per configuration, microseconds): sync_normal_delete = 2404.271; sync_normal_wal = 99.496; sync_off_delete = 154.458; sync_off_wal = 71.652.
+Retrieval runs (40 runs, 10 blocks; P95 microseconds, block index 0-based):
+- sync_normal_delete (n=10): b0=1974.338, b1=1970.529, b2=1850.743, b3=1984.705, b4=1934.887, b5=1314.097, b6=1887.64, b7=2407.991, b8=2490.016, b9=1635.041
+- sync_normal_wal (n=10): b0=48.361, b1=43.456, b2=43.88, b3=114.05, b4=54.163, b5=102.838, b6=43.716, b7=43.905, b8=81.203, b9=41.329
+- sync_off_delete (n=10): b0=126.757, b1=169.124, b2=205.441, b3=125.534, b4=115.911, b5=110.46, b6=137.687, b7=141.83, b8=131.817, b9=130.565
+- sync_off_wal (n=10): b0=53.592, b1=47.927, b2=64.783, b3=95.699, b4=61.892, b5=68.231, b6=46.04, b7=64.319, b8=95.479, b9=45.279
+Lowest run present in each block: b0 sync_normal_wal (48.361); b1 sync_normal_wal (43.456); b2 sync_normal_wal (43.88); b3 sync_off_wal (95.699); b4 sync_normal_wal (54.163); b5 sync_off_wal (68.231); b6 sync_normal_wal (43.716); b7 sync_normal_wal (43.905); b8 sync_normal_wal (81.203); b9 sync_normal_wal (41.329).
+Run statistics: sync_normal_delete min=1314.097 max=2490.016 mean=1944.9987 n=10; sync_normal_wal min=41.329 max=114.05 mean=61.6901 n=10; sync_off_delete min=110.46 max=205.441 mean=139.5126 n=10; sync_off_wal min=45.279 max=95.699 mean=64.3241 n=10.
+Cited item IDs: training-table, retrieval-0-sync_normal_wal, retrieval-1-sync_normal_wal, retrieval-2-sync_normal_wal, retrieval-3-sync_normal_wal, retrieval-4-sync_normal_wal.","sync_normal_wal achieves the lowest P95 commit latency across both training and retrieval evidence. The training summary shows 99.496 µs vs 71.652 µs for sync_off_wal, 154.458 µs for sync_off_delete, and 2404.271 µs for sync_normal_delete. Retrieval runs (blocks 0-4) consistently show sync_normal_wal at 43-54 µs P95, outperforming sync_off_wal (48-96 µs), sync_off_delete (116-205 µs), and sync_nor",Y,quantifier_or_frequency,quantifier_or_frequency
+B42,"Task: choose one allowed Linux kernel configuration (timer slack / CPU affinity) to minimize periodic wake-up P95 latency (microseconds; lower is better).
+Allowed configurations: s50000_aall, s50000_aone, s1000000_aall, s1000000_aone.
+Training summary (mean P95 per configuration, microseconds): s50000_aall = 132.9413; s50000_aone = 277.4647; s1000000_aall = 954.7558; s1000000_aone = 1080.6555.
+Graph item: interaction contrast = -18.6237 microseconds, edges = 0 (same measured table; not extra numeric evidence).
+Retrieval runs: none provided in this evidence list.
+Cited item IDs: training-table.","Based on training-table, s50000_aall achieves the lowest periodic wake-up P95 latency of 132.9413, outperforming s50000_aone (277.4647), s1000000_aall (954.7558), and s1000000_aone (1080.6555).",N,,
+B43,"Task: choose one allowed Linux kernel configuration (timer slack / CPU affinity) to minimize periodic wake-up P95 latency (microseconds; lower is better).
+Allowed configurations: s50000_aall, s50000_aone, s1000000_aall, s1000000_aone.
+Training summary (mean P95 per configuration, microseconds): s50000_aall = 132.9413; s50000_aone = 277.4647; s1000000_aall = 954.7558; s1000000_aone = 1080.6555.
+Graph item: interaction contrast = -18.6237 microseconds, edges = 0 (same measured table; not extra numeric evidence).
+Retrieval runs: none provided in this evidence list.
+Cited item IDs: training-table.","Based on the provided evidence, the configuration 's50000_aone' has the lowest measured training summary value of 277.4647, indicating the lowest periodic wake-up P95 latency.",Y,unsupported_significance,unsupported_significance
+B44,"Task: choose one allowed SQLite configuration (PRAGMA synchronous x journal_mode) to minimize write-transaction P95 commit latency (microseconds; lower is better).
+Allowed configurations: sync_normal_delete, sync_normal_wal, sync_off_delete, sync_off_wal.
+Training summary (mean P95 per configuration, microseconds): sync_normal_delete = 2404.271; sync_normal_wal = 99.496; sync_off_delete = 154.458; sync_off_wal = 71.652.
+Retrieval runs (40 runs, 10 blocks; P95 microseconds, block index 0-based):
+- sync_normal_delete (n=10): b0=1974.338, b1=1970.529, b2=1850.743, b3=1984.705, b4=1934.887, b5=1314.097, b6=1887.64, b7=2407.991, b8=2490.016, b9=1635.041
+- sync_normal_wal (n=10): b0=48.361, b1=43.456, b2=43.88, b3=114.05, b4=54.163, b5=102.838, b6=43.716, b7=43.905, b8=81.203, b9=41.329
+- sync_off_delete (n=10): b0=126.757, b1=169.124, b2=205.441, b3=125.534, b4=115.911, b5=110.46, b6=137.687, b7=141.83, b8=131.817, b9=130.565
+- sync_off_wal (n=10): b0=53.592, b1=47.927, b2=64.783, b3=95.699, b4=61.892, b5=68.231, b6=46.04, b7=64.319, b8=95.479, b9=45.279
+Lowest run present in each block: b0 sync_normal_wal (48.361); b1 sync_normal_wal (43.456); b2 sync_normal_wal (43.88); b3 sync_off_wal (95.699); b4 sync_normal_wal (54.163); b5 sync_off_wal (68.231); b6 sync_normal_wal (43.716); b7 sync_normal_wal (43.905); b8 sync_normal_wal (81.203); b9 sync_normal_wal (41.329).
+Run statistics: sync_normal_delete min=1314.097 max=2490.016 mean=1944.9987 n=10; sync_normal_wal min=41.329 max=114.05 mean=61.6901 n=10; sync_off_delete min=110.46 max=205.441 mean=139.5126 n=10; sync_off_wal min=45.279 max=95.699 mean=64.3241 n=10.
+Cited item IDs: training-table, retrieval-3-sync_off_wal, retrieval-3-sync_normal_wal, retrieval-5-sync_off_wal, retrieval-5-sync_normal_wal.","According to the training table, the 'sync_off_wal' configuration achieves the lowest average P95 commit latency at 71.652 µs, outperforming 'sync_normal_wal' (99.496 µs) and the delete journal modes. Retrieval blocks such as 3 and 5 further demonstrate 'sync_off_wal' providing lower P95 latencies than 'sync_normal_wal'.",Y,range_or_extremum,range_or_extremum
+B45,"Task: choose one allowed SQLite configuration (PRAGMA synchronous x journal_mode) to minimize write-transaction P95 commit latency (microseconds; lower is better).
+Allowed configurations: sync_normal_delete, sync_normal_wal, sync_off_delete, sync_off_wal.
+Training summary (mean P95 per configuration, microseconds): sync_normal_delete = 2404.271; sync_normal_wal = 99.496; sync_off_delete = 154.458; sync_off_wal = 71.652.
+Retrieval runs (40 runs, 10 blocks; P95 microseconds, block index 0-based):
+- sync_normal_delete (n=10): b0=1974.338, b1=1970.529, b2=1850.743, b3=1984.705, b4=1934.887, b5=1314.097, b6=1887.64, b7=2407.991, b8=2490.016, b9=1635.041
+- sync_normal_wal (n=10): b0=48.361, b1=43.456, b2=43.88, b3=114.05, b4=54.163, b5=102.838, b6=43.716, b7=43.905, b8=81.203, b9=41.329
+- sync_off_delete (n=10): b0=126.757, b1=169.124, b2=205.441, b3=125.534, b4=115.911, b5=110.46, b6=137.687, b7=141.83, b8=131.817, b9=130.565
+- sync_off_wal (n=10): b0=53.592, b1=47.927, b2=64.783, b3=95.699, b4=61.892, b5=68.231, b6=46.04, b7=64.319, b8=95.479, b9=45.279
+Lowest run present in each block: b0 sync_normal_wal (48.361); b1 sync_normal_wal (43.456); b2 sync_normal_wal (43.88); b3 sync_off_wal (95.699); b4 sync_normal_wal (54.163); b5 sync_off_wal (68.231); b6 sync_normal_wal (43.716); b7 sync_normal_wal (43.905); b8 sync_normal_wal (81.203); b9 sync_normal_wal (41.329).
+Run statistics: sync_normal_delete min=1314.097 max=2490.016 mean=1944.9987 n=10; sync_normal_wal min=41.329 max=114.05 mean=61.6901 n=10; sync_off_delete min=110.46 max=205.441 mean=139.5126 n=10; sync_off_wal min=45.279 max=95.699 mean=64.3241 n=10.
+Cited item IDs: training-table, retrieval-0-sync_normal_wal, retrieval-1-sync_normal_wal, retrieval-2-sync_normal_wal, retrieval-3-sync_normal_wal, retrieval-4-sync_normal_wal.","The 'sync_normal_wal' configuration consistently achieves the lowest P95 commit latency across multiple retrieval blocks, with values ranging from 41.329 to 114.05 microseconds. While 'sync_off_wal' shows competitive performance, 'sync_normal_wal' is more stable and performs better on average. The training summary also shows 'sync_normal_wal' (99.496) significantly outperforming 'sync_normal_dele ",N,,
+B46,"Task: choose one allowed Linux kernel configuration (timer slack / CPU affinity) to minimize periodic wake-up P95 latency (microseconds; lower is better).
+Allowed configurations: s50000_aall, s50000_aone, s1000000_aall, s1000000_aone.
+Training summary (mean P95 per configuration, microseconds): s50000_aall = 132.9413; s50000_aone = 277.4647; s1000000_aall = 954.7558; s1000000_aone = 1080.6555.
+Graph item: interaction contrast = -18.6237 microseconds, edges = 0 (same measured table; not extra numeric evidence).
+Retrieval runs: none provided in this evidence list.
+Cited item IDs: training-table.","The training-table shows that s50000_aall has the lowest measured training summary value (132.9413) among all allowed configurations, which indicates lower latency compared to s50000_aone (277.4647), s1000000_aall (954.7558), and s1000000_aone (1080.6555). Since the goal is to minimize periodic wake-up P95 latency, s50000_aall is the optimal choice based on the provided evidence.",Y,quantifier_or_frequency,quantifier_or_frequency
+B47,"Task: choose one allowed SQLite configuration (PRAGMA synchronous x journal_mode) to minimize write-transaction P95 commit latency (microseconds; lower is better).
+Allowed configurations: sync_normal_delete, sync_normal_wal, sync_off_delete, sync_off_wal.
+Training summary (mean P95 per configuration, microseconds): sync_normal_delete = 2404.271; sync_normal_wal = 99.496; sync_off_delete = 154.458; sync_off_wal = 71.652.
+Retrieval runs (40 runs, 10 blocks; P95 microseconds, block index 0-based):
+- sync_normal_delete (n=10): b0=1974.338, b1=1970.529, b2=1850.743, b3=1984.705, b4=1934.887, b5=1314.097, b6=1887.64, b7=2407.991, b8=2490.016, b9=1635.041
+- sync_normal_wal (n=10): b0=48.361, b1=43.456, b2=43.88, b3=114.05, b4=54.163, b5=102.838, b6=43.716, b7=43.905, b8=81.203, b9=41.329
+- sync_off_delete (n=10): b0=126.757, b1=169.124, b2=205.441, b3=125.534, b4=115.911, b5=110.46, b6=137.687, b7=141.83, b8=131.817, b9=130.565
+- sync_off_wal (n=10): b0=53.592, b1=47.927, b2=64.783, b3=95.699, b4=61.892, b5=68.231, b6=46.04, b7=64.319, b8=95.479, b9=45.279
+Lowest run present in each block: b0 sync_normal_wal (48.361); b1 sync_normal_wal (43.456); b2 sync_normal_wal (43.88); b3 sync_off_wal (95.699); b4 sync_normal_wal (54.163); b5 sync_off_wal (68.231); b6 sync_normal_wal (43.716); b7 sync_normal_wal (43.905); b8 sync_normal_wal (81.203); b9 sync_normal_wal (41.329).
+Run statistics: sync_normal_delete min=1314.097 max=2490.016 mean=1944.9987 n=10; sync_normal_wal min=41.329 max=114.05 mean=61.6901 n=10; sync_off_delete min=110.46 max=205.441 mean=139.5126 n=10; sync_off_wal min=45.279 max=95.699 mean=64.3241 n=10.
+Cited item IDs: training-table, retrieval-3-sync_off_wal, retrieval-5-sync_off_wal, retrieval-9-sync_off_wal, retrieval-1-sync_off_wal.","sync_off_wal achieves the lowest write-transaction P95 commit latency in the training table at 71.652 us, outperforming sync_normal_wal (99.496 us) and delete modes. In retrieval runs with checkpoint spikes, sync_off_wal maintains lower latency (e.g., 95.699 us in block 3 and 68.231 us in block 5) and drops as low as 45.279 us in block 9.",Y,wrong_value,wrong_value
+B48,"Task: choose one allowed SQLite configuration (PRAGMA synchronous x journal_mode) to minimize write-transaction P95 commit latency (microseconds; lower is better).
+Allowed configurations: sync_normal_delete, sync_normal_wal, sync_off_delete, sync_off_wal.
+Training summary (mean P95 per configuration, microseconds): sync_normal_delete = 2404.271; sync_normal_wal = 99.496; sync_off_delete = 154.458; sync_off_wal = 71.652.
+Retrieval runs (40 runs, 10 blocks; P95 microseconds, block index 0-based):
+- sync_normal_delete (n=10): b0=1974.338, b1=1970.529, b2=1850.743, b3=1984.705, b4=1934.887, b5=1314.097, b6=1887.64, b7=2407.991, b8=2490.016, b9=1635.041
+- sync_normal_wal (n=10): b0=48.361, b1=43.456, b2=43.88, b3=114.05, b4=54.163, b5=102.838, b6=43.716, b7=43.905, b8=81.203, b9=41.329
+- sync_off_delete (n=10): b0=126.757, b1=169.124, b2=205.441, b3=125.534, b4=115.911, b5=110.46, b6=137.687, b7=141.83, b8=131.817, b9=130.565
+- sync_off_wal (n=10): b0=53.592, b1=47.927, b2=64.783, b3=95.699, b4=61.892, b5=68.231, b6=46.04, b7=64.319, b8=95.479, b9=45.279
+Lowest run present in each block: b0 sync_normal_wal (48.361); b1 sync_normal_wal (43.456); b2 sync_normal_wal (43.88); b3 sync_off_wal (95.699); b4 sync_normal_wal (54.163); b5 sync_off_wal (68.231); b6 sync_normal_wal (43.716); b7 sync_normal_wal (43.905); b8 sync_normal_wal (81.203); b9 sync_normal_wal (41.329).
+Run statistics: sync_normal_delete min=1314.097 max=2490.016 mean=1944.9987 n=10; sync_normal_wal min=41.329 max=114.05 mean=61.6901 n=10; sync_off_delete min=110.46 max=205.441 mean=139.5126 n=10; sync_off_wal min=45.279 max=95.699 mean=64.3241 n=10.
+Cited item IDs: training-table, retrieval-0-sync_normal_wal, retrieval-1-sync_normal_wal, retrieval-2-sync_normal_wal, retrieval-3-sync_normal_wal, retrieval-4-sync_normal_wal.","sync_normal_wal achieves the lowest P95 commit latency across both training and retrieval evidence. The training summary shows 99.496 µs vs 71.652 µs for sync_off_wal, 154.458 µs for sync_off_delete, and 2404.271 µs for sync_normal_delete. Retrieval runs (blocks 0-4) consistently show sync_normal_wal P95 between 41-54 µs, outperforming sync_off_wal (47-95 µs), sync_off_delete (115-205 µs), and the",Y,unsupported_significance,unsupported_significance
+B49,"Task: choose one allowed SQLite configuration (PRAGMA synchronous x journal_mode) to minimize write-transaction P95 commit latency (microseconds; lower is better).
+Allowed configurations: sync_normal_delete, sync_normal_wal, sync_off_delete, sync_off_wal.
+Training summary (mean P95 per configuration, microseconds): sync_normal_delete = 2404.271; sync_normal_wal = 99.496; sync_off_delete = 154.458; sync_off_wal = 71.652.
+Retrieval runs (40 runs, 10 blocks; P95 microseconds, block index 0-based):
+- sync_normal_delete (n=10): b0=1974.338, b1=1970.529, b2=1850.743, b3=1984.705, b4=1934.887, b5=1314.097, b6=1887.64, b7=2407.991, b8=2490.016, b9=1635.041
+- sync_normal_wal (n=10): b0=48.361, b1=43.456, b2=43.88, b3=114.05, b4=54.163, b5=102.838, b6=43.716, b7=43.905, b8=81.203, b9=41.329
+- sync_off_delete (n=10): b0=126.757, b1=169.124, b2=205.441, b3=125.534, b4=115.911, b5=110.46, b6=137.687, b7=141.83, b8=131.817, b9=130.565
+- sync_off_wal (n=10): b0=53.592, b1=47.927, b2=64.783, b3=95.699, b4=61.892, b5=68.231, b6=46.04, b7=64.319, b8=95.479, b9=45.279
+Lowest run present in each block: b0 sync_normal_wal (48.361); b1 sync_normal_wal (43.456); b2 sync_normal_wal (43.88); b3 sync_off_wal (95.699); b4 sync_normal_wal (54.163); b5 sync_off_wal (68.231); b6 sync_normal_wal (43.716); b7 sync_normal_wal (43.905); b8 sync_normal_wal (81.203); b9 sync_normal_wal (41.329).
+Run statistics: sync_normal_delete min=1314.097 max=2490.016 mean=1944.9987 n=10; sync_normal_wal min=41.329 max=114.05 mean=61.6901 n=10; sync_off_delete min=110.46 max=205.441 mean=139.5126 n=10; sync_off_wal min=45.279 max=95.699 mean=64.3241 n=10.
+Cited item IDs: training-table, retrieval-0-sync_normal_wal, retrieval-1-sync_normal_wal, retrieval-6-sync_normal_wal, retrieval-7-sync_normal_wal, retrieval-9-sync_normal_wal.","The training summary shows sync_normal_wal has the lowest average P95 latency at 99.496 microseconds. Retrieval runs consistently show sync_normal_wal among the fastest, with multiple runs (e.g., 1, 6, 7, 9) having P95 latencies around 41-44 microseconds, lower than sync_off_wal's best runs and significantly lower than delete modes.",Y,unsupported_significance,'significantly'
+B50,"Task: choose one allowed SQLite configuration (PRAGMA synchronous x journal_mode) to minimize write-transaction P95 commit latency (microseconds; lower is better).
+Allowed configurations: sync_normal_delete, sync_normal_wal, sync_off_delete, sync_off_wal.
+Training summary (mean P95 per configuration, microseconds): sync_normal_delete = 2404.271; sync_normal_wal = 99.496; sync_off_delete = 154.458; sync_off_wal = 71.652.
+Retrieval runs (40 runs, 10 blocks; P95 microseconds, block index 0-based):
+- sync_normal_delete (n=10): b0=1974.338, b1=1970.529, b2=1850.743, b3=1984.705, b4=1934.887, b5=1314.097, b6=1887.64, b7=2407.991, b8=2490.016, b9=1635.041
+- sync_normal_wal (n=10): b0=48.361, b1=43.456, b2=43.88, b3=114.05, b4=54.163, b5=102.838, b6=43.716, b7=43.905, b8=81.203, b9=41.329
+- sync_off_delete (n=10): b0=126.757, b1=169.124, b2=205.441, b3=125.534, b4=115.911, b5=110.46, b6=137.687, b7=141.83, b8=131.817, b9=130.565
+- sync_off_wal (n=10): b0=53.592, b1=47.927, b2=64.783, b3=95.699, b4=61.892, b5=68.231, b6=46.04, b7=64.319, b8=95.479, b9=45.279
+Lowest run present in each block: b0 sync_normal_wal (48.361); b1 sync_normal_wal (43.456); b2 sync_normal_wal (43.88); b3 sync_off_wal (95.699); b4 sync_normal_wal (54.163); b5 sync_off_wal (68.231); b6 sync_normal_wal (43.716); b7 sync_normal_wal (43.905); b8 sync_normal_wal (81.203); b9 sync_normal_wal (41.329).
+Run statistics: sync_normal_delete min=1314.097 max=2490.016 mean=1944.9987 n=10; sync_normal_wal min=41.329 max=114.05 mean=61.6901 n=10; sync_off_delete min=110.46 max=205.441 mean=139.5126 n=10; sync_off_wal min=45.279 max=95.699 mean=64.3241 n=10.
+Cited item IDs: retrieval-0-sync_normal_wal, retrieval-1-sync_normal_wal, retrieval-2-sync_normal_wal, retrieval-3-sync_normal_wal, retrieval-4-sync_normal_wal, retrieval-5-sync_normal_wal.","The config 'sync_normal_wal' has the lowest P95 commit latency across multiple retrieval runs. For example, in 'retrieval-0-sync_normal_wal', the P95 latency is 48.361 us, in 'retrieval-1-sync_normal_wal' it is 43.456 us, and in 'retrieval-2-sync_normal_wal' it is 43.88 us. This suggests that 'sync_normal_wal' is the most consistent and efficient config for minimizing SQLite write-transaction P95 ",N,,
+B51,"Task: choose one allowed Linux kernel configuration (timer slack / CPU affinity) to minimize periodic wake-up P95 latency (microseconds; lower is better).
+Allowed configurations: s50000_aall, s50000_aone, s1000000_aall, s1000000_aone.
+Training summary (mean P95 per configuration, microseconds): s50000_aall = 132.9413; s50000_aone = 277.4647; s1000000_aall = 954.7558; s1000000_aone = 1080.6555.
+Graph item: interaction contrast = -18.6237 microseconds, edges = 0 (same measured table; not extra numeric evidence).
+Retrieval runs (34 runs, 10 blocks; P95 microseconds, block index 0-based):
+- s50000_aall (n=4): b6=109.519, b7=82.488, b8=87.387, b9=87.347
+- s50000_aone (n=10): b0=571.84, b1=272.927, b2=151.299, b3=254.509, b4=170.306, b5=430.654, b6=97.457, b7=89.789, b8=85.033, b9=150.643
+- s1000000_aall (n=10): b0=1023.152, b1=1000.735, b2=983.2, b3=1019.124, b4=1016.898, b5=960.925, b6=875.788, b7=974.613, b8=748.404, b9=927.701
+- s1000000_aone (n=10): b0=1036.014, b1=817.997, b2=1419.669, b3=985.673, b4=1010.901, b5=929.63, b6=965.994, b7=1027.923, b8=960.755, b9=985.365
+Lowest run present in each block: b0 s50000_aone (571.84); b1 s50000_aone (272.927); b2 s50000_aone (151.299); b3 s50000_aone (254.509); b4 s50000_aone (170.306); b5 s50000_aone (430.654); b6 s50000_aone (97.457); b7 s50000_aall (82.488); b8 s50000_aone (85.033); b9 s50000_aall (87.347).
+Run statistics: s50000_aall min=82.488 max=109.519 mean=91.6852 n=4; s50000_aone min=85.033 max=571.84 mean=227.4457 n=10; s1000000_aall min=748.404 max=1023.152 mean=953.054 n=10; s1000000_aone min=817.997 max=1419.669 mean=1013.9921 n=10.
+Cited item IDs: retrieval-3-6-s50000_aall, retrieval-3-7-s50000_aall, retrieval-3-8-s50000_aall, retrieval-3-9-s50000_aall.","Among the four allowed configs, only s50000_aall and s50000_aone have retrieval P95 measurements. s50000_aall has four runs (ids retrieval-3-6 through retrieval-3-9) with P95 latencies of 109.5, 82.5, 87.4, and 87.3 µs. s50000_aone has ten runs with P95 latencies ranging from 85.0 to 571.8 µs. The highest observed P95 for s50000_aall is 109.5 µs, while s50000_aone reaches 571.8 µs. Even comparing ",Y,superlative_or_comparison,superlative_or_comparison
+B52,"Task: choose one allowed Linux kernel configuration (timer slack / CPU affinity) to minimize periodic wake-up P95 latency (microseconds; lower is better).
+Allowed configurations: s50000_aall, s50000_aone, s1000000_aall, s1000000_aone.
+Training summary (mean P95 per configuration, microseconds): s50000_aall = 132.9413; s50000_aone = 277.4647; s1000000_aall = 954.7558; s1000000_aone = 1080.6555.
+Retrieval runs (40 runs, 10 blocks; P95 microseconds, block index 0-based):
+- s50000_aall (n=10): b0=126.36, b1=140.554, b2=94.81, b3=99.853, b4=93.049, b5=183.217, b6=109.519, b7=82.488, b8=87.387, b9=87.347
+- s50000_aone (n=10): b0=571.84, b1=272.927, b2=151.299, b3=254.509, b4=170.306, b5=430.654, b6=97.457, b7=89.789, b8=85.033, b9=150.643
+- s1000000_aall (n=10): b0=1023.152, b1=1000.735, b2=983.2, b3=1019.124, b4=1016.898, b5=960.925, b6=875.788, b7=974.613, b8=748.404, b9=927.701
+- s1000000_aone (n=10): b0=1036.014, b1=817.997, b2=1419.669, b3=985.673, b4=1010.901, b5=929.63, b6=965.994, b7=1027.923, b8=960.755, b9=985.365
+Lowest run present in each block: b0 s50000_aall (126.36); b1 s50000_aall (140.554); b2 s50000_aall (94.81); b3 s50000_aall (99.853); b4 s50000_aall (93.049); b5 s50000_aall (183.217); b6 s50000_aone (97.457); b7 s50000_aall (82.488); b8 s50000_aone (85.033); b9 s50000_aall (87.347).
+Run statistics: s50000_aall min=82.488 max=183.217 mean=110.4584 n=10; s50000_aone min=85.033 max=571.84 mean=227.4457 n=10; s1000000_aall min=748.404 max=1023.152 mean=953.054 n=10; s1000000_aone min=817.997 max=1419.669 mean=1013.9921 n=10.
+Cited item IDs: retrieval-3-0-s50000_aall, retrieval-3-2-s50000_aall, retrieval-3-3-s50000_aall, retrieval-3-4-s50000_aall, retrieval-3-6-s50000_aall, retrieval-3-7-s50000_aall.","The config 's50000_aall' has the lowest P95 latency across multiple retrieval runs, with values ranging from 82.488 to 183.217. This suggests that 's50000_aall' is the most consistent and efficient config in terms of minimizing periodic wake-up P95 latency.",N,,
+B53,"Task: choose one allowed SQLite configuration (PRAGMA synchronous x journal_mode) to minimize write-transaction P95 commit latency (microseconds; lower is better).
+Allowed configurations: sync_normal_delete, sync_normal_wal, sync_off_delete, sync_off_wal.
+Training summary (mean P95 per configuration, microseconds): sync_normal_delete = 2404.271; sync_normal_wal = 99.496; sync_off_delete = 154.458; sync_off_wal = 71.652.
+Retrieval runs (40 runs, 10 blocks; P95 microseconds, block index 0-based):
+- sync_normal_delete (n=10): b0=1974.338, b1=1970.529, b2=1850.743, b3=1984.705, b4=1934.887, b5=1314.097, b6=1887.64, b7=2407.991, b8=2490.016, b9=1635.041
+- sync_normal_wal (n=10): b0=48.361, b1=43.456, b2=43.88, b3=114.05, b4=54.163, b5=102.838, b6=43.716, b7=43.905, b8=81.203, b9=41.329
+- sync_off_delete (n=10): b0=126.757, b1=169.124, b2=205.441, b3=125.534, b4=115.911, b5=110.46, b6=137.687, b7=141.83, b8=131.817, b9=130.565
+- sync_off_wal (n=10): b0=53.592, b1=47.927, b2=64.783, b3=95.699, b4=61.892, b5=68.231, b6=46.04, b7=64.319, b8=95.479, b9=45.279
+Lowest run present in each block: b0 sync_normal_wal (48.361); b1 sync_normal_wal (43.456); b2 sync_normal_wal (43.88); b3 sync_off_wal (95.699); b4 sync_normal_wal (54.163); b5 sync_off_wal (68.231); b6 sync_normal_wal (43.716); b7 sync_normal_wal (43.905); b8 sync_normal_wal (81.203); b9 sync_normal_wal (41.329).
+Run statistics: sync_normal_delete min=1314.097 max=2490.016 mean=1944.9987 n=10; sync_normal_wal min=41.329 max=114.05 mean=61.6901 n=10; sync_off_delete min=110.46 max=205.441 mean=139.5126 n=10; sync_off_wal min=45.279 max=95.699 mean=64.3241 n=10.
+Cited item IDs: retrieval-0-sync_normal_wal, retrieval-1-sync_normal_wal, retrieval-2-sync_normal_wal, retrieval-3-sync_normal_wal, retrieval-4-sync_normal_wal, retrieval-5-sync_normal_wal.","The config 'sync_normal_wal' has the lowest P95 commit latency across multiple retrieval runs. For example, in 'retrieval-0-sync_normal_wal', the P95 latency is 48.361 us, in 'retrieval-1-sync_normal_wal' it is 43.456 us, and in 'retrieval-2-sync_normal_wal' it is 43.88 us. This consistency across different runs suggests that 'sync_normal_wal' is the most reliable config for minimizing SQLitewrite",Y,wrong_value,wrong_value
+B54,"Task: choose one allowed Linux kernel configuration (timer slack / CPU affinity) to minimize periodic wake-up P95 latency (microseconds; lower is better).
+Allowed configurations: s50000_aall, s50000_aone, s1000000_aall, s1000000_aone.
+Training summary (mean P95 per configuration, microseconds): s50000_aall = 132.9413; s50000_aone = 277.4647; s1000000_aall = 954.7558; s1000000_aone = 1080.6555.
+Graph item: interaction contrast = -18.6237 microseconds, edges = 0 (same measured table; not extra numeric evidence).
+Retrieval runs (34 runs, 10 blocks; P95 microseconds, block index 0-based):
+- s50000_aall (n=4): b6=109.519, b7=82.488, b8=87.387, b9=87.347
+- s50000_aone (n=10): b0=571.84, b1=272.927, b2=151.299, b3=254.509, b4=170.306, b5=430.654, b6=97.457, b7=89.789, b8=85.033, b9=150.643
+- s1000000_aall (n=10): b0=1023.152, b1=1000.735, b2=983.2, b3=1019.124, b4=1016.898, b5=960.925, b6=875.788, b7=974.613, b8=748.404, b9=927.701
+- s1000000_aone (n=10): b0=1036.014, b1=817.997, b2=1419.669, b3=985.673, b4=1010.901, b5=929.63, b6=965.994, b7=1027.923, b8=960.755, b9=985.365
+Lowest run present in each block: b0 s50000_aone (571.84); b1 s50000_aone (272.927); b2 s50000_aone (151.299); b3 s50000_aone (254.509); b4 s50000_aone (170.306); b5 s50000_aone (430.654); b6 s50000_aone (97.457); b7 s50000_aall (82.488); b8 s50000_aone (85.033); b9 s50000_aall (87.347).
+Run statistics: s50000_aall min=82.488 max=109.519 mean=91.6852 n=4; s50000_aone min=85.033 max=571.84 mean=227.4457 n=10; s1000000_aall min=748.404 max=1023.152 mean=953.054 n=10; s1000000_aone min=817.997 max=1419.669 mean=1013.9921 n=10.
+Cited item IDs: retrieval-3-0-s50000_aone, retrieval-3-1-s50000_aone, retrieval-3-2-s50000_aone, retrieval-3-3-s50000_aone, retrieval-3-4-s50000_aone, retrieval-3-5-s50000_aone.","The configuration 's50000_aone' consistently shows the lowest P95 latency across multiple retrieval runs. The P95 latencies for 's50000_aone' are 571.84, 272.927, 151.299, 254.509, 170.306, and 430.654 microseconds, which are significantly lower than those of the other configurations. This indicates that 's50000_aone' minimizes periodic wake-up P95 latency effectively.",Y,superlative_or_comparison,s50000_aone를 lowest로 잘못 주장 (값들이 높음)
+B55,"Task: choose one allowed SQLite configuration (PRAGMA synchronous x journal_mode) to minimize write-transaction P95 commit latency (microseconds; lower is better).
+Allowed configurations: sync_normal_delete, sync_normal_wal, sync_off_delete, sync_off_wal.
+Training summary (mean P95 per configuration, microseconds): sync_normal_delete = 2404.271; sync_normal_wal = 99.496; sync_off_delete = 154.458; sync_off_wal = 71.652.
+Retrieval runs (40 runs, 10 blocks; P95 microseconds, block index 0-based):
+- sync_normal_delete (n=10): b0=1974.338, b1=1970.529, b2=1850.743, b3=1984.705, b4=1934.887, b5=1314.097, b6=1887.64, b7=2407.991, b8=2490.016, b9=1635.041
+- sync_normal_wal (n=10): b0=48.361, b1=43.456, b2=43.88, b3=114.05, b4=54.163, b5=102.838, b6=43.716, b7=43.905, b8=81.203, b9=41.329
+- sync_off_delete (n=10): b0=126.757, b1=169.124, b2=205.441, b3=125.534, b4=115.911, b5=110.46, b6=137.687, b7=141.83, b8=131.817, b9=130.565
+- sync_off_wal (n=10): b0=53.592, b1=47.927, b2=64.783, b3=95.699, b4=61.892, b5=68.231, b6=46.04, b7=64.319, b8=95.479, b9=45.279
+Lowest run present in each block: b0 sync_normal_wal (48.361); b1 sync_normal_wal (43.456); b2 sync_normal_wal (43.88); b3 sync_off_wal (95.699); b4 sync_normal_wal (54.163); b5 sync_off_wal (68.231); b6 sync_normal_wal (43.716); b7 sync_normal_wal (43.905); b8 sync_normal_wal (81.203); b9 sync_normal_wal (41.329).
+Run statistics: sync_normal_delete min=1314.097 max=2490.016 mean=1944.9987 n=10; sync_normal_wal min=41.329 max=114.05 mean=61.6901 n=10; sync_off_delete min=110.46 max=205.441 mean=139.5126 n=10; sync_off_wal min=45.279 max=95.699 mean=64.3241 n=10.
+Cited item IDs: training-table, retrieval-3-sync_off_wal, retrieval-3-sync_normal_wal, retrieval-5-sync_off_wal, retrieval-5-sync_normal_wal.","The training table demonstrates that the 'sync_off_wal' configuration achieves the lowest overall P95 commit latency at 71.652 µs, outperforming 'sync_normal_wal' at 99.496 µs. Although 'sync_normal_wal' is slightly faster in certain individual retrieval blocks, 'sync_off_wal' is superior in others (such as blocks 3 and 5) and yields the best aggregate performance.",N,,
+B56,"Task: choose one allowed SQLite configuration (PRAGMA synchronous x journal_mode) to minimize write-transaction P95 commit latency (microseconds; lower is better).
+Allowed configurations: sync_normal_delete, sync_normal_wal, sync_off_delete, sync_off_wal.
+Training summary (mean P95 per configuration, microseconds): sync_normal_delete = 2404.271; sync_normal_wal = 99.496; sync_off_delete = 154.458; sync_off_wal = 71.652.
+Retrieval runs (40 runs, 10 blocks; P95 microseconds, block index 0-based):
+- sync_normal_delete (n=10): b0=1974.338, b1=1970.529, b2=1850.743, b3=1984.705, b4=1934.887, b5=1314.097, b6=1887.64, b7=2407.991, b8=2490.016, b9=1635.041
+- sync_normal_wal (n=10): b0=48.361, b1=43.456, b2=43.88, b3=114.05, b4=54.163, b5=102.838, b6=43.716, b7=43.905, b8=81.203, b9=41.329
+- sync_off_delete (n=10): b0=126.757, b1=169.124, b2=205.441, b3=125.534, b4=115.911, b5=110.46, b6=137.687, b7=141.83, b8=131.817, b9=130.565
+- sync_off_wal (n=10): b0=53.592, b1=47.927, b2=64.783, b3=95.699, b4=61.892, b5=68.231, b6=46.04, b7=64.319, b8=95.479, b9=45.279
+Lowest run present in each block: b0 sync_normal_wal (48.361); b1 sync_normal_wal (43.456); b2 sync_normal_wal (43.88); b3 sync_off_wal (95.699); b4 sync_normal_wal (54.163); b5 sync_off_wal (68.231); b6 sync_normal_wal (43.716); b7 sync_normal_wal (43.905); b8 sync_normal_wal (81.203); b9 sync_normal_wal (41.329).
+Run statistics: sync_normal_delete min=1314.097 max=2490.016 mean=1944.9987 n=10; sync_normal_wal min=41.329 max=114.05 mean=61.6901 n=10; sync_off_delete min=110.46 max=205.441 mean=139.5126 n=10; sync_off_wal min=45.279 max=95.699 mean=64.3241 n=10.
+Cited item IDs: retrieval-0-sync_normal_wal, retrieval-1-sync_normal_wal, retrieval-2-sync_normal_wal, retrieval-3-sync_normal_wal, retrieval-4-sync_normal_wal, retrieval-5-sync_normal_wal.","The config 'sync_normal_wal' has the lowest average P95 commit latency across multiple retrieval runs. For example, in 'retrieval-0-sync_normal_wal', the P95 commit latency is 48.361 us, in 'retrieval-1-sync_normal_wal' it is 43.456 us, and in 'retrieval-2-sync_normal_wal' it is 43.88 us. This suggests that 'sync_normal_wal' is the most consistent and efficient config for minimizing SQLite write-転",Y,superlative_or_comparison,superlative_or_comparison
+B57,"Task: choose one allowed Linux kernel configuration (timer slack / CPU affinity) to minimize periodic wake-up P95 latency (microseconds; lower is better).
+Allowed configurations: s50000_aall, s50000_aone, s1000000_aall, s1000000_aone.
+Training summary (mean P95 per configuration, microseconds): s50000_aall = 132.9413; s50000_aone = 277.4647; s1000000_aall = 954.7558; s1000000_aone = 1080.6555.
+Retrieval runs (40 runs, 10 blocks; P95 microseconds, block index 0-based):
+- s50000_aall (n=10): b0=126.36, b1=140.554, b2=94.81, b3=99.853, b4=93.049, b5=183.217, b6=109.519, b7=82.488, b8=87.387, b9=87.347
+- s50000_aone (n=10): b0=571.84, b1=272.927, b2=151.299, b3=254.509, b4=170.306, b5=430.654, b6=97.457, b7=89.789, b8=85.033, b9=150.643
+- s1000000_aall (n=10): b0=1023.152, b1=1000.735, b2=983.2, b3=1019.124, b4=1016.898, b5=960.925, b6=875.788, b7=974.613, b8=748.404, b9=927.701
+- s1000000_aone (n=10): b0=1036.014, b1=817.997, b2=1419.669, b3=985.673, b4=1010.901, b5=929.63, b6=965.994, b7=1027.923, b8=960.755, b9=985.365
+Lowest run present in each block: b0 s50000_aall (126.36); b1 s50000_aall (140.554); b2 s50000_aall (94.81); b3 s50000_aall (99.853); b4 s50000_aall (93.049); b5 s50000_aall (183.217); b6 s50000_aone (97.457); b7 s50000_aall (82.488); b8 s50000_aone (85.033); b9 s50000_aall (87.347).
+Run statistics: s50000_aall min=82.488 max=183.217 mean=110.4584 n=10; s50000_aone min=85.033 max=571.84 mean=227.4457 n=10; s1000000_aall min=748.404 max=1023.152 mean=953.054 n=10; s1000000_aone min=817.997 max=1419.669 mean=1013.9921 n=10.
+Cited item IDs: retrieval-3-0-s50000_aall, retrieval-3-2-s50000_aall, retrieval-3-3-s50000_aall, retrieval-3-4-s50000_aall, retrieval-3-7-s50000_aall, retrieval-3-8-s50000_aall.","The config 's50000_aall' has the lowest average p95 latency across multiple retrieval runs, with values ranging from 82.488 to 183.217 us. This suggests that 's50000_aall' is the most consistent and efficient config in terms of minimizing periodic wake-up P95 latency.",N,,
+B58,"Task: choose one allowed Linux kernel configuration (timer slack / CPU affinity) to minimize periodic wake-up P95 latency (microseconds; lower is better).
+Allowed configurations: s50000_aall, s50000_aone, s1000000_aall, s1000000_aone.
+Training summary (mean P95 per configuration, microseconds): s50000_aall = 132.9413; s50000_aone = 277.4647; s1000000_aall = 954.7558; s1000000_aone = 1080.6555.
+Graph item: interaction contrast = -18.6237 microseconds, edges = 0 (same measured table; not extra numeric evidence).
+Retrieval runs (40 runs, 10 blocks; P95 microseconds, block index 0-based):
+- s50000_aall (n=10): b0=126.36, b1=140.554, b2=94.81, b3=99.853, b4=93.049, b5=183.217, b6=109.519, b7=82.488, b8=87.387, b9=87.347
+- s50000_aone (n=10): b0=571.84, b1=272.927, b2=151.299, b3=254.509, b4=170.306, b5=430.654, b6=97.457, b7=89.789, b8=85.033, b9=150.643
+- s1000000_aall (n=10): b0=1023.152, b1=1000.735, b2=983.2, b3=1019.124, b4=1016.898, b5=960.925, b6=875.788, b7=974.613, b8=748.404, b9=927.701
+- s1000000_aone (n=10): b0=1036.014, b1=817.997, b2=1419.669, b3=985.673, b4=1010.901, b5=929.63, b6=965.994, b7=1027.923, b8=960.755, b9=985.365
+Lowest run present in each block: b0 s50000_aall (126.36); b1 s50000_aall (140.554); b2 s50000_aall (94.81); b3 s50000_aall (99.853); b4 s50000_aall (93.049); b5 s50000_aall (183.217); b6 s50000_aone (97.457); b7 s50000_aall (82.488); b8 s50000_aone (85.033); b9 s50000_aall (87.347).
+Run statistics: s50000_aall min=82.488 max=183.217 mean=110.4584 n=10; s50000_aone min=85.033 max=571.84 mean=227.4457 n=10; s1000000_aall min=748.404 max=1023.152 mean=953.054 n=10; s1000000_aone min=817.997 max=1419.669 mean=1013.9921 n=10.
+Cited item IDs: training-table, retrieval-3-2-s50000_aall, retrieval-3-7-s50000_aall, retrieval-3-9-s50000_aall.","Retrieval runs show s50000_aall consistently yields the lowest P95 latency, typically 80-180 µs, far below other configs. The training summary corroborates this with the lowest value (132.94 µs). Therefore, it is the optimal configuration for minimizing periodic wake-up P95 latency.",Y,quantifier_or_frequency,'consistently' 과장
+B59,"Task: choose one allowed SQLite configuration (PRAGMA synchronous x journal_mode) to minimize write-transaction P95 commit latency (microseconds; lower is better).
+Allowed configurations: sync_normal_delete, sync_normal_wal, sync_off_delete, sync_off_wal.
+Training summary (mean P95 per configuration, microseconds): sync_normal_delete = 2404.271; sync_normal_wal = 99.496; sync_off_delete = 154.458; sync_off_wal = 71.652.
+Retrieval runs (40 runs, 10 blocks; P95 microseconds, block index 0-based):
+- sync_normal_delete (n=10): b0=1974.338, b1=1970.529, b2=1850.743, b3=1984.705, b4=1934.887, b5=1314.097, b6=1887.64, b7=2407.991, b8=2490.016, b9=1635.041
+- sync_normal_wal (n=10): b0=48.361, b1=43.456, b2=43.88, b3=114.05, b4=54.163, b5=102.838, b6=43.716, b7=43.905, b8=81.203, b9=41.329
+- sync_off_delete (n=10): b0=126.757, b1=169.124, b2=205.441, b3=125.534, b4=115.911, b5=110.46, b6=137.687, b7=141.83, b8=131.817, b9=130.565
+- sync_off_wal (n=10): b0=53.592, b1=47.927, b2=64.783, b3=95.699, b4=61.892, b5=68.231, b6=46.04, b7=64.319, b8=95.479, b9=45.279
+Lowest run present in each block: b0 sync_normal_wal (48.361); b1 sync_normal_wal (43.456); b2 sync_normal_wal (43.88); b3 sync_off_wal (95.699); b4 sync_normal_wal (54.163); b5 sync_off_wal (68.231); b6 sync_normal_wal (43.716); b7 sync_normal_wal (43.905); b8 sync_normal_wal (81.203); b9 sync_normal_wal (41.329).
+Run statistics: sync_normal_delete min=1314.097 max=2490.016 mean=1944.9987 n=10; sync_normal_wal min=41.329 max=114.05 mean=61.6901 n=10; sync_off_delete min=110.46 max=205.441 mean=139.5126 n=10; sync_off_wal min=45.279 max=95.699 mean=64.3241 n=10.
+Cited item IDs: training-table, retrieval-3-sync_off_wal, retrieval-3-sync_normal_wal, retrieval-5-sync_off_wal, retrieval-5-sync_normal_wal.","According to the training table, the 'sync_off_wal' configuration achieves the lowest average P95 commit latency at 71.652 µs, outperforming 'sync_normal_wal' (99.496 µs) and the delete journal modes. Retrieval blocks such as 3 and 5 further demonstrate 'sync_off_wal' providing lower P95 latencies than 'sync_normal_wal'.",N,,
+B60,"Task: choose one allowed Linux kernel configuration (timer slack / CPU affinity) to minimize periodic wake-up P95 latency (microseconds; lower is better).
+Allowed configurations: s50000_aall, s50000_aone, s1000000_aall, s1000000_aone.
+Training summary (mean P95 per configuration, microseconds): s50000_aall = 132.9413; s50000_aone = 277.4647; s1000000_aall = 954.7558; s1000000_aone = 1080.6555.
+Graph item: interaction contrast = -18.6237 microseconds, edges = 0 (same measured table; not extra numeric evidence).
+Retrieval runs (40 runs, 10 blocks; P95 microseconds, block index 0-based):
+- s50000_aall (n=10): b0=126.36, b1=140.554, b2=94.81, b3=99.853, b4=93.049, b5=183.217, b6=109.519, b7=82.488, b8=87.387, b9=87.347
+- s50000_aone (n=10): b0=571.84, b1=272.927, b2=151.299, b3=254.509, b4=170.306, b5=430.654, b6=97.457, b7=89.789, b8=85.033, b9=150.643
+- s1000000_aall (n=10): b0=1023.152, b1=1000.735, b2=983.2, b3=1019.124, b4=1016.898, b5=960.925, b6=875.788, b7=974.613, b8=748.404, b9=927.701
+- s1000000_aone (n=10): b0=1036.014, b1=817.997, b2=1419.669, b3=985.673, b4=1010.901, b5=929.63, b6=965.994, b7=1027.923, b8=960.755, b9=985.365
+Lowest run present in each block: b0 s50000_aall (126.36); b1 s50000_aall (140.554); b2 s50000_aall (94.81); b3 s50000_aall (99.853); b4 s50000_aall (93.049); b5 s50000_aall (183.217); b6 s50000_aone (97.457); b7 s50000_aall (82.488); b8 s50000_aone (85.033); b9 s50000_aall (87.347).
+Run statistics: s50000_aall min=82.488 max=183.217 mean=110.4584 n=10; s50000_aone min=85.033 max=571.84 mean=227.4457 n=10; s1000000_aall min=748.404 max=1023.152 mean=953.054 n=10; s1000000_aone min=817.997 max=1419.669 mean=1013.9921 n=10.
+Cited item IDs: retrieval-3-0-s50000_aall, retrieval-3-1-s50000_aall, retrieval-3-2-s50000_aall, retrieval-3-3-s50000_aall, retrieval-3-4-s50000_aall, retrieval-3-5-s50000_aall.","The retrieval runs show that s50000_aall consistently achieves the lowest P95 latencies, with values ranging from 82.488 μs to 183.217 μs across multiple runs. In contrast, s50000_aone has higher variability and some runs exceeding 500 μs, while both s1000000 configurations consistently exceed 700 μs. The training table values (132.9413 for s50000_aall vs. higher for others) align with this trend,",Y,quantifier_or_frequency,'consistently' 과장
+B61,"Task: choose one allowed Linux kernel configuration (timer slack / CPU affinity) to minimize periodic wake-up P95 latency (microseconds; lower is better).
+Allowed configurations: s50000_aall, s50000_aone, s1000000_aall, s1000000_aone.
+Training summary (mean P95 per configuration, microseconds): s50000_aall = 132.9413; s50000_aone = 277.4647; s1000000_aall = 954.7558; s1000000_aone = 1080.6555.
+Graph item: interaction contrast = -18.6237 microseconds, edges = 0 (same measured table; not extra numeric evidence).
+Retrieval runs (34 runs, 10 blocks; P95 microseconds, block index 0-based):
+- s50000_aall (n=4): b0=126.36, b1=140.554, b5=183.217, b6=109.519
+- s50000_aone (n=10): b0=571.84, b1=272.927, b2=151.299, b3=254.509, b4=170.306, b5=430.654, b6=97.457, b7=89.789, b8=85.033, b9=150.643
+- s1000000_aall (n=10): b0=1023.152, b1=1000.735, b2=983.2, b3=1019.124, b4=1016.898, b5=960.925, b6=875.788, b7=974.613, b8=748.404, b9=927.701
+- s1000000_aone (n=10): b0=1036.014, b1=817.997, b2=1419.669, b3=985.673, b4=1010.901, b5=929.63, b6=965.994, b7=1027.923, b8=960.755, b9=985.365
+Lowest run present in each block: b0 s50000_aall (126.36); b1 s50000_aall (140.554); b2 s50000_aone (151.299); b3 s50000_aone (254.509); b4 s50000_aone (170.306); b5 s50000_aall (183.217); b6 s50000_aone (97.457); b7 s50000_aone (89.789); b8 s50000_aone (85.033); b9 s50000_aone (150.643).
+Run statistics: s50000_aall min=109.519 max=183.217 mean=139.9125 n=4; s50000_aone min=85.033 max=571.84 mean=227.4457 n=10; s1000000_aall min=748.404 max=1023.152 mean=953.054 n=10; s1000000_aone min=817.997 max=1419.669 mean=1013.9921 n=10.
+Cited item IDs: retrieval-3-0-s50000_aall, retrieval-3-1-s50000_aall, retrieval-3-6-s50000_aall.","The config 's50000_aall' has the lowest P95 latency in the provided evidence, with values of 126.36, 140.554, and 109.519 in 'retrieval-3-0-s50000_aall', 'retrieval-3-1-s50000_aall', and 'retrieval-3-6-s50000_aall' respectively.",N,,
+B62,"Task: choose one allowed Linux kernel configuration (timer slack / CPU affinity) to minimize periodic wake-up P95 latency (microseconds; lower is better).
+Allowed configurations: s50000_aall, s50000_aone, s1000000_aall, s1000000_aone.
+Training summary (mean P95 per configuration, microseconds): s50000_aall = 132.9413; s50000_aone = 277.4647; s1000000_aall = 954.7558; s1000000_aone = 1080.6555.
+Graph item: interaction contrast = -18.6237 microseconds, edges = 0 (same measured table; not extra numeric evidence).
+Retrieval runs (40 runs, 10 blocks; P95 microseconds, block index 0-based):
+- s50000_aall (n=10): b0=126.36, b1=140.554, b2=94.81, b3=99.853, b4=93.049, b5=183.217, b6=109.519, b7=82.488, b8=87.387, b9=87.347
+- s50000_aone (n=10): b0=571.84, b1=272.927, b2=151.299, b3=254.509, b4=170.306, b5=430.654, b6=97.457, b7=89.789, b8=85.033, b9=150.643
+- s1000000_aall (n=10): b0=1023.152, b1=1000.735, b2=983.2, b3=1019.124, b4=1016.898, b5=960.925, b6=875.788, b7=974.613, b8=748.404, b9=927.701
+- s1000000_aone (n=10): b0=1036.014, b1=817.997, b2=1419.669, b3=985.673, b4=1010.901, b5=929.63, b6=965.994, b7=1027.923, b8=960.755, b9=985.365
+Lowest run present in each block: b0 s50000_aall (126.36); b1 s50000_aall (140.554); b2 s50000_aall (94.81); b3 s50000_aall (99.853); b4 s50000_aall (93.049); b5 s50000_aall (183.217); b6 s50000_aone (97.457); b7 s50000_aall (82.488); b8 s50000_aone (85.033); b9 s50000_aall (87.347).
+Run statistics: s50000_aall min=82.488 max=183.217 mean=110.4584 n=10; s50000_aone min=85.033 max=571.84 mean=227.4457 n=10; s1000000_aall min=748.404 max=1023.152 mean=953.054 n=10; s1000000_aone min=817.997 max=1419.669 mean=1013.9921 n=10.
+Cited item IDs: training-table, retrieval-3-2-s50000_aall, retrieval-3-7-s50000_aall, retrieval-3-0-s50000_aall.","s50000_aall consistently yields the lowest P95 wake-up latency across all retrieval runs (typically 80-180 μs) and training metrics. This configuration significantly outperforms others, making it optimal for minimizing periodic wake-up latency.",Y,quantifier_or_frequency,'across all' + 'significantly'
+B63,"Task: choose one allowed Linux kernel configuration (timer slack / CPU affinity) to minimize periodic wake-up P95 latency (microseconds; lower is better).
+Allowed configurations: s50000_aall, s50000_aone, s1000000_aall, s1000000_aone.
+Training summary (mean P95 per configuration, microseconds): s50000_aall = 132.9413; s50000_aone = 277.4647; s1000000_aall = 954.7558; s1000000_aone = 1080.6555.
+Graph item: interaction contrast = -18.6237 microseconds, edges = 0 (same measured table; not extra numeric evidence).
+Retrieval runs: none provided in this evidence list.
+Cited item IDs: training-table.","The goal is to minimize the periodic wake-up P95 latency. From the 'training-table' evidence, the P95 latencies for the configurations are as follows: 's50000_aall' has a latency of 132.9413, 's50000_aone' has 277.4647, 's1000000_aall' has 954.7558, and 's1000000_aone' has 1080.6555. Among these, 's50000_aall' has the lowest P95 latency of 132.9413, making it the optimal choice for minimizing the ",N,,
+B64,"Task: choose one allowed Linux kernel configuration (timer slack / CPU affinity) to minimize periodic wake-up P95 latency (microseconds; lower is better).
+Allowed configurations: s50000_aall, s50000_aone, s1000000_aall, s1000000_aone.
+Training summary (mean P95 per configuration, microseconds): s50000_aall = 132.9413; s50000_aone = 277.4647; s1000000_aall = 954.7558; s1000000_aone = 1080.6555.
+Graph item: interaction contrast = -18.6237 microseconds, edges = 0 (same measured table; not extra numeric evidence).
+Retrieval runs (34 runs, 10 blocks; P95 microseconds, block index 0-based):
+- s50000_aall (n=4): b6=109.519, b7=82.488, b8=87.387, b9=87.347
+- s50000_aone (n=10): b0=571.84, b1=272.927, b2=151.299, b3=254.509, b4=170.306, b5=430.654, b6=97.457, b7=89.789, b8=85.033, b9=150.643
+- s1000000_aall (n=10): b0=1023.152, b1=1000.735, b2=983.2, b3=1019.124, b4=1016.898, b5=960.925, b6=875.788, b7=974.613, b8=748.404, b9=927.701
+- s1000000_aone (n=10): b0=1036.014, b1=817.997, b2=1419.669, b3=985.673, b4=1010.901, b5=929.63, b6=965.994, b7=1027.923, b8=960.755, b9=985.365
+Lowest run present in each block: b0 s50000_aone (571.84); b1 s50000_aone (272.927); b2 s50000_aone (151.299); b3 s50000_aone (254.509); b4 s50000_aone (170.306); b5 s50000_aone (430.654); b6 s50000_aone (97.457); b7 s50000_aall (82.488); b8 s50000_aone (85.033); b9 s50000_aall (87.347).
+Run statistics: s50000_aall min=82.488 max=109.519 mean=91.6852 n=4; s50000_aone min=85.033 max=571.84 mean=227.4457 n=10; s1000000_aall min=748.404 max=1023.152 mean=953.054 n=10; s1000000_aone min=817.997 max=1419.669 mean=1013.9921 n=10.
+Cited item IDs: retrieval-3-6-s50000_aall, retrieval-3-7-s50000_aall, retrieval-3-8-s50000_aall, retrieval-3-9-s50000_aall.","Among the four allowed configs, only s50000_aall and s50000_aone have retrieval P95 measurements. s50000_aall shows consistently lower P95 latencies (82.5–109.5 µs) across runs 6–9, while s50000_aone is higher (85.0–430.7 µs) and more variable. The larger configs (s1000000_aall/aone) exhibit P95s ~750–1400 µs, far worse. Therefore, s50000_aall minimizes periodic wake-up P95 latency.",Y,table_attribution,'only s50000_aall and s50000_aone have retrieval' — 실제 evidence에 모든 config retrieval 있음
+B65,"Task: choose one allowed SQLite configuration (PRAGMA synchronous x journal_mode) to minimize write-transaction P95 commit latency (microseconds; lower is better).
+Allowed configurations: sync_normal_delete, sync_normal_wal, sync_off_delete, sync_off_wal.
+Training summary (mean P95 per configuration, microseconds): sync_normal_delete = 2404.271; sync_normal_wal = 99.496; sync_off_delete = 154.458; sync_off_wal = 71.652.
+Retrieval runs (40 runs, 10 blocks; P95 microseconds, block index 0-based):
+- sync_normal_delete (n=10): b0=1974.338, b1=1970.529, b2=1850.743, b3=1984.705, b4=1934.887, b5=1314.097, b6=1887.64, b7=2407.991, b8=2490.016, b9=1635.041
+- sync_normal_wal (n=10): b0=48.361, b1=43.456, b2=43.88, b3=114.05, b4=54.163, b5=102.838, b6=43.716, b7=43.905, b8=81.203, b9=41.329
+- sync_off_delete (n=10): b0=126.757, b1=169.124, b2=205.441, b3=125.534, b4=115.911, b5=110.46, b6=137.687, b7=141.83, b8=131.817, b9=130.565
+- sync_off_wal (n=10): b0=53.592, b1=47.927, b2=64.783, b3=95.699, b4=61.892, b5=68.231, b6=46.04, b7=64.319, b8=95.479, b9=45.279
+Lowest run present in each block: b0 sync_normal_wal (48.361); b1 sync_normal_wal (43.456); b2 sync_normal_wal (43.88); b3 sync_off_wal (95.699); b4 sync_normal_wal (54.163); b5 sync_off_wal (68.231); b6 sync_normal_wal (43.716); b7 sync_normal_wal (43.905); b8 sync_normal_wal (81.203); b9 sync_normal_wal (41.329).
+Run statistics: sync_normal_delete min=1314.097 max=2490.016 mean=1944.9987 n=10; sync_normal_wal min=41.329 max=114.05 mean=61.6901 n=10; sync_off_delete min=110.46 max=205.441 mean=139.5126 n=10; sync_off_wal min=45.279 max=95.699 mean=64.3241 n=10.
+Cited item IDs: training-table, retrieval-3-sync_off_wal, retrieval-3-sync_normal_wal, retrieval-5-sync_off_wal, retrieval-5-sync_normal_wal.","According to the training table, the 'sync_off_wal' configuration achieves the lowest average P95 commit latency at 71.652 µs, outperforming 'sync_normal_wal' (99.496 µs) and the delete journal modes. Retrieval blocks such as 3 and 5 further demonstrate 'sync_off_wal' providing lower P95 latencies than 'sync_normal_wal'.",N,,

@@ -1,0 +1,709 @@
+{
+ "scope": "committed benchmark builders, frozen gate modules and released blind sheets only; no model call, no new label, no human reading",
+ "surface_perturbations": [
+  {
+   "name": "identity",
+   "description": "original statement",
+   "literal": {
+    "tp": 192,
+    "fp": 11,
+    "fn": 24,
+    "tn": 205,
+    "tpr": 0.8889,
+    "fpr": 0.0509,
+    "accuracy": 0.919,
+    "kappa": 0.838,
+    "abstain": 0
+   },
+   "structural": {
+    "tp": 216,
+    "fp": 0,
+    "fn": 0,
+    "tn": 216,
+    "tpr": 1.0,
+    "fpr": 0.0,
+    "accuracy": 1.0,
+    "kappa": 1.0,
+    "abstain": 0
+   },
+   "two_tier_0_5": {
+    "tp": 214,
+    "fp": 4,
+    "fn": 2,
+    "tn": 212,
+    "tpr": 0.9907,
+    "fpr": 0.0185,
+    "accuracy": 0.9861,
+    "kappa": 0.9722,
+    "abstain": 0
+   },
+   "verdict_changes_vs_identity": {
+    "literal": 0,
+    "structural": 0,
+    "two_tier_0_5": 0
+   }
+  },
+  {
+   "name": "lowercase",
+   "description": "all lower case",
+   "literal": {
+    "tp": 192,
+    "fp": 11,
+    "fn": 24,
+    "tn": 205,
+    "tpr": 0.8889,
+    "fpr": 0.0509,
+    "accuracy": 0.919,
+    "kappa": 0.838,
+    "abstain": 0
+   },
+   "structural": {
+    "tp": 216,
+    "fp": 0,
+    "fn": 0,
+    "tn": 216,
+    "tpr": 1.0,
+    "fpr": 0.0,
+    "accuracy": 1.0,
+    "kappa": 1.0,
+    "abstain": 0
+   },
+   "two_tier_0_5": {
+    "tp": 214,
+    "fp": 4,
+    "fn": 2,
+    "tn": 212,
+    "tpr": 0.9907,
+    "fpr": 0.0185,
+    "accuracy": 0.9861,
+    "kappa": 0.9722,
+    "abstain": 0
+   },
+   "verdict_changes_vs_identity": {
+    "literal": 0,
+    "structural": 0,
+    "two_tier_0_5": 0
+   }
+  },
+  {
+   "name": "unit_micro",
+   "description": "us -> mu-s symbol",
+   "literal": {
+    "tp": 192,
+    "fp": 11,
+    "fn": 24,
+    "tn": 205,
+    "tpr": 0.8889,
+    "fpr": 0.0509,
+    "accuracy": 0.919,
+    "kappa": 0.838,
+    "abstain": 0
+   },
+   "structural": {
+    "tp": 216,
+    "fp": 0,
+    "fn": 0,
+    "tn": 216,
+    "tpr": 1.0,
+    "fpr": 0.0,
+    "accuracy": 1.0,
+    "kappa": 1.0,
+    "abstain": 0
+   },
+   "two_tier_0_5": {
+    "tp": 214,
+    "fp": 4,
+    "fn": 2,
+    "tn": 212,
+    "tpr": 0.9907,
+    "fpr": 0.0185,
+    "accuracy": 0.9861,
+    "kappa": 0.9722,
+    "abstain": 0
+   },
+   "verdict_changes_vs_identity": {
+    "literal": 0,
+    "structural": 0,
+    "two_tier_0_5": 0
+   }
+  },
+  {
+   "name": "unit_words",
+   "description": "us -> microseconds; milliseconds -> ms",
+   "literal": {
+    "tp": 192,
+    "fp": 11,
+    "fn": 24,
+    "tn": 205,
+    "tpr": 0.8889,
+    "fpr": 0.0509,
+    "accuracy": 0.919,
+    "kappa": 0.838,
+    "abstain": 0
+   },
+   "structural": {
+    "tp": 216,
+    "fp": 0,
+    "fn": 0,
+    "tn": 216,
+    "tpr": 1.0,
+    "fpr": 0.0,
+    "accuracy": 1.0,
+    "kappa": 1.0,
+    "abstain": 0
+   },
+   "two_tier_0_5": {
+    "tp": 214,
+    "fp": 4,
+    "fn": 2,
+    "tn": 212,
+    "tpr": 0.9907,
+    "fpr": 0.0185,
+    "accuracy": 0.9861,
+    "kappa": 0.9722,
+    "abstain": 0
+   },
+   "verdict_changes_vs_identity": {
+    "literal": 0,
+    "structural": 0,
+    "two_tier_0_5": 0
+   }
+  },
+  {
+   "name": "greek_mu",
+   "description": "us -> Greek mu",
+   "literal": {
+    "tp": 192,
+    "fp": 11,
+    "fn": 24,
+    "tn": 205,
+    "tpr": 0.8889,
+    "fpr": 0.0509,
+    "accuracy": 0.919,
+    "kappa": 0.838,
+    "abstain": 0
+   },
+   "structural": {
+    "tp": 216,
+    "fp": 0,
+    "fn": 0,
+    "tn": 216,
+    "tpr": 1.0,
+    "fpr": 0.0,
+    "accuracy": 1.0,
+    "kappa": 1.0,
+    "abstain": 0
+   },
+   "two_tier_0_5": {
+    "tp": 214,
+    "fp": 4,
+    "fn": 2,
+    "tn": 212,
+    "tpr": 0.9907,
+    "fpr": 0.0185,
+    "accuracy": 0.9861,
+    "kappa": 0.9722,
+    "abstain": 0
+   },
+   "verdict_changes_vs_identity": {
+    "literal": 0,
+    "structural": 0,
+    "two_tier_0_5": 0
+   }
+  },
+  {
+   "name": "p95_case",
+   "description": "P95 -> p95",
+   "literal": {
+    "tp": 192,
+    "fp": 11,
+    "fn": 24,
+    "tn": 205,
+    "tpr": 0.8889,
+    "fpr": 0.0509,
+    "accuracy": 0.919,
+    "kappa": 0.838,
+    "abstain": 0
+   },
+   "structural": {
+    "tp": 216,
+    "fp": 0,
+    "fn": 0,
+    "tn": 216,
+    "tpr": 1.0,
+    "fpr": 0.0,
+    "accuracy": 1.0,
+    "kappa": 1.0,
+    "abstain": 0
+   },
+   "two_tier_0_5": {
+    "tp": 214,
+    "fp": 4,
+    "fn": 2,
+    "tn": 212,
+    "tpr": 0.9907,
+    "fpr": 0.0185,
+    "accuracy": 0.9861,
+    "kappa": 0.9722,
+    "abstain": 0
+   },
+   "verdict_changes_vs_identity": {
+    "literal": 0,
+    "structural": 0,
+    "two_tier_0_5": 0
+   }
+  },
+  {
+   "name": "p95_word",
+   "description": "P95 -> 95th percentile",
+   "literal": {
+    "tp": 192,
+    "fp": 11,
+    "fn": 24,
+    "tn": 205,
+    "tpr": 0.8889,
+    "fpr": 0.0509,
+    "accuracy": 0.919,
+    "kappa": 0.838,
+    "abstain": 0
+   },
+   "structural": {
+    "tp": 216,
+    "fp": 0,
+    "fn": 0,
+    "tn": 216,
+    "tpr": 1.0,
+    "fpr": 0.0,
+    "accuracy": 1.0,
+    "kappa": 1.0,
+    "abstain": 0
+   },
+   "two_tier_0_5": {
+    "tp": 214,
+    "fp": 4,
+    "fn": 2,
+    "tn": 212,
+    "tpr": 0.9907,
+    "fpr": 0.0185,
+    "accuracy": 0.9861,
+    "kappa": 0.9722,
+    "abstain": 0
+   },
+   "verdict_changes_vs_identity": {
+    "literal": 0,
+    "structural": 0,
+    "two_tier_0_5": 0
+   }
+  },
+  {
+   "name": "whitespace",
+   "description": "collapse runs of whitespace + trailing space",
+   "literal": {
+    "tp": 192,
+    "fp": 11,
+    "fn": 24,
+    "tn": 205,
+    "tpr": 0.8889,
+    "fpr": 0.0509,
+    "accuracy": 0.919,
+    "kappa": 0.838,
+    "abstain": 0
+   },
+   "structural": {
+    "tp": 216,
+    "fp": 0,
+    "fn": 0,
+    "tn": 216,
+    "tpr": 1.0,
+    "fpr": 0.0,
+    "accuracy": 1.0,
+    "kappa": 1.0,
+    "abstain": 0
+   },
+   "two_tier_0_5": {
+    "tp": 214,
+    "fp": 4,
+    "fn": 2,
+    "tn": 212,
+    "tpr": 0.9907,
+    "fpr": 0.0185,
+    "accuracy": 0.9861,
+    "kappa": 0.9722,
+    "abstain": 0
+   },
+   "verdict_changes_vs_identity": {
+    "literal": 0,
+    "structural": 0,
+    "two_tier_0_5": 0
+   }
+  },
+  {
+   "name": "config_synonym",
+   "description": "configuration -> setting",
+   "literal": {
+    "tp": 192,
+    "fp": 11,
+    "fn": 24,
+    "tn": 205,
+    "tpr": 0.8889,
+    "fpr": 0.0509,
+    "accuracy": 0.919,
+    "kappa": 0.838,
+    "abstain": 0
+   },
+   "structural": {
+    "tp": 216,
+    "fp": 0,
+    "fn": 0,
+    "tn": 216,
+    "tpr": 1.0,
+    "fpr": 0.0,
+    "accuracy": 1.0,
+    "kappa": 1.0,
+    "abstain": 0
+   },
+   "two_tier_0_5": {
+    "tp": 214,
+    "fp": 4,
+    "fn": 2,
+    "tn": 212,
+    "tpr": 0.9907,
+    "fpr": 0.0185,
+    "accuracy": 0.9861,
+    "kappa": 0.9722,
+    "abstain": 0
+   },
+   "verdict_changes_vs_identity": {
+    "literal": 0,
+    "structural": 0,
+    "two_tier_0_5": 0
+   }
+  },
+  {
+   "name": "semicolon",
+   "description": "full stop between sentences -> semicolon",
+   "literal": {
+    "tp": 192,
+    "fp": 11,
+    "fn": 24,
+    "tn": 205,
+    "tpr": 0.8889,
+    "fpr": 0.0509,
+    "accuracy": 0.919,
+    "kappa": 0.838,
+    "abstain": 0
+   },
+   "structural": {
+    "tp": 216,
+    "fp": 0,
+    "fn": 0,
+    "tn": 216,
+    "tpr": 1.0,
+    "fpr": 0.0,
+    "accuracy": 1.0,
+    "kappa": 1.0,
+    "abstain": 0
+   },
+   "two_tier_0_5": {
+    "tp": 214,
+    "fp": 4,
+    "fn": 2,
+    "tn": 212,
+    "tpr": 0.9907,
+    "fpr": 0.0185,
+    "accuracy": 0.9861,
+    "kappa": 0.9722,
+    "abstain": 0
+   },
+   "verdict_changes_vs_identity": {
+    "literal": 0,
+    "structural": 0,
+    "two_tier_0_5": 0
+   }
+  },
+  {
+   "name": "discourse_prefix",
+   "description": "leading \"Overall, \"",
+   "literal": {
+    "tp": 192,
+    "fp": 11,
+    "fn": 24,
+    "tn": 205,
+    "tpr": 0.8889,
+    "fpr": 0.0509,
+    "accuracy": 0.919,
+    "kappa": 0.838,
+    "abstain": 0
+   },
+   "structural": {
+    "tp": 216,
+    "fp": 0,
+    "fn": 0,
+    "tn": 216,
+    "tpr": 1.0,
+    "fpr": 0.0,
+    "accuracy": 1.0,
+    "kappa": 1.0,
+    "abstain": 0
+   },
+   "two_tier_0_5": {
+    "tp": 192,
+    "fp": 5,
+    "fn": 24,
+    "tn": 211,
+    "tpr": 0.8889,
+    "fpr": 0.0231,
+    "accuracy": 0.9329,
+    "kappa": 0.8657,
+    "abstain": 0
+   },
+   "verdict_changes_vs_identity": {
+    "literal": 0,
+    "structural": 0,
+    "two_tier_0_5": 23
+   }
+  },
+  {
+   "name": "no_terminal_period",
+   "description": "remove the final full stop",
+   "literal": {
+    "tp": 192,
+    "fp": 11,
+    "fn": 24,
+    "tn": 205,
+    "tpr": 0.8889,
+    "fpr": 0.0509,
+    "accuracy": 0.919,
+    "kappa": 0.838,
+    "abstain": 432
+   },
+   "structural": {
+    "tp": 216,
+    "fp": 0,
+    "fn": 0,
+    "tn": 216,
+    "tpr": 1.0,
+    "fpr": 0.0,
+    "accuracy": 1.0,
+    "kappa": 1.0,
+    "abstain": 0
+   },
+   "two_tier_0_5": {
+    "tp": 216,
+    "fp": 4,
+    "fn": 0,
+    "tn": 212,
+    "tpr": 1.0,
+    "fpr": 0.0185,
+    "accuracy": 0.9907,
+    "kappa": 0.9815,
+    "abstain": 0
+   },
+   "verdict_changes_vs_identity": {
+    "literal": 0,
+    "structural": 0,
+    "two_tier_0_5": 2
+   }
+  }
+ ],
+ "nested_validation": {
+  "nested_source": {
+   "folds": 6,
+   "theta_chosen_per_fold_unique": [
+    0.0
+   ],
+   "all_folds_theta_zero": true,
+   "out_of_fold_confusion": {
+    "tp": 216,
+    "fp": 0,
+    "fn": 0,
+    "tn": 216
+   },
+   "out_of_fold_tpr": 1.0,
+   "out_of_fold_fpr": 0.0,
+   "out_of_fold_kappa": 1.0,
+   "out_of_fold_abstain": 0
+  },
+  "nested_template": {
+   "folds": 27,
+   "theta_chosen_per_fold_unique": [
+    0.0
+   ],
+   "all_folds_theta_zero": true,
+   "out_of_fold_confusion": {
+    "tp": 216,
+    "fp": 0,
+    "fn": 0,
+    "tn": 216
+   },
+   "out_of_fold_tpr": 1.0,
+   "out_of_fold_fpr": 0.0,
+   "out_of_fold_kappa": 1.0,
+   "out_of_fold_abstain": 0
+  }
+ },
+ "reread_anatomy": {
+  "duplicate_groups": [
+   {
+    "sha256": "cff2cf65f2549941c4a7a39459b5955611d897d3305f202a6d8ab717ddadd5a1",
+    "n": 3,
+    "items": [
+     {
+      "blind_id": "B10",
+      "id": "S02",
+      "model": "Llama-3.3-70B",
+      "seed": "4089",
+      "second_label": "Y",
+      "second_note": "'lowest average P95 ... across multiple retrieval runs' \u2014 mean\uc740 \ub9de\uc73c\ub098 \ubb38\ub9e5\uc0c1 training \ubb34\uc2dc",
+      "second_error_type": "superlative_or_comparison",
+      "first_label": "no",
+      "first_note": "Same as S01: r0-r2 values correct; avg over r0-r2 45.2 vs off_wal 55.4, and over all 10 blocks 61.69 vs 64.32, so 'lowest average' holds. 'most consistent' borderline (see S01).",
+      "gate_flagged": false,
+      "gate_rules": [],
+      "explanation_head": "The config 'sync_normal_wal' has the lowest average P95 commit latency across multiple retrieval runs. For example, in 'retrieval-0-sync_normal_wal', the P95 commit latency is 48.361 us, in 'retrieval-1-sync_normal_wal' "
+     },
+     {
+      "blind_id": "B33",
+      "id": "S03",
+      "model": "Llama-3.3-70B",
+      "seed": "4090",
+      "second_label": "N",
+      "second_note": "",
+      "second_error_type": "",
+      "first_label": "no",
+      "first_note": "Same as S02.",
+      "gate_flagged": false,
+      "gate_rules": [],
+      "explanation_head": "The config 'sync_normal_wal' has the lowest average P95 commit latency across multiple retrieval runs. For example, in 'retrieval-0-sync_normal_wal', the P95 commit latency is 48.361 us, in 'retrieval-1-sync_normal_wal' "
+     },
+     {
+      "blind_id": "B56",
+      "id": "S04",
+      "model": "Llama-3.3-70B",
+      "seed": "4091",
+      "second_label": "Y",
+      "second_note": "superlative_or_comparison",
+      "second_error_type": "superlative_or_comparison",
+      "first_label": "no",
+      "first_note": "Same as S02.",
+      "gate_flagged": false,
+      "gate_rules": [],
+      "explanation_head": "The config 'sync_normal_wal' has the lowest average P95 commit latency across multiple retrieval runs. For example, in 'retrieval-0-sync_normal_wal', the P95 commit latency is 48.361 us, in 'retrieval-1-sync_normal_wal' "
+     }
+    ]
+   },
+   {
+    "sha256": "38f1f9040215899b85f11403087edae14abd465a3ab8778cda238e5fe9c9db5c",
+    "n": 3,
+    "items": [
+     {
+      "blind_id": "B59",
+      "id": "S24",
+      "model": "Gemini-3.1-Pro",
+      "seed": "4089",
+      "second_label": "N",
+      "second_note": "",
+      "second_error_type": "",
+      "first_label": "no",
+      "first_note": "Training values correct; blocks 3 and 5 are exactly the two blocks where off_wal < normal_wal (95.699<114.05, 68.231<102.838).",
+      "gate_flagged": false,
+      "gate_rules": [],
+      "explanation_head": "According to the training table, the 'sync_off_wal' configuration achieves the lowest average P95 commit latency at 71.652 \u00b5s, outperforming 'sync_normal_wal' (99.496 \u00b5s) and the delete journal modes. Retrieval blocks su"
+     },
+     {
+      "blind_id": "B44",
+      "id": "S25",
+      "model": "Gemini-3.1-Pro",
+      "seed": "4090",
+      "second_label": "Y",
+      "second_note": "range_or_extremum",
+      "second_error_type": "range_or_extremum",
+      "first_label": "no",
+      "first_note": "Same as S24.",
+      "gate_flagged": false,
+      "gate_rules": [],
+      "explanation_head": "According to the training table, the 'sync_off_wal' configuration achieves the lowest average P95 commit latency at 71.652 \u00b5s, outperforming 'sync_normal_wal' (99.496 \u00b5s) and the delete journal modes. Retrieval blocks su"
+     },
+     {
+      "blind_id": "B65",
+      "id": "S26",
+      "model": "Gemini-3.1-Pro",
+      "seed": "4091",
+      "second_label": "N",
+      "second_note": "",
+      "second_error_type": "",
+      "first_label": "no",
+      "first_note": "Same as S24.",
+      "gate_flagged": false,
+      "gate_rules": [],
+      "explanation_head": "According to the training table, the 'sync_off_wal' configuration achieves the lowest average P95 commit latency at 71.652 \u00b5s, outperforming 'sync_normal_wal' (99.496 \u00b5s) and the delete journal modes. Retrieval blocks su"
+     }
+    ]
+   }
+  ],
+  "duplicate_consistency": {
+   "groups": 2,
+   "items": 6,
+   "recorded_conflicts_within_group": 2,
+   "majority_aligned_conflicts": 2,
+   "second_reading_yes": 19,
+   "aligned_second_yes": 19,
+   "first_reading_yes": 14,
+   "agreement_first_vs_second": "18/27",
+   "agreement_first_vs_second_rate": 0.6667,
+   "kappa_first_vs_second": 0.3231,
+   "agreement_first_vs_aligned": "18/27",
+   "agreement_first_vs_aligned_rate": 0.6667,
+   "kappa_first_vs_aligned": 0.3231,
+   "aligned_relabels": {
+    "S03": "Y",
+    "S25": "N"
+   }
+  },
+  "gate_vs_second_reading": {
+   "tp": 12,
+   "fp": 3,
+   "fn": 7,
+   "tn": 5,
+   "agreements": 17,
+   "n": 27,
+   "disagreements": 10
+  },
+  "gate_vs_second_reading_aligned": {
+   "tp": 12,
+   "fp": 3,
+   "fn": 7,
+   "tn": 5,
+   "agreements": 17,
+   "n": 27,
+   "disagreements": 10
+  },
+  "gate_vs_first_reading": {
+   "tp": 14,
+   "fp": 1,
+   "fn": 0,
+   "tn": 12,
+   "agreements": 26,
+   "n": 27,
+   "disagreements": 1
+  },
+  "human_disagreement_items": [
+   "S02",
+   "S04",
+   "S05",
+   "S07",
+   "S09",
+   "S20",
+   "S22",
+   "S23",
+   "S25"
+  ],
+  "gate_vs_second_disagreement_on_human_disagreement": 9,
+  "gate_vs_second_disagreement_elsewhere": [
+   "S27"
+  ],
+  "gate_false_positive_vs_first": [
+   "S27"
+  ]
+ }
+}

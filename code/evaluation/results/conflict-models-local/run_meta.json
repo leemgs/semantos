@@ -1,0 +1,79 @@
+{
+ "experiment": "R6 3A LLM audit (H3B-V), local GGUF backend ($0), Kaggle 2x Tesla T4",
+ "pin": "791a820d6aa96f4928494be33b917e7d68ce4aac",
+ "git_sha": "791a820d6aa96f4928494be33b917e7d68ce4aac",
+ "patched_r6_local_models_sha256": "2779030a35ebc16f75d2465f1015b361834e40d8911e081c97f1302a32ebb976",
+ "git_diff": "diff --git a/code/evaluation/r6_local_models.py b/code/evaluation/r6_local_models.py\nindex 47c2dd8..4df5cac 100644\n--- a/code/evaluation/r6_local_models.py\n+++ b/code/evaluation/r6_local_models.py\n@@ -53,7 +53,7 @@ def shard_paths(path):\n \n def make_backend(gguf, n_ctx, threads, max_tokens):\n     from llama_cpp import Llama, __version__ as llama_cpp_version\n-    model = Llama(model_path=str(gguf), n_ctx=n_ctx, n_threads=threads, verbose=False)\n+    model = Llama(model_path=str(gguf), n_ctx=n_ctx, n_threads=threads, n_gpu_layers=-1, verbose=False)\n     meta = {k: v for k, v in model.metadata.items() if k.startswith('general.')}\n     manifest = {'format': 'gguf', 'file': Path(gguf).name,\n                 'shards': [{'file': p.name, 'bytes': p.stat().st_size, 'sha256': rc.sha256_file(p)}\n@@ -121,7 +121,7 @@ def run_3a(args):\n         for line in records.read_text().splitlines():\n             if line.strip():\n                 r = json.loads(line)\n-                if r.get('status') == 'valid':\n+                if r.get('status') == 'valid' and r.get('model') == args.label:\n                     done.add((r['variant'], r['seed']))\n     for variant in ('full', 'model_only'):\n         evidence = ev if variant == 'full' else []\n",
+ "install": "llama-cpp-python==0.3.35 cu130 wheel index https://abetlen.github.io/llama-cpp-python/whl/cu130",
+ "cuda_libdirs": [
+  "/usr/local/cuda-13.0/lib64",
+  "/usr/local/cuda-13.0/targets/x86_64-linux/lib",
+  "/usr/local/cuda-13/lib64",
+  "/usr/local/cuda-13/targets/x86_64-linux/lib",
+  "/usr/local/cuda/lib64",
+  "/usr/local/cuda/targets/x86_64-linux/lib",
+  "/usr/local/lib/python3.13/dist-packages/nvidia/cu13/lib",
+  "/usr/local/lib/python3.13/dist-packages/nvidia/cublas/lib",
+  "/usr/local/lib/python3.13/dist-packages/nvidia/cuda_runtime/lib"
+ ],
+ "ld_library_path": "/usr/local/cuda-13.0/lib64:/usr/local/cuda-13.0/targets/x86_64-linux/lib:/usr/local/cuda-13/lib64:/usr/local/cuda-13/targets/x86_64-linux/lib:/usr/local/cuda/lib64:/usr/local/cuda/targets/x86_64-linux/lib:/usr/local/lib/python3.13/dist-packages/nvidia/cu13/lib:/usr/local/lib/python3.13/dist-packages/nvidia/cublas/lib:/usr/local/lib/python3.13/dist-packages/nvidia/cuda_runtime/lib:/usr/local/nvidia/lib64:/usr/local/cuda/lib64:/usr/local/nvidia/lib:/usr/local/nvidia/lib64:/usr/local/cuda/lib64",
+ "nvidia_smi": "name, memory.total [MiB]\nTesla T4, 15360 MiB\nTesla T4, 15360 MiB\n",
+ "timing": [
+  {
+   "label": "Qwen2.5-7B",
+   "key": "qwen2.5-7b",
+   "download_s": 13.2,
+   "run_s": 95.6,
+   "rc": 0,
+   "valid": 10,
+   "records": 10
+  },
+  {
+   "label": "Llama-3.1-8B",
+   "key": "llama3.1-8b",
+   "download_s": 7.3,
+   "run_s": 164.0,
+   "rc": 0,
+   "valid": 5,
+   "records": 10
+  },
+  {
+   "label": "Phi-4",
+   "key": "phi-4",
+   "download_s": 78.0,
+   "run_s": 137.4,
+   "rc": 0,
+   "valid": 10,
+   "records": 10
+  }
+ ],
+ "model_files": {
+  "qwen2.5-7b": [
+   {
+    "file": "qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf",
+    "bytes": 3993201344,
+    "sha256": "dfce12e3862a5283ccfb88221b48480e58745165de856439950d0f22590580db"
+   },
+   {
+    "file": "qwen2.5-7b-instruct-q4_k_m-00002-of-00002.gguf",
+    "bytes": 689872288,
+    "sha256": "539cf93f78e887edea1c04e2d7d8cdaca9d01dae9c9025bcb8accbe29df3d72a"
+   }
+  ],
+  "llama3.1-8b": [
+   {
+    "file": "Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf",
+    "bytes": 4920739232,
+    "sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c"
+   }
+  ],
+  "phi-4": [
+   {
+    "file": "phi-4-Q4_K.gguf",
+    "bytes": 9053114560,
+    "sha256": "5652b9be0ea4ae2842130d04fe31bc869fcb99a2b7106c53b4e754a343fd688f"
+   }
+  ]
+ },
+ "written_utc_ns": 1798157673044961165
+}

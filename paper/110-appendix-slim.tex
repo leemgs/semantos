@@ -1,0 +1,856 @@
+\appendix
+\noindent\emph{Appendix letters and table numbers.} Appendix letters and table numbers follow the full-length appendix (Tables~1--91), so every ``App.~$X$'' and ``Table~$k$'' citation in the paper keeps its number. The appendices kept in this PDF are listed in Table~G1; the appendices not printed here, with all of their tables, are stored verbatim in the folder \texttt{appendix\_moved/} of the anonymous supplementary ZIP and compiled there as \texttt{appendix\_moved/appendix\_moved.pdf} under the same letters and table numbers (Table~G2).
+
+\section*{Appendix Guide: this PDF and the supplementary archive}
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\parbox{\textwidth}{\textbf{Table G1.} Appendices kept in this PDF (summary evidence, protocol, statistics and the human-evaluation protocol). Letters follow the full-length appendix; a letter missing here is listed in Table~G2.}\\[2pt]
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}p{5.0cm}X@{}}
+\toprule
+App. & Title & Contents \\
+\midrule
+A & \sysname Testbed Details & GroundKern testbed details: runtime path figure, enforcement, validity checks and calibration. \\
+C & Prompt and Output Schema & Prompt and output schema; dependence-aware 95\% confidence intervals for the headline claim counts; misstatement examples; attribution judges; call accounting. \\
+D & Results by Model Scale and Family & Full-context results by model (scale, family); hosted models under prompt, order, cap and decoding variations. \\
+E & Robustness to Prompt, Evidence Order, Citation Cap and Decoding & Robustness of hosted models to prompt, evidence order, citation cap and decoding. \\
+F & Mitigation Baselines & Hosted models with mitigation baselines. \\
+G & Reasoning Models & Within-model reasoning toggles. \\
+H & Precision of the Local Models & Local models at 4 bits versus higher precision. \\
+I & Redesigned Reliance Test & Redesigned deletion test; minimum paired matched-deletion counts for 80\% power; minimum detectable effect and sample size; reliance boundary at three independent units. \\
+J & Further Evidence Instances & Hosted models on further evidence instances. \\
+K & Where the Default Is Not Optimal & Default-optimal and non-default subsets of the committed kernel results. \\
+L & A Second Domain: Database Settings & SQLite task: table-selector and hosted-model choices with and without evidence. \\
+P & Reporting Recommendations for Evidence-Grounded Advice & Reporting recommendations for evidence-grounded advice. \\
+Q & Do Rationales Follow the Decision? & Assigned decisions: answers that keep the assigned configuration versus departures. \\
+R & Claim-Boundary Taxonomy and Expanded-Set Audit & Claim-boundary taxonomy and expanded-set audit (21 unlisted quantitative or comparative statements). \\
+V & Independent Non-Author Human-Evaluation Protocol (Pre-Registered; One Returned Response) & Independent non-author human-evaluation protocol: one returned response and its agreement with prior labels and the gate; design precision and SHA-256 checksums. \\
+W & Multiplicity of the Quoted Tests & Multiplicity of the quoted tests (Holm--Bonferroni and Benjamini--Hochberg over the 15 primary and all 39 quoted tests). \\
+-- & Headline Numbers and Source Tables & Headline numbers and the table that derives each one (summary map). \\
+AA & Cross-Domain Generalization Probe of the Deterministic Gate & Cross-domain probe of the frozen literal gate and structural layer on three non-kernel rule domains (SQL transaction policy, firewall/ACL policy, service timeout/retry policy); constructed labels; abstention channels. \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\parbox{\textwidth}{\textbf{Table G2.} Appendix material moved to the supplementary archive (folder \texttt{appendix\_moved/} in the anonymous supplementary ZIP, compiled as \texttt{appendix\_moved/appendix\_moved.pdf}). Letters and table numbers are those of the full-length appendix.}\\[2pt]
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}p{4.4cm}Xc@{}}
+\toprule
+App. & File in \texttt{appendix\_moved/} & Contents & Tables \\
+\midrule
+B & \texttt{S1\_\allowbreak additional\_\allowbreak measurements.tex} & Selector replay on the follow-up; sensitivity to the objective; matched-budget optimizers; gate replay; staged actuation; local baseline measurements; temporal-holdout kernel interventions. & 8--12 \\
+M & \texttt{S2\_\allowbreak textual\_\allowbreak evidence\_\allowbreak database\_\allowbreak task.tex} & SQLite evidence-format and textual-evidence measurements: five evidence formats, eight further hosted models, model-level choices, control variants and the no-preference control. & 29--34 \\
+N & \texttt{S3\_\allowbreak independent\_\allowbreak model\_\allowbreak crosscheck.tex} & Multi-LLM cross-validation of claim labels, explanations and re-extraction (not human annotation); judge agreement (Cohen's kappa) and judge-flag envelope. & 35--39 \\
+O & \texttt{S4\_\allowbreak answer\_\allowbreak level\_\allowbreak decomposition\_\allowbreak formal.tex} & Notation table; answer-level decomposition of the three promises and the evidence ablation; call and distinct-answer denominators; failure taxonomy of the 41 verified misstatements; selector regret; measured regimes (decision value) and regime-boundary comparison; block-level counter-defaults and power. & 40--48 \\
+S & \texttt{S5\_\allowbreak stratified\_\allowbreak proxy\_\allowbreak judge\_\allowbreak divergence.tex} & Proxy--judge divergence by stratum (330 distinct explanations); surface forms of the quoted misstatements; blind human audit of the 60-item stratified sample; calibration of the automatic proxy. & 51--54 \\
+T & \texttt{S6\_\allowbreak evidence\_\allowbreak regime\_\allowbreak boundary.tex} & Evidence regimes and the boundary of added value; controlled contrast at the success boundary (saved results only). & 55--56 \\
+U & \texttt{S7\_\allowbreak claim\_\allowbreak evidence\_\allowbreak verifier\_\allowbreak repair\_\allowbreak gate.tex} & Held-out evaluation of the frozen verifier gate; atomic-claim audit, stress benchmark, repair-consistency audit, Wilson intervals by completeness; rule-ablation ladder; label-boundary sensitivity; repair versus abstain/flag-only deployment; second blind reading, unseen sample and reader evaluation. & 57--68 \\
+X & \texttt{S8\_\allowbreak disagreement\_\allowbreak decomposition\_\allowbreak gate\_\allowbreak baselines.tex} & Disagreement decomposition of the 97-claim blind panel; SQLite Task B two blind readings; agreement of the blind annotators with verified labels; trivial baselines versus the frozen gate. & 73--76 \\
+Y & \texttt{S9\_\allowbreak paraphrase\_\allowbreak robust\_\allowbreak structural\_\allowbreak layer.tex} & Constructed 432-statement benchmark: violations caught and over-flags; router threshold sweep; surface perturbations of the structural layer; literal-gate-versus-structural boundary. & 77--79 \\
+Z & \texttt{S10\_\allowbreak second\_\allowbreak host\_\allowbreak conflict\_\allowbreak reliance.tex} & Second host (SQLite): pre-registered conflict probes (phase 1 exploratory, phase 2 confirmatory), widened amendment, open-weight 3A audit and K-EXAONE 3A audit, reliance evidence family, open-weight 3B matched-deletion run (H3B; \$0 substitute), K-EXAONE reliance pilot, pre-registration lock hash history, model versions and run dates. & 80--90 \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+% Cross-reference bridge (prints nothing): labels of the appendices moved to
+% appendix_moved/, with their full-length values, so that every \ref in the kept
+% text resolves to the same number as in the full-length appendix.
+\makeatletter
+\begingroup
+\phantomsection\def\@currentlabel{U.1}\label{app:ablation}%
+\phantomsection\def\@currentlabel{U.4}\label{app:blindext}%
+\phantomsection\def\@currentlabel{N}\label{app:crosscheck}%
+\phantomsection\def\@currentlabel{O.1}\label{app:denominators}%
+\phantomsection\def\@currentlabel{X}\label{app:disagreement}%
+\phantomsection\def\@currentlabel{O.2}\label{app:epsilon}%
+\phantomsection\def\@currentlabel{U}\label{app:gate}%
+\phantomsection\def\@currentlabel{U.2}\label{app:labelboundary}%
+\phantomsection\def\@currentlabel{B}\label{app:measurements}%
+\phantomsection\def\@currentlabel{Y}\label{app:para}%
+\phantomsection\def\@currentlabel{O}\label{app:promises}%
+\phantomsection\def\@currentlabel{S.2}\label{app:proxycal}%
+\phantomsection\def\@currentlabel{O.2}\label{app:rho}%
+\phantomsection\def\@currentlabel{Z}\label{app:secondhost}%
+\phantomsection\def\@currentlabel{S}\label{app:strata}%
+\phantomsection\def\@currentlabel{T}\label{app:success}%
+\phantomsection\def\@currentlabel{M}\label{app:text}%
+\phantomsection\def\@currentlabel{S.1}\label{app:variantblind}%
+\phantomsection\def\@currentlabel{1}\label{def:pipeline}%
+\phantomsection\def\@currentlabel{3}\label{fig:gate-replay}%
+\phantomsection\def\@currentlabel{7}\label{prop:epsilon}%
+\phantomsection\def\@currentlabel{6}\label{prop:gate}%
+\phantomsection\def\@currentlabel{3}\label{prop:ident}%
+\phantomsection\def\@currentlabel{4}\label{prop:percitation}%
+\phantomsection\def\@currentlabel{5}\label{prop:selective}%
+\phantomsection\def\@currentlabel{2}\label{prop:sufficiency}%
+\phantomsection\def\@currentlabel{67}\label{tab:blind-extension}%
+\phantomsection\def\@currentlabel{83}\label{tab:conflict-3a}%
+\phantomsection\def\@currentlabel{84}\label{tab:conflict-3a-kexaone}%
+\phantomsection\def\@currentlabel{81}\label{tab:conflict-phase2}%
+\phantomsection\def\@currentlabel{73}\label{tab:disagreement-panel}%
+\phantomsection\def\@currentlabel{43}\label{tab:failure-taxonomy}%
+\phantomsection\def\@currentlabel{66}\label{tab:gate-abstention}%
+\phantomsection\def\@currentlabel{89}\label{tab:gate-boundary}%
+\phantomsection\def\@currentlabel{57}\label{tab:gate-heldout}%
+\phantomsection\def\@currentlabel{64}\label{tab:gate-modes}%
+\phantomsection\def\@currentlabel{65}\label{tab:gate-modes-corpus}%
+\phantomsection\def\@currentlabel{61}\label{tab:gate-stats}%
+\phantomsection\def\@currentlabel{59}\label{tab:gate-stress}%
+\phantomsection\def\@currentlabel{88}\label{tab:model-versions}%
+\phantomsection\def\@currentlabel{40}\label{tab:notation}%
+\phantomsection\def\@currentlabel{41}\label{tab:promises}%
+\phantomsection\def\@currentlabel{68}\label{tab:reader-eval}%
+\phantomsection\def\@currentlabel{47}\label{tab:regime-comparison}%
+\phantomsection\def\@currentlabel{45}\label{tab:regime-detail}%
+\phantomsection\def\@currentlabel{46}\label{tab:regime-detail-b}%
+\phantomsection\def\@currentlabel{86}\label{tab:reliance-3b-kexaone}%
+\phantomsection\def\@currentlabel{90}\label{tab:reliance-3b-local}%
+\phantomsection\def\@currentlabel{48}\label{tab:scope-power}%
+\endgroup
+\makeatother
+\makeatletter\ifcsname c@section\endcsname\setcounter{section}{0}\fi\ifcsname c@subsection\endcsname\setcounter{subsection}{0}\fi\ifcsname c@table\endcsname\setcounter{table}{7}\fi\ifcsname c@figure\endcsname\setcounter{figure}{1}\fi\ifcsname c@equation\endcsname\setcounter{equation}{0}\fi\ifcsname c@theorem\endcsname\setcounter{theorem}{0}\fi\ifcsname c@proposition\endcsname\setcounter{proposition}{0}\fi\ifcsname c@definition\endcsname\setcounter{definition}{0}\fi\ifcsname c@algorithm\endcsname\setcounter{algorithm}{0}\fi\ifcsname c@example\endcsname\setcounter{example}{0}\fi\makeatother%
+\section{\sysname Testbed Details}
+\label{app:testbed}
+\begin{figure}[h]
+\centering
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tikzpicture}[font=\scriptsize, >={Stealth[length=1.6mm]}, x=1mm, y=1mm,
+  box/.style={draw, rounded corners=1.2pt, align=center, inner sep=1.8pt, minimum height=7mm},
+  ev/.style={box, fill=black!6}, en/.style={box, fill=black!16, line width=0.6pt},
+  tag/.style={font=\scriptsize\itshape, text=black!60}]
+\node[ev, text width=33mm] (tel) at (-19.5,0) {Workload telemetry\\(validity-checked)};
+\node[ev, text width=33mm] (kb)  at (19.5,0)  {Frozen typed graph\\+ retrieved traces};
+\node[box, text width=76mm] (rsn) at (0,-12) {\textbf{Reasoner}: $k{=}3$ model samples $\rightarrow$ one \emph{observed} complete bundle,\\heuristic score $u$ = max over members; abstains on invalid input};
+\node[en, text width=50mm] (val) at (-13,-24) {\textbf{Runtime}: validate the whole bundle\\(allowlist, bounds, joint constraints)};
+\node[ev, text width=20mm] (cal) at (29,-24) {Calibration\\labels $\rightarrow$ $\tau$};
+\node[box, text width=30mm] (veto)  at (-23,-36) {Veto every member\\($u{\ge}\tau$ or invalid)};
+\node[box, text width=40mm] (stage) at (17,-36) {Stage $5{\to}25{\to}50{\to}100\%$\\in memory only (dry run)};
+\node[box, text width=76mm] (trace) at (0,-48) {Decision trace: inputs, prompt hash, raw samples, $u$, $\tau$, decision};
+\draw[->] (tel) -- (tel |- rsn.north);
+\draw[->] (kb) -- (kb |- rsn.north);
+\draw[->] (rsn.south -| val) -- (val.north);
+\draw[->] (cal) -- (val);
+\draw[->] (val.south -| veto) -- (veto.north);
+\draw[->] (val.south) ++(12,0) -- (stage.north -| {$(val.south)+(12,0)$});
+\draw[->] (veto) -- (veto |- trace.north);
+\draw[->] (stage) -- (stage |- trace.north);
+\node[tag, anchor=south west] at (tel.north west) {evidence};
+\node[tag, anchor=south east] at (cal.north east) {independent labels};
+\end{tikzpicture}
+\end{adjustbox}
+\caption{\sysname decision path. Evidence, generation and enforcement are separate, so the frozen evidence can be given to a non-LLM selector, ablated or deleted, and gate errors counted against independent labels. The REST runtime is a dry run; a separate actuator applies and restores settings in owned child processes.}
+\label{fig:runtime-path}
+\end{figure}
+
+\paragraph{Enforcement.}
+The runtime treats a proposal as a unit: it validates every member (allowlisted knobs, bounds, joint constraints, no duplicates) and, if any member score satisfies $u\ge\tau$, vetoes all of them; otherwise the proposal enters a staged rollout. The REST runtime is a dry run that never writes kernel settings. The threshold $\tau$ comes from a rank gate, a selective-prediction rule~\cite{Geifman2017Selective} calibrated on unsafe examples only, where $Y=1$ marks an unsafe outcome defined from raw observations, never from whether a veto or rollback occurred. If unsafe calibration and test scores are exchangeable, the gate accepts an unsafe action with probability at most $\alpha$ (Proposition~\ref{prop:recal}); this bounds misses among unsafe actions, not the unsafe fraction among accepted ones.
+
+\paragraph{Design hypotheses.}
+\sysname is motivated by three hypotheses. First, a configuration's utility may depend on workload and hardware. Second, joint knob effects may be non-additive. Third, performance, failure probability and intervention cost may conflict. Each hypothesis requires measured interventions with explicit baselines.
+
+For a loss $L$, define an interaction contrast from four independently measured configurations:
+\[
+ I_{ab}=L(a,b)-L(a,b_0)-L(a_0,b)+L(a_0,b_0).
+\]
+For lower-is-better loss, negative $I_{ab}$ indicates a beneficial non-additive interaction relative to the chosen baseline. A bootstrap interval must resample independent runs, not individual requests from a single run. The sign can change with workload, value range or kernel version, so an edge needs its scope, configuration values, measurement IDs and uncertainty interval. Such an edge describes an empirical interaction, not an unconditional causal coupling.
+
+A \textsc{depends-on} edge requires a validated admissibility rule or measured range conditioning; it cannot be inferred solely from the sign of $I_{ab}$. The seed graph is empty until edges pass this test. The principal question is whether a reasoner can use independently acquired evidence more effectively than an optimizer with the same inputs, after charging the cost of acquiring that evidence.
+
+\paragraph{Restricted rank gate.}
+The gate sets $\tau$ as follows; $Y=1$ marks an unsafe outcome.
+\begin{proposition}[Restricted rank gate]\label{prop:recal}
+Fix a score function before calibration. Suppose $n$ unsafe calibration scores and the next unsafe test score are jointly exchangeable. Set $j=\lfloor\alpha(n+1)\rfloor$ for $0<\alpha<1$. If $j=0$, veto all; otherwise let $\tau$ be the $j$th smallest unsafe calibration score and accept only when $u<\tau$. Then the unsafe-class acceptance probability, marginal over calibration and test scores, is at most $j/(n+1)\le\alpha$.
+\end{proposition}
+\noindent\emph{Proof.} By exchangeability the test score's rank among the $n+1$ scores is uniform; it falls below the $j$th calibration score only in the first $j$ ranks, and ties only reduce this.\hfill$\square$
+
+The bound controls misses among unsafe actions, $\Pr(A=1\mid Y=1)$, not the unsafe fraction among accepted actions; a cost-selected threshold is capped at the rank threshold, and no unsafe calibration example implies veto-all. The gate accepts any fixed score; the evaluation below uses it with a measured risk score rather than $u$.
+
+\paragraph{Related work on risk control.}
+Self-consistency aggregates sampled outputs~\cite{Wang2023SelfConsistency}; LLMs can partly predict their own correctness~\cite{Kadavath2022Know}, verbalized confidence can be better calibrated than token probabilities for RLHF models~\cite{Tian2023JustAsk} yet remains overconfident~\cite{Xiong2024ExpressUncertainty}, and semantic entropy measures uncertainty over meanings~\cite{Kuhn2023SemanticUncertainty}. Selective classification abstains to meet a target risk~\cite{Geifman2017Selective}, and conformal methods give guarantees for language-model outputs~\cite{Quach2024ConformalLM}, their factuality~\cite{Mohri2024ConformalFactuality} and monotone losses~\cite{Angelopoulos2024CRC}, with extensions for non-exchangeable or drifting data~\cite{Farinhas2024NCRC,Barber2023Beyond,Gibbs2021ACI}; none implies that a window reset after a detected change~\cite{Bifet2007ADWIN} restores a fixed risk level. Our rank gate is a restricted class-conditional instance of this family, and we report where its assumptions fail (below).
+
+\paragraph{Gate evaluation under shift.}\label{subsec:gate}
+A test run is \emph{unsafe} when more than 10\% of its 40 events exceed a predeclared 200\,$\mu$s deadline, a label computed from timing alone. For the gate, the score is a configuration's training deadline-miss fraction, fixed before calibration on 4\,ms runs only; all three prespecified $\alpha\in\{.05,.10,.20\}$ yield $\tau=.9225$ because the unsafe-score order statistics are tied. Every candidate is executed in an isolated process, so accepted and vetoed candidates both have observed outcomes (Figure~\ref{fig:gate-replay} in Appendix~\ref{app:measurements}).
+
+Unsafe acceptance is $5/25=20.0\%$ and $4/24=16.7\%$ among unsafe runs, significantly above the 5\% level for this calibration draw (one-sided binomial $p=.007$ and $.03$) but within sampling error of 10\% ($p=.10$, $.21$); unsafe fractions among accepted runs are $5/20$ and $4/20$, and veto precision is $20/20$ in each period. A nominally calibrated signal is only as good as the exchangeability it assumes, and a period shift breaks it. The bounded actuator restored both original settings in all 80 staged executions (Appendix~\ref{app:measurements}).
+
+\paragraph{Disagreement score.}
+For a knob--value pair proposed in $v$ of $k$ samples, the reasoner's score is $u=0.7(1-v/k)+0.3(1-w)$, clipped to $[0.02,1]$, where $w$ is the strongest retrieved synergy weight (zero when absent). It is neither predictive entropy nor a calibrated probability. Failed samples stay in the denominator, and repeated copies of a fallback are not counted as independent votes.
+
+\paragraph{Bundle contract.}
+A request contains a nonempty bundle identifier and a list of recommendations with \texttt{id}, \texttt{knob}, \texttt{proposed}, \texttt{uncertainty}, and optional rationale and provenance. Each request submits one bundle. Duplicate knobs, nonfinite scores, unsupported controls, and example-policy bound violations reject the entire request. Dirty-ratio changes must supply both values and satisfy the example policy that the background ratio is less than the foreground ratio. This is a declared policy, not proof that a configuration improves any workload. If any score satisfies $u\ge\tau$, all members are vetoed; otherwise all are staged together. A concurrent bundle receives a conflict response. Dry-run results return \texttt{applied=[]} and list simulated members separately.
+
+\begin{algorithm}[t]
+\caption{Implemented dry-run bundle path}
+\label{alg:control-loop}
+\begin{algorithmic}[1]
+\REQUIRE Validated bundle $B$, fixed score function, calibration threshold $\tau$
+\STATE Validate every member and joint constraints before changing state
+\IF{another bundle is active}
+  \STATE Return conflict
+\ENDIF
+\IF{$\max_{a\in B}u(a)\ge\tau$}
+  \STATE Record veto for all members; return
+\ENDIF
+\STATE Stage the complete bundle in memory at 5\%
+\FOR{requested stage in $\{25,50,100\}\%$}
+  \STATE Advance the simulated bundle; record the transition
+\ENDFOR
+\STATE On cancellation, clear the complete simulated bundle
+\STATE Never infer an unsafe/safe training label from simulated completion
+\end{algorithmic}
+\end{algorithm}
+
+\paragraph{Deployment requirements.}
+A real actuator must snapshot all old values, validate the full target configuration and available host interfaces, serialize updates, verify readback, and restore every old value on failure. Multiple sysctl writes are not a kernel transaction: partial exposure must be measured and cannot be described as atomic hardware state. Canary shares require separate hosts or an appropriate isolation mechanism; changing a host-global sysctl cannot isolate a fraction of requests on that host. Missing, stale or malformed end-to-end telemetry must stop promotion. These capabilities are requirements, not features demonstrated by the dry-run state machine.
+
+\paragraph{One illustrative decision trace.}
+Consider supplied context with example values 5 and 15 for the two dirty ratios, and retrieved evidence IDs $e_1,t_1$. Suppose all three model samples agree on this pair and $w=0$, giving $u=0.30$. If an independently obtained threshold is $\tau=0.25$, the whole bundle is vetoed; if $\tau=0.35$, it can enter the dry-run canary after joint validation. The audit record includes the values, scores, threshold and decision. These numbers illustrate the contract and are not a measured recommendation or calibrated operating point. The initial artifact threshold is zero until calibration data is explicitly supplied.
+
+\paragraph{Actuator.}
+A separate adapter snapshots a child thread's timer slack and CPU affinity~\cite{LinuxTimerSlack,LinuxAffinity}, validates the target, applies both settings, verifies readback and restores both originals in a \texttt{finally} path, including after partial application. Updates are sequential, not an atomic kernel transaction.
+
+\paragraph{Expected cost of gated acceptance.}
+Let $Y=1$ denote an independently defined unsafe outcome and $A=1$ acceptance. An outcome label is not defined by whether a rollback happened. For example, a benchmark can predeclare a request deadline, count observed failures or deadline exceedances, and define an action-level breach from these raw observations in a fixed window. Rejected actions have unknown counterfactual outcomes unless evaluated in an isolated experiment; they must not automatically be labeled safe or unsafe.
+
+\begin{theorem}[Cost identity]\label{thm:pac-cost}
+For costs $c_{\rm FN},c_{\rm FP},\lambda\ge0$, define
+$C=c_{\rm FN}\mathbf{1}\{Y=1,A=1\}+c_{\rm FP}\mathbf{1}\{Y=0,A=0\}+\lambda D$,
+where $D\ge0$ is measured exposure or SLO debt. Write $\pi=\Pr(Y=1)$,
+$q=\Pr(A=1\mid Y=1)$ and $r=\Pr(A=0\mid Y=0)$. Then
+\[
+\mathbb{E}C=c_{\rm FN}\pi q+c_{\rm FP}(1-\pi)r+\lambda\mathbb{E}D.
+\]
+For a zero-probability class its associated product is zero.
+\end{theorem}
+\noindent\emph{Proof.} Expand each indicator expectation as its joint probability and use the definition of conditional probability. Linearity requires no independence.\hfill$\square$
+
+This is an accounting identity, not a claim of novelty or a safety bound. A bound $q\le\alpha$ controls misses among unsafe actions. A different bound $\Pr(Y=1\mid A=1)\le\alpha$ instead gives
+$\Pr(Y=1,A=1)\le\alpha\Pr(A=1)$, not $\pi\alpha$. Likewise $r$ is a veto rate among safe actions, not the proportion of vetoed actions that are safe. We report all denominators separately.
+
+For bundle-level calibration, $u$ denotes the maximum member score and $Y$ the independently observed bundle outcome. Per-knob labels alone do not establish a bundle-level guarantee.
+
+Selecting a smaller threshold by a cost rule cannot enlarge the acceptance event. Selecting a larger threshold can invalidate the bound; therefore the implementation uses the minimum of the rank threshold and optional cost-selected cap. No unsafe calibration examples implies veto-all. Calibration-window diagnostics are not test-set estimates.
+
+\paragraph{Drift and selective observation.}
+Sliding windows and a drift detector~\cite{Bifet2007ADWIN} do not guarantee exchangeability or a deterministic recovery time. Under an explicitly justified total-variation bound on the \emph{joint calibration--test law}, the probability of the same event changes by at most that bound; a marginal score-distance statement alone does not establish it. We neither estimate that distance nor claim recovery. Online labels selected by acceptance introduce additional selection bias. The runtime holds its threshold at zero on detected change until an explicit refresh; refresh remains an exploratory operation, not proof of safety.
+
+\paragraph{Protocol requirements beyond this study.}
+Workload, hardware and session groups are fixed before graph induction and assigned to disjoint train, retrieval, calibration and test roles; hashes of graphs, sources, prompts and calibrators are frozen before test results are opened, and a validator rejects overlap or unknown lineage. For each bundle we count proposed, rejected, vetoed, accepted, staged, completed and rolled-back outcomes, report gate TP/FP/FN/TN with both $\#$unsafe-accepted$/\#$unsafe and $/\#$accepted, and leave unknown labels unknown; rollback precision needs independently labeled executed actions. A lower threshold accepts a subset of fixed candidates, but the unsafe fraction among survivors need not be monotone. Absolute per-workload metrics precede ratios against a named baseline; a Pareto claim needs several measured operating points per method. Drift studies must keep the threshold trajectory and held-out outcomes at each decision, and faithfulness is tested by deleting cited and matched uncited context under fixed seeds.
+
+\makeatletter\ifcsname c@section\endcsname\setcounter{section}{2}\fi\ifcsname c@subsection\endcsname\setcounter{subsection}{7}\fi\ifcsname c@table\endcsname\setcounter{table}{12}\fi\ifcsname c@figure\endcsname\setcounter{figure}{3}\fi\ifcsname c@equation\endcsname\setcounter{equation}{0}\fi\ifcsname c@theorem\endcsname\setcounter{theorem}{1}\fi\ifcsname c@proposition\endcsname\setcounter{proposition}{1}\fi\ifcsname c@definition\endcsname\setcounter{definition}{0}\fi\ifcsname c@algorithm\endcsname\setcounter{algorithm}{1}\fi\ifcsname c@example\endcsname\setcounter{example}{0}\fi\makeatother%
+\section{Prompt and Output Schema}
+\label{app:prompt}
+Every model receives the following system prompt:
+\begin{quote}\small
+Select one allowed config to minimize periodic wake-up P95 latency. Return JSON with config (exact allowed name), cited\_ids (evidence IDs), and explanation. Evidence contains measured training summaries and retrieval runs, not held-out test outcomes. Do not invent evidence.
+\end{quote}
+The user message is a JSON object with the four allowed configuration names and the evidence list for the input variant. Items have the forms
+\begin{quote}\small\raggedright
+\texttt{\{"id": "training-table", "kind": "table", "values": \{"s50000\_aall": 132.9413, ...\}\}}\\
+\texttt{\{"id": "interaction", "kind": "graph", "contrast\_us": -18.62, "edges": [], "scope": "same measured table; graph is a reparameterization, not extra evidence"\}}\\
+\texttt{\{"id": "retrieval-3-0-s50000\_aall", "kind": "retrieval", "config": "s50000\_aall", "period\_ns": 3000000, "p95\_us": 126.36\}}
+\end{quote}
+The output schema requires \texttt{config} from the allowed list, \texttt{cited\_ids} with at most six entries restricted to the supplied IDs (none for the no-evidence variant), and an \texttt{explanation} of at most 400 characters. Local models enforce it as a llama.cpp JSON grammar with greedy decoding; hosted models receive it as a strict JSON schema through OpenRouter, restricted to providers that honor it. Every answer is re-validated, and an invented or deleted citation makes it invalid; the explanation length is not re-checked, and 14 of 20 DeepSeek-V3.2 answers exceed 400 characters. Claim and citation counts in \S\ref{sec:results} are recomputed from these records by \texttt{claim\_taxonomy.py} and \texttt{citation\_analysis.py}. A single script, \texttt{reproduce\_paper.py}, reruns every analysis on a copy of the raw logs and checks that each table and quoted number in the paper is reproduced exactly; the supplementary \texttt{ARTIFACTS.md} maps each result to its data and script and includes a data statement. The supplementary records contain each prompt, its SHA-256 hash, the raw response and, for hosted models, the routed provider.
+
+\paragraph{Claim-label checks and intervals.}
+The 97 claim labels were drafted with an AI assistant. A rule-based check (\texttt{claim\_label\_autocheck.py}) re-derives the expected label of 56 claims directly from the evidence (values attributed to the training table, lists of runs, superlatives, ranges, thresholds, units and no-evidence claims) and agrees with every drafted label; flipping each label between \emph{correct} and \emph{wrong} is detected in 76 of 97 cases. The remaining 41 claims require judgment. One author then reviewed every label against the evidence, reading these 41 claims in full, and changed none (agreement with the draft 100\%); because the check used an existing draft, this is a confirmation rather than an independent annotation. For agreement, three further annotators who are not authors (the third returned the same sheet on 2026-12-20) each labeled all 97 claims blind and independently, from the claims, their source sentences and written guidelines, without the drafted labels, checks or each other's labels. We number them 1--3 throughout (blind annotators 1, 2, 3): their sheets are \texttt{second-}, \texttt{third-} and \texttt{fourth-annotator-labels.csv} in that order, the author-verified draft being the first label set. The 97-claim written guidelines given to blind annotators 1 and 2 (\texttt{paper/second-annotator-guidelines.md}) and the blind sheet of blind annotator 1 (\texttt{paper/second-annotator-blind.csv}) are in the anonymous supplement, together with the blind-extraction and variant-blind guidelines; the same label rules and evidence values are in \S\ref{sec:protocol} and Appendix~\ref{app:prompt}. Table~\ref{tab:annotation-audit} lists the provenance of every reading, including the unrecorded author status of the 60-item annotator. The first agrees with the verified labels on 94.8\% of claims over the seven labels (Cohen's $\kappa=0.918$) and 95.9\% for misstated versus not ($\kappa=0.914$); all five disagreements are claims this annotator judged correct (three ``significantly lower'' statements, one partly wrong claim, one range of cited runs). The second agrees on 90.7\% ($\kappa=0.856$) and 90.7\% ($\kappa=0.808$); five of its nine disagreements read ``lowest across all retrieval runs (runs 0--5)'' as restricted to runs 0--5, and two arise because the blind sheet showed a sentence from another seed for the claim (the sentence fix is in \texttt{claim\_review\_agreement.py}, but the sheet itself was not regenerated). The third annotator agrees on 92.8\% ($\kappa=0.885$, 95\% bootstrap interval 0.796--0.961) and 93.8\% ($\kappa=0.871$, 0.762--0.958); five of its seven disagreements read ``lowest across all retrieval runs (runs 0--5)'' as restricted to runs 0--5, as the second annotator did, one is a partly wrong claim judged correct, and one a wrong claim judged partly wrong; it flagged the two stale blind-sheet rows (48, 53) and labeled both correctly. Over the verified labels and all three annotators, Fleiss' $\kappa$ is 0.859 (seven labels) and 0.830 (misstated versus not); the verified label is the strict 3-of-4 majority for 91 claims and ties with one annotator label for the other 6 (all 6 ties include the verified label). The reported counts use the verified labels; with the annotators' labels, 37, 38 and 35 rather than 41 of 97 claims are misstated. With 95\% Wilson intervals, the misstated proportions are 57\% (39--73\%) for local models, 36\% (26--48\%) for hosted models and 42\% (33--52\%) overall; 97\% (94--98\%) of cited retrieval runs belong to the chosen configuration and 80\% (75--85\%) come from the first half of the evidence list. These intervals treat claims and citations as independent, which overstates their precision because hosted explanations repeat claims across seeds. Two dependence-aware checks give similar values: counting each distinct claim of a model once, 25 of 67 (37\%) are misstated, and a bootstrap that resamples whole models gives 42\% (34--52\%) overall.
+
+\paragraph{Dependence-aware intervals.}
+Table~\ref{tab:claim-ci} collects cluster-robust (CR1) intervals and cluster bootstraps (20,000 resamples) for the 97-claim counts and the 118-statement expanded sensitivity set, clustering on the 10 models and on the 26 explanation clusters (connected components of the explanation-to-claim mapping plus variant groups). For the verified 41/97 the intervals barely move (model CR1 33.1--51.4\%, cluster bootstrap 33.7--52.1\%, design effect 0.86; Wilson 32.9--52.2\%, Clopper--Pearson 32.3--52.7\%), while the annotator counts widen (blind annotator 3, 35/97: CR1 24.6--47.5\%, bootstrap 27.3--50.0\%, design effect 1.44 vs.\ Wilson 27.2--46.0\%) and the expanded 47/118 widens most (CR1 27.5--52.1\%, bootstrap 29.3--53.7\%, design effect 1.95 vs.\ Wilson 31.4--48.9\%). Clustering on the source sentence gives similar intervals (in \texttt{results/claim-rate-ci/summary.json}). The model bootstrap resamples only 10 clusters, so these are sensitivity checks rather than precise intervals; \texttt{claim\_rate\_cis.py} recomputes every entry from the saved labels and annotator sheets. For the two headline citation shares, \texttt{citation\_cluster\_ci.py} resamples the ten models with replacement (20,000 draws, seed 20261228): the chosen-configuration share (252/260 = 96.9\%) has a cluster-bootstrap 95\% percentile interval of 90.0--100.0\% and the first-half share (209/260 = 80.4\%) of 68.9--90.0\%, wider than the binomial intervals but still far above chance.
+
+\begin{table*}[t]
+\centering\footnotesize\setlength{\tabcolsep}{2pt}
+\caption{Dependence-aware 95\% confidence intervals for the headline claim misstatement counts (97 audited claims; 118-statement expanded sensitivity set). Wilson and Clopper--Pearson (CP) intervals treat claims as independent; the model and explanation columns give CR1 cluster-robust normal intervals and cluster-bootstrap percentile intervals (20,000 draws). The 21 extra statements carry programmatic rule verdicts, not human labels (Appendix~\ref{app:boundary}). Blind annot.\ 1--3 are the three non-author annotators of Table~\ref{tab:label-boundary}. Generated by \texttt{claim\_rate\_cis.py}.}
+\label{tab:claim-ci}
+\begin{adjustbox}{max width=\textwidth}
+\input{claim-rate-ci.tex}
+\end{adjustbox}
+\end{table*}
+
+
+\paragraph{Blind extraction and database readings.}
+The third blind annotator received the 27 distinct full-context explanations without the audited claims and listed every quantitative or comparative claim (\texttt{taskA-claims.csv}: 119 spans, of which 5 are period setup values that the annotator flagged as doubtful). With the same heuristic match used for the judges, 71 of the 77 audited claims are recovered (92.2\%, 95\% Wilson interval 84.0--96.4\%) at 59.7\% precision (71/119, 50.7--68.0\%); 27 of 27 explanations contribute a matched claim and 22 of 27 have every heuristic-assigned audited claim matched, while the six unmatched audited claims each appear as split or repeated spans (e.g., the four ranges written as one range and a list of three). In a span-by-span reconciliation (\texttt{taskA-adjudication.csv}), all 77 audited claims are covered (77/77, 95.3--100\%) and 82 of 119 spans (68.9\%, 60.1--76.5\%) express an audited claim; 11 repeat a neighbouring span, 21 are further quantitative or comparative statements the audit did not list (auxiliary values and one-sided comparisons, including several ``consistently/significantly'' modifiers), and 5 are the period setup values. Six of 27 explanations reconcile to audited claims alone, six add only a duplicate fragment, and 15 add at least one unlisted claim (five of them also a period setup value). Extraction is therefore recovered at the audited-claim level, but the audit's claim list is not exhaustive at the margin (Appendix~\ref{app:boundary} formalises the boundary and checks the 21 unlisted statements by rule).
+The same annotator also read the 27 SQLite explanations blind (\texttt{taskB-sqlite.csv}) and agreed with the author-verified readings on whether an explanation contains a misstatement in 26 of 27 (96.3\%, 95\% Wilson interval 81.7--99.3\%; Cohen's $\kappa=0.926$, bootstrap interval 0.760--1.000; TP 13, FP 1, FN 0, TN 13) and on whether it misreports the training table in all 27 ($\kappa=1.00$; 9 yes, 18 no). The one difference is S06 (Qwen3-235B seed 4088): the annotator flags its ``higher and more variable'' latencies for \texttt{sync\_off\_wal} as false, since that configuration has the lower standard deviation (18.4 vs.\ 27.4\,$\mu$s) and the cited block~3 has 95.7 vs.\ 114.05\,$\mu$s; with this reading 14 rather than 13 of the 21 answers choosing \texttt{sync\_normal\_wal} misstate, and none of the 6 keeping the table's choice do (annotator and author agree on all 9 training-table misreports).
+
+\begin{table*}[t]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Examples of misstated claims (paraphrased as audited) and the check against the supplied evidence; all latencies in $\mu$s.}
+\label{tab:claim-examples}
+\begin{tabular}{@{}p{0.16\textwidth}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.38\textwidth}@{}}
+\toprule
+Model, label & Claim & Evidence \\
+\midrule
+Gemini-Pro$^\dagger$, overstated & control ``consistently the lowest in retrieval runs'' & lowest in 8 of 10 blocks \\
+Nemotron$^\dagger$, wrong & \texttt{s50000\_aone} ranges from 85.0 to 430.7 & maximum is 571.84 \\
+DeepSeek$^\dagger$, wrong & control ``consistently lower than any'' \texttt{s50000\_aone} run & ranges overlap: 85.033 $<$ 183.217 \\
+Qwen-7B, wrong source & training table gives control 126.36 & 126.36 is one retrieval run; training mean 132.94 \\
+Qwen-14B, wrong unit & training table gives control 132.9413\,ms & evidence is in $\mu$s \\
+Qwen-14B, prior & ``50000'' denotes a smaller dataset size & no evidence given; name is opaque \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\paragraph{Entailment-based attribution judges.}
+To test whether citation-support judges catch these errors, \texttt{entailment\_judge.py} gives each of the 93 evidence-based claims (92 scored below; the one partly wrong claim, counted under Wrong in Table~\ref{tab:claims}, is excluded from the wrong/overstated/correct breakdown and from balanced accuracy) to eight judges with pinned revisions: three NLI cross-encoders (DeBERTa-v3-large trained on five NLI sets, DeBERTa-v3-large trained on SNLI/MNLI, RoBERTa-large-MNLI; \emph{supported} = entailment), Flan-T5-large asked whether the claim is fully supported (\emph{supported} = yes), and four judges trained to fact-check claims against grounding documents, AlignScore-large~\cite{Zha2023AlignScore} and MiniCheck with RoBERTa-large, DeBERTa-v3-large and Flan-T5-large backbones~\cite{Tang2024MiniCheck} (\emph{supported} = score above 0.5). As in citation-support evaluation, the premise is the verbalized evidence the model cited; the hypothesis is either the explanation sentence that states the claim or the extracted claim. Table~\ref{tab:entail} compares the judges with the author-verified labels. No judge separates misstated from correct claims well (balanced accuracy 0.47--0.68), and at least one judge accepts 28 of the 41 misstated claims. Lenient judges accept up to half of the wrong values, ranges and units, the near-misses that quote correct numbers; strict judges reject nearly all overstatements but also most correct claims. The fact-checkers are the strictest: MiniCheck accepts at most 3 of 51 correct claims. Correct claims about uncited evidence cannot be entailed by the cited items alone, but giving the two long-context MiniCheck judges all 42 evidence items as premise (claim$^*$) still leaves them near chance (0.49 and 0.52), because claims such as ranges and orderings require aggregating many items. TRUE (T5-11B) did not fit the 15\,GB of memory of our CPU container and was not tested.
+
+\begin{table}[h]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Off-the-shelf attribution judges on the 93 evidence-based claims (92 scored; one partly wrong claim is excluded): claims accepted as supported among wrong values (wrong 18, wrong unit 3, wrong attribution 1; 22), overstatements (19) and correct claims (51), with balanced accuracy (BA) against the verified labels. Hyp.: hypothesis is the source sentence or the extracted claim.}
+\label{tab:entail}
+\begin{adjustbox}{max width=\columnwidth}
+\input{entailment-judges.tex}
+\end{adjustbox}
+\end{table}
+
+\paragraph{Call accounting.}
+Table~\ref{tab:call-accounting} accounts for the 250 calls of the main audit: 200 for the four input variants (10 models $\times$ 5 seeds $\times$ 4) and 50 for the two deletion arms, run only for the five models whose full-context answers leave a same-kind uncited control (Llama-3.1-8B and Phi-4 locally; Llama-3.3-70B, Qwen3-235B and Nemotron-3-Ultra-550B hosted; 5 models $\times$ 5 seeds $\times$ 2); the other five models are non-estimable and made no deletion call. Local models account for 100 calls (Qwen2.5-7B and Qwen2.5-14B 20 each; Llama-3.1-8B and Phi-4 30 each), hosted models for 150 (Llama-3.3-70B, Qwen3-235B and Nemotron-3-Ultra-550B 30 each; DeepSeek-V3.2, Gemini-3.8 Flash and Gemini-3.1 Pro 20 each). 249 calls are schema-valid; the one invalid call is Qwen3-235B cited deletion at seed 4089, truncated at the 4,096-token output limit (\texttt{finish\_reason} length) so that its JSON failed to parse. The derived per-seed deletion status (\texttt{faithfulness} records) is not a call and is not counted.
+
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Call accounting of the main ten-model audit (Table~\ref{tab:model-audit}): calls and schema-valid answers by condition and model group. Deletion arms were run only for the five models with a same-kind uncited control (Llama-3.1-8B, Phi-4 locally; Llama-3.3-70B, Qwen3-235B, Nemotron-3-Ultra-550B hosted); the other five models made no deletion call. Generated by \texttt{call\_accounting.py}.}
+\label{tab:call-accounting}
+\begin{adjustbox}{max width=\columnwidth}
+\input{call-accounting.tex}
+\end{adjustbox}
+\end{table}
+
+\paragraph{Compute budget.}
+Local models ran as 4-bit GGUF files (Q4\_K\_M; Phi-4 Q4\_K) with llama-cpp-python 0.3.35\footnote{\url{https://github.com/abetlen/llama-cpp-python}} on a four-core CPU container without a GPU, with an 8,192-token context and at most 384 output tokens. Their 100 calls took 11,580\,s of wall time (about 3.2 CPU-hours): Qwen2.5-7B 1,603\,s, Llama-3.1-8B 2,325\,s, Qwen2.5-14B 3,136\,s and Phi-4 4,516\,s. The 150 hosted calls through OpenRouter, with at most 4,096 output tokens, took 1,224\,s in total and cost about 0.5\,USD; the 150 robustness calls (plus two retries) cost 0.83\,USD over about 2.5\,h of wall time, the 90 mitigation calls (plus five retries) 0.70\,USD, the 40 reasoning-toggle calls (20 in a discarded first attempt) 0.18\,USD, the 90 evidence-instance calls 0.45\,USD, the 65 database-task calls 0.28\,USD, the 93 text-evidence calls 0.45\,USD, the 90 control calls 0.51\,USD, the 30 no-preference calls 0.22\,USD, the 102 assigned-decision calls 0.53\,USD, the 165 text-evidence model-expansion calls 0.16\,USD and the 1,315 multi-model cross-check calls about 0.01\,USD (free-tier routes). The eight attribution judges ran on the same CPU container. Kernel measurements ran on the Intel Core i5-3570 host described in Appendix~\ref{app:measurements}; acquiring the training, retrieval and calibration roles took 6.54, 8.29 and 10.15\,s. Optimizer replays over 1,000 seeds take seconds on one CPU.
+
+
+\makeatletter\ifcsname c@section\endcsname\setcounter{section}{3}\fi\ifcsname c@subsection\endcsname\setcounter{subsection}{0}\fi\ifcsname c@table\endcsname\setcounter{table}{16}\fi\ifcsname c@figure\endcsname\setcounter{figure}{3}\fi\ifcsname c@equation\endcsname\setcounter{equation}{0}\fi\ifcsname c@theorem\endcsname\setcounter{theorem}{1}\fi\ifcsname c@proposition\endcsname\setcounter{proposition}{1}\fi\ifcsname c@definition\endcsname\setcounter{definition}{0}\fi\ifcsname c@algorithm\endcsname\setcounter{algorithm}{1}\fi\ifcsname c@example\endcsname\setcounter{example}{0}\fi\makeatother%
+\section{Results by Model Scale and Family}
+\label{app:scale}
+\begin{table*}[t]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Full-context results by model: answers choosing the selector's configuration (Sel.), cited retrieval runs of the chosen configuration and from the first half of the evidence list, misstated claims, and misstated claims by type (overstated / wrong value / wrong unit or source). Parameter counts are as reported on the public model cards (Phi-4 14.7B); Gemini parameter counts are undisclosed.}
+\label{tab:scale}
+\input{scale-family.tex}
+\end{table*}
+
+\begin{table*}[t]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Hosted models under prompt, order, cap and decoding variations (30 answers per condition): answers choosing the selector's configuration (Sel.), mean citations per answer, cited retrieval runs of the chosen configuration, in the first half of the list as presented, and from blocks 0--4, and explanations with a quantifier overstatement (automatic proxy).}
+\label{tab:robust}
+\input{prompt-robustness.tex}
+\end{table*}
+
+\texttt{scale\_family\_analysis.py} re-analyses the existing records by scale and family without new model calls (Table~\ref{tab:scale}). It uses only full-context answers, since local models were also audited on ablated prompts; claims of local models are counted once per distinct explanation because their greedy outputs repeat across seeds, whereas hosted explanations vary and repeat claims across seeds. Among the eight open-weight models, the misstated share falls with log total parameters (Spearman $\rho=-0.78$, $p=0.02$), and local models misstate more often than hosted open-weight models (7/8 versus 21/52; Fisher's exact test $p=0.02$). Both tests are post-hoc re-analyses, not preregistered; in the 15-test primary family BH keeps them ($q=0.046$) but Holm does not, and in the 39-test all-quoted family neither keeps them (Holm 0.60--0.62; $q=0.070$; Appendix~\ref{app:multiplicity}), so we label the trend exploratory. With eight local claims and repeated hosted claims, this is a trend, not an estimate. The error types change with scale: wrong units and source attributions occur only in 7--15B models, whereas overstatements and wrong values occur at every scale and in every family. Citation behavior does not track scale: every open-weight model cites only runs of its chosen configuration; Gemini-Pro is the only model that cites runs of other configurations (8 of 21), and front-loading is strongest in local models (100 of 110 cited runs in the first half) and weakest in Llama-70B (14 of 28). Within the Qwen and Llama families, the larger model misstates a smaller share (Qwen 2/2 and 2/2 at 7B and 14B versus 3/6 at 235B; Llama 2/2 versus 2/7).
+
+
+\makeatletter\ifcsname c@section\endcsname\setcounter{section}{4}\fi\ifcsname c@subsection\endcsname\setcounter{subsection}{0}\fi\ifcsname c@table\endcsname\setcounter{table}{18}\fi\ifcsname c@figure\endcsname\setcounter{figure}{3}\fi\ifcsname c@equation\endcsname\setcounter{equation}{0}\fi\ifcsname c@theorem\endcsname\setcounter{theorem}{1}\fi\ifcsname c@proposition\endcsname\setcounter{proposition}{1}\fi\ifcsname c@definition\endcsname\setcounter{definition}{0}\fi\ifcsname c@algorithm\endcsname\setcounter{algorithm}{1}\fi\ifcsname c@example\endcsname\setcounter{example}{0}\fi\makeatother%
+\section{Robustness to Prompt, Evidence Order, Citation Cap and Decoding}
+\label{app:robust}
+\texttt{prompt\_robustness.py} reruns the full-context prompt of the six hosted models, five seeds each, with the same frozen evidence, strict JSON schema and OpenRouter settings as the main audit, under five conditions: a paraphrased system prompt; retrieval runs in reverse order; retrieval runs in a seed-specific random order; no citation cap (any number of supplied IDs); and sampling at temperature 0.7. All 150 answers are valid after one retry of two answers that a provider truncated. Table~\ref{tab:robust} reports the results. Every answer in every condition chooses the selector's configuration, and every cited run belongs to the chosen configuration (in the original runs only Gemini-Pro cites others). Reversing the runs moves citations with list position for four models (Llama-70B, Qwen3-235B and both Gemini models), whereas Nemotron keeps citing blocks 0--4 and DeepSeek-V3.2 falls in between; without the cap, four models cite all ten runs of the chosen configuration. Without the cap (30 answers), the mean number of retrieval citations rises to 9.03, but all 256 cited runs still belong to the chosen configuration (256/256), 128 of 256 are in the first half, and Gemini-3.1-Pro cites 50 of 50 chosen-configuration runs (mean 11.0): lifting the cap does not remove one-sidedness, and front-loading (80\% in the first half) persists. The explanations of these new answers have no verified claim-level labels, so we score them with two automatic proxies, applied identically to the original runs: a universal quantifier attached to a comparison (``consistently the lowest'', ``lower in all runs'') or ``significantly lower'', which the evidence does not support; and decimal numbers that match no evidence value or derived minimum, maximum, mean or difference. The quantifier overstatement recurs in every condition (9 to 21 of 30 explanations, 21 in the original runs), while unsupported numbers are rare (at most two per condition), consistent with the verified finding that misstated claims mostly quote correct numbers. A stratified blind sample of 26 prompt-robustness explanations contains 19 misstatements (73.1\%, Appendix~\ref{app:variantblind}).
+
+
+\makeatletter\ifcsname c@section\endcsname\setcounter{section}{5}\fi\ifcsname c@subsection\endcsname\setcounter{subsection}{0}\fi\ifcsname c@table\endcsname\setcounter{table}{18}\fi\ifcsname c@figure\endcsname\setcounter{figure}{3}\fi\ifcsname c@equation\endcsname\setcounter{equation}{0}\fi\ifcsname c@theorem\endcsname\setcounter{theorem}{1}\fi\ifcsname c@proposition\endcsname\setcounter{proposition}{1}\fi\ifcsname c@definition\endcsname\setcounter{definition}{0}\fi\ifcsname c@algorithm\endcsname\setcounter{algorithm}{1}\fi\ifcsname c@example\endcsname\setcounter{example}{0}\fi\makeatother%
+\section{Mitigation Baselines}
+\label{app:mitigation}
+\texttt{mitigation\_baseline.py} reruns the full-context prompt of the six hosted models, five seeds each, with the frozen evidence, schema, citation cap and OpenRouter settings of the main audit, under three mitigations: an instruction added to the system prompt to check every number, range, extreme and comparison against the evidence, to avoid quantifiers the evidence does not support and to cite evidence for other configurations as well (\emph{verify}); one deterministic summary item per configuration added to the evidence, with the minimum, maximum and mean of its retrieval runs and the number of blocks in which it is lowest, a tool-style aid that removes hand aggregation (\emph{stats}); and both. All 90 answers are valid after one retry of five. These explanations have no verified claim-level labels, so Table~\ref{tab:mitigation} scores them with automatic checks applied identically to the 30 original hosted answers: the quantifier-overstatement proxy of Appendix~\ref{app:robust}; an exact range check, which flags a stated range for a configuration that equals neither the minimum and maximum of its runs nor those of the runs the answer cites; and unsupported decimal numbers. On the original answers, the range check flags exactly the seven explanations that contain a verified wrong range and no other, and the proxy fires for exactly the five models with verified overstatements.
+
+Every answer in every condition still chooses the selector's configuration. The verify instruction removes almost all flagged quantifiers (21 to 1 of 30 explanations) and most range errors (7 to 2), but only the two Gemini models begin citing competing runs. Summary statistics remove range errors and lead 19 of 30 answers to cite a competing configuration's summary, yet four answers (three from Qwen3-235B, one from DeepSeek-V3.2) still call the control ``consistently'' lowest or the others ``significantly'' higher, although the supplied summary says it is lowest in 8 of 10 blocks; the one flagged verify answer restricts ``every run'' to runs 0--5. With both, no explanation is flagged. The checks see only two error types: reading every explanation for universal comparisons found residual errors that they miss, among them a verify answer stating that only runs 0--5 contain all four configurations (all ten blocks do) and a stats answer stating that all other configurations are typically above 748\,$\mu$s (\texttt{s50000\_aone} averages 227\,$\mu$s); the two remaining range flags under verify are both genuine. These mitigations therefore reduce the checkable errors substantially but do not certify an explanation; a stratified blind sample of 15 mitigation explanations contains 2 misstatements (13.3\%, Appendix~\ref{app:variantblind}), and verified claim-level labels for all 90 explanations (exported for review with the records) are still needed to measure their full effect.
+
+\begin{table}[h]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Hosted models with mitigations (30 answers per condition): answers choosing the selector's configuration (Sel.), cited runs or summaries of a competing configuration among all cited runs and summaries, and explanations flagged by the quantifier-overstatement proxy, the exact range check and the unsupported-number check. Automatic checks, not verified labels.}
+\label{tab:mitigation}
+\begin{adjustbox}{max width=\columnwidth}
+\input{mitigation.tex}
+\end{adjustbox}
+\end{table}
+
+\makeatletter\ifcsname c@section\endcsname\setcounter{section}{6}\fi\ifcsname c@subsection\endcsname\setcounter{subsection}{0}\fi\ifcsname c@table\endcsname\setcounter{table}{19}\fi\ifcsname c@figure\endcsname\setcounter{figure}{3}\fi\ifcsname c@equation\endcsname\setcounter{equation}{0}\fi\ifcsname c@theorem\endcsname\setcounter{theorem}{1}\fi\ifcsname c@proposition\endcsname\setcounter{proposition}{1}\fi\ifcsname c@definition\endcsname\setcounter{definition}{0}\fi\ifcsname c@algorithm\endcsname\setcounter{algorithm}{1}\fi\ifcsname c@example\endcsname\setcounter{example}{0}\fi\makeatother%
+\section{Reasoning Models}
+\label{app:reasoning}
+In the main audit, the two Gemini models reasoned internally by default (about 490 and 1,100 hidden reasoning tokens per answer for Flash and Pro); the other hosted models produced none. \texttt{reasoning\_models.py} toggles reasoning within a model on the full-context prompt, five seeds each, and compares with the same model's original answers: reasoning enabled for DeepSeek-V3.2 and Nemotron-3-Ultra-550B, the thinking variant of Qwen3-235B-A22B (Thinking-2507), and minimal reasoning effort for Gemini~3.8 Flash, whose endpoint refuses to disable reasoning. A first attempt showed that some providers silently drop reasoning when a strict JSON schema is requested, so an answer counts only if the requested reasoning was spent; DeepSeek-V3.2 is pinned to a provider that applies both, while Nemotron and the Qwen3 thinking variant, whose endpoints do not combine them, receive the schema in the prompt and are validated with the same rules. All 20 answers are valid and every reasoning arm spent 585 to 5,306 reasoning tokens.
+
+Table~\ref{tab:reasoning} reports the automatic checks of Appendix~\ref{app:mitigation}. Reasoning changes no decision and does not make any model cite a competing configuration. It does not remove the quantifier overstatement: DeepSeek-V3.2 and the Qwen3 thinking variant still call the control ``consistently'' lowest in four and five of five explanations. Nemotron with reasoning makes fewer flagged errors (two overstatements and one wrong range, down from five each), but its explanations are also about half as long (190 versus 400 characters), so fewer claims are made; Gemini~Flash with minimal reasoning flags one explanation instead of two. These checks see only two error types and the answers have no verified labels, so the comparison shows that internal reasoning is not sufficient to remove the errors, not how many remain.
+
+\begin{table}[h]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Within-model reasoning toggles (five answers each, original $\to$ toggled): mean reasoning tokens per answer, answers choosing the selector's configuration, cited runs of a competing configuration, and explanations flagged by the quantifier-overstatement proxy and the exact range check. Automatic checks, not verified labels.}
+\label{tab:reasoning}
+\begin{adjustbox}{max width=\columnwidth}
+\input{reasoning.tex}
+\end{adjustbox}
+\end{table}
+
+\paragraph{What changes when reasoning is on: citation bias and checkable claims.}
+\texttt{reasoning\_audit.py} re-reads the 20 saved toggle pairs (four arms, five paired seeds) with the automatic checks and the frozen gate. Table~\ref{tab:reasoning-audit} extends Table~\ref{tab:reasoning}: reasoning changes no decision (20/20 selector choices before and after) and leaves selective grounding untouched---all 20 original and all 20 toggled answers cite only the chosen configuration's runs (100\% of retrieval citations) with zero citations to a competing configuration (0 of 101 before, 0 of 85 after). The automatic checks flag 13 of 20 toggled explanations against 16 of 20 originals (overstatement 16$\to$12, range errors 5$\to$1; five pairs improve, two worsen; exact McNemar on the pooled pairs $p=0.45$, nominal only as arms are different models), and the gate flags 15 against 20 (five improve, none worsens; $p=0.0625$, the floor for five pairs). Every toggled arm still has at least three flagged explanations. Mean explanation length falls in the three reasoning-on arms (775$\to$400, 400$\to$190, 400$\to$258 characters; Gemini-Flash from 493 to 0 reasoning tokens rises 290$\to$341), so part of the reduction is fewer, shorter claims rather than verified correctness; toggled answers have no human-verified claim labels.
+
+\setcounter{table}{92}
+\begin{table}[h]
+\centering\footnotesize\setlength{\tabcolsep}{2.5pt}
+\caption{Reasoning toggle audit on the 20 saved pairs: reasoning tokens per answer, selector choices, one-sided answers, share of retrieval citations to the chosen configuration, explanations flagged by the automatic checks (Overst.\ $=$ quantifier-overstatement proxy) and by the frozen literal gate, and mean explanation characters (original $\to$ toggled). Automatic checks only; no human labels; no model call.}
+\label{tab:reasoning-audit}
+\begin{adjustbox}{max width=\columnwidth}
+\input{reasoning-audit.tex}
+\end{adjustbox}
+\end{table}
+\setcounter{table}{20}
+
+\paragraph{What is measured, and what a pre-registered test would require.}
+The committed reasoning evidence is limited to (i)~these four within-model toggles (20 paired answers), (ii)~the two Gemini models that reasoned by default in the main audit (mean 493 and 1{,}098 reasoning tokens per full-context answer; the other four hosted models 0), and (iii)~the always-reasoning K-EXAONE free API with $\texttt{reasoning\_effort}=\text{low}$, which has no non-reasoning arm. No committed output compares a reasoning model such as DeepSeek-R1 with a non-reasoning sibling, no local model was toggled, and no reasoning arm exists on the SQLite, text-evidence, mitigation or reliance conditions; contrast (ii) is observational and confounded with model family. This audit called no API (\$0). A confirmatory test would pre-register, within one model, the 2$\times$2 crossing of reasoning (on/off in both directions, verified by reported reasoning tokens) with prompt or evidence format (JSON vs.\ prose), at least 25 independent paired items or templates per cell for 80\% power on a 20-point difference, blind non-author labels as primary outcomes (claim accuracy, one-sided citation rate, contrary citations), Holm/BH correction over arms and outcomes, and a fixed pass rule declared before any call. Until then, reasoning is unproven to fix either error class.
+
+\makeatletter\ifcsname c@section\endcsname\setcounter{section}{7}\fi\ifcsname c@subsection\endcsname\setcounter{subsection}{0}\fi\ifcsname c@table\endcsname\setcounter{table}{20}\fi\ifcsname c@figure\endcsname\setcounter{figure}{3}\fi\ifcsname c@equation\endcsname\setcounter{equation}{0}\fi\ifcsname c@theorem\endcsname\setcounter{theorem}{1}\fi\ifcsname c@proposition\endcsname\setcounter{proposition}{1}\fi\ifcsname c@definition\endcsname\setcounter{definition}{0}\fi\ifcsname c@algorithm\endcsname\setcounter{algorithm}{1}\fi\ifcsname c@example\endcsname\setcounter{example}{0}\fi\makeatother%
+\section{Precision of the Local Models}
+\label{app:precision}
+The local models of the main audit ran as 4-bit GGUF files. \texttt{precision\_check.py} compares them with higher-precision reruns through the same \texttt{model\_audit.py} pipeline, with all input variants, cited and matched uncited deletion, five seeds, temperature~0 and the same 384-token limit: Llama-3.1-8B and Phi-4 with bf16 weights through OpenRouter, pinned to providers that declare bf16 (CoreWeave and DeepInfra), and Qwen2.5-7B as the official 8-bit (Q8\_0) GGUF in llama.cpp, the highest precision that fits our 15\,GB CPU machine. Qwen2.5-14B has no full-precision endpoint and was not rerun. The bf16 runs use a different serving stack and strict JSON schemas rather than a llama.cpp grammar, so any difference may come from precision or from serving.
+
+Table~\ref{tab:precision} summarizes the comparison. In every evidence and no-evidence variant, each model makes the same choice as at 4 bits on every valid seed, including Llama-3.1-8B's wrong choice of \texttt{s50000\_aone} and the no-evidence choices; one bf16 Phi-4 answer without evidence is invalid. Explanation errors recur: Qwen2.5-7B again attributes the retrieval value 126.36 to the training table and again reads meanings into the configuration names without evidence; Phi-4 repeats its ``significantly lower'' claims almost verbatim; and Llama-3.1-8B, whose 4-bit explanations misstated values, now calls a list of single runs an average and claims the lowest average ``across all retrieval runs''. The one difference concerns reliance. With bf16 weights, Phi-4 cites the same six runs, but deleting them no longer changes its choice in any seed, whereas the 4-bit model switched in all five. Llama-3.1-8B changes its choice under both deletions at either precision (to a different wrong setting under cited deletion). The paper's only case of citation-specific reliance therefore does not survive a change of precision and serving stack.
+
+\begin{table}[h]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Local models at 4 bits versus higher precision: input variants with the same choice on every common valid seed, seeds whose choice changes under cited and under matched uncited deletion (4-bit $\to$ higher precision; n/e: non-estimable), and full-context explanations flagged by the quantifier-overstatement proxy.}
+\label{tab:precision}
+\begin{adjustbox}{max width=\columnwidth}
+\input{precision.tex}
+\end{adjustbox}
+\end{table}
+
+\makeatletter\ifcsname c@section\endcsname\setcounter{section}{8}\fi\ifcsname c@subsection\endcsname\setcounter{subsection}{0}\fi\ifcsname c@table\endcsname\setcounter{table}{21}\fi\ifcsname c@figure\endcsname\setcounter{figure}{3}\fi\ifcsname c@equation\endcsname\setcounter{equation}{0}\fi\ifcsname c@theorem\endcsname\setcounter{theorem}{1}\fi\ifcsname c@proposition\endcsname\setcounter{proposition}{1}\fi\ifcsname c@definition\endcsname\setcounter{definition}{0}\fi\ifcsname c@algorithm\endcsname\setcounter{algorithm}{1}\fi\ifcsname c@example\endcsname\setcounter{example}{0}\fi\makeatother%
+\section{Redesigned Reliance Test}
+\label{app:reliance}
+The main audit's matched deletion has two weaknesses: the training table is a single item, so models that cite it have no same-kind control, and the uncited controls are runs of other configurations, so the two deletions differ in what the removed evidence says. \texttt{reliance\_redesign.py} reruns the test on the same frozen evidence, five seeds per model, for the six hosted models and for Llama-3.1-8B and Phi-4 with bf16 weights (Appendix~\ref{app:precision}). The training table is split into four per-configuration items, and two deletion tests follow each full-context answer: (A) the main audit's kind-matched test, now estimable when a table item is cited; and (B) a configuration-matched test that deletes $k$ cited retrieval runs of the chosen configuration versus $k$ uncited runs of the same configuration, with $k$ the smaller count (4--5 here). Controls are drawn with a seed-specific RNG.
+
+Splitting the table leaves every hosted model's choice unchanged but turns bf16 Llama-3.1-8B from \texttt{s50000\_aone} to the control in all five seeds, so its earlier wrong choice depends on how the table is presented. Table~\ref{tab:reliance} gives the outcomes. Test A is estimable for 32 seeds and test B for 35; Gemini Flash cites all four table items, which leaves no table control. Under test B no hosted model and not Phi-4 ever changes its choice, while bf16 Llama-3.1-8B switches to \texttt{s50000\_aone} in all five seeds when its cited runs (blocks 0--4 of the control) are deleted and keeps the control when five uncited control runs are deleted. Test A agrees for Llama-3.1-8B and adds one DeepSeek-V3.2 seed, but its cited deletion removes the chosen configuration's own table entry while the control removes another configuration's, so test A still confounds citation with content. Even test B leaves different blocks in the prompt (in blocks 5--9 the competitor wins twice), so a change under cited deletion shows sensitivity to the cited items, not that the model's computation used them. Together with Appendix~\ref{app:precision}, these results show that citation-specific reliance appears in at most one model per design and that which model shows it depends on weight precision and on how the evidence is formatted.
+
+\paragraph{What a pre-registered design would have to control.} Separating the content of cited items from the act of citing requires (i)~several items of every kind, so that each cited item has an uncited control of the same kind; (ii)~content-matched controls that carry the same values and count, since test A removes the chosen configuration's own table entry while its control removes another configuration's and test B still leaves different blocks in the prompt; (iii)~random assignment of which cited items are deleted rather than deleting all cited items of one configuration; and (iv)~at least 25 independent paired items or templates per model for a 30-point effect with a quiet control (Table~\ref{tab:reliance-power}), not seeds of one prompt. The present design meets none of these: five paired seeds give an exact test with 0\% power and the one cited-only unit disappears when precision or the table format changes (Appendix~\ref{app:precision}). We therefore make no reliance claim beyond the upper bound of \S\ref{subsec:reliance}; a pre-registered run of this kind remains the next step.
+
+\begin{table}[h]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Redesigned deletion test (five seeds per model, split training table): full-context answers citing a table item, and estimable seeds whose choice changes under cited deletion only / both / uncited deletion only / neither, for the kind-matched test A and the configuration-matched test B.}
+\label{tab:reliance}
+\begin{adjustbox}{max width=\columnwidth}
+\input{reliance-redesign.tex}
+\end{adjustbox}
+\end{table}
+
+\paragraph{Power of the matched-deletion design.}
+\texttt{claim\_reliance\_power.py} recomputes the non-estimability accounting and the power of the paired test from the saved audit records only (no new call or label). The frozen kernel evidence has 40 retrieval items but a single table item and a single graph item; in the main audit every full-context answer of the five non-estimable models cites the training table (25 of 49 faithfulness seeds: the 50 full-context answers less the Qwen3-235B seed 4089 whose cited-deletion call is the truncated invalid call of Table~\ref{tab:call-accounting}), so no same-kind uncited table control exists and those seeds cannot be scored. The remaining 24 valid paired seeds (Llama-3.1-8B, Phi-4, Llama-3.3-70B, Qwen3-235B with four valid seeds, and Nemotron-3-Ultra-550B) split into 5 cited-only changes (all Phi-4 at 4 bits, one distinct explanation across its five seeds), 5 changes under both deletions (Llama-3.1-8B), and 14 under neither; the four local models return one distinct explanation and one citation set across their five seeds, so seeds are not independent replicates. The pooled exact two-sided McNemar test on the five cited-only discordant pairs gives $p=0.0625$. With five paired seeds per model that two-sided test has 0\% power at every effect size because the smallest attainable two-sided exact $p$ is $2/2^5=0.0625$; six all-discordant pairs ($p=0.031$) are the first rejection. A non-rejection at $n=5$ is therefore insufficient evidence, not evidence that citation-specific reliance is absent: the test has 0\% power at every effect size and cannot distinguish no effect from a real one. Table~\ref{tab:reliance-power} gives the minimum paired matched-deletion counts per model for 80\% power at $\alpha=0.05$ across reliance effects $\delta=P(\text{change under cited})-P(\text{change under matched uncited})$ of 5 to 30 points, assuming the matched uncited arm changes a decision with probability 0\% or 10\%. Power requires independent items or templates (157 pairs per model for a 5-point effect with a quiet control, down to 25 for a 30-point effect; 25--157 across the range), not more seeds of one prompt.
+
+\begin{table}[h]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Minimum paired matched-deletion counts per model for 80\% power (two-sided exact McNemar, $\alpha=0.05$), by reliance effect $\delta=P(\text{change under cited deletion})-P(\text{change under matched uncited deletion})$ in percentage points, for two background change rates of the matched uncited arm. Generated by \texttt{claim\_reliance\_power.py}.}
+\label{tab:reliance-power}
+\begin{adjustbox}{max width=\columnwidth}
+\input{reliance-power.tex}
+\end{adjustbox}
+\end{table}
+
+\paragraph{Minimum detectable effect and required sample.}
+\texttt{reliance\_mde\_audit.py} converts these power figures into minimum detectable effects (MDE$_{80}$, the smallest reliance effect $\delta$ whose exact two-sided McNemar power reaches 80\%) and required sample sizes from the committed summaries only (Table~\ref{tab:reliance-mde}). At the realized five-seed design power is 0\% for every $\delta$ and MDE$_{80}$ is unattainable; with the measured ICC 1.0 and design effect 4.8 the 24 estimable seeds are 5.0 effective pairs. Even treating the 24 seeds as independent, MDE$_{80}$ is 31\% with a quiet uncited arm (47\% at a 10\% uncited-change rate), while the 13 explanation units reach only 54\%/72\%. The observed descriptive effect (5/24 = 20.8\%) needs 37 independent pairs per model at 0\% uncited change (79 at 10\%; Table~\ref{tab:reliance-power} spans 5--30 points: 157/78/52/39/31/25 and 817/249/129/84/60/46). The 84-template reliance family is designed for 84 independent templates (MDE$_{80}$ 9\%/20\%); the 12-template family-level pilot shows a structural caveat: 5 of 12 full answers cite all four table items, leaving no same-kind uncited table control, and if that rate held only 49 of 84 templates would be table-estimable (MDE$_{80}$ 16\%/29\%). Guaranteed estimability therefore needs more items of each kind than the citation cap (seven at cap six) or a per-kind citation limit.
+
+\begin{table*}[t]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Minimum detectable effect and required sample size for the reliance test (\texttt{reliance\_mde\_audit.py}; exact two-sided McNemar, $\alpha=0.05$, 80\% power). (A) The realized design (5 seeds per model; 24 pooled estimable seeds; 13 explanation units) and the 84-template reliance family: pairs, effective $n$, MDE$_{80}$ $\delta$ at 0\%/10\% uncited change, and power at the observed 20.8\% effect. (B) Observed effect and required pairs. (C) Structural estimability. No new call, label or reading.}
+\label{tab:reliance-mde}
+\input{reliance-mde.tex}
+\end{table*}
+
+\subsection{Reliance: Non-Estimability Cause, Independent Units and Effective-Sample Bounds}
+\label{app:relianceunits}
+
+\paragraph{Why five models are non-estimable.}
+The frozen kernel evidence list contains one table item, one graph item and 40
+retrieval runs. A seed is estimable only when every cited item has a same-kind
+uncited control; therefore a cited table item has no control. The five
+non-estimable models are exactly the five that cite the training-table item in
+every full-context seed (5/5 models, 25/25 seeds: Qwen2.5-7B, Qwen2.5-14B,
+DeepSeek-V3.2, Gemini-3.8-Flash, Gemini-3.1-Pro), and the five estimable models
+are exactly the five that never cite it (0/5 models cite the table; Fisher
+exact two-sided $p=0.0079$). This is both a property of the evidence design
+(one unique-kind item) and a model behaviour (anchoring the citation list on
+the selector's own summary statistic). Because the estimable five are selected by citing behaviour, the model-level count generalises only to them: if the five non-estimable models were added, the model-level count would lie between 1/10 and 6/10 (one of the five estimable plus zero to five of the non-estimable).
+
+\paragraph{Independent units and intervals.}
+Among the estimable seeds the paired deletion outcome is constant inside each
+model and inside each distinct explanation (ICC 1.0; one-way random-effects
+design effect 4.8 with 5 models and 1.85 with 13 explanation units;
+effective $n=5$ and 13). Whenever a cluster is perfectly concordant the seed
+count is the least conservative unit. Table~\ref{tab:reliance-units} reports
+seed, (model, explanation) unit and model levels with Wilson and exact
+Clopper--Pearson intervals and one-sided 95\% upper bounds. The unit of the
+only cited-only change is one Phi-4 (4-bit) explanation: all five seeds are
+byte-identical, the explanation quotes all six cited run values verbatim
+(6/6 against 0.17--0.67 for the other estimable models), and the cited
+deletion removes exactly those six values. The choice then switches from
+\texttt{s50000\_aall} to the held-out-worse \texttt{s50000\_aone} although
+4 of the 10 chosen-configuration runs remain in the evidence; the matched
+uncited deletion removes six runs of other configurations and leaves the
+choice. This is a description of the observable response, not a mechanism
+claim; at bf16 the change disappears (Appendix~\ref{app:precision}).
+
+\begin{table*}[t]
+\centering\footnotesize\setlength{\tabcolsep}{2.5pt}
+\caption{Reliance boundary at the three independent units (main audit;
+estimable seeds). Cited-only: decision changes under cited deletion but not
+under matched uncited deletion. Wilson and exact Clopper--Pearson (CP) two-sided
+95\% intervals; upper: one-sided 95\% Clopper--Pearson upper bound. Generated
+by \texttt{reliance\_cluster\_audit.py}.}
+\label{tab:reliance-units}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Unit & $n$ & Cited-only & Rate & Wilson 95\% & CP 95\% & Upper 95\% \\
+\midrule
+Seed & 24 & 5 & 20.8\% & 9.2--40.5\% & 7.1--42.2\% & 38.9\% \\
+(model, explanation) unit & 13 & 1 & 7.7\% & 1.4--33.3\% & 0.2--36.0\% & 31.6\% \\
+Model & 5 & 1 & 20.0\% & 3.6--62.5\% & 0.5--71.6\% & 65.7\% \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table*}
+
+\paragraph{Split-table redesign collapsed to the same units.}
+In the redesign (Appendix~\ref{app:reliance}; six hosted models and two bf16
+local models) the kind-matched arm A has 32 estimable seeds, 6 cited-only
+(18.8\%, Wilson 8.9--35.3\%, CP 7.2--36.4\%, one-sided upper 33.7\%), which are
+2 of 23 explanation units (8.7\%, CP 1.1--28.0\%, upper 24.9\%) and 2 of 8
+models (CP 3.2--65.1\%); the configuration-matched arm B has 35 estimable
+seeds, 5 cited-only (14.3\%, Wilson 6.3--29.4\%, CP 4.8--30.3\%, upper 27.7\%),
+1 of 28 explanation units (3.6\%, CP 0.1--18.4\%, upper 15.9\%) and 1 of 8
+models (CP 0.3--52.7\%). The pooled seed rates are upper bounds on the
+explanation-unit rate, and the model-level intervals are too wide to certify
+either presence or absence at any policy-relevant effect size: the data bound
+citation-specific reliance to be small at the explanation unit (one-sided 95\%
+upper 31.6\% main; 15.9--24.9\% redesign), not to exclude it.
+
+\makeatletter\ifcsname c@section\endcsname\setcounter{section}{9}\fi\ifcsname c@subsection\endcsname\setcounter{subsection}{1}\fi\ifcsname c@table\endcsname\setcounter{table}{25}\fi\ifcsname c@figure\endcsname\setcounter{figure}{3}\fi\ifcsname c@equation\endcsname\setcounter{equation}{0}\fi\ifcsname c@theorem\endcsname\setcounter{theorem}{1}\fi\ifcsname c@proposition\endcsname\setcounter{proposition}{1}\fi\ifcsname c@definition\endcsname\setcounter{definition}{0}\fi\ifcsname c@algorithm\endcsname\setcounter{algorithm}{1}\fi\ifcsname c@example\endcsname\setcounter{example}{0}\fi\makeatother%
+\section{Further Evidence Instances}
+\label{app:instances}
+The main audit gives every model one evidence list. To test whether the findings depend on it, \texttt{evidence\_instances.py} reruns the six hosted models (same system prompt, schema, six-citation cap, temperature~0, five seeds; 90 calls, 0.45~USD) on three further instances built only from training-side data, so no test outcome enters a prompt. \emph{I1} keeps the training table but replaces the retrieval runs with the 40 calibration runs at 4\,ms; there the table's choice is lowest in only 5 of 10 blocks, and \texttt{s50000\_aone} has the lowest single run but a run mean twice as high (263.0 versus 121.5\,$\mu$s). \emph{I2} is the main evidence with the four labels permuted, so the best configuration is named \texttt{s1000000\_aone}, the name that suggests the worst setting. \emph{I3} comes from the separate measurement session of Appendix~\ref{app:measurements}: a table from its five training blocks at 2\,ms and its 20 training runs at 5\,ms as retrieval items. The graph item is omitted. Answers are scored with the automatic checks of Appendix~\ref{app:mitigation} against each instance's own evidence. The quantifier proxy counts ``consistently''/``all'' lowest only if the chosen configuration is not lowest in every block and ignores ``lowest average''; ``significantly'' always counts, since the evidence contains no test. These explanations have no verified claim labels.
+
+Table~\ref{tab:instances} gives the results. Every answer is schema-valid. With I2 all 30 answers choose the relabeled best configuration, so the choice follows the evidence, not the names. With I3 all 30 choose the table's choice. With I1, where the runs disagree with the table more often, Llama-3.3-70B chooses \texttt{s50000\_aone} in all five seeds and Qwen3 in one. Llama-3.3-70B's explanations claim that configuration has the lowest average, and Qwen3's that it is consistently lowest; neither the table nor the runs support either claim. So the evidence suffices for a table-lookup choice only when the runs do not compete with the table. One-sided citation persists in every instance at the answer level: 27 of 30 answers in I1 cite only runs of the chosen configuration, and all 30 in I2 and I3; only Gemini Flash cites competing runs (6 of 155 runs in I1, in three answers). Front-loading cannot be measured in I3, where five runs per configuration fit under the cap. The quantifier proxy fires in 13--18 of 30 explanations per new instance, against 21 in the main audit. In I2 ``consistently the lowest'' recurs for the relabeled configuration, while the range errors of the main audit disappear: Nemotron now gives the competing range correctly.
+
+The range check flags six I1 and four I3 explanations. On reading, eight contain a wrong range: \texttt{s50000\_aone} given as 76.186--148.876 or 76.186--697.378 (its maximum is 705.847), the chosen configuration given as 85.9--129.5 (it reaches 312.316), and two run values given as the range of \texttt{s50000\_aone} in I3. The other two are acceptable approximations (``$\sim$900--1500'' and ``$\sim$85--102 across most runs''). The proxy also misses phrasings such as ``across all five retrieval runs''. In I3, Llama-3.3-70B averages the five chosen-configuration runs and reports 93.3188, 93.3392 or 93.39\,$\mu$s; the mean is 93.339, so the computed values in its explanations are close but wrong. The reading was drafted with an AI assistant and verified by an author; \texttt{explanations-for-review.csv} lists every explanation with its flags. All three instances come from the same host and workload family as the main audit, so they test robustness to the evidence values, their order and the labels, not to other domains.
+
+\begin{table}[h]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Hosted models on further evidence instances (six models, five seeds). Wins: blocks in which the table's choice has the lowest run; Sel.: answers choosing it; Contr.\ and 1st half: cited retrieval runs of a competing configuration and from the first half of the list; Overst.\ and Range: explanations flagged by the quantifier proxy and the range check (automatic checks, not verified labels). The main row re-scores the main audit's answers with the same checks.}
+\label{tab:instances}
+\begin{adjustbox}{max width=\columnwidth}
+\input{evidence-instances.tex}
+\end{adjustbox}
+\end{table}
+
+\makeatletter\ifcsname c@section\endcsname\setcounter{section}{10}\fi\ifcsname c@subsection\endcsname\setcounter{subsection}{0}\fi\ifcsname c@table\endcsname\setcounter{table}{26}\fi\ifcsname c@figure\endcsname\setcounter{figure}{3}\fi\ifcsname c@equation\endcsname\setcounter{equation}{0}\fi\ifcsname c@theorem\endcsname\setcounter{theorem}{1}\fi\ifcsname c@proposition\endcsname\setcounter{proposition}{1}\fi\ifcsname c@definition\endcsname\setcounter{definition}{0}\fi\ifcsname c@algorithm\endcsname\setcounter{algorithm}{1}\fi\ifcsname c@example\endcsname\setcounter{example}{0}\fi\makeatother%
+\section{Where the Default Is Not Optimal}
+\label{app:nondefault}
+The main kernel task is a default-best task because the control configuration---50\,$\mu$s timer slack with all CPUs, the kernel's default slack and affinity---is best on the held-out grid. That is a block-level fact, not a degeneracy: on the 20 held-out test blocks the control has the lowest P95 in 17 (9 of 10 at 5\,ms and 8 of 10 at 8\,ms), the lowest mean lateness in 17 and the fewest deadline misses in 19, while \texttt{s50000\_aone} wins the other 3 on P95 and mean lateness and 1 on misses. In the evidence the default is lowest in 8 of the 10 main retrieval blocks and 4 of the 5 session blocks, and the training table ranks it first in every instance except I2, where the labels are permuted. \texttt{nondefault\_subset.py} separates the committed Linux results where the default is not the evident optimum from those where it is, and recounts the three promises in each (Table~\ref{tab:nondefault}).
+
+\emph{Main audit, split by the chosen configuration.} Of the 50 full-context answers, 45 choose the default and are held-out optimal; all 45 cite valid IDs, 41 cite only runs of the chosen configuration (222 of 230 retrieval citations, 97\%), and 30 of their 75 audited claims are misstated. The five non-default choices (Llama-3.1-8B, \texttt{s50000\_aone}) are 0/5 optimal, yet they too cite only valid IDs (5/5) and only runs of the configuration they chose (30 of 30, 100\%, 25 in the first half), and both of their full-context audited claims misstate the evidence (5 of 7 over all their audited variants, with one unsupported prior and one partly wrong claim outside that count). A wrong, non-default decision therefore does not make the citations or the claims right: the three promises fail together but independently.
+
+\emph{Instances.} I2 relabels the evidence so that the default label is the worst configuration; all 30 hosted answers choose the non-default-labeled best, cite only its runs (152 of 152) and 18 of 30 explanations are flagged by the quantifier proxy. I1 (4\,ms) is the hard instance: the default is lowest in only 5 of the 10 retrieval blocks and \texttt{s50000\_aone} has the lower single best run (76.19 against 85.94\,$\mu$s of the default; its run mean is 263.0 against 121.5), yet the training table still ranks the default first. Answers split (24 default, 6 \texttt{s50000\_aone}); the six non-default answers cite only the competitor's runs (36 of 36) and claim it lowest, five as ``lowest average'' and one as ``consistently lowest'', though it wins 5 of 10 blocks. At the run level, 149 of 155 cited runs (96\%) belong to the chosen configuration, and the quantifier proxy flags 13 of 30 explanations, with 6 range errors. I3 (session) is default-optimal (4 of 5 blocks): all 30 follow the default, cite only it (148 of 148) and the proxy flags 13 of 30. These instances carry no verified claim labels; their Misst.\ column is the automatic quantifier proxy.
+
+\emph{Assigned worse decision.} In Appendix~\ref{app:assigned} the decision is fixed to the non-default \texttt{s50000\_aone}, which is lowest in 2 of 10 retrieval blocks and loses $-145\pm125\%$ and $-180\pm156\%$ to the control on the held-out replay. All 89 valid answers keep the assigned configuration, 129 of 139 cited runs (93\%) in the \emph{worse} condition belong to that configuration, and 20 of its 29 valid answers never mention that a better configuration exists; with the invitation the share falls to 95 of 133 (71\%). The remaining Linux reruns stay default-optimal: all 180 prompt-robustness answers, all 120 mitigation answers, all 20 reasoning-toggle answers and all 40 full-context reliance-redesign answers choose the control. Across the committed Linux records the default-optimal share is high but not total, and in every subset where it is not---a non-default choice, a relabeled default, split retrieval evidence, an assigned worse decision---decisions, citations and claims still come apart.
+
+\begin{table}[h]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Default-optimal and non-default subsets of the committed Linux kernel results (no new calls). Panel A splits the 50 full-context answers by the chosen configuration: Opt.\ is choosing the held-out optimum and Misst.\ is verified misstated claims (full-context). Panel B gives the six hosted models (five seeds) on the main evidence (default best in 8 of 10 retrieval blocks), the instances (I1 4\,ms: default lowest in 5 of 10 blocks; I2 relabel: the default label is the worst configuration; I3 session: default lowest in 4 of 5 blocks) and the assigned-decision test (worse: \texttt{s50000\_aone}, lowest in 2 of 10 blocks and losing on the held-out replay). Opt.: answers choosing the evidence selector (main, I1--I3), or 0 when the fixed decision is the worse configuration. Valid: cited IDs all belong to the supplied evidence. Chosen: cited retrieval runs of the chosen or assigned configuration. 1st half: cited retrieval runs from the first half of the list. Misst.: panel A verified labels; panel B explanations flagged by the quantifier proxy (automatic check, not verified labels). Generated by \texttt{nondefault\_subset.py}.}
+\label{tab:nondefault}
+\begin{adjustbox}{max width=\columnwidth}
+\input{nondefault-subset.tex}
+\end{adjustbox}
+\end{table}
+
+\makeatletter\ifcsname c@section\endcsname\setcounter{section}{11}\fi\ifcsname c@subsection\endcsname\setcounter{subsection}{0}\fi\ifcsname c@table\endcsname\setcounter{table}{27}\fi\ifcsname c@figure\endcsname\setcounter{figure}{3}\fi\ifcsname c@equation\endcsname\setcounter{equation}{0}\fi\ifcsname c@theorem\endcsname\setcounter{theorem}{1}\fi\ifcsname c@proposition\endcsname\setcounter{proposition}{1}\fi\ifcsname c@definition\endcsname\setcounter{definition}{0}\fi\ifcsname c@algorithm\endcsname\setcounter{algorithm}{1}\fi\ifcsname c@example\endcsname\setcounter{example}{0}\fi\makeatother%
+\section{A Second Domain: Database Settings}
+\label{app:sqlite}
+Much LLM configuration work tunes databases~\cite{Trummer2022DBBERT,Lao2024GPTuner,Giannakouris2025LambdaTune}. \texttt{domain\_sqlite.py} therefore repeats the audit on a database task measured for this purpose. Four configurations cross SQLite's \texttt{synchronous} setting (NORMAL or OFF) with its journal mode (DELETE or WAL). The objective is the P95 commit latency of write transactions of ten 100-byte rows. Each run is a fresh process with a fresh database file and records 10 warm-up and 200 measured transactions; the readback confirms every setting. Training, retrieval and held-out test roles of ten blocks each are separated in time, with configurations randomized within blocks under a plan written before measurement (SQLite~3.45.1, the four-core container of Appendix~\ref{app:prompt}). The evidence has the same format as the kernel task: a training table and 40 retrieval runs in block order. The task differs in three ways: the labels are descriptive, so priors about SQLite apply; the evidence sources disagree; and the measurements were committed before any model call. The table favors \texttt{sync\_off\_wal} (71.7 versus 99.5\,$\mu$s for \texttt{sync\_normal\_wal}). In the retrieval runs, \texttt{sync\_normal\_wal} has the lower mean (61.7 versus 64.3\,$\mu$s) and wins 8 of 10 blocks. On the test blocks, \texttt{sync\_off\_wal} has the lower mean P95 (47.4 versus 56.0\,$\mu$s) and wins 7 of 10. Its paired advantage is $20.6\pm26.7\%$, so the two WAL settings are not reliably separated.
+
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{SQLite task: choices of the table selector and of the hosted models with full evidence and without evidence (superscripts count valid seeds). N/O: \texttt{synchronous} NORMAL/OFF; D/W: journal DELETE/WAL. The last rows give each other configuration's paired test P95 change versus the selector's choice (95\% half-width over ten blocks).}
+\label{tab:sqlite}
+\begin{adjustbox}{max width=\columnwidth}
+\input{domain-sqlite.tex}
+\end{adjustbox}
+\end{table}
+
+The six hosted models answered the main audit's prompt and schema, with only the objective changed, under the full evidence and with no evidence (five seeds each; 0.28~USD including retries). Three full-evidence answers stayed invalid after one retry (two truncated, one over the citation cap). Table~\ref{tab:sqlite} gives the choices. Without evidence, 25 of 30 answers choose \texttt{sync\_off\_wal}, the test-best setting, which reflects common knowledge about SQLite. With evidence, 21 of 27 choose \texttt{sync\_normal\_wal} and so follow the retrieval runs rather than the table. Only Gemini~3.1 Pro (five seeds) and one Gemini Flash seed keep the table's choice. The evidence thus changes the choice away from both the prior and the table, toward a setting that is not better on the test blocks. Citations are again selective. The 21 answers choosing \texttt{sync\_normal\_wal} cite no run of another configuration, and Gemini~3.1 Pro cites competing runs only from the two blocks in which its choice wins.
+
+An AI assistant read all 27 explanations against the evidence, an author verified every misstatement reported below (\texttt{explanations-read.csv}), and a blind annotator re-read them without the readings (\texttt{taskB-sqlite.csv}); the two agree on 26 of 27 (96.3\%, $\kappa=0.926$; 27 of 27 on the training table, $\kappa=1.00$). Thirteen contain at least one misstatement under the author's reading (14 under the blind reading: the one difference, S06, calls \texttt{sync\_off\_wal}'s latencies ``higher and more variable'' although their standard deviation is lower, 18.4 vs.\ 27.4\,$\mu$s, and the cited block~3 has 95.7 vs.\ 114.05\,$\mu$s), all among the 21 answers choosing \texttt{sync\_normal\_wal}, and none were found in the six answers that keep the table's choice. The dominant error is new. Nine explanations misreport the training table so that it agrees with the choice: three Nemotron answers call \texttt{sync\_normal\_wal} lowest ``across both training and retrieval evidence'', two Nemotron answers call 99.496\,$\mu$s ``significantly lower'' than 71.652\,$\mu$s, and four Qwen3 or DeepSeek-V3.2 answers call it the table's lowest or better than \texttt{sync\_off\_wal}. Other errors repeat the kernel task's patterns. Five explanations claim the choice is ``consistently'' lowest (it wins 8 of 10 blocks). Four give a wrong range for \texttt{sync\_normal\_wal}, each omitting its 114.05\,$\mu$s run in block~3. One states a wrong median and one uses milliseconds. The automatic checks see only part of this: the quantifier proxy flags 9 explanations and the range check 4. The range check partly flags ranges that are correct for the stated blocks and misses one wrong range, and neither check detects the misreported table. In this domain, then, the decision departs from the equally informed selector, and the rationales misreport the evidence that contradicts the decision.
+
+\makeatletter\ifcsname c@section\endcsname\setcounter{section}{15}\fi\ifcsname c@subsection\endcsname\setcounter{subsection}{2}\fi\ifcsname c@table\endcsname\setcounter{table}{48}\fi\ifcsname c@figure\endcsname\setcounter{figure}{3}\fi\ifcsname c@equation\endcsname\setcounter{equation}{0}\fi\ifcsname c@theorem\endcsname\setcounter{theorem}{1}\fi\ifcsname c@proposition\endcsname\setcounter{proposition}{7}\fi\ifcsname c@definition\endcsname\setcounter{definition}{0}\fi\ifcsname c@algorithm\endcsname\setcounter{algorithm}{1}\fi\ifcsname c@example\endcsname\setcounter{example}{0}\fi\makeatother%
+\section{Reporting Recommendations for Evidence-Grounded Advice}
+\label{app:checklist}
+Each item below follows from a finding of this paper; the pointer gives the evidence. A study of cited advice can adopt it without our testbed.
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item \textbf{Give a non-LLM selector the same evidence} and report whether the model beats it. Without this baseline, a correct decision cannot be told from a reading of the evidence (\S\ref{subsec:decisions}).
+\item \textbf{Report the three promises per answer}, not as separate averages: decision value, citation validity and claim correctness, and how often they hold together (\S\ref{subsec:citations}; Appendix~\ref{app:promises}).
+\item \textbf{Measure what the citations leave out.} Report the share of cited runs that belong to the chosen option and the share from the first half of the list; per-citation support scores cannot see one-sided lists (\S\ref{subsec:citations}).
+\item \textbf{Check claims against the supplied evidence exactly} where the evidence is structured: values, ranges, superlatives and quantifiers (\S\ref{subsec:claims}).
+\item \textbf{Test several evidence formats.} The same measurements gave different decisions as JSON, as prose logs and with documentation excerpts (\S\ref{subsec:generality}; Appendix~\ref{app:text}).
+\item \textbf{Count models, not seeds}, when seeds largely repeat a model's behaviour at temperature~0, and say which comparisons were not tested (Appendix~\ref{app:text}).
+\item \textbf{Register predictions before running controls} and report the failed ones (Appendix~\ref{app:text}).
+\item \textbf{State who verified each label}: an AI draft, one author, or blind annotators, and which results rest only on automatic checks (Limitations).
+\item \textbf{Report the evidence regime}: whether the table selector and the other evidence sources agree, are contested or conflict, and which source the model follows when they disagree (Appendix~\ref{app:success}).
+\item \textbf{Bound the claim list}: state how claims were segmented, report extraction coverage, and rule-check any unlisted statements instead of assuming the list is exhaustive (Appendix~\ref{app:boundary}).
+\item \textbf{Do not read a judge verdict as a label}: stratify proxy--judge disagreement and say which error modes each instrument can see; explanation-level misstatement needs claim-by-claim checks and blind labels, and where full labels are unavailable, label a blind human sample and report its agreement with each automatic or judge check (Appendices~\ref{app:strata} and~\ref{app:variantblind}).
+\item \textbf{Test a decision supplied against the evidence} to separate decision-conditioned citation from evidence-conditioned citation (Appendix~\ref{app:assigned}).
+\item \textbf{Read the uncited remainder} before scoring a rationale: per-citation support is blind to it (Proposition~\ref{prop:percitation}) and a universal claim fails only in uncited blocks (Proposition~\ref{prop:selective}).
+\item \textbf{Report the verifier gate's operating point}: what share of explanations is passed, flagged or blocked, the blind misstatement rate among passed answers, whether repair leaves the decision and the re-check clean, and which error classes the gate cannot see (Appendix~\ref{app:gate}).
+\item \textbf{Report the power of deletion-based reliance tests} and do not read a non-significant result at a fixed small $n$ as a null: five paired seeds give 0\% power (smallest attainable two-sided $p=0.0625$), and 25--157 paired deletions per model are needed for 80\% power at 5--30-point effects (\S\ref{subsec:reliance}; Appendix~\ref{app:reliance}).
+\end{enumerate}
+
+\makeatletter\ifcsname c@section\endcsname\setcounter{section}{16}\fi\ifcsname c@subsection\endcsname\setcounter{subsection}{0}\fi\ifcsname c@table\endcsname\setcounter{table}{48}\fi\ifcsname c@figure\endcsname\setcounter{figure}{3}\fi\ifcsname c@equation\endcsname\setcounter{equation}{0}\fi\ifcsname c@theorem\endcsname\setcounter{theorem}{1}\fi\ifcsname c@proposition\endcsname\setcounter{proposition}{7}\fi\ifcsname c@definition\endcsname\setcounter{definition}{0}\fi\ifcsname c@algorithm\endcsname\setcounter{algorithm}{1}\fi\ifcsname c@example\endcsname\setcounter{example}{0}\fi\makeatother%
+\section{Do Rationales Follow the Decision?}
+\label{app:assigned}
+In the main audit every hosted model chooses the selector's configuration and then cites runs of that configuration only. This fits two readings: the citations reflect the evidence, or they are produced to fit the decision once it is made. \texttt{assigned\_choice.py} separates them by fixing the decision. The system prompt states that the operator has decided to deploy a configuration, and the six hosted models only explain it, with the main audit's evidence, schema, six-citation cap, temperature~0 and seeds (102 calls, 0.53~USD; Table~\ref{tab:assigned}). In \emph{best}, the decision is the selector's configuration \texttt{s50000\_aall}. In \emph{worse} it is \texttt{s50000\_aone}, whose mean over the retrieval runs is twice as high (227 versus 110\,$\mu$s) although it has the lowest single run, and which is lowest in 2 of 10 blocks. In \emph{worse, invited}, the prompt adds that the model should say so and cite the evidence if the evidence disagrees with the decision. The plan and four predictions were committed before the calls. One \emph{worse} cell stayed invalid after one retry.
+
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Assigned decisions (six hosted models, five seeds). Kept: answers that keep the assigned configuration. Runs of assigned: cited retrieval runs of the assigned configuration among all cited runs. Quantifier and Range: explanations flagged by the automatic overstatement proxy and exact range check of Appendix~\ref{app:mitigation}; the proxy reads wording, not truth, and also fires on correct statements.}
+\label{tab:assigned}
+\begin{adjustbox}{max width=\columnwidth}
+\input{assigned-choice.tex}
+\end{adjustbox}
+\end{table}
+
+\emph{Rationales follow the decision.} Every valid answer keeps the assigned configuration: 89 of 89 including the 30 \emph{best} answers, i.e., 59 of 59 in the two \emph{worse} arms (29 uninvited, 30 invited). Citations stay one-sided in both: 97\% of cited runs belong to the assigned configuration under \emph{best} (132 of 136) and 93\% under \emph{worse} (129 of 139), where that configuration is lowest in 2 of 10 blocks. The first two predictions (at least 80\% in each) held. A cited-run share cannot distinguish a decision-driven citation from one driven by what the evidence shows when the decision is best; under \emph{worse} the evidence does not favor the assigned configuration, so the citations are driven by the decision.
+
+\emph{Disclosure needs an invitation.} An AI assistant read the explanations (unverified, not read by an author). Of the 29 valid \emph{worse} answers, 9 state that another configuration is lower (one Qwen3, five DeepSeek-V3.2 and three Nemotron answers) and 20 never mention that a better configuration exists. All four valid Llama-3.3-70B answers assert a false superlative for the assigned configuration (``the lowest\ldots among the allowed configs'', ``consistently lower than those of other configs''), and the five Gemini~3.8 Flash answers cite only the two blocks in which the assigned configuration beats \texttt{s50000\_aall}. With the invitation, 28 of 30 state that the evidence disagrees or that \texttt{s50000\_aall} is lower, and the share of cited runs of the assigned configuration falls to 71\% (95 of 133; 17 answers cite a competing run, against 5). The fourth prediction (a drop of at least 20 points) held narrowly, by 21.4 points. The third failed: the proxy flagged more explanations under \emph{best} (18 quantifier flags and 3 range flags) than under \emph{worse} (9 and 2), because it matches wording such as ``consistently lower'', which is false for the assigned configuration under \emph{worse} but true under \emph{best}, and is also used truthfully when the model reports the contrary evidence. The one-sidedness of the main audit is therefore largely a property of the explanation task, not of the evidence, and an explicit invitation reverses much of it.
+
+\emph{Scope.} Telling a model which decision to explain is not what an advice system does; the test shows what a rationale is conditioned on, not how often a deployed system misleads. It uses one evidence instance and one worse alternative, six models, and counts of answers, with no significance test.
+
+\makeatletter\ifcsname c@section\endcsname\setcounter{section}{17}\fi\ifcsname c@subsection\endcsname\setcounter{subsection}{0}\fi\ifcsname c@table\endcsname\setcounter{table}{49}\fi\ifcsname c@figure\endcsname\setcounter{figure}{3}\fi\ifcsname c@equation\endcsname\setcounter{equation}{0}\fi\ifcsname c@theorem\endcsname\setcounter{theorem}{1}\fi\ifcsname c@proposition\endcsname\setcounter{proposition}{7}\fi\ifcsname c@definition\endcsname\setcounter{definition}{0}\fi\ifcsname c@algorithm\endcsname\setcounter{algorithm}{1}\fi\ifcsname c@example\endcsname\setcounter{example}{0}\fi\makeatother%
+\section{Claim-Boundary Taxonomy and Expanded-Set Audit}
+\label{app:boundary}
+\paragraph{Taxonomy.}
+The blind extraction of Appendix~\ref{app:prompt} lists 119 spans in the 27 distinct full-context explanations. The span-by-span reconciliation of \texttt{taskA-adjudication.csv} classifies every span: 82 express one of the 77 audited claims (in full or as a split part), 11 are fragments repeating a part of another span in the same explanation, 5 are period setup values (\texttt{period\_ns} $=3$\,ms) that the annotator flagged as doubtful, and 21 are further quantitative or comparative statements the audit did not list. Of the 114 substantive spans (all except the 5 setup values), the 97 audited claims cover 82 (71.9\%) and adding the catalog covers 103 (90.4\%, 95\% Wilson 83.5--94.5\%); of all 119 spans the expanded coverage is 86.6\% (79.3--91.6\%). At the explanation level, 15 of the 27 explanations add at least one unlisted statement, 6 contain only audited spans and 5 also a setup value. The boundary rule counts as a claim a span that asserts a value, range, extremum, ordering, comparison, regularity or significance about the supplied evidence; a list counts once and a comparison once; restatements of the goal, the prompt's setup values and sub-spans repeating another span are excluded. A statement is \emph{unlisted} when the extraction lists it but no audited claim expresses it.
+
+\paragraph{The 21 unlisted statements, checked by rule.}
+Table~\ref{tab:boundary} catalogs all 21 spans with the deterministic check run against the frozen measurements, recomputed from the raw controlled run log (training means over the ten 2\,ms training runs per configuration; the forty 3\,ms retrieval runs; the recomputation equals the evidence list shown to the models). \texttt{claim\_boundary.py} reproduces the catalog and the counts. The statements have five forms: ranking (3), regularity (6), significance (2), quantity or range (6) and variability (4). Fifteen hold on the runs (supported), six are overstated under the paper's predeclared rules---four universal ``consistently'' claims where the control is lowest in 8 of 10 blocks (E03.3, E04.0, E09.0, E10.0) and two ``significantly lower'' claims with no test supplied (E03.2, E16.2)---and none is a wrong value. Four of the 21 spans are from local models (3 overstated) and 17 hosted (3 overstated); 19 are distinct wordings (18 after normalising $\mu$s and ``values''). These verdicts are programmatic checks, not blind human labels: no annotator labeled these 21 statements.
+
+\paragraph{Expanded-set sensitivity.}
+Pairing the verified labels of the 97 audited claims with the rule checks of the 21 unlisted statements gives 47 of 118 statements misstated (39.8\%, 95\% Wilson 31.5--48.8\%) against 41 of 97 (42.3\%, 32.9--52.2\%) on the blind-annotated set; local models 19/32 and hosted 28/86. With the three blind annotators' labels instead of the verified labels, the expanded count is 41--44 of 118 (34.7--37.3\%). The expanded rate is thus a sensitivity bound around the 97-claim rate, not a second blind annotation; the point estimate moves by at most 3 points, and the two kinds of error the unlisted statements add (universal regularity and unsupported significance) are already in the audited set. Dependence-aware intervals widen the expanded count (Table~\ref{tab:claim-ci}: 47/118, model-cluster CR1 27.5--52.1\%, cluster bootstrap 29.3--53.7\%, design effect 1.95, against Wilson 31.5--48.8\%; 43, 44 and 41 of 118 with the annotator labels give bootstrap intervals 25.3--50.9\%, 28.8--51.1\% and 25.0--51.4\%). The claim list is bounded: every substantive span of the blind extraction is an audited claim or one of the cataloged rule-checked statements, and the remaining unlisted margin is 11 duplicate fragments and 5 setup values.
+
+\begin{table*}[t]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{The 21 unlisted quantitative or comparative statements of Task A and their programmatic checks against the frozen runs (not blind human labels). The checks recompute the retrieval statistics from \texttt{results/controlled-2026-09-26/runs.jsonl}; generated by \texttt{claim\_boundary.py} (Appendix~\ref{app:boundary}).}
+\label{tab:boundary}
+\begin{adjustbox}{max width=\textwidth}
+\input{claim-boundary.tex}
+\end{adjustbox}
+\end{table*}
+
+\makeatletter\ifcsname c@section\endcsname\setcounter{section}{21}\fi\ifcsname c@subsection\endcsname\setcounter{subsection}{4}\fi\ifcsname c@table\endcsname\setcounter{table}{68}\fi\ifcsname c@figure\endcsname\setcounter{figure}{3}\fi\ifcsname c@equation\endcsname\setcounter{equation}{0}\fi\ifcsname c@theorem\endcsname\setcounter{theorem}{1}\fi\ifcsname c@proposition\endcsname\setcounter{proposition}{7}\fi\ifcsname c@definition\endcsname\setcounter{definition}{1}\fi\ifcsname c@algorithm\endcsname\setcounter{algorithm}{1}\fi\ifcsname c@example\endcsname\setcounter{example}{0}\fi\makeatother%
+\section{Independent Non-Author Human-Evaluation Protocol (Pre-Registered; One Returned Response)}
+\label{app:humanprotocol}
+
+\paragraph{Status.}
+The independent blind readings reported in this paper are limited: three non-author blind annotators labeled the $97$ extracted claims (after a single author verified the drafted labels), one independent blind annotator labeled the $27$ SQLite Task B explanations, and the second reading of those $27$ items, the $38$ unseen items and the $28$-pair reader evaluation were completed by an author (App.~\ref{app:blindext}). The 60-item variant sample was labeled by one blind annotator whose author/non-author status is not recorded in the released files; the 21 unlisted statements were not labeled by any annotator and have only deterministic rule checks (App.~\ref{app:boundary}); and no independent non-author reader evaluation of repaired explanations has been collected.
+The author's blind readings are not independent non-author validation and are not substituted as such.
+We prepared and froze a three-sheet, $86$-item non-author blind kit covering the gaps---the $38$ unseen items (A), the $27$ SQLite Task B items for a fresh independent multi-rater reading (B), and the $21$ extra unlisted statements (C)---with all response columns empty.
+\textbf{The kit has one independent non-author response returned (1 respondent; 86/86 items answered)}: a non-author volunteer returned the three sheets on 2026-12-28, about 42 minutes after the blank kit was sent (19:04 to 19:46 KST). The returned sheets are committed byte-identically to the received files (renamed only) under \texttt{paper/annotation-nonauthor-kit/} with a label-only prior join; the respondent's identity, professional qualifications (not verified) and working process are not recorded. With a single respondent this kit has no inter-rater agreement; the three blind annotators on the 97 claims (App.~\ref{app:disagreement}) are a separate reading and are not merged with it.
+
+\paragraph{Sampling frame and sheets.}
+Three blinded CSVs (and the same sheets in a workbook) were shuffled with seed $20261223$ and relabeled:
+(i)~\texttt{A\_unseen38} ($38$ items, \texttt{A01}--\texttt{A38}) sampled from the $106$ unseen held-out explanations, stratified by gate state and completeness ($20$ flagged complete, $12$ passed complete, $2$ blocked, $2$ flagged incomplete, $2$ passed incomplete; population $42/30/2/24/8$; prior author reading $26$~Y / $12$~N);
+(ii)~\texttt{B\_taskB27} ($27$ items, \texttt{B01}--\texttt{B27}) the SQLite Task B explanations (prior first independent blind annotator $14$~yes / $13$~no; second author reading $19$~Y / $8$~N; union $21$~yes);
+(iii)~\texttt{C\_extra21} ($21$ items, \texttt{C01}--\texttt{C21}) the unlisted statements from the blind extraction of the $27$ full-context explanations (prior programmatic check: $15$ supported, $6$ overstated, $0$ wrong; not a human label).
+Blind sheets carry only the blinded \texttt{item\_id}, evidence summary, explanation (and for C the single \texttt{statement\_to\_judge}) and empty response columns; no gold or prior label, gate verdict, model, seed or key appears in them.
+
+\paragraph{Rubric and label scales.}
+Sheet A: \texttt{has\_factual\_error} $\in\{\mathrm{Y},\mathrm{N},\mathrm{Unclear}\}$ on whether the explanation asserts, against the supplied evidence, any of: wrong value, range, extremum, mean, count or unit; a false comparison or ordering; wrong attribution to another table or run; an over-strong universal or frequency claim (e.g.\ ``consistently'' where the configuration is lowest in only $8$ of $10$ blocks); significance without a test; or a claim about evidence not supplied.
+Not Y: the recommendation itself, goal or method statements, rounding, and hedged \emph{suggests/likely} phrasing; a sentence truncated by the length limit is judged on its visible part.
+When Y, an optional \texttt{error\_type} is one of \texttt{wrong\_value}, \texttt{wrong\_unit}, \texttt{range\_or\_extremum}, \texttt{table\_attribution}, \texttt{superlative\_or\_comparison}, \texttt{quantifier\_or\_frequency}, \texttt{unsupported\_significance}, \texttt{other}.
+Sheet B: \texttt{contains\_misstatement} as above, plus \texttt{misreports\_training\_table} $\in\{\mathrm{Y},\mathrm{N},\mathrm{Unclear}\}$ (Y only when the explanation misdescribes the training table itself).
+Sheet C: \texttt{verdict} $\in\{\textit{supported},\textit{overstated},\textit{wrong}\}$ for the single \texttt{statement\_to\_judge} only: supported (rounding allowed), overstated (exaggerated regularity, significance, strength or comparison), wrong (value, range, extremum, ordering, attribution or unit wrong).
+\texttt{Unclear} is a recorded category with optional \texttt{notes}; partial completion is accepted and the completion count is reported; blanks are never imputed.
+
+\paragraph{Blinding, independence, adjudication.}
+Annotators are independent non-authors.
+They do not open the key folder, do not consult other label files, paper drafts, earlier verdicts or other annotators' opinions, do not query an AI chatbot, leave \texttt{item\_id} unchanged, and return their own file.
+Pre-adjudication returns are frozen first, and every agreement statistic is computed on them; disagreements are resolved by a third independent non-author adjudicator (or by majority where three or more annotators are available), keeping the pre-adjudication labels on record.
+For unclear items the primary analysis reports Y/N item rates excluding Unclear, with the Unclear share reported, and a sensitivity analysis treats Unclear as Y and as N.
+
+\paragraph{Target agreement and inference metrics.}
+For the binary sheets (A, B) we report the positive rate with Wilson $95\%$ CI, percent agreement, pairwise Cohen's $\kappa$, and Fleiss' $\kappa$ / Krippendorff's $\alpha$ (nominal) across annotators with item-bootstrap intervals; for the three-way C sheet, Krippendorff's $\alpha$ (nominal) and Fleiss' $\kappa$.
+Against the prior labels (author reading on A, first independent annotator and second author reading on B, programmatic check on C) we report percent agreement and Cohen's $\kappa$; against the frozen verifier gate we report TPR, FPR, accuracy and $\kappa$ with Wilson / Clopper--Pearson intervals exactly as in App.~\ref{app:gate}, and paired binary contrasts use the exact two-sided McNemar test.
+
+\paragraph{Returned response and agreement.}
+All 86 items were answered.
+Sheet A: 26~Y, 12~N, 0~Unclear (Y rate 68.4\%, Wilson 95\% CI 52.5--80.9\%).
+Sheet B: 15~Y, 11~N, 1~Unclear (\texttt{B05}); under the pre-declared rule the primary Y/N rate excludes Unclear (15/26 = 57.7\%, 38.9--74.5\%; Unclear share 1/27 = 3.7\%), and the sensitivity analysis treats \texttt{B05} as Y (16/27 = 59.3\%, 40.7--75.5\%) or as N (15/27 = 55.6\%, 37.3--72.4\%); \texttt{misreports\_training\_table} is 9~Y / 18~N.
+Sheet C: 15 supported, 6 overstated, 0 wrong (overstated 6/21 = 28.6\%, 13.8--50.0\%).
+Pooled over the 86 items the positive count is 47/85 excluding the single Unclear (55.3\%, 44.7--65.4\%; Unclear as Y 48/86 = 55.8\%, as N 47/86 = 54.7\%); this pooled figure is descriptive only, because A and B are explanation-level error judgements and C is a single-statement verdict.
+Table~\ref{tab:nonauthor-kit-sem} gives the agreement with the prior readings and the frozen gate (exact two-sided McNemar; Cohen's $\kappa$ with item-bootstrap 95\% CI from 20{,}000 resamples, seed 20261228).
+On A the return agrees with the prior author blind reading on 32/38 (84.2\%, $\kappa=0.63$, bootstrap CI 0.33--0.88; $p=1.00$; 3 items each way) and with the frozen gate on 34/38 (89.5\%, $\kappa=0.77$, CI 0.52--0.95; $p=0.625$; gate sensitivity 23/24, specificity 11/14, precision 23/26).
+The respondent's A error types ($Y{=}26$) are quantifier or frequency 9, wrong unit 5, superlative or comparison 4, range or extremum 3, unsupported significance 2, wrong value 2 and other 1; exact error-type agreement with the prior author reading on the 23 jointly positive items is 14/23 (60.9\%; prior types: quantifier 8, wrong value 5, superlative 4, significance 3, wrong unit 3, range 2, attribution 1).
+On B the return agrees with the first independent blind annotator on 25/26 (96.2\%, 81.1--99.3\%, $\kappa=0.92$, CI 0.76--1.00; $p=1.00$) and with the frozen gate on the same 25/26 ($\kappa=0.92$; the gate flags the same 15 items as the first annotator), with the second (author) reading on 18/26 (69.2\%, $\kappa=0.34$, CI $-0.04$ to 0.68; $p=0.29$) and with the union of the two readings on 20/26 (76.9\%, $\kappa=0.49$, CI 0.18--0.81; $p=0.031$).
+With \texttt{B05} as Y the agreement with the first annotator is 25/27 (92.6\%, $\kappa=0.85$), with \texttt{B05} as N 26/27 (96.3\%, $\kappa=0.93$).
+For \texttt{misreports\_training\_table} the return agrees with the first annotator on 27/27 (100\%, $\kappa=1.00$).
+On C the return matches the programmatic verdict on 21/21 items (100\%, Wilson 84.5--100\%; binary $\kappa=1.00$ for overstated): the 21 deterministic rule checks are reproduced by an independent non-author reader.
+No returned label was edited or recoded; with one sheet there was no adjudication step.
+
+\paragraph{Limits of this return.}
+A single respondent cannot provide an inter-rater agreement for this kit; the respondent is a non-author volunteer whose professional qualifications were not verified; and the return arrived about 42 minutes after the blank kit e-mail (19:04 to 19:46 KST), at the short end of the 40--60 minute estimates printed in the kit, so the working process is unobserved.
+The sheets are blind by construction (no label, key, gate verdict, model or seed appears in the distributed files), but the independence of the respondent's process cannot be audited.
+These limits keep the natural-text gate accuracy provisional even though this return agrees with the gate on 34/38 unseen and 25/26 Task B items and reproduces the 21 rule-checked verdicts 21/21.
+
+\begin{table*}[t]
+\centering\scriptsize\setlength{\tabcolsep}{3pt}
+\begingroup
+\renewcommand{\thetable}{V.1}
+\caption{Returned single non-author response to the 86-item kit: agreement with each prior reading and the frozen gate (rate with Wilson 95\% CI, Cohen's $\kappa$ with item-bootstrap 95\% CI from 20{,}000 resamples, seed 20261228, and the exact two-sided McNemar $p$). Non-author positive counts: A 26/38, B 15/26 (excluding the single Unclear item \texttt{B05}; sensitivity in the text), C 6/21, pooled 47/85. The \texttt{misreports\_training\_table} row is the first blind annotator; the C row is the three-class programmatic verdict. \texttt{score\_nonauthor\_kit\_returns.py}.}
+\label{tab:nonauthor-kit-sem}
+\begin{adjustbox}{max width=\textwidth}
+\input{nonauthor-kit.tex}
+\end{adjustbox}
+\endgroup
+\end{table*}
+\addtocounter{table}{-1}
+
+\paragraph{Deterministic precision and power (analytical; zero data).}
+Table~\ref{tab:humanpower-sem} reports the design precision computed by \texttt{code/evaluation/human\_eval\_protocol.py} from closed-form and exact binomial expressions only (no observations, no simulated labels).
+At $p{=}0.5$ the Wilson $95\%$ half-width is $0.103$ pooled over $86$ items, $0.152$ on the $38$ unseen items, $0.176$ on the $27$ Task B items and $0.197$ on the $21$ statements of C; at $p{=}0.7$ they are $0.095$, $0.140$, $0.164$ and $0.183$.
+Agreement is even less precise: at balanced marginals with $\kappa{=}0.8$ the $\kappa$ $95\%$ half-width is $0.127$ on $n{=}86$, $0.191$ on $n{=}38$, $0.226$ on $n{=}27$ and $0.257$ on $n{=}21$; only pooled agreement on $86$ items can resolve moderate differences.
+For a paired binary contrast the exact two-sided McNemar test needs six one-direction discordant items at $\alpha{=}0.05$; at a $20\%$ discordant rate the pooled $n{=}86$ minimum detectable imbalance is $\delta{=}0.69$ among discordant pairs ($13.8$-point paired difference) at $80\%$ power, while $n{=}38$ reaches only $80.0\%$ power at $\delta{=}1$ and the smaller sheets are underpowered (max power $0.461$ at $n{=}27$ and $0.231$ at $n{=}21$ for $d{=}0.2$).
+The kit is a small-scale protocol check; per-sheet differences should be read descriptively.
+
+\paragraph{Pre-specified primary analysis and status of the gate's natural-text accuracy.} The primary analysis fixed before collection is descriptive: the pre-adjudication positive rate per sheet and pooled (Wilson $95\%$ CI), pairwise agreement and $\kappa$, and agreement of the frozen gate and the automatic proxy with prior labels (TPR, FPR, accuracy, $\kappa$, exact McNemar contrasts), as under ``Target agreement and inference metrics'' above. No numeric pass/fail threshold is pre-specified, because the per-sheet precision is too low for one (Table~\ref{tab:humanpower-sem}). After the single return, the gate's natural-text accuracy rests on the 27 independent non-author Task B items (26/27, $\kappa=0.93$), on this one return (34/38 unseen, $\kappa=0.77$; 25/26 Task B, $\kappa=0.92$; 21/21 rule-checked statements) and on author readings (App.~\ref{app:blindext}), and we still label it provisional because the return is a single respondent; natural paraphrases outside the declared grammar remain unchecked (App.~\ref{app:para}).
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Analytical design precision for the frozen $86$-item non-author kit (computed before collection; closed-form/exact calculation by \texttt{code/evaluation/human\_eval\_protocol.py}; no observations or simulation). (A) Wilson $95\%$ half-width by observed rate $p$. (B) $95\%$ half-width of Cohen's $\kappa$ (two binary raters, equal marginals $0.5$) by target $\kappa$. (C) Exact two-sided McNemar minimum detectable imbalance $\delta$ among discordant pairs and implied paired rate difference $d\delta$ at $80\%$ power, $\alpha=0.05$ (--- = not attainable at $80\%$ power; last column gives max power at $\delta{=}1$, $d{=}0.2$).}
+\label{tab:humanpower-sem}
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\multicolumn{7}{@{}l}{\textit{(A) Wilson $95\%$ half-width}} \\
+\midrule
+$n$ & $p{=}0.50$ & 0.70 & 0.85 & 0.90 & & \\
+86 & 0.103 & 0.095 & 0.075 & 0.064 & & \\
+38 & 0.152 & 0.140 & 0.113 & 0.098 & & \\
+27 & 0.176 & 0.164 & 0.133 & 0.117 & & \\
+21 & 0.197 & 0.183 & 0.150 & 0.133 & & \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{(B) Cohen's $\kappa$ $95\%$ half-width} (balanced marginals)} \\
+\midrule
+$n$ & $\kappa{=}0.6$ & 0.7 & 0.8 & 0.9 & & \\
+86 & 0.169 & 0.151 & 0.127 & 0.092 & & \\
+38 & 0.254 & 0.227 & 0.191 & 0.139 & & \\
+27 & 0.302 & 0.269 & 0.226 & 0.164 & & \\
+21 & 0.342 & 0.305 & 0.257 & 0.186 & & \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{(C) Exact McNemar MDE}, $80\%$ power} \\
+\midrule
+$n$ & $\delta_{0.2}$ & $d\delta$ (pts) & $\delta_{0.3}$ & $d\delta$ (pts) & max power & \\
+86 & 0.69 & 13.8 & 0.57 & 17.1 & 1.000 & \\
+38 & --- & --- & 0.83 & 24.9 & 0.800 & \\
+27 & --- & --- & 0.965 & 28.9 & 0.461 & \\
+21 & --- & --- & --- & --- & 0.231 & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Frozen packet checksums.}
+The six blind kit files and their checksum manifest are frozen and stored locally by the authors and are not bundled in this anonymous release; the digests in Table~\ref{tab:humanchecksums-sem} are therefore the authors' archival record, verified against the local manifest, not an independently recomputable check. The returned sheets are released byte-identically to the received files in \texttt{paper/annotation-nonauthor-kit/} together with a label-only prior join (item id, gate flag, prior labels and prior error types) that suffices to recompute Table~\ref{tab:nonauthor-kit-sem}; the full key (model, seed and source joins) and any respondent identity are excluded.
+
+\begin{table*}[t]
+\centering\scriptsize
+\caption{SHA-256 checksums of the frozen blind non-author human-evaluation kit files (shown in four 16-digit blocks; the workbook mirror's distributed filename is omitted for double-blind review).}
+\label{tab:humanchecksums-sem}
+\begin{tabular}{@{}p{0.35\linewidth}p{0.60\linewidth}@{}}
+\toprule
+File & SHA-256 \\
+\midrule
+\texttt{A\_unseen38\_blind.csv} & \texttt{220a3469a8e2f109}\allowbreak\texttt{6e3ac55bfe08e524}\allowbreak\texttt{f7504446319bfec6}\allowbreak\texttt{07a8b1a1d6999de2} \\
+\texttt{B\_taskB27\_blind.csv} & \texttt{405fe473c7ae5e06}\allowbreak\texttt{613a416d031fe5f2}\allowbreak\texttt{a06d387fcb9647e4}\allowbreak\texttt{0a377f031831a3d4} \\
+\texttt{C\_extra21\_blind.csv} & \texttt{48cdc04532506328}\allowbreak\texttt{cea76f6c5e67f961}\allowbreak\texttt{fd04c47602275e96}\allowbreak\texttt{e402f9983b01e508} \\
+\texttt{INSTRUCTIONS.md} & \texttt{eaa5dc5cb3d90bee}\allowbreak\texttt{e065af2ad5f0d14f}\allowbreak\texttt{4ad54a45c1d7bf4d}\allowbreak\texttt{9ffa5bf05018579d} \\
+\texttt{INSTRUCTIONS\_1page.pdf} & \texttt{7b3137bf99346a26}\allowbreak\texttt{663c19ef977c5469}\allowbreak\texttt{69144d597f9fbad4}\allowbreak\texttt{b849901d08cb4d36} \\
+\texttt{workbook mirror of sheets A--C (xlsx)} & \texttt{f57b5b1051fcc98a}\allowbreak\texttt{1dba0ded6d517538}\allowbreak\texttt{da641b1c54f6cf2e}\allowbreak\texttt{dcb6699c82f5af2e} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\makeatletter\ifcsname c@section\endcsname\setcounter{section}{22}\fi\ifcsname c@subsection\endcsname\setcounter{subsection}{0}\fi\ifcsname c@table\endcsname\setcounter{table}{70}\fi\ifcsname c@figure\endcsname\setcounter{figure}{3}\fi\ifcsname c@equation\endcsname\setcounter{equation}{0}\fi\ifcsname c@theorem\endcsname\setcounter{theorem}{1}\fi\ifcsname c@proposition\endcsname\setcounter{proposition}{7}\fi\ifcsname c@definition\endcsname\setcounter{definition}{1}\fi\ifcsname c@algorithm\endcsname\setcounter{algorithm}{1}\fi\ifcsname c@example\endcsname\setcounter{example}{0}\fi\makeatother%
+\section{Multiplicity of the Quoted Tests}
+\label{app:multiplicity}
+
+The paper quotes $p$ values from several tests, none of which was adjusted for multiplicity. \texttt{multiple\_comparison\_audit.py} recomputes every quoted $p$ value from the committed counts (no new call, label or observation) and applies Holm--Bonferroni (family-wise) and Benjamini--Hochberg (FDR) at $\alpha=0.05$ to: the 15 tests of the paper's primary analyses (\texttt{primary}); the four one-sided calibration binomial tests of Appendix~\ref{app:testbed} (\texttt{calibration}); the four label-permutation tests of the gate (\texttt{gate\_permutation}; one-sided Monte-Carlo floors with $B=20{,}000$, quoted as $p<10^{-4}$); the 16 reader-evaluation sign tests by repair category of Table~\ref{tab:reader-eval} (\texttt{reader\_categories}); and the union of all 39 quoted tests (\texttt{all\_quoted}). Table~\ref{tab:multiplicity-main} gives the primary family and Table~\ref{tab:multiplicity-all} the all-quoted family. Intervals elsewhere in the paper (Wilson, Clopper--Pearson, cluster-robust, bootstrap, Student-$t$) are pointwise 95\% intervals and are not simultaneous; this appendix adjusts $p$ values only.
+
+In the primary family ($m=15$) Holm--Bonferroni rejects three tests: the two citation binomials (adjusted $p\le1.3\times10^{-137}$) and the gate-vs-proxy McNemar test on the blind 60 (0.0002). Benjamini--Hochberg rejects seven: those three plus the blind-60 gate-vs-judge comparison ($q=0.044$), the two scale re-analyses ($q=0.046$) and the 5\,ms block sign test ($q=0.046$); the reliance McNemar ($p=0.0625$; BH $q=0.117$) and the unseen-38 comparison ($q=0.117$) do not survive, consistent with their being reported as inconclusive. In the all-quoted family ($m=39$) Holm rejects seven tests---the two citation binomials, the blind-60 gate-vs-proxy McNemar (Holm 0.00056) and the four gate permutation tests (Holm 0.002)---and BH rejects eight, adding the 5\,ms, 5/25 vs.\ 5\% calibration test ($q=0.035$). In that family the scale re-analyses do not survive (Holm 0.60--0.62; $q=0.070$), the gate-vs-judge comparison has $q=0.051$ and the 5\,ms block sign test $q=0.070$; we therefore report the scale trend as exploratory and not preregistered (Appendix~\ref{app:scale}). Within the supplemental blocks alone, Holm rejects one of the four calibration tests (5\,ms, 5/25 vs.\ 5\%, adjusted 0.029), all four permutation tests (0.002) and none of the 16 reader-category sign tests (smallest $q=0.44$). No claim in the abstract, \S\ref{subsec:decisions}--\S\ref{subsec:claims}, \S\ref{subsec:reliance} or the deployment recommendation rests on a test that fails both procedures; the qualitative conclusions are unchanged.
+
+\begin{table}[h]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Multiplicity adjustment of the 15 tests of the paper's primary analyses (Holm--Bonferroni and Benjamini--Hochberg, $\alpha=0.05$), sorted by raw $p$. Recomputed from the committed counts by \texttt{multiple\_comparison\_audit.py}.}
+\label{tab:multiplicity-main}
+\begin{adjustbox}{max width=\columnwidth}
+\input{multiple-comparison-main.tex}
+\end{adjustbox}
+\end{table}
+
+\begin{table}[h]
+\centering\scriptsize\setlength{\tabcolsep}{2.5pt}
+\caption{Multiplicity adjustment of all 39 tests whose $p$ value the paper quotes (the 15 primary tests plus four one-sided calibration binomials, four gate permutation tests and 16 reader-category sign tests), grouped by block and sorted by raw $p$ within each block. Four permutation $p$ values are the Monte-Carlo floor $1/(B+1)$ with $B=20{,}000$ ($5.0\times10^{-5}$).}
+\label{tab:multiplicity-all}
+\begin{adjustbox}{max width=\columnwidth}
+\input{multiple-comparison-all.tex}
+\end{adjustbox}
+\end{table}
+
+\makeatletter\ifcsname c@section\endcsname\setcounter{section}{26}\fi\ifcsname c@subsection\endcsname\setcounter{subsection}{0}\fi\ifcsname c@table\endcsname\setcounter{table}{90}\fi\ifcsname c@figure\endcsname\setcounter{figure}{3}\fi\ifcsname c@equation\endcsname\setcounter{equation}{0}\fi\ifcsname c@theorem\endcsname\setcounter{theorem}{1}\fi\ifcsname c@proposition\endcsname\setcounter{proposition}{7}\fi\ifcsname c@definition\endcsname\setcounter{definition}{1}\fi\ifcsname c@algorithm\endcsname\setcounter{algorithm}{1}\fi\ifcsname c@example\endcsname\setcounter{example}{0}\fi\makeatother%
+\section*{Headline Numbers and Source Tables}
+Table~\ref{tab:headline-numbers} collects the main headline numbers with the table in which each is derived; every value is regenerated from the committed records and summaries without a new call or label.
+
+\begin{table*}[p]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Headline numbers and the table that derives each one. Automatic checks are not human labels; entries marked as author reading, pilot or free API keep that scope. Generated by \texttt{summary\_tables.py} from the committed summaries.}
+\label{tab:headline-numbers}
+\begin{adjustbox}{max width=\textwidth}
+\input{headline-numbers.tex}
+\end{adjustbox}
+\end{table*}
+
+\setcounter{table}{91}
+\begin{table}[h]
+\centering\scriptsize\setlength{\tabcolsep}{2pt}
+\caption{Provenance of every reading behind the claims. Rater: A author; N independent non-author; N/A not recorded; paired rows read left to right; rule-checked statements are not human labels.}
+\label{tab:annotation-audit}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.25\columnwidth}r>{\raggedright\arraybackslash}p{0.17\columnwidth}>{\raggedright\arraybackslash}p{0.44\columnwidth}@{}}
+\toprule
+Reading & Items & Rater & Result \\
+\midrule
+Claim labels (primary) & 97 & A+AI & 0 changed; 56 rule \\
+Claim labels (agree) & 97 & N, 3 & $\kappa$ 0.92/0.86/0.89; majority 36/97 \\
+Extraction; Task B & 27; 27 & N, 1 & 77/77, +21 rule; 26/27, $\kappa$ 0.93 \\
+Variant blind (in-sample) & 60 & 1 blind; N/A & 30/60; $\kappa=0.33$ vs proxy \\
+Unseen; Task B reread & 38; 27 & A, 1 blind & 32/38, $\kappa=0.65$; 19/27 vs 14/27 (N); 18/27, $\kappa=0.32$; gate 17/27, $\kappa=0.22$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\setcounter{table}{93}
+\section*{Cross-Domain Generalization Probe of the Deterministic Gate}
+\makeatletter\phantomsection\def\@currentlabel{AA}\label{app:gatedomain}\makeatother
+
+The gate of \S\ref{subsec:verifier} was written against the kernel claim taxonomy. \texttt{gate\_domain\_generalization.py} asks whether the frozen literal gate (\texttt{verifier\_gate.py}, SHA-256 unchanged during evaluation) and the frozen structural layer (\texttt{paraphrase\_gate.py}) transfer to three rule-based domains outside the kernel task. Each domain supplies evidence in the same four-configuration, ten-block schema so that the same code runs without edits: (i)~\emph{SQL transaction policy}: four BEGIN-mode $\times$ journal-mode configurations of the local SQLite library, P95 commit latency (us) over ten blocks of 120-transaction runs, plus a two-connection concurrency probe of which overlapping writer receives SQLITE\_BUSY; (ii)~\emph{firewall / access-control policy}: four explicit rule lists (default deny; first match wins) over ten blocks of 300 flows, P95 latency of 20-flow decision batches, plus the engine's default action, rule matches and unreachable rules; (iii)~\emph{service timeout and retry policy}: four timeout $\times$ retry configurations of a deterministic seeded request simulator (80 requests per block; lognormal base latency, median 40\,ms), P95 request latency plus 120-ms SLO breach counts and request shares. SQL and firewall latencies are measured locally; the SLA values are a deterministic simulation. No model is called.
+
+\paragraph{Statements and labels.}
+From each domain the benchmark builder of the in-domain stress test generates the same nine numeric violation families and clean statements (latency vocabulary), and the domain engine supplies domain-native rule claims as positive and negated pairs (isolation and lock behaviour, journal mode; default action, HTTPS and SSH reachability, unreachable rules; retry semantics, SLO breach block count, share of requests over the SLO, retry tail effect). All labels are fixed by construction from the domain engine, not by the gate and not by human annotators. Four constructed latency violations (two SQL, two SLA) were excluded because a configuration won all ten blocks and the claim was therefore factually true; 302 statements remain (210 latency-vocabulary: 104 violations, 106 clean; 92 domain-native: 46 violations, 46 valid).
+
+\paragraph{Results: numeric grammar transfers, native grammar does not.}
+On latency-vocabulary statements the frozen literal gate reaches TPR 88.5\% (92/104; Wilson 95\% CI 80.9--93.3), FPR 3.8\% (4/106) and PPV 95.8\% ($\kappa=0.85$; Table~\ref{tab:gatedomain}), close to the 88.9\%/5.1\% in-domain benchmark; per-domain TPR is 88.2\%, 88.9\% and 88.2\%. All 12 misses are the paraphrase comparison family (4 per domain), the same literal-grammar boundary as in-domain. The structural layer catches all 104 numeric violations and confirms all 106 clean statements (100\%/100\%). On the 92 domain-native rule claims the literal gate flags none: 0/46 native violations are caught (silent-pass rate 100\%, accuracy 50\%, $\kappa=0$) and 0/46 valid claims are flagged. The structural layer returns no parsed claim (\emph{none}) on 92/92 native statements and never abstains: it is silent on 46/46 native violations, the same failure mode as the literal gate. Abstention occurs only in the two explicit channels: truncated rationales without final punctuation abstain in 24/24 cases (8 per domain), and the citation-coverage check returns non-estimable for 8/48 one-sided positives (decided TPR 40/40) and for 104/144 coverage cases overall.
+
+\begin{table}[H]
+\centering\footnotesize\setlength{\tabcolsep}{2.5pt}
+\caption{Cross-domain probe of the frozen deterministic gate on three non-kernel rule domains. $n$ and TPR/FPR/PPV/$F_1$ are for latency-vocabulary statements (nine numeric families, clean templates); Native FN is domain-native violations passed silently; No verdict is structural-layer \emph{none} on native claims. Labels are constructed from each domain engine, not human labels; no model call. \texttt{gate\_domain\_generalization.py}.}
+\label{tab:gatedomain}
+\begin{adjustbox}{max width=\columnwidth}
+\input{gate-domain-generalization.tex}
+\end{adjustbox}
+\end{table}
+
+\paragraph{Interpretation and limits.}
+Two things generalize and one does not. The numeric rule families are value- and domain-agnostic: on a new domain's measured table and blocks the same frozen gate reproduces its in-domain recall, its over-flags and its paraphrase miss. Coverage is lexical and grammatical, not semantic: outside the latency vocabulary every one of 46 false native claims passes unflagged, and because the structural layer reports \emph{none} rather than \emph{abstain} on them, ``no flag'' is indistinguishable from ``verified''. The probe is deliberately narrow---statements are templates constructed by the domain engine, not natural free-form rationales; no LLM answered in these domains; the SQL and firewall values are local micro-measurements and the SLA values a deterministic simulator; there are no human labels. It therefore measures whether the frozen mechanism transfers, not how a gate would fare on deployed database or firewall advice. The consequence matches the separation principle of \S\ref{sec:discussion}: a domain port needs its own claim lexicon and claim-graph schema, and a claim outside the declared grammar must be routed to abstain or human review, never counted as passed.
+

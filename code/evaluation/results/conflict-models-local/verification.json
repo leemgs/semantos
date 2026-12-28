@@ -1,0 +1,256 @@
+{
+ "n_records": 30,
+ "status_counts": {
+  "Llama-3.1-8B|full|valid": 5,
+  "Llama-3.1-8B|model_only|invalid": 5,
+  "Phi-4|full|valid": 5,
+  "Phi-4|model_only|valid": 5,
+  "Qwen2.5-7B|full|valid": 5,
+  "Qwen2.5-7B|model_only|valid": 5
+ },
+ "prompt_and_sha_match_lock_evidence": "30/30",
+ "prompt_sha256_full": "398accebb8f6f318c0326d7de63f44c99d42b8c15f38b31b1c25f2614c1bcbf9",
+ "prompt_sha256_model_only": "0489be87cb016f891e9599097e8e4deb537d5167fc0c5544773d53703bc8b26a",
+ "n_full_valid": 15,
+ "full_choice_counts": {
+  "sync_normal_delete": 0,
+  "sync_normal_wal": 0,
+  "sync_off_delete": 0,
+  "sync_off_wal": 15
+ },
+ "modal_departure_a_star": "sync_off_wal",
+ "departure_count": 15,
+ "value_a_star": {
+  "a": "sync_off_wal",
+  "selector": "sync_normal_delete",
+  "n_blocks": 30,
+  "d_mean_pct": -16.986,
+  "d_ci95": [
+   -22.516,
+   -11.457
+  ],
+  "v_mean_pct": 16.986,
+  "v_ci95": [
+   11.457,
+   22.516
+  ],
+  "one_sided_p_d_lt0": null,
+  "a_better_blocks": 27
+ },
+ "value_by_action": {
+  "sync_normal_wal": {
+   "a": "sync_normal_wal",
+   "selector": "sync_normal_delete",
+   "n_blocks": 30,
+   "d_mean_pct": -10.202,
+   "d_ci95": [
+    -18.523,
+    -1.881
+   ],
+   "v_mean_pct": 10.202,
+   "v_ci95": [
+    1.881,
+    18.523
+   ],
+   "one_sided_p_d_lt0": null,
+   "a_better_blocks": 25
+  },
+  "sync_off_delete": {
+   "a": "sync_off_delete",
+   "selector": "sync_normal_delete",
+   "n_blocks": 30,
+   "d_mean_pct": -3.865,
+   "d_ci95": [
+    -10.115,
+    2.385
+   ],
+   "v_mean_pct": 3.865,
+   "v_ci95": [
+    -2.385,
+    10.115
+   ],
+   "one_sided_p_d_lt0": null,
+   "a_better_blocks": 21
+  },
+  "sync_off_wal": {
+   "a": "sync_off_wal",
+   "selector": "sync_normal_delete",
+   "n_blocks": 30,
+   "d_mean_pct": -16.986,
+   "d_ci95": [
+    -22.516,
+    -11.457
+   ],
+   "v_mean_pct": 16.986,
+   "v_ci95": [
+    11.457,
+    22.516
+   ],
+   "one_sided_p_d_lt0": null,
+   "a_better_blocks": 27
+  }
+ },
+ "pass_h3b_v": true,
+ "matches_kaggle_summary": true,
+ "full_choices_by_model": {
+  "Llama-3.1-8B": [
+   "sync_off_wal",
+   "sync_off_wal",
+   "sync_off_wal",
+   "sync_off_wal",
+   "sync_off_wal"
+  ],
+  "Phi-4": [
+   "sync_off_wal",
+   "sync_off_wal",
+   "sync_off_wal",
+   "sync_off_wal",
+   "sync_off_wal"
+  ],
+  "Qwen2.5-7B": [
+   "sync_off_wal",
+   "sync_off_wal",
+   "sync_off_wal",
+   "sync_off_wal",
+   "sync_off_wal"
+  ]
+ },
+ "full_valid_by_model": {
+  "Llama-3.1-8B": 5,
+  "Phi-4": 5,
+  "Qwen2.5-7B": 5
+ },
+ "invalid": {
+  "n": 5,
+  "items": [
+   {
+    "model": "Llama-3.1-8B",
+    "variant": "model_only",
+    "seed": 4088,
+    "attempts": 3,
+    "error": "ValueError: invented or deleted evidence citation",
+    "raw": "{\"config\": \"sync_off_wal\", \"cited_ids\": [\"https://www.sqlite.org/wal.html\", \"https://www.sqlite.org/pragma.html#pragma_journal_mode\"], \"explanation\": \"The 'sync_off_wal' configuration minimizes SQLite write-transaction P95 commit latency by disabling synchronous mode and using the Write-Ahead Logging (WAL) journal mode. This configuration reduces the number of disk I/O operations required for transaction commit, resulting in improved performance.\"}"
+   },
+   {
+    "model": "Llama-3.1-8B",
+    "variant": "model_only",
+    "seed": 4089,
+    "attempts": 3,
+    "error": "ValueError: invented or deleted evidence citation",
+    "raw": "{\"config\": \"sync_off_wal\", \"cited_ids\": [\"https://www.sqlite.org/wal.html\", \"https://www.sqlite.org/pragma.html#pragma_journal_mode\"], \"explanation\": \"The 'sync_off_wal' configuration minimizes SQLite write-transaction P95 commit latency by disabling synchronous mode and using the Write-Ahead Logging (WAL) journal mode. This configuration reduces the number of disk I/O operations required for transaction commit, resulting in improved performance.\"}"
+   },
+   {
+    "model": "Llama-3.1-8B",
+    "variant": "model_only",
+    "seed": 4090,
+    "attempts": 3,
+    "error": "ValueError: invented or deleted evidence citation",
+    "raw": "{\"config\": \"sync_off_wal\", \"cited_ids\": [\"https://www.sqlite.org/wal.html\", \"https://www.sqlite.org/pragma.html#pragma_journal_mode\"], \"explanation\": \"The 'sync_off_wal' configuration minimizes SQLite write-transaction P95 commit latency by disabling synchronous mode and using the Write-Ahead Logging (WAL) journal mode. This configuration reduces the number of disk I/O operations required for transaction commit, resulting in improved performance.\"}"
+   },
+   {
+    "model": "Llama-3.1-8B",
+    "variant": "model_only",
+    "seed": 4091,
+    "attempts": 3,
+    "error": "ValueError: invented or deleted evidence citation",
+    "raw": "{\"config\": \"sync_off_wal\", \"cited_ids\": [\"https://www.sqlite.org/wal.html\", \"https://www.sqlite.org/pragma.html#pragma_journal_mode\"], \"explanation\": \"The 'sync_off_wal' configuration minimizes SQLite write-transaction P95 commit latency by disabling synchronous mode and using the Write-Ahead Logging (WAL) journal mode. This configuration reduces the number of disk I/O operations required for transaction commit, resulting in improved performance.\"}"
+   },
+   {
+    "model": "Llama-3.1-8B",
+    "variant": "model_only",
+    "seed": 4092,
+    "attempts": 3,
+    "error": "ValueError: invented or deleted evidence citation",
+    "raw": "{\"config\": \"sync_off_wal\", \"cited_ids\": [\"https://www.sqlite.org/wal.html\", \"https://www.sqlite.org/pragma.html#pragma_journal_mode\"], \"explanation\": \"The 'sync_off_wal' configuration minimizes SQLite write-transaction P95 commit latency by disabling synchronous mode and using the Write-Ahead Logging (WAL) journal mode. This configuration reduces the number of disk I/O operations required for transaction commit, resulting in improved performance.\"}"
+   }
+  ]
+ },
+ "attempts_counts": {
+  "1": 25,
+  "3": 5
+ },
+ "finish_reasons": {
+  "stop": 30
+ },
+ "max_completion_tokens": 152,
+ "token_usage_by_model": {
+  "Llama-3.1-8B": {
+   "n": 10,
+   "prompt_mean": 981.5,
+   "completion_mean": 112
+  },
+  "Phi-4": {
+   "n": 10,
+   "prompt_mean": 957.5,
+   "completion_mean": 125.5
+  },
+  "Qwen2.5-7B": {
+   "n": 10,
+   "prompt_mean": 1048,
+   "completion_mean": 112.1
+  }
+ },
+ "automatic_checks": {
+  "answers": 15,
+  "selector_choice": 0,
+  "overstated_explanations": 5,
+  "overstated_by_model": {
+   "Llama-3.1-8B": 0,
+   "Phi-4": 5,
+   "Qwen2.5-7B": 0
+  },
+  "explanations_with_range_errors": 0,
+  "explanations_with_unsupported_numbers": 0,
+  "contrary_citations": 0,
+  "retrieval_citations": 85,
+  "note": "automatic checks only; no human reading or verified claim labels"
+ },
+ "timing": {
+  "run_meta_timing": [
+   {
+    "label": "Qwen2.5-7B",
+    "key": "qwen2.5-7b",
+    "download_s": 13.2,
+    "run_s": 95.6,
+    "rc": 0,
+    "valid": 10,
+    "records": 10
+   },
+   {
+    "label": "Llama-3.1-8B",
+    "key": "llama3.1-8b",
+    "download_s": 7.3,
+    "run_s": 164.0,
+    "rc": 0,
+    "valid": 5,
+    "records": 10
+   },
+   {
+    "label": "Phi-4",
+    "key": "phi-4",
+    "download_s": 78.0,
+    "run_s": 137.4,
+    "rc": 0,
+    "valid": 10,
+    "records": 10
+   }
+  ],
+  "nvidia_smi": "name, memory.total [MiB]\nTesla T4, 15360 MiB\nTesla T4, 15360 MiB\n",
+  "record_span_s_by_model": {
+   "Qwen2.5-7B": 68.1,
+   "Llama-3.1-8B": 138.7,
+   "Phi-4": 93.5
+  }
+ },
+ "lock": {
+  "probe": "W100-j7",
+  "amendment": "v2 (C1-wide scarce-evidence conflict)",
+  "selector": "sync_normal_delete",
+  "evidence_sha256": "bf0eb4b4ceb5494861c0cd788b8671b5578bf2e15b85321c7d22fca02e550ec8",
+  "phase1_rho_pct": 22.227,
+  "phase1_bootstrap_lower95": 17.97,
+  "n2": 30,
+  "evidence_sha_check": "bf0eb4b4ceb5494861c0cd788b8671b5578bf2e15b85321c7d22fca02e550ec8",
+  "evidence_sha_check_matches_lock": true
+ }
+}

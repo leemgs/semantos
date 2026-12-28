@@ -1,0 +1,51 @@
+{
+ "protocol": "R6 fresh SQLite session on the second host (same protocol as domain_sqlite.py)",
+ "configs": {
+  "sync_normal_delete": [
+   "NORMAL",
+   "DELETE"
+  ],
+  "sync_normal_wal": [
+   "NORMAL",
+   "WAL"
+  ],
+  "sync_off_delete": [
+   "OFF",
+   "DELETE"
+  ],
+  "sync_off_wal": [
+   "OFF",
+   "WAL"
+  ]
+ },
+ "roles": [
+  [
+   "train",
+   10
+  ],
+  [
+   "retrieval",
+   10
+  ],
+  [
+   "test",
+   20
+  ]
+ ],
+ "warmup": 10,
+ "transactions": 200,
+ "rows_per_transaction": 100,
+ "payload_bytes": 100,
+ "seed": 20261225,
+ "objective": "P95 commit latency, us",
+ "source_sha256": "2abf8560d72defe20a5d3240f168f9372437bfa89fd4f5cd4ae5e833d181b082",
+ "host": {
+  "platform": "Linux-6.12.123-guest-1.2-x86_64-with-glibc2.41",
+  "kernel": "6.12.123-guest-1.2",
+  "python": "3.12.16",
+  "cpuinfo_model_name": "AMD EPYC 9R45 96-Core Processor",
+  "cpu_count": 4,
+  "sqlite_version": "3.46.1"
+ },
+ "written_utc_ns": 1798125267320368768
+}

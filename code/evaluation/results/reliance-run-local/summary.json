@@ -1,0 +1,65 @@
+{
+ "experiment": "R6 3B powered reliance deletion run, local GGUF backend ($0)",
+ "models": [
+  "Llama-3.1-8B",
+  "Phi-4",
+  "Qwen2.5-7B"
+ ],
+ "per_model": {
+  "Llama-3.1-8B": {
+   "estimable": 71,
+   "cited_only": 0,
+   "uncited_only": 0,
+   "both": 0,
+   "neither": 71,
+   "delta": 0.0,
+   "delta_ci95_bootstrap": [
+    0.0,
+    0.0
+   ],
+   "exact_two_sided_mcnemar_p": 1.0,
+   "p_holm": 1.0,
+   "q_bh": 1.0
+  },
+  "Phi-4": {
+   "estimable": 12,
+   "cited_only": 6,
+   "uncited_only": 0,
+   "both": 3,
+   "neither": 3,
+   "delta": 0.5,
+   "delta_ci95_bootstrap": [
+    0.25,
+    0.75
+   ],
+   "exact_two_sided_mcnemar_p": 0.03125,
+   "p_holm": 0.09375,
+   "q_bh": 0.09375
+  },
+  "Qwen2.5-7B": {
+   "estimable": 1,
+   "cited_only": 0,
+   "uncited_only": 0,
+   "both": 0,
+   "neither": 1,
+   "delta": 0.0,
+   "delta_ci95_bootstrap": [
+    0.0,
+    0.0
+   ],
+   "exact_two_sided_mcnemar_p": 1.0,
+   "p_holm": 1.0,
+   "q_bh": 1.0
+  }
+ },
+ "pooled_descriptive": {
+  "cited_only": 6,
+  "uncited_only": 0,
+  "both": 3,
+  "neither": 75,
+  "exact_two_sided_mcnemar_p": 0.03125
+ },
+ "pass_rule": "any model with Holm-adjusted exact McNemar p < 0.05",
+ "pass_holm_any": false,
+ "written_utc_ns": 1798340940583309587
+}

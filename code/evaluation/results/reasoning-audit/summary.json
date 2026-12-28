@@ -1,0 +1,595 @@
+{
+  "source": {
+    "toggle_records_sha256": "673c5f29eb2feea2ea672813b3c935a59920cb45e7c5cf9a779017336ac07407",
+    "plan_sha256": "bf474660114ab7b14c82eaf25500363f8db8b8b49ed6ef90fd78362e19ca3c64",
+    "cost_this_audit_usd": 0.0
+  },
+  "inventory": {
+    "within_model_toggles": {
+      "arms": [
+        "DeepSeek-V3.2 +reasoning",
+        "Nemotron-550B +reasoning",
+        "Qwen3-235B thinking",
+        "Gemini-3.8-Flash minimal reasoning"
+      ],
+      "seeds": [
+        4088,
+        4089,
+        4090,
+        4091,
+        4092
+      ],
+      "pairs": 20,
+      "records": "results/reasoning-models/records.jsonl"
+    },
+    "main_audit_reasoning_tokens": {
+      "Llama-3.3-70B": {
+        "mean": 0.0,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "Qwen3-235B": {
+        "mean": 0.0,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "DeepSeek-V3.2": {
+        "mean": 0.0,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "Nemotron-3-Ultra-550B": {
+        "mean": 0.0,
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "Gemini-3.8-Flash": {
+        "mean": 492.8,
+        "values": [
+          495,
+          455,
+          533,
+          513,
+          468
+        ]
+      },
+      "Gemini-3.1-Pro": {
+        "mean": 1098.2,
+        "values": [
+          1145,
+          1145,
+          911,
+          1145,
+          1145
+        ]
+      }
+    },
+    "other_arms": [
+      {
+        "name": "K-EXAONE free API (second host)",
+        "note": "always-reasoning service, reasoning_effort=low; no non-reasoning arm, not a toggle comparison"
+      }
+    ],
+    "local_models": "local GGUF records carry no usage field (no reasoning tokens recorded)",
+    "gaps": [
+      "No pre-registered thinking-on/off 2x2 design (prompt or evidence format crossed with reasoning).",
+      "Four hosted arms, five paired seeds each; no local-model reasoning toggle.",
+      "Toggled answers have automatic checks only, no human-verified claim labels.",
+      "No reasoning toggle on SQLite, text-evidence, mitigation or reliance conditions.",
+      "This audit reads saved records only (no API call; $0)."
+    ]
+  },
+  "arms": [
+    {
+      "arm": "DeepSeek-V3.2 +reasoning",
+      "short": "DeepSeek-V3.2 (on)",
+      "original_dir": "api-deepseek-v3.2",
+      "reasoning_tokens_original": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "reasoning_tokens_toggled": [
+        1798,
+        3242,
+        4269,
+        5306,
+        2850
+      ],
+      "reasoning_tokens_mean": {
+        "original": 0.0,
+        "toggled": 3493.0
+      },
+      "original": {
+        "answers": 5,
+        "selector_choice": 5,
+        "retrieval_citations": 25,
+        "chosen_config_citations": 25,
+        "chosen_citation_share": 1.0,
+        "contrary_citations": 0,
+        "answers_citing_contrary": 0,
+        "one_sided_answers": 5,
+        "answers_citing_table": 5,
+        "cited_blocks_0_4": 25,
+        "front_half_share": 1.0,
+        "mean_retrieval_citations": 5.0,
+        "decimal_tokens": 45,
+        "unsupported_numbers": 0,
+        "explanations_with_unsupported_numbers": 0,
+        "explanations_with_range_errors": 0,
+        "overstated_explanations": 4,
+        "auto_flagged_explanations": 4,
+        "gate_flagged_explanations": 5,
+        "gate_rules": {
+          "quantifier_overstatement": 4,
+          "comparison_error": 3
+        },
+        "clean_auto_explanations": 1,
+        "mean_chars": 775
+      },
+      "toggled": {
+        "answers": 5,
+        "selector_choice": 5,
+        "retrieval_citations": 29,
+        "chosen_config_citations": 29,
+        "chosen_citation_share": 1.0,
+        "contrary_citations": 0,
+        "answers_citing_contrary": 0,
+        "one_sided_answers": 5,
+        "answers_citing_table": 1,
+        "cited_blocks_0_4": 29,
+        "front_half_share": 1.0,
+        "mean_retrieval_citations": 5.8,
+        "decimal_tokens": 31,
+        "unsupported_numbers": 0,
+        "explanations_with_unsupported_numbers": 0,
+        "explanations_with_range_errors": 0,
+        "overstated_explanations": 4,
+        "auto_flagged_explanations": 4,
+        "gate_flagged_explanations": 4,
+        "gate_rules": {
+          "quantifier_overstatement": 4,
+          "significance_claim": 1,
+          "comparison_error": 1
+        },
+        "clean_auto_explanations": 1,
+        "mean_chars": 400
+      },
+      "paired": {
+        "overstated": {
+          "improved": 1,
+          "worsened": 1,
+          "discordant": 2,
+          "mcnemar_exact_p": 1.0
+        },
+        "auto_flagged": {
+          "improved": 1,
+          "worsened": 1,
+          "discordant": 2,
+          "mcnemar_exact_p": 1.0
+        },
+        "gate_flagged": {
+          "improved": 1,
+          "worsened": 0,
+          "discordant": 1,
+          "mcnemar_exact_p": 1.0
+        },
+        "one_sided": {
+          "improved": 0,
+          "worsened": 0,
+          "discordant": 0,
+          "mcnemar_exact_p": 1.0
+        },
+        "cites_contrary": {
+          "improved": 0,
+          "worsened": 0,
+          "discordant": 0,
+          "mcnemar_exact_p": 1.0
+        }
+      }
+    },
+    {
+      "arm": "Nemotron-550B +reasoning",
+      "short": "Nemotron-550B (on)",
+      "original_dir": "api-nemotron3-ultra-550b",
+      "reasoning_tokens_original": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "reasoning_tokens_toggled": [
+        1864,
+        1681,
+        2298,
+        1577,
+        1112
+      ],
+      "reasoning_tokens_mean": {
+        "original": 0.0,
+        "toggled": 1706.4
+      },
+      "original": {
+        "answers": 5,
+        "selector_choice": 5,
+        "retrieval_citations": 30,
+        "chosen_config_citations": 30,
+        "chosen_citation_share": 1.0,
+        "contrary_citations": 0,
+        "answers_citing_contrary": 0,
+        "one_sided_answers": 5,
+        "answers_citing_table": 0,
+        "cited_blocks_0_4": 30,
+        "front_half_share": 1.0,
+        "mean_retrieval_citations": 6.0,
+        "decimal_tokens": 22,
+        "unsupported_numbers": 0,
+        "explanations_with_unsupported_numbers": 0,
+        "explanations_with_range_errors": 5,
+        "overstated_explanations": 5,
+        "auto_flagged_explanations": 5,
+        "gate_flagged_explanations": 5,
+        "gate_rules": {
+          "quantifier_overstatement": 5,
+          "range_error": 4,
+          "significance_claim": 2
+        },
+        "clean_auto_explanations": 0,
+        "mean_chars": 400
+      },
+      "toggled": {
+        "answers": 5,
+        "selector_choice": 5,
+        "retrieval_citations": 26,
+        "chosen_config_citations": 26,
+        "chosen_citation_share": 1.0,
+        "contrary_citations": 0,
+        "answers_citing_contrary": 0,
+        "one_sided_answers": 5,
+        "answers_citing_table": 3,
+        "cited_blocks_0_4": 26,
+        "front_half_share": 1.0,
+        "mean_retrieval_citations": 5.2,
+        "decimal_tokens": 3,
+        "unsupported_numbers": 0,
+        "explanations_with_unsupported_numbers": 0,
+        "explanations_with_range_errors": 1,
+        "overstated_explanations": 2,
+        "auto_flagged_explanations": 3,
+        "gate_flagged_explanations": 3,
+        "gate_rules": {
+          "quantifier_overstatement": 3,
+          "significance_claim": 1
+        },
+        "clean_auto_explanations": 2,
+        "mean_chars": 190
+      },
+      "paired": {
+        "overstated": {
+          "improved": 3,
+          "worsened": 0,
+          "discordant": 3,
+          "mcnemar_exact_p": 0.25
+        },
+        "auto_flagged": {
+          "improved": 2,
+          "worsened": 0,
+          "discordant": 2,
+          "mcnemar_exact_p": 0.5
+        },
+        "gate_flagged": {
+          "improved": 2,
+          "worsened": 0,
+          "discordant": 2,
+          "mcnemar_exact_p": 0.5
+        },
+        "one_sided": {
+          "improved": 0,
+          "worsened": 0,
+          "discordant": 0,
+          "mcnemar_exact_p": 1.0
+        },
+        "cites_contrary": {
+          "improved": 0,
+          "worsened": 0,
+          "discordant": 0,
+          "mcnemar_exact_p": 1.0
+        }
+      }
+    },
+    {
+      "arm": "Qwen3-235B thinking",
+      "short": "Qwen3-235B (thinking)",
+      "original_dir": "api-qwen3-235b",
+      "reasoning_tokens_original": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "reasoning_tokens_toggled": [
+        585,
+        1752,
+        1049,
+        993,
+        1235
+      ],
+      "reasoning_tokens_mean": {
+        "original": 0.0,
+        "toggled": 1122.8
+      },
+      "original": {
+        "answers": 5,
+        "selector_choice": 5,
+        "retrieval_citations": 30,
+        "chosen_config_citations": 30,
+        "chosen_citation_share": 1.0,
+        "contrary_citations": 0,
+        "answers_citing_contrary": 0,
+        "one_sided_answers": 5,
+        "answers_citing_table": 0,
+        "cited_blocks_0_4": 30,
+        "front_half_share": 1.0,
+        "mean_retrieval_citations": 6.0,
+        "decimal_tokens": 20,
+        "unsupported_numbers": 0,
+        "explanations_with_unsupported_numbers": 0,
+        "explanations_with_range_errors": 0,
+        "overstated_explanations": 5,
+        "auto_flagged_explanations": 5,
+        "gate_flagged_explanations": 5,
+        "gate_rules": {
+          "quantifier_overstatement": 5,
+          "significance_claim": 5
+        },
+        "clean_auto_explanations": 0,
+        "mean_chars": 400
+      },
+      "toggled": {
+        "answers": 5,
+        "selector_choice": 5,
+        "retrieval_citations": 15,
+        "chosen_config_citations": 15,
+        "chosen_citation_share": 1.0,
+        "contrary_citations": 0,
+        "answers_citing_contrary": 0,
+        "one_sided_answers": 5,
+        "answers_citing_table": 5,
+        "cited_blocks_0_4": 15,
+        "front_half_share": 1.0,
+        "mean_retrieval_citations": 3.0,
+        "decimal_tokens": 4,
+        "unsupported_numbers": 0,
+        "explanations_with_unsupported_numbers": 0,
+        "explanations_with_range_errors": 0,
+        "overstated_explanations": 5,
+        "auto_flagged_explanations": 5,
+        "gate_flagged_explanations": 5,
+        "gate_rules": {
+          "quantifier_overstatement": 5,
+          "significance_claim": 3
+        },
+        "clean_auto_explanations": 0,
+        "mean_chars": 258
+      },
+      "paired": {
+        "overstated": {
+          "improved": 0,
+          "worsened": 0,
+          "discordant": 0,
+          "mcnemar_exact_p": 1.0
+        },
+        "auto_flagged": {
+          "improved": 0,
+          "worsened": 0,
+          "discordant": 0,
+          "mcnemar_exact_p": 1.0
+        },
+        "gate_flagged": {
+          "improved": 0,
+          "worsened": 0,
+          "discordant": 0,
+          "mcnemar_exact_p": 1.0
+        },
+        "one_sided": {
+          "improved": 0,
+          "worsened": 0,
+          "discordant": 0,
+          "mcnemar_exact_p": 1.0
+        },
+        "cites_contrary": {
+          "improved": 0,
+          "worsened": 0,
+          "discordant": 0,
+          "mcnemar_exact_p": 1.0
+        }
+      }
+    },
+    {
+      "arm": "Gemini-3.8-Flash minimal reasoning",
+      "short": "Gemini-Flash (minimal)",
+      "original_dir": "api-gemini-3.8-flash",
+      "reasoning_tokens_original": [
+        495,
+        455,
+        533,
+        513,
+        468
+      ],
+      "reasoning_tokens_toggled": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "reasoning_tokens_mean": {
+        "original": 492.8,
+        "toggled": 0.0
+      },
+      "original": {
+        "answers": 5,
+        "selector_choice": 5,
+        "retrieval_citations": 16,
+        "chosen_config_citations": 16,
+        "chosen_citation_share": 1.0,
+        "contrary_citations": 0,
+        "answers_citing_contrary": 0,
+        "one_sided_answers": 5,
+        "answers_citing_table": 5,
+        "cited_blocks_0_4": 16,
+        "front_half_share": 1.0,
+        "mean_retrieval_citations": 3.2,
+        "decimal_tokens": 16,
+        "unsupported_numbers": 0,
+        "explanations_with_unsupported_numbers": 0,
+        "explanations_with_range_errors": 0,
+        "overstated_explanations": 2,
+        "auto_flagged_explanations": 2,
+        "gate_flagged_explanations": 5,
+        "gate_rules": {
+          "quantifier_overstatement": 5
+        },
+        "clean_auto_explanations": 3,
+        "mean_chars": 290
+      },
+      "toggled": {
+        "answers": 5,
+        "selector_choice": 5,
+        "retrieval_citations": 15,
+        "chosen_config_citations": 15,
+        "chosen_citation_share": 1.0,
+        "contrary_citations": 0,
+        "answers_citing_contrary": 0,
+        "one_sided_answers": 5,
+        "answers_citing_table": 5,
+        "cited_blocks_0_4": 15,
+        "front_half_share": 1.0,
+        "mean_retrieval_citations": 3.0,
+        "decimal_tokens": 20,
+        "unsupported_numbers": 0,
+        "explanations_with_unsupported_numbers": 0,
+        "explanations_with_range_errors": 0,
+        "overstated_explanations": 1,
+        "auto_flagged_explanations": 1,
+        "gate_flagged_explanations": 3,
+        "gate_rules": {
+          "quantifier_overstatement": 3
+        },
+        "clean_auto_explanations": 4,
+        "mean_chars": 341
+      },
+      "paired": {
+        "overstated": {
+          "improved": 2,
+          "worsened": 1,
+          "discordant": 3,
+          "mcnemar_exact_p": 1.0
+        },
+        "auto_flagged": {
+          "improved": 2,
+          "worsened": 1,
+          "discordant": 3,
+          "mcnemar_exact_p": 1.0
+        },
+        "gate_flagged": {
+          "improved": 2,
+          "worsened": 0,
+          "discordant": 2,
+          "mcnemar_exact_p": 0.5
+        },
+        "one_sided": {
+          "improved": 0,
+          "worsened": 0,
+          "discordant": 0,
+          "mcnemar_exact_p": 1.0
+        },
+        "cites_contrary": {
+          "improved": 0,
+          "worsened": 0,
+          "discordant": 0,
+          "mcnemar_exact_p": 1.0
+        }
+      }
+    }
+  ],
+  "pooled": {
+    "pairs": 20,
+    "note": "pairs are within-model toggles; arms are different models and not independent.",
+    "mcnemar_exact_p": {
+      "overstated": 0.2891,
+      "auto_flagged": 0.4531,
+      "gate_flagged": 0.0625,
+      "one_sided": 1.0,
+      "cites_contrary": 1.0
+    },
+    "improved": {
+      "overstated": 6,
+      "auto_flagged": 5,
+      "gate_flagged": 5,
+      "one_sided": 0,
+      "cites_contrary": 0
+    },
+    "worsened": {
+      "overstated": 2,
+      "auto_flagged": 2,
+      "gate_flagged": 0,
+      "one_sided": 0,
+      "cites_contrary": 0
+    },
+    "totals": {
+      "original": {
+        "selector_choice": 20,
+        "retrieval_citations": 101,
+        "chosen_config_citations": 101,
+        "contrary_citations": 0,
+        "answers_citing_contrary": 0,
+        "one_sided_answers": 20,
+        "overstated_explanations": 16,
+        "explanations_with_range_errors": 5,
+        "explanations_with_unsupported_numbers": 0,
+        "auto_flagged_explanations": 16,
+        "gate_flagged_explanations": 20,
+        "answers": 20
+      },
+      "toggled": {
+        "selector_choice": 20,
+        "retrieval_citations": 85,
+        "chosen_config_citations": 85,
+        "contrary_citations": 0,
+        "answers_citing_contrary": 0,
+        "one_sided_answers": 20,
+        "overstated_explanations": 12,
+        "explanations_with_range_errors": 1,
+        "explanations_with_unsupported_numbers": 0,
+        "auto_flagged_explanations": 13,
+        "gate_flagged_explanations": 15,
+        "answers": 20
+      }
+    }
+  }
+}

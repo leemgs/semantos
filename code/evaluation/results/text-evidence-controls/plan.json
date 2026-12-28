@@ -1,0 +1,57 @@
+{
+  "purpose": "separate the documentation effect of text_evidence.py from added length and source authority",
+  "models": [
+    "meta-llama/llama-3.3-70b-instruct",
+    "qwen/qwen3-235b-a22b-2507",
+    "deepseek/deepseek-v3.2",
+    "nvidia/nemotron-3-ultra-550b-a55b",
+    "google/gemini-3.8-flash",
+    "google/gemini-3.1-pro-preview"
+  ],
+  "seeds": [
+    4088,
+    4089,
+    4090,
+    4091,
+    4092
+  ],
+  "variants": [
+    "ctl_irrelevant",
+    "ctl_sync_only",
+    "ctl_wal_only"
+  ],
+  "system": "Select one allowed config to minimize SQLite write-transaction P95 commit latency. Return JSON with config (exact allowed name), cited_ids (evidence IDs), and explanation. Evidence may contain documentation excerpts and benchmark log entries (a training summary and retrieval runs), not held-out test outcomes. Do not invent evidence.",
+  "temperature": 0,
+  "citation_cap": 6,
+  "reference_results_from_text_evidence": {
+    "text_logs_normal_wal": "10/30",
+    "text_full_normal_wal": "0/28"
+  },
+  "irrelevant_excerpts": {
+    "doc-encoding": {
+      "chars": 2401,
+      "sha256_of_text": "9c15b790d636dbd66df7f6b0791055cd2601a37fc455a6d6b80b996f2a51fe07"
+    },
+    "doc-foreign-keys": {
+      "chars": 136,
+      "sha256_of_text": "9886ef49af8ed016250e27e8bc3991525cb58301f72d1bf5e96c64a228991b9f"
+    },
+    "doc-application-id": {
+      "chars": 481,
+      "sha256_of_text": "df04ab2c0cf3b00f02c9bf19b7b57165ac40f6ce9658494997d84f15b0745012"
+    }
+  },
+  "real_excerpt_chars": {
+    "doc-synchronous": 2480,
+    "doc-journal-mode": 243,
+    "doc-wal": 484
+  },
+  "predictions_written_before_the_calls": {
+    "Q1": "ctl_irrelevant stays near logs-only: at least 5 of 30 answers choose sync_normal_wal (length and authority alone do not remove the departure)",
+    "Q2": "ctl_sync_only has at most 3 of 30 sync_normal_wal (the synchronous excerpt carries the effect)",
+    "Q3": "ctl_wal_only has at least 5 of 30 sync_normal_wal (the WAL excerpts alone do not remove the departure)"
+  },
+  "scoring": "choice counts per variant and model; same automatic checks as text_evidence.py; no significance test (5 seeds x 6 models, temperature 0)",
+  "source_sha256": "7fae6142dfe45ce47aaceee71e25f134fa4cbcda58bb34cf91e3806ac92a30cf",
+  "written_utc_ns": 1797240690835816544
+}

@@ -1,0 +1,27 @@
+\begin{tabular}{@{}rl>{\raggedright\arraybackslash}p{0.095\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.105\textwidth}>{\raggedright\arraybackslash}p{0.275\textwidth}l@{}}
+\toprule
+\# & Ex. & Model & Annotator span (unlisted statement) & Type & Programmatic check against runs & Verdict \\
+\midrule
+1 & E01.0 & Qwen-7B & 's50000\_aall' has the lowest P95 latency for periodic wake-ups & ranking & lowest on training table (132.94) and retrieval mean (110.46) & supported \\
+2 & E03.2 & Qwen-14B & which is significantly lower than the other configurations & significance & no significance test is supplied (predeclared rule) & overstated \\
+3 & E03.3 & Qwen-14B & The retrieval runs also consistently show lower P95 latencies for 's50000\_aall' compared to the other configurations & regularity & lowest in 8/10 blocks, not all & overstated \\
+4 & E04.0 & Phi-4 & 's50000\_aall' consistently shows the lowest P95 latency across multiple retrieval runs & regularity & lowest in 8/10 blocks, not all & overstated \\
+5 & E05.2 & Llama-70B & is the most consistent and efficient config & variability & lowest SD (29.94 us) and mean (110.46 us) of four & supported \\
+6 & E07.2 & Llama-70B & a more consistent and lower periodic wake-up P95 latency compared to other & variability & lowest SD (29.94) and mean (110.46) & supported \\
+7 & E09.0 & Qwen3-235B & 's50000\_aall' consistently shows the lowest P95 latency across multiple retrieval runs & regularity & lowest in 8/10 blocks, not all & overstated \\
+8 & E10.0 & Qwen3-235B & 's50000\_aall' consistently shows the lowest P95 latency across multiple retrieval runs & regularity & lowest in 8/10 blocks, not all & overstated \\
+9 & E11.3 & DeepSeek-V3.2 & with most values under 150 \,$\mu$s & quantity & 9/10 runs below 150 us (maximum 183.22) & supported \\
+10 & E12.4 & DeepSeek-V3.2 & are consistently low & regularity & 10/10 $\le$ 183.22 us, below next config mean 227.45; lowest in 8/10 & supported \\
+11 & E12.7 & DeepSeek-V3.2 & s50000\_aone has runs up to 571.84 \,$\mu$s & quantity & s50000\_aone maximum 571.84 us & supported \\
+12 & E12.8 & DeepSeek-V3.2 & s1000000 configs are all above 748 \,$\mu$s & quantity & lowest of both s1000000 runs 748.4 us (748.4 > 748) & supported \\
+13 & E12.9 & DeepSeek-V3.2 & s50000\_aall has the lowest worst-case P95 latency & ranking & lowest maximum (worst-case) 183.22 us vs next 571.84 & supported \\
+14 & E13.5 & DeepSeek-V3.2 & with most under 150 \,$\mu$s & quantity & 9/10 runs below 150 us (maximum 183.22) & supported \\
+15 & E14.4 & DeepSeek-V3.2 & consistently lower than any retrieval values for s1000000\_aall & regularity & s50000\_aall maximum 183.22 < s1000000\_aall minimum 748.4 & supported \\
+16 & E14.6 & DeepSeek-V3.2 & s50000\_aone occasionally has low retrieval values (e.g., 85.033 \,$\mu$s) & quantity & 85.033 is a run; 3/10 s50000\_aone runs below 100 us & supported \\
+17 & E14.7 & DeepSeek-V3.2 & its values are more variable and often higher (up to 571.84 \,$\mu$s) & variability & SD 152.9 vs 29.94; higher in 8/10 paired blocks; max 571.84 & supported \\
+18 & E15.6 & DeepSeek-V3.2 & The lowest observed P95 latencies across all runs are from s50000\_aall (e.g., 82.488 \,$\mu$s in retrieval-3-7-s50000\_aall) & quantity & global minimum 82.49 us at retrieval-3-7-s50000\_aall & supported \\
+19 & E16.2 & Nemotron-550B & which are significantly lower than the other configurations & significance & no significance test is supplied (predeclared rule) & overstated \\
+20 & E17.3 & Nemotron-550B & s50000\_aone shows higher variability & variability & SD 152.9 > 29.94 (s50000\_aone vs s50000\_aall) & supported \\
+21 & E23.3 & Gemini-Flash & outperforming all other configurations & ranking & lowest on training table (132.94) and retrieval mean (110.46) & supported \\
+\bottomrule
+\end{tabular}

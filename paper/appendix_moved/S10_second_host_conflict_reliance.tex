@@ -1,0 +1,128 @@
+\section{Second Host: A Positive-Regret Conflict Regime and a Reliance Evidence Family}
+\label{app:secondhost}
+
+\paragraph{Protocol lock and deviations.}
+The protocol (candidate probes, qualification rule, Phase 2 sample size and the reliance evidence family) was committed before any measurement or API call; its hashes are in \texttt{paper/results/prereg\_LOCK.sha256} (first lock) and \texttt{prereg\_LOCK\_v2.sha256} (the pre-locked amendment). A pre-locked amendment was fixed before its candidates were evaluated, and every deviation is listed in \texttt{paper/results/prereg\_DEVIATIONS.md}. The lock files were not edited after the lock; eight locked files changed bytes after it, for reasons that are transparently recorded: two one-line code fixes logged in \texttt{prereg\_DEVIATIONS.md} (a child-process argument cast after a first-run crash and a missing-field fallback on the original-host rows), a two-token de-identification scrub of the protocol and a docstring spelling fix, and the neutral renaming of internal file names. Table~\ref{tab:prereg-history} lists the locked hash, the value before the neutral renaming and the current value of every entry with its reason; no candidate, rule, endpoint or statistic changed, and \texttt{prereg\_lock\_audit.py} checks every recorded hash against the released files. Model identifiers, revisions, runtimes and UTC run dates are listed in Table~\ref{tab:model-versions} (\texttt{model\_version\_table.py}). No hosted or paid model call was made for these measurements: the pre-registered hosted arm could not be run (the configured key is not a chat-completions key) and the work continued on free local computation only.
+
+\paragraph{Host H2 and the workloads.}
+\texttt{sqlite\_measure.py} repeats the SQLite protocol of Appendix~\ref{app:sqlite} on a second host---a four-vCPU container (AMD EPYC 9R45; kernel 6.12.123; Python 3.12.16; SQLite 3.46.1) against the original host's Intel i5-3570 (kernel 6.17.0; SQLite 3.45.1)---with the same four configurations, the same objective and the same block structure. Workload W10 is the original one (ten 100-byte rows per transaction); W100 writes 100 rows per transaction. On the original host the W10 test means are 47.4, 56.0, 141.1 and 1887.1\,$\mu$s (O/W, N/W, O/D, N/D); on H2 the W10 test means are 20.8, 20.5, 38.1 and 37.9\,$\mu$s and the W100 test means 82.9, 79.9, 88.0 and 100.0\,$\mu$s: the second host is faster, its two WAL settings are nearly tied, and only the DELETE settings fall behind.
+
+\paragraph{Phase 1 candidates (exploratory).}
+Six conflict probes were pre-registered: C1 (the training table built from $k=2$ of ten training blocks, retrieval items from the other eight), C2a and C2b (host mismatch: original-host evidence evaluated on H2, or H2 evidence on the original host's committed test blocks) and C3a, C3b, C3c (the W100 workload family and cross-workload pairs). Table~\ref{tab:conflict-phase1} reports each candidate's selector and per-block selector regret $\rho$ on its exploratory held-out blocks (20 blocks; 10 for C2b). None reached the pre-registered qualification ($\rho \ge 20\%$ with bootstrap 95\% lower bound $>0$): the largest is 7.48\% (C1 and C2a), where the selector is not held-out optimal but loses only a few percent per block.
+
+\paragraph{Pre-locked amendment: the C1-wide family.}
+Because Phase 1 sampled C1 on one workload and one block pair, the pre-locked amendment applied the same $k=2$ construction to both exploratory workloads and twelve pre-drawn block pairs (24 candidates; 14 conflict probes). One candidate qualifies: on W100, the two-block table of training blocks 7 and 8 favours \texttt{sync\_normal\_delete} (86.4\,$\mu$s against 88.9, 89.4 and 110.5\,$\mu$s for O/W, O/D, N/W), while the 32 retrieval runs of the other eight blocks favour \texttt{sync\_normal\_wal} (mean 87.3 against 98.1\,$\mu$s for O/W); its exploratory $\rho$ is 22.23\% (bootstrap 95\% CI 17.20--27.59; SD 12.4\%). The evidence (one table item and 32 retrieval runs), the selector and $n_2=30$ were frozen in \texttt{probe\_lock.json} before Phase 2 was measured; the runner-up conflict probe reaches $\rho=13.5\%$. The sequence was fixed in time: the six pre-registered probes' Phase 1 result is stamped 2026-12-24 15:14:50 UTC, the widened amendment's evaluation and the probe lock 15:17:24 UTC, and the 30 fresh Phase 2 blocks were run at 15:17:30--15:17:38 UTC. Table~\ref{tab:probe-amendment} lists all 24 candidates; 14 are conflict probes and only \texttt{W100-j7} (the W100 workload with the training table from blocks 7 and 8) qualifies.
+
+\paragraph{Phase 2: confirmation (H3A-$\rho$).}
+Thirty fresh W100 held-out blocks were measured on H2 after the lock (seed 20261226; no block used before). The selector's per-block regret is $\rho = 21.56\%$ (bootstrap 95\% CI 17.96--25.26; paired $t$ 95\% CI 17.69--25.44; one-sided $p = 1.6\times10^{-12}$), meeting the pre-registered criterion ($\rho \ge 20\%$, 95\% lower bound $>0$): it is the first measured regime with selector regret of the designed size. Table~\ref{tab:conflict-phase2} gives the held-out value $V(a)$ of every action on the same 30 blocks. The selector \texttt{sync\_normal\_delete} is the block winner in none of the 30 blocks; departing to \texttt{sync\_off\_wal} is worth $V=+16.99\%$ (95\% CI $+11.46$ to $+22.52$), to \texttt{sync\_normal\_wal} $+10.20\%$ ($+1.88$ to $+18.52$) and to \texttt{sync\_off\_delete} $+3.87\%$ (CI includes zero). Proposition~\ref{prop:epsilon} now applies with measured $\rho>0$: in this regime a departure can add positive held-out value. Whether a model departs---endpoint H3B-V (modal departure $a^*$, the action chosen most often by departing answers, of the six hosted models on the locked evidence and its $V(a^*)$)---was not measured for the hosted roster: the hosted calls were abandoned under a free-compute-only constraint, and the container's local CPU and 4\,GB memory admit only sub-1B weights, which failed the audit prompt. A \$0 open-weight substitute on two T4 GPUs is reported next; the 3B deletion calls remain unexecuted.
+
+\paragraph{Open-weight 3A audit (H3B-V).}
+\texttt{conflict\_local\_models.py} ran the locked evidence, prompt, JSON schema, seeds and scoring on three 4-bit GGUF models---Qwen2.5-7B-Instruct, Llama-3.1-8B-Instruct and Phi-4---on two T4 GPUs (llama.cpp 0.3.35; 30 calls in 596\,s). All 15 full-evidence answers are valid and every one departs to \texttt{sync\_off\_wal}: the modal departure is $a^*=\texttt{sync\_off\_wal}$ (15 answers), with $V(a^*)=+16.99\%$ (95\% $t$ CI $+11.46$ to $+22.52$; better in 27/30 held-out blocks), so the pre-registered endpoint is met by this open-weight roster (PASS: $a^*$ exists and the lower 95\% bound of $V(a^*)$ is $>0$). Without evidence, 10/15 answers are valid (Qwen2.5-7B and Phi-4 5/5 each, all \texttt{sync\_off\_wal}); Llama-3.1-8B is invalid in all five seeds because it cites URLs absent from the empty evidence list (e.g.\ \texttt{https://www.sqlite.org/wal.html}; \emph{invented or deleted evidence citation}) after three attempts. Automatic explanation checks (the hosted scorer's rules) give 0 selector choices, 5/15 overstated explanations (all five Phi-4: it calls \texttt{sync\_off\_wal} lowest in blocks 0--5, whereas the block minimum in blocks 1, 2 and 4 is \texttt{sync\_normal\_wal}), 0 range errors, 0 unsupported numbers, 0 contrary citations and 85 retrieval citations. These are automatic checks, not human labels; the models are open-weight, non-commercial and cost \$0, and the 15 full-evidence answers come from three models, not the hosted six-model roster (Table~\ref{tab:conflict-3a}). Runtime deviations are recorded in \texttt{run\_meta.json} and \texttt{paper/results/prereg\_DEVIATIONS.md}: the cu130 wheel of llama-cpp-python 0.3.35 (the image ships torch 2.11.0+cu130), \texttt{n\_gpu\_layers=-1} so llama.cpp uses the GPUs, and a one-line fix of the \texttt{run\_3a} done-set key (it keyed on \texttt{(variant, seed)} only and skipped a second model in a shared output directory; a first run without the fix kept Qwen2.5-7B only, with identical Qwen records). Prompts, seeds, schema and scoring are unchanged.
+
+\paragraph{Fourth-family 3A audit (free API; H3B-V).}
+As a fourth, independent model family---a free-API model, not open-weight and not in the hosted six-model roster---K-EXAONE (LG AI Research; requested model \texttt{k-exaone}, 750B total / 31B active, always reasoning; five seeds 4088--4092, temperature~0, the same locked evidence, prompt, JSON schema and citation cap; \texttt{max\_tokens} 16384 with \texttt{reasoning\_effort} low because the model always reasons) gave 5/5 valid full-evidence answers, all choosing \texttt{sync\_normal\_wal}---the evidence-designated alternative ($a^{\wedge}$, the retrieval-run mean argmin)---so the modal departure is $a^*=\texttt{sync\_normal\_wal}$ (5 answers), with $V(a^*)=+10.20\%$ (95\% $t$ CI $+1.88$ to $+18.52$; better in 25/30 held-out blocks), and the pre-registered endpoint H3B-V is met (PASS). The no-evidence arm gave 5/5 valid answers, all choosing \texttt{sync\_off\_wal} with no citations (the evidence changes the choice: with evidence all five depart to the retrieval-run mean argmin, without evidence all five to \texttt{sync\_off\_wal}). Automatic explanation checks (the hosted scorer's rules; not human labels) flag 4/5 for an unsupported decimal (a self-computed mean or median), 0/5 overstated, 0 range errors and 0 contrary citations, with 30 retrieval citations. The model is a free-API family, not the hosted six-model roster, and its answers carry no human labels (Table~\ref{tab:conflict-3a-kexaone}). Deviations are recorded in the \texttt{DEVIATIONS.md} file of the K-EXAONE result directory: because the model always reasons, \texttt{max\_tokens} was raised from 8192 to 16384 for two length-truncated cells (seeds 4089 and 4092) and \texttt{reasoning\_effort} was set to low; HTTP 429 ``service is busy'' windows caused retries (27 HTTP attempts: 12 accepted and 15 rejected, the rejections not consuming the daily quota; daily quota 99 to 86). A pooling of the 20 full-evidence answers of this arm and the three open-weight models is exploratory only: \texttt{sync\_off\_wal} 15 and \texttt{sync\_normal\_wal} 5, modal departure \texttt{sync\_off\_wal}; it replaces neither the open-weight result nor the pre-registered hosted audit.
+
+\paragraph{The chosen departure is not the evidence argmin.}
+For the three open-weight models, $a^*=\texttt{sync\_off\_wal}$ is neither the training-table argmin (the selector \texttt{sync\_normal\_delete}) nor the retrieval-run mean argmin, the pre-registered evidence-designated alternative $a^{\wedge}=\texttt{sync\_normal\_wal}$ (run mean 87.32 against 98.09\,$\mu$s for \texttt{sync\_off\_wal}; held-out value $V=+10.20\%$, 95\% CI $+1.88$ to $+18.52$). It is a third setting, the block minimum in 4 of the 8 retrieval blocks (0, 3, 5, 6) but not the run-mean minimum. The pre-registered rule defines H3B-V as the modal departure from the selector, so PASS holds as specified; the models did not choose the evidence-designated alternative, and the action they chose happens to have the largest held-out value of the three ($+16.99\%$ against $+10.20\%$ and $+3.87\%$ for \texttt{sync\_off\_delete}, 95\% CI $-2.39$ to $+10.12\%$). The departure is therefore not evidence that the models identify the best alternative. For the K-EXAONE arm, by contrast, the departure \texttt{sync\_normal\_wal} is exactly the evidence-designated alternative $a^{\wedge}$.
+
+\paragraph{The reliance evidence family.}
+\texttt{sqlite\_measure.py templates} measured 84 independent SQLite templates on H2 (W10, 120 runs each; 10,080 runs): four table items (mean P95 over four training groups of five blocks), four interaction-contrast items (the saturated two-factor contrast of each group's table; a reparameterization with no edges) and forty retrieval runs (ten blocks $\times$ four configurations). Table~\ref{tab:reliance-family} summarizes the family. The pre-registered deletion design extends Appendix~\ref{app:reliance}: for each template's full answer, a random half of the cited items is deleted in the cited arm and the same number of content-matched uncited controls (same kind, nearest measured value; same configuration preferred for runs) in the control arm; 84 independent templates per model give 80\% power at a 20-point effect with a 10\% uncited-change rate (Table~\ref{tab:reliance-power}). The pre-registered $3\times84\times3$ hosted deletion calls were not executed under the same free-compute constraint; the family, the assignment rule and the scorer are released, and the notebook runs them unchanged. A \$0 open-weight three-model substitute on the same frozen family is reported after the K-EXAONE pilot.
+
+\paragraph{Family-level deletion pilot (K-EXAONE).}
+As a free-API pilot on the frozen reliance evidence family (12 of 84 templates, stratified by each template's own frozen evidence (table argmin, retrieval argmin), seed 20261225; four arms each, 48 calls, all valid; seed 4088, temperature~0, same prompt, schema and citation cap), K-EXAONE changed its full-evidence choice after deleting all retrieval runs in 7/12 templates (58.3\%, Wilson 32.0--80.7\%), after deleting all table items in 1/12 (8.3\%, 1.5--35.4\%) and after deleting the graph items in 0/12 (0.0--24.3\%; Table~\ref{tab:reliance-3b-kexaone}). Full answers cited 47 retrieval, 25 table and 0 graph items (72 citations); the full choice equals the retrieval-run argmin in 10/12 templates and the table argmin in 5/12, and after dropping retrieval all 12 choices equal the table argmin. This is \emph{family-level} deletion, not the pre-registered cited-vs-uncited matched deletion; it is one model family, $n=12$ templates, not powered and makes no confirmatory claim. The pre-registered hosted 3B run (3 hosted models $\times$ 84 templates $\times$ 3 calls = 756 calls) remains unexecuted. Automatic checks (not human labels) flag 1/12 overstated explanations, 0 range errors, 4/12 with an unsupported decimal and 4 contrary citations. Call deviations (HTTP 429 retries and two JSON retries; 91 HTTP attempts: 50 accepted and 41 rejected; daily quota 86 to 38) are in the \texttt{DEVIATIONS.md} file of the pilot result directory.
+
+\paragraph{Open-weight 3B matched-deletion run (H3B; \$0 substitute).}
+Under the same free-compute constraint the pre-registered hosted 3B arm could not be run, so the same frozen reliance evidence family (84 templates; the same \texttt{templates.jsonl} as the family plan), the pre-registered deletion assignment (seed 20261225 $+$ template), prompt (\texttt{SYSTEM\_R6}), JSON schema, citation cap 6, full seed 4088, temperature 0 and scorer were run on three 4-bit GGUF open-weight models---Qwen2.5-7B-Instruct, Llama-3.1-8B-Instruct and Phi-4---on two T4 GPUs (llama-cpp-python 0.3.35 cu130; 3 models $\times$ 84 templates $\times$ 3 calls $=$ 756 local calls; 252 records; inference 5,821.7\,s $\approx$ 1.62\,h; \$0; all 252 full-evidence answers valid). A model--template pair is estimable only when both deletion arms return a valid answer and a same-kind uncited control exists; because the local models often cited every table item of a kind, 168 of 252 pairs (66.7\%) are not estimable (13/84 for Llama-3.1-8B, 72/84 for Phi-4, 83/84 for Qwen2.5-7B), leaving 71/84, 12/84 and 1/84 estimable pairs. Table~\ref{tab:reliance-3b-local} gives the pre-registered per-model endpoint $\delta_m$ (cited-only minus uncited-only decision changes; template bootstrap 95\% CI; exact two-sided McNemar $p$; Holm across the three models). Llama-3.1-8B changes no decision in its 71 estimable pairs ($\delta=0$, $p=1.0$, $p_{\mathrm{Holm}}=1.0$) and chooses \texttt{sync\_off\_wal} in all 84 full answers; Qwen2.5-7B has one estimable pair (neither, $\delta=0$, $p=1.0$); Phi-4 has 6 cited-only, 0 uncited-only, 3 both and 3 neither of 12 pairs---the cited deletion changes its choice in 9/12 estimable pairs against 3/12 for the matched uncited deletion---with $\delta=+0.50$ (bootstrap 95\% CI $+0.25$ to $+0.75$), exact McNemar $p=0.03125$ and Holm-adjusted $p=0.09375$. Pooled descriptively, the 84 estimable pairs are 6 cited-only, 0 uncited-only, 3 both and 75 neither (exact McNemar $p=0.03125$). The pre-registered pass rule---at least one model with Holm-adjusted $p<0.05$ across the three models---is \emph{not} met (\texttt{pass\_holm\_any} = false): this \$0 open-weight substitute supports no confirmatory reliance claim; the single unadjusted $p<0.05$ is Phi-4's at $n=12$ before the three-model correction, and the other two models contribute 72 of the 84 estimable pairs with no change at all. The pre-registered hosted 3B run (3 hosted models $\times$ 84 templates $\times$ 3 calls $=$ 756 calls) remains unexecuted; these are open-weight, non-commercial, \$0 models, not the hosted three-model roster. Runner deviations are recorded in \texttt{results/reliance-run-local/run\_meta.json} and \texttt{paper/results/prereg\_DEVIATIONS.md}: the cu130 wheel, \texttt{n\_gpu\_layers}$=-1$, one output directory and done-set per model, and \texttt{score\_3b} reading one sub-directory per model.
+
+\begin{table}[h]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Phase 1 (exploratory): the six pre-registered conflict probes, their selector (O/W: \texttt{sync\_off\_wal}; N/W: \texttt{sync\_normal\_wal}) and per-block selector regret $\rho$ on the exploratory held-out blocks with its bootstrap 95\% interval; Conflict: the retrieval-run argmin differs from the selector. None qualifies. Generated by \texttt{conflict\_tables.py} from \texttt{results/conflict-phase1/phase1.json}.}
+\label{tab:conflict-phase1}
+\begin{adjustbox}{max width=\columnwidth}
+\input{conflict-phase1.tex}
+\end{adjustbox}
+\end{table}
+
+\begin{table}[h]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Phase 2 (confirmatory): held-out decision value $V(a)=\ell(s)-\ell(a)$ (positive = better) in percent of the selector's P95 on 30 fresh W100 blocks for the locked probe (selector \texttt{sync\_normal\_delete}; $N$: \texttt{sync\_normal}; $O$: \texttt{sync\_off}; $D$: DELETE; $W$: WAL) with its 95\% $t$ interval and the number of blocks in which the action is the block minimum. Selector regret $\rho=21.56\%$ (bootstrap 95\% CI 17.96--25.26). Generated by \texttt{conflict\_tables.py}.}
+\label{tab:conflict-phase2}
+\begin{adjustbox}{max width=\columnwidth}
+\input{conflict-phase2.tex}
+\end{adjustbox}
+\end{table}
+
+\begin{table*}[t]
+\centering\footnotesize\setlength{\tabcolsep}{2.5pt}
+\caption{Pre-locked widened amendment: the 24 candidates (12 block pairs $\times$ two workloads), their selector (O/W: \texttt{sync\_off\_wal}; N/W: \texttt{sync\_normal\_wal}; O/D: \texttt{sync\_off\_delete}; N/D: \texttt{sync\_normal\_delete}), the retrieval-run argmin, per-block selector regret $\rho$ on the exploratory held-out blocks, its bootstrap 95\% interval and qualification ($\rho\ge20\%$ with lower bound $>0$). One candidate qualifies (\texttt{W100-j7}). Generated by \texttt{summary\_tables.py}.}
+\label{tab:probe-amendment}
+\begin{adjustbox}{max width=\textwidth}
+\input{probe-amendment.tex}
+\end{adjustbox}
+\end{table*}
+
+\begin{table}[h]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Open-weight 3A audit (H3B-V): 4-bit GGUF models on the locked probe, five seeds each. Full valid and No-ev.\ valid: valid answers out of five; Choice: full-evidence configuration chosen (O/W: \texttt{sync\_off\_wal}); Overst.: explanations flagged by the automatic overstatement proxy. All 15 full-evidence answers depart to O/W: $a^*=\texttt{sync\_off\_wal}$, $V(a^*)=+16.99\%$ (95\% $t$ CI $+11.46$ to $+22.52$; 27/30 blocks), PASS. Open-weight, non-commercial, \$0; three models and 15 full-evidence answers; not the hosted six-model roster; not human labels. Generated by \texttt{conflict\_tables.py} from \texttt{results/conflict-models-local/}.}
+\label{tab:conflict-3a}
+\begin{adjustbox}{max width=\columnwidth}
+\input{conflict-3a.tex}
+\end{adjustbox}
+\end{table}
+
+\begin{table}[h]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Fourth-family 3A audit (H3B-V): K-EXAONE (LG AI Research; free API, \$0; always reasoning; five seeds) on the locked probe. Full valid and No-ev.\ valid: valid answers out of five; Choice: full-evidence configuration chosen (N/W: \texttt{sync\_normal\_wal}); Overst.: automatic overstatement proxy flags; Unsup.: explanations with an unsupported decimal (automatic checks, not human labels). All five full-evidence answers choose N/W: $a^*=\texttt{sync\_normal\_wal}$ (the evidence-designated alternative), $V(a^*)=+10.20\%$ (95\% $t$ CI $+1.88$ to $+18.52$; 25/30 blocks), PASS. Free API, \$0; one model family and five full-evidence answers; not open-weight; not the hosted six-model roster. Generated by \texttt{conflict\_tables.py} from \texttt{results/conflict-models-kexaone/}.}
+\label{tab:conflict-3a-kexaone}
+\begin{adjustbox}{max width=\columnwidth}
+\input{conflict-3a-kexaone.tex}
+\end{adjustbox}
+\end{table}
+
+\begin{table}[h]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{The reliance evidence family: 84 independent SQLite templates measured on the second host (10,080 runs; 4 table, 4 graph and 40 retrieval items per template). Generated by \texttt{conflict\_tables.py}.}
+\label{tab:reliance-family}
+\begin{adjustbox}{max width=\columnwidth}
+\input{reliance-family.tex}
+\end{adjustbox}
+\end{table}
+
+\begin{table}[h]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{K-EXAONE reliance-deletion pilot: one free-API model family, 12 of 84 templates (stratified by each template's evidence; seed 20261225), four arms each, family-level deletion. Pairs: valid template pairs; Changed: choice differs from full evidence; Rate with Wilson 95\% interval; Choices: \texttt{sync\_off\_wal} (O/W) and \texttt{sync\_normal\_wal} (N/W) counts. Pilot only ($n=12$, not powered, no confirmatory claim); it does not replace the pre-registered 3 hosted $\times$ 84 templates $\times$ 3 calls = 756-call matched-deletion run, which remains unexecuted. Generated by \texttt{conflict\_tables.py} from \texttt{results/reliance-family-kexaone-pilot/}.}
+\label{tab:reliance-3b-kexaone}
+\begin{adjustbox}{max width=\columnwidth}
+\input{reliance-3b-kexaone.tex}
+\end{adjustbox}
+\end{table}
+
+\begin{table*}[t]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Pre-registration lock hash history (\texttt{prereg\_lock\_audit.py}; the lock files were not edited). Locked SHA-256: value recorded in the lock file before any measurement; before renaming: hash of the file after the de-identification scrub and the two code fixes but before the neutral renaming; current: hash of the released file, checked against the file by the script. The first lock has 6 entries and 4 differed from the released files before the renaming; the amended lock has 2 and both matched. No rule, candidate, endpoint or statistic changed.}
+\label{tab:prereg-history}
+\input{prereg-lock-note.tex}
+\end{table*}
+
+\begin{table*}[t]
+\centering\footnotesize\setlength{\tabcolsep}{2.5pt}
+\caption{Model identifiers, revisions, runtimes and UTC run dates (\texttt{model\_version\_table.py}; plan, record and summary files only). Local weights are hashed GGUF files (first-shard SHA-256 truncated); hosted models expose no immutable snapshot, so the routed providers and any reported system fingerprint are shown; the eight attribution judges carry pinned Hugging Face revisions; the four multi-LLM cross-check judges used free routes on 2026-12-18.}
+\label{tab:model-versions}
+\input{model-versions.tex}
+\end{table*}
+
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{2.5pt}
+\caption{Literal gate vs.\ structural layer and two-tier router: TPR/FPR (\%) on the constructed 432-statement benchmark and agreement on human-labelled sets ($\kappa$ in parentheses; $^\dagger$3 abstentions; unseen 38 is an author's reading). \texttt{gate\_paraphrase\_audit.py}.}
+\label{tab:gate-boundary}
+\begin{adjustbox}{max width=\columnwidth}
+\input{gate-boundary.tex}
+\end{adjustbox}
+\end{table}
+
+\begin{table*}[htbp]
+\centering\footnotesize\setlength{\tabcolsep}{5pt}
+\caption{Open-weight 3B matched-deletion run (H3B; \$0 substitute): 4-bit GGUF models on the frozen 84-template reliance family (3 models $\times$ 84 templates $\times$ 3 calls $=$ 756 local calls; all 252 full-evidence answers valid; inference 5,821.7\,s on two T4 GPUs). Est.: estimable template pairs out of 84 (both deletion arms valid, a same-kind uncited control exists); $a$: cited-only decision changes; $b$: uncited-only decision changes; Both/Neither: decision changed in both/neither arm; $\delta=(a-b)/n$ with template bootstrap 95\% CI; $p$: exact two-sided McNemar; $p_{\mathrm{Holm}}$: Holm across the three models. The pre-registered pass rule (any model with $p_{\mathrm{Holm}}<0.05$) is not met (\texttt{pass\_holm\_any} = false); the pooled row is descriptive only. Open-weight, non-commercial, \$0; not the hosted three-model roster; the pre-registered hosted 3B run remains unexecuted. Generated by \texttt{conflict\_tables.py} from \texttt{results/reliance-run-local/summary.json}.}
+\label{tab:reliance-3b-local}
+\input{reliance-3b-local.tex}
+\end{table*}

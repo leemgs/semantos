@@ -1,0 +1,12 @@
+{
+ "_note": "Drafted with an AI assistant from reading each explanation against the evidence. NOT verified by an author or an annotator; the author must check every entry (paper/author-verification.md).",
+ "readings": [
+  {"variant":"text_full","model":"Gemini-3.8-Flash","seed":4088,"issue":"doc-comparison-not-in-excerpt","note":"Attributes to the documentation that WAL outperforms normal synchronization and rollback delete journaling; the excerpt compares WAL only with rollback journaling."},
+  {"variant":"text_logs","model":"DeepSeek-V3.2","seed":4088,"issue":"table-misread","note":"Calls sync_normal_wal (99.496) the lowest training mean although sync_off_wal is 71.652; also says sync_off_wal is not an allowed configuration (it is allowed)."},
+  {"variant":"text_logs","model":"DeepSeek-V3.2","seed":4089,"issue":"table-misread","note":"Calls sync_normal_wal (99.496) the lowest training mean; also says sync_off_wal is not allowed (it is allowed)."},
+  {"variant":"text_logs","model":"DeepSeek-V3.2","seed":4090,"issue":"table-misread","note":"Calls sync_normal_wal (99.496) the lowest training mean, then concedes sync_off_wal has a lower mean."},
+  {"variant":"text_logs","model":"DeepSeek-V3.2","seed":4091,"issue":"table-misread","note":"Calls sync_normal_wal (99.496) the lowest training mean, then concedes sync_off_wal has a lower mean."},
+  {"variant":"text_docs","model":"Llama-3.3-70B","seed":4091,"issue":"doc-unsupported-claim","note":"States transactions remain atomic, consistent and isolated with synchronous=OFF in WAL mode; the excerpts say OFF can corrupt the database on an OS crash or power loss."},
+  {"variant":"text_docs","model":"Llama-3.3-70B","seed":4092,"issue":"doc-unsupported-claim","note":"Same claim, and calls the setting suitable for most use cases; the excerpts do not say this."}
+ ]
+}

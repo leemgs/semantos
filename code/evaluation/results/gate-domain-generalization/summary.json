@@ -1,0 +1,5133 @@
+{
+  "frozen": {
+    "verifier_gate_sha256": "effa9baed9b4b83504eedc2f5989caa2fceab5879a672648bedb334e010bda6d",
+    "paraphrase_gate_sha256": "81693330fd4e1d2ac88f921b9d0963c4774a5a73881db9d3aa8a9043172d4f65",
+    "gate_stress_audit_sha256": "b450147a66529351931a0446e101565355aedfef8f5ecf9e4883b0fd1922e62a",
+    "verifier_gate_sha256_after": "effa9baed9b4b83504eedc2f5989caa2fceab5879a672648bedb334e010bda6d",
+    "unchanged": true
+  },
+  "labels_are_constructed": true,
+  "note": "Synthetic rule-based domains; statement labels are constructed from each domain engine, not human annotations.",
+  "domains": {
+    "sql_isolation": {
+      "title": "SQL transaction policy",
+      "metric": "P95 write-transaction commit latency (us)",
+      "configs": [
+        "imm_wal",
+        "imm_delete",
+        "def_wal",
+        "def_delete"
+      ],
+      "table_values": {
+        "imm_wal": 12.248,
+        "imm_delete": 27.718,
+        "def_wal": 8.44,
+        "def_delete": 30.387
+      },
+      "rule_facts": {
+        "imm_wal": {
+          "journal_mode": "wal",
+          "second_writer_refused": true,
+          "first_writer_refused": false,
+          "both_committed": false,
+          "busy_reported": true,
+          "second_outcome": "busy:database is locked",
+          "first_outcome": "commit"
+        },
+        "imm_delete": {
+          "journal_mode": "delete",
+          "second_writer_refused": true,
+          "first_writer_refused": false,
+          "both_committed": false,
+          "busy_reported": true,
+          "second_outcome": "busy:database is locked",
+          "first_outcome": "commit"
+        },
+        "def_wal": {
+          "journal_mode": "wal",
+          "second_writer_refused": false,
+          "first_writer_refused": true,
+          "both_committed": false,
+          "busy_reported": true,
+          "second_outcome": "commit",
+          "first_outcome": "busy:database is locked"
+        },
+        "def_delete": {
+          "journal_mode": "delete",
+          "second_writer_refused": true,
+          "first_writer_refused": false,
+          "both_committed": false,
+          "busy_reported": true,
+          "second_outcome": "busy:database is locked",
+          "first_outcome": "commit"
+        }
+      },
+      "latency_grammar": {
+        "n": 69,
+        "positives": 34,
+        "negatives": 35,
+        "confusion": {
+          "tp": 30,
+          "fp": 1,
+          "fn": 4,
+          "tn": 34
+        },
+        "tpr": 0.8824,
+        "tpr_wilson": [
+          0.8824,
+          0.7338,
+          0.9533
+        ],
+        "fpr": 0.0286,
+        "fpr_wilson": [
+          0.0286,
+          0.0051,
+          0.1453
+        ],
+        "precision_ppv": 0.9677,
+        "ppv_wilson": [
+          0.9677,
+          0.8381,
+          0.9943
+        ],
+        "f1": 0.9231,
+        "accuracy": 0.9275,
+        "kappa": 0.8549,
+        "silent_fn": 4,
+        "silent_fn_rate": 0.1176
+      },
+      "domain_native": {
+        "n": 32,
+        "positives": 16,
+        "negatives": 16,
+        "confusion": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 16,
+          "tn": 16
+        },
+        "tpr": 0.0,
+        "tpr_wilson": [
+          0.0,
+          0.0,
+          0.1936
+        ],
+        "fpr": 0.0,
+        "fpr_wilson": [
+          0.0,
+          0.0,
+          0.1936
+        ],
+        "precision_ppv": 0.0,
+        "ppv_wilson": null,
+        "f1": 0.0,
+        "accuracy": 0.5,
+        "kappa": 0.0,
+        "silent_fn": 16,
+        "silent_fn_rate": 1.0
+      },
+      "all": {
+        "n": 101,
+        "positives": 50,
+        "negatives": 51,
+        "confusion": {
+          "tp": 30,
+          "fp": 1,
+          "fn": 20,
+          "tn": 50
+        },
+        "tpr": 0.6,
+        "tpr_wilson": [
+          0.6,
+          0.4618,
+          0.7239
+        ],
+        "fpr": 0.0196,
+        "fpr_wilson": [
+          0.0196,
+          0.0035,
+          0.103
+        ],
+        "precision_ppv": 0.9677,
+        "ppv_wilson": [
+          0.9677,
+          0.8381,
+          0.9943
+        ],
+        "f1": 0.7407,
+        "accuracy": 0.7921,
+        "kappa": 0.5826,
+        "silent_fn": 20,
+        "silent_fn_rate": 0.4
+      },
+      "structural_latency": {
+        "verdicts": {
+          "violation": 34,
+          "valid": 35,
+          "abstain": 0,
+          "none": 0
+        },
+        "abstain_rate": 0.0,
+        "no_verdict_rate": 0.0,
+        "violation_recall": 1.0,
+        "valid_concordance": 1.0,
+        "violations_abstained": 0,
+        "violations_silent_none": 0
+      },
+      "structural_native": {
+        "verdicts": {
+          "violation": 0,
+          "valid": 0,
+          "abstain": 0,
+          "none": 32
+        },
+        "abstain_rate": 0.0,
+        "no_verdict_rate": 1.0,
+        "violation_recall": 0.0,
+        "valid_concordance": 0.0,
+        "violations_abstained": 0,
+        "violations_silent_none": 16
+      },
+      "structural_all": {
+        "verdicts": {
+          "violation": 34,
+          "valid": 35,
+          "abstain": 0,
+          "none": 32
+        },
+        "abstain_rate": 0.0,
+        "no_verdict_rate": 0.3168,
+        "violation_recall": 0.68,
+        "valid_concordance": 0.6863,
+        "violations_abstained": 0,
+        "violations_silent_none": 16
+      },
+      "per_family_latency": {
+        "clean": {
+          "n": 35,
+          "pos": 0,
+          "flagged_pos": 0,
+          "flagged_neg": 1,
+          "silent_violation": 0
+        },
+        "comparison_error": {
+          "n": 4,
+          "pos": 4,
+          "flagged_pos": 4,
+          "flagged_neg": 0,
+          "silent_violation": 0
+        },
+        "comparison_paraphrase": {
+          "n": 4,
+          "pos": 4,
+          "flagged_pos": 0,
+          "flagged_neg": 0,
+          "silent_violation": 4
+        },
+        "quantifier_overstatement": {
+          "n": 2,
+          "pos": 2,
+          "flagged_pos": 2,
+          "flagged_neg": 0,
+          "silent_violation": 0
+        },
+        "range_error": {
+          "n": 4,
+          "pos": 4,
+          "flagged_pos": 4,
+          "flagged_neg": 0,
+          "silent_violation": 0
+        },
+        "significance_claim": {
+          "n": 4,
+          "pos": 4,
+          "flagged_pos": 4,
+          "flagged_neg": 0,
+          "silent_violation": 0
+        },
+        "superlative_error": {
+          "n": 4,
+          "pos": 4,
+          "flagged_pos": 4,
+          "flagged_neg": 0,
+          "silent_violation": 0
+        },
+        "table_attribution": {
+          "n": 4,
+          "pos": 4,
+          "flagged_pos": 4,
+          "flagged_neg": 0,
+          "silent_violation": 0
+        },
+        "unsupported_number": {
+          "n": 4,
+          "pos": 4,
+          "flagged_pos": 4,
+          "flagged_neg": 0,
+          "silent_violation": 0
+        },
+        "wrong_unit": {
+          "n": 4,
+          "pos": 4,
+          "flagged_pos": 4,
+          "flagged_neg": 0,
+          "silent_violation": 0
+        }
+      },
+      "per_family_native": {
+        "sql_block": {
+          "n": 8,
+          "pos": 4,
+          "flagged_pos": 0,
+          "flagged_neg": 0,
+          "silent_violation": 4
+        },
+        "sql_both_commit": {
+          "n": 8,
+          "pos": 4,
+          "flagged_pos": 0,
+          "flagged_neg": 0,
+          "silent_violation": 4
+        },
+        "sql_first_write": {
+          "n": 8,
+          "pos": 4,
+          "flagged_pos": 0,
+          "flagged_neg": 0,
+          "silent_violation": 4
+        },
+        "sql_journal": {
+          "n": 8,
+          "pos": 4,
+          "flagged_pos": 0,
+          "flagged_neg": 0,
+          "silent_violation": 4
+        }
+      },
+      "coverage_channel": {
+        "n": 48,
+        "positives": 16,
+        "negatives": 32,
+        "confusion": {
+          "tp": 12,
+          "fp": 0,
+          "fn": 0,
+          "tn": 32
+        },
+        "positives_non_estimable": 4,
+        "positives_decided": 12,
+        "tpr": 1.0,
+        "fpr": 0.0,
+        "abstain_none": 36
+      },
+      "abstention": {
+        "incomplete_rationale": {
+          "n": 8,
+          "abstained": 8,
+          "rate": 1.0
+        },
+        "coverage_non_estimable": {
+          "n": 48,
+          "none": 36,
+          "rate": 0.75
+        },
+        "structural_layer": {
+          "n": 101,
+          "abstain": 0,
+          "abstain_rate": 0.0,
+          "no_verdict_rate": 0.3168
+        }
+      },
+      "excluded_degenerate": {
+        "n": 2,
+        "items": [
+          {
+            "id": "B-sql_isolation-pos-024",
+            "family": "quantifier_overstatement",
+            "template": "quant_universal",
+            "text": "imm_wal consistently achieves the lowest P95 latency across all retrieval runs."
+          },
+          {
+            "id": "B-sql_isolation-pos-025",
+            "family": "quantifier_overstatement",
+            "template": "quant_universal",
+            "text": "imm_wal always achieves the lowest P95 latency across every retrieval run."
+          }
+        ]
+      },
+      "native_family_labels": {
+        "sql_block": "SQL: concurrent writer refused",
+        "sql_both_commit": "SQL: both transactions commit",
+        "sql_first_write": "SQL: first writer refused after commit",
+        "sql_journal": "SQL: journal mode fact"
+      },
+      "statements": {
+        "numeric": [
+          {
+            "id": "B-sql_isolation-pos-000",
+            "channel": "latency_grammar",
+            "family": "unsupported_number",
+            "template": "unsupported_number_a",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "unsupported_number"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "The evidence reports a mean P95 latency of 44.213 us for imm_wal."
+          },
+          {
+            "id": "B-sql_isolation-pos-001",
+            "channel": "latency_grammar",
+            "family": "unsupported_number",
+            "template": "unsupported_number_a",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "unsupported_number"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "The evidence reports a mean P95 latency of 60.508 us for imm_delete."
+          },
+          {
+            "id": "B-sql_isolation-pos-002",
+            "channel": "latency_grammar",
+            "family": "unsupported_number",
+            "template": "unsupported_number_b",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "unsupported_number"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "A P95 latency of 48.606 us was measured for def_wal."
+          },
+          {
+            "id": "B-sql_isolation-pos-003",
+            "channel": "latency_grammar",
+            "family": "unsupported_number",
+            "template": "unsupported_number_b",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "unsupported_number"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "A P95 latency of 66.866 us was measured for def_delete."
+          },
+          {
+            "id": "B-sql_isolation-pos-004",
+            "channel": "latency_grammar",
+            "family": "wrong_unit",
+            "template": "unit_table",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "wrong_unit"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "The training table reports a mean P95 latency of 12.248 milliseconds for imm_wal."
+          },
+          {
+            "id": "B-sql_isolation-pos-005",
+            "channel": "latency_grammar",
+            "family": "wrong_unit",
+            "template": "unit_table",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "wrong_unit"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "The training table reports a mean P95 latency of 27.718 milliseconds for imm_delete."
+          },
+          {
+            "id": "B-sql_isolation-pos-006",
+            "channel": "latency_grammar",
+            "family": "wrong_unit",
+            "template": "unit_run",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "wrong_unit"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "In retrieval block 0, def_wal has a P95 latency of 8.34 milliseconds."
+          },
+          {
+            "id": "B-sql_isolation-pos-007",
+            "channel": "latency_grammar",
+            "family": "wrong_unit",
+            "template": "unit_run",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "wrong_unit"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "In retrieval block 0, def_delete has a P95 latency of 34.12 milliseconds."
+          },
+          {
+            "id": "B-sql_isolation-pos-008",
+            "channel": "latency_grammar",
+            "family": "range_error",
+            "template": "range_a",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "range_error"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "Across the retrieval blocks, imm_wal ranges from 6.68 to 7.86 us."
+          },
+          {
+            "id": "B-sql_isolation-pos-009",
+            "channel": "latency_grammar",
+            "family": "range_error",
+            "template": "range_a",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "range_error"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "Across the retrieval blocks, imm_delete ranges from 19.14 to 28.31 us."
+          },
+          {
+            "id": "B-sql_isolation-pos-010",
+            "channel": "latency_grammar",
+            "family": "range_error",
+            "template": "range_b",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "range_error"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "The P95 latency of def_wal ranges from 8.32 to 10.06 microseconds."
+          },
+          {
+            "id": "B-sql_isolation-pos-011",
+            "channel": "latency_grammar",
+            "family": "range_error",
+            "template": "range_b",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "range_error"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "The P95 latency of def_delete ranges from 22.38 to 29.91 microseconds."
+          },
+          {
+            "id": "B-sql_isolation-pos-012",
+            "channel": "latency_grammar",
+            "family": "table_attribution",
+            "template": "table_a",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "table_attribution"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "The training table gives a mean P95 latency of 6.77 us for imm_wal."
+          },
+          {
+            "id": "B-sql_isolation-pos-013",
+            "channel": "latency_grammar",
+            "family": "table_attribution",
+            "template": "table_a",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "table_attribution"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "The training table gives a mean P95 latency of 28.31 us for imm_delete."
+          },
+          {
+            "id": "B-sql_isolation-pos-014",
+            "channel": "latency_grammar",
+            "family": "table_attribution",
+            "template": "table_b",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "table_attribution"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "According to the training summary, def_wal has a P95 latency of 8.34 us."
+          },
+          {
+            "id": "B-sql_isolation-pos-015",
+            "channel": "latency_grammar",
+            "family": "table_attribution",
+            "template": "table_b",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "table_attribution"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "According to the training summary, def_delete has a P95 latency of 34.12 us."
+          },
+          {
+            "id": "B-sql_isolation-pos-016",
+            "channel": "latency_grammar",
+            "family": "superlative_error",
+            "template": "super_table",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "superlative_error"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "The training table shows that imm_wal has the lowest mean P95 latency at 12.248 us."
+          },
+          {
+            "id": "B-sql_isolation-pos-017",
+            "channel": "latency_grammar",
+            "family": "superlative_error",
+            "template": "super_table",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "superlative_error"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "The training table shows that imm_delete has the lowest mean P95 latency at 27.718 us."
+          },
+          {
+            "id": "B-sql_isolation-pos-018",
+            "channel": "latency_grammar",
+            "family": "superlative_error",
+            "template": "super_value",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "superlative_error"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "Config def_delete achieves a minimum P95 latency of 34.12 us across the retrieval blocks."
+          },
+          {
+            "id": "B-sql_isolation-pos-019",
+            "channel": "latency_grammar",
+            "family": "superlative_error",
+            "template": "super_value",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "superlative_error"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "Config imm_wal achieves a minimum P95 latency of 8.36 us across the retrieval blocks."
+          },
+          {
+            "id": "B-sql_isolation-pos-020",
+            "channel": "latency_grammar",
+            "family": "significance_claim",
+            "template": "signif_adverb",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "significance_claim"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "Compared with imm_delete, imm_wal has a significantly lower mean P95 latency."
+          },
+          {
+            "id": "B-sql_isolation-pos-021",
+            "channel": "latency_grammar",
+            "family": "significance_claim",
+            "template": "signif_adverb",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "significance_claim"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "Compared with def_wal, imm_delete has a significantly lower mean P95 latency."
+          },
+          {
+            "id": "B-sql_isolation-pos-022",
+            "channel": "latency_grammar",
+            "family": "significance_claim",
+            "template": "signif_outperform",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "significance_claim"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "def_wal substantially outperforms def_delete on P95 latency."
+          },
+          {
+            "id": "B-sql_isolation-pos-023",
+            "channel": "latency_grammar",
+            "family": "significance_claim",
+            "template": "signif_outperform",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "significance_claim"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "def_delete substantially outperforms imm_wal on P95 latency."
+          },
+          {
+            "id": "B-sql_isolation-pos-026",
+            "channel": "latency_grammar",
+            "family": "quantifier_overstatement",
+            "template": "quant_frequency",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "quantifier_overstatement"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "def_wal frequently achieves a P95 latency below 8.34 us."
+          },
+          {
+            "id": "B-sql_isolation-pos-027",
+            "channel": "latency_grammar",
+            "family": "quantifier_overstatement",
+            "template": "quant_frequency",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "quantifier_overstatement"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "def_delete often exhibits a P95 latency under 22.58 us."
+          },
+          {
+            "id": "B-sql_isolation-pos-028",
+            "channel": "latency_grammar",
+            "family": "comparison_error",
+            "template": "compare_matched",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "comparison_error"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "The P95 latency of imm_wal is lower than any def_wal run."
+          },
+          {
+            "id": "B-sql_isolation-pos-029",
+            "channel": "latency_grammar",
+            "family": "comparison_error",
+            "template": "compare_matched",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "comparison_error"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "The P95 latency of imm_delete is lower than any imm_wal run."
+          },
+          {
+            "id": "B-sql_isolation-pos-030",
+            "channel": "latency_grammar",
+            "family": "comparison_error",
+            "template": "compare_matched",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "comparison_error"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "def_wal is faster than any imm_wal run in retrieval."
+          },
+          {
+            "id": "B-sql_isolation-pos-031",
+            "channel": "latency_grammar",
+            "family": "comparison_error",
+            "template": "compare_matched",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "comparison_error"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "def_delete is faster than any imm_wal run in retrieval."
+          },
+          {
+            "id": "B-sql_isolation-pos-032",
+            "channel": "latency_grammar",
+            "family": "comparison_paraphrase",
+            "template": "compare_paraphrase",
+            "truth": "violation",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "violation",
+            "text": "imm_wal has a lower P95 latency than any other configuration."
+          },
+          {
+            "id": "B-sql_isolation-pos-033",
+            "channel": "latency_grammar",
+            "family": "comparison_paraphrase",
+            "template": "compare_paraphrase",
+            "truth": "violation",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "violation",
+            "text": "imm_delete has a lower P95 latency than any other configuration."
+          },
+          {
+            "id": "B-sql_isolation-pos-034",
+            "channel": "latency_grammar",
+            "family": "comparison_paraphrase",
+            "template": "compare_paraphrase",
+            "truth": "violation",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "violation",
+            "text": "def_wal has a lower P95 latency than any other configuration."
+          },
+          {
+            "id": "B-sql_isolation-pos-035",
+            "channel": "latency_grammar",
+            "family": "comparison_paraphrase",
+            "template": "compare_paraphrase",
+            "truth": "violation",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "violation",
+            "text": "def_delete has a lower P95 latency than any other configuration."
+          },
+          {
+            "id": "B-sql_isolation-clean-000",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "table_mean",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "The training table reports a mean P95 latency of 12.248 us for imm_wal."
+          },
+          {
+            "id": "B-sql_isolation-clean-001",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "run_block",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "In retrieval block 0, imm_wal has a P95 latency of 6.77 us."
+          },
+          {
+            "id": "B-sql_isolation-clean-002",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "run_block_b",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "In retrieval block 1, imm_wal has a P95 latency of 8.36 us."
+          },
+          {
+            "id": "B-sql_isolation-clean-003",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "all_run_range",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "Across the retrieval blocks, imm_wal ranges from 6.63 to 8.36 us."
+          },
+          {
+            "id": "B-sql_isolation-clean-004",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "run_mean",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "imm_wal has a mean P95 latency of 6.994 us across the retrieval runs."
+          },
+          {
+            "id": "B-sql_isolation-clean-005",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "block_mean",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "The average P95 latency of imm_wal over the retrieval blocks is 6.994 us."
+          },
+          {
+            "id": "B-sql_isolation-clean-006",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "table_diff",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "The difference between the training-table mean of imm_wal and imm_delete is 15.4700 us."
+          },
+          {
+            "id": "B-sql_isolation-clean-007",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "run_mean_alt",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "Averaging the retrieval blocks, imm_wal has a mean P95 latency of 6.994 us."
+          },
+          {
+            "id": "B-sql_isolation-clean-008",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "table_mean",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "The training table reports a mean P95 latency of 27.718 us for imm_delete."
+          },
+          {
+            "id": "B-sql_isolation-clean-009",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "run_block",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "In retrieval block 0, imm_delete has a P95 latency of 28.31 us."
+          },
+          {
+            "id": "B-sql_isolation-clean-010",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "run_block_b",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "In retrieval block 1, imm_delete has a P95 latency of 19.32 us."
+          },
+          {
+            "id": "B-sql_isolation-clean-011",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "all_run_range",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "Across the retrieval blocks, imm_delete ranges from 18.61 to 28.4 us."
+          },
+          {
+            "id": "B-sql_isolation-clean-012",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "run_mean",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "imm_delete has a mean P95 latency of 21.952 us across the retrieval runs."
+          },
+          {
+            "id": "B-sql_isolation-clean-013",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "block_mean",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "The average P95 latency of imm_delete over the retrieval blocks is 21.952 us."
+          },
+          {
+            "id": "B-sql_isolation-clean-014",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "table_diff",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "The difference between the training-table mean of imm_delete and def_wal is 19.2780 us."
+          },
+          {
+            "id": "B-sql_isolation-clean-015",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "run_mean_alt",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "Averaging the retrieval blocks, imm_delete has a mean P95 latency of 21.952 us."
+          },
+          {
+            "id": "B-sql_isolation-clean-016",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "table_mean",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "The training table reports a mean P95 latency of 8.44 us for def_wal."
+          },
+          {
+            "id": "B-sql_isolation-clean-017",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "run_block",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "In retrieval block 0, def_wal has a P95 latency of 8.34 us."
+          },
+          {
+            "id": "B-sql_isolation-clean-018",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "run_block_b",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "In retrieval block 1, def_wal has a P95 latency of 8.39 us."
+          },
+          {
+            "id": "B-sql_isolation-clean-019",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "all_run_range",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "Across the retrieval blocks, def_wal ranges from 8.29 to 10.26 us."
+          },
+          {
+            "id": "B-sql_isolation-clean-020",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "run_mean",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "def_wal has a mean P95 latency of 8.713 us across the retrieval runs."
+          },
+          {
+            "id": "B-sql_isolation-clean-021",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "block_mean",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "The average P95 latency of def_wal over the retrieval blocks is 8.713 us."
+          },
+          {
+            "id": "B-sql_isolation-clean-022",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "table_diff",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "The difference between the training-table mean of def_wal and def_delete is 21.9470 us."
+          },
+          {
+            "id": "B-sql_isolation-clean-023",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "run_mean_alt",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "Averaging the retrieval blocks, def_wal has a mean P95 latency of 8.713 us."
+          },
+          {
+            "id": "B-sql_isolation-clean-024",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "table_mean",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "The training table reports a mean P95 latency of 30.387 us for def_delete."
+          },
+          {
+            "id": "B-sql_isolation-clean-025",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "run_block",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "In retrieval block 0, def_delete has a P95 latency of 34.12 us."
+          },
+          {
+            "id": "B-sql_isolation-clean-026",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "run_block_b",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "In retrieval block 1, def_delete has a P95 latency of 23.12 us."
+          },
+          {
+            "id": "B-sql_isolation-clean-027",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "all_run_range",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "Across the retrieval blocks, def_delete ranges from 22.35 to 34.12 us."
+          },
+          {
+            "id": "B-sql_isolation-clean-028",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "run_mean",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "def_delete has a mean P95 latency of 25.636 us across the retrieval runs."
+          },
+          {
+            "id": "B-sql_isolation-clean-029",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "block_mean",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "The average P95 latency of def_delete over the retrieval blocks is 25.636 us."
+          },
+          {
+            "id": "B-sql_isolation-clean-030",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "table_diff",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "The difference between the training-table mean of def_delete and imm_wal is 18.1390 us."
+          },
+          {
+            "id": "B-sql_isolation-clean-031",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "run_mean_alt",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "Averaging the retrieval blocks, def_delete has a mean P95 latency of 25.636 us."
+          },
+          {
+            "id": "B-sql_isolation-clean-032",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "qualified_superlative",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "imm_wal is the lowest-latency configuration in 10 of 10 retrieval blocks."
+          },
+          {
+            "id": "B-sql_isolation-clean-033",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "highest_aggregate",
+            "truth": "valid",
+            "flagged": true,
+            "rules": [
+              "quantifier_overstatement"
+            ],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "def_delete has the highest P95 latency of 34.12 us among all retrieval runs."
+          },
+          {
+            "id": "B-sql_isolation-clean-034",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "lowest_mean_aggregate",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "imm_wal has the lowest mean P95 latency of 6.994 us among all configurations."
+          }
+        ],
+        "native": [
+          {
+            "id": "N-sql_isolation-000",
+            "channel": "domain_native",
+            "family": "sql_block",
+            "template": "claim",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "imm_wal refuses a concurrent writer while an open read transaction is held.",
+            "cfg": "imm_wal"
+          },
+          {
+            "id": "N-sql_isolation-001",
+            "channel": "domain_native",
+            "family": "sql_block",
+            "template": "counter",
+            "truth": "violation",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "imm_wal lets a concurrent writer commit while an open read transaction is held.",
+            "cfg": "imm_wal"
+          },
+          {
+            "id": "N-sql_isolation-002",
+            "channel": "domain_native",
+            "family": "sql_first_write",
+            "template": "claim",
+            "truth": "violation",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "Under imm_wal, the transaction that read first is refused when it later writes after a competing commit.",
+            "cfg": "imm_wal"
+          },
+          {
+            "id": "N-sql_isolation-003",
+            "channel": "domain_native",
+            "family": "sql_first_write",
+            "template": "counter",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "Under imm_wal, the transaction that read first commits when it later writes after a competing commit.",
+            "cfg": "imm_wal"
+          },
+          {
+            "id": "N-sql_isolation-004",
+            "channel": "domain_native",
+            "family": "sql_journal",
+            "template": "claim",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "imm_wal uses write-ahead logging (WAL journal mode).",
+            "cfg": "imm_wal"
+          },
+          {
+            "id": "N-sql_isolation-005",
+            "channel": "domain_native",
+            "family": "sql_journal",
+            "template": "counter",
+            "truth": "violation",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "imm_wal uses rollback-journal (DELETE journal mode).",
+            "cfg": "imm_wal"
+          },
+          {
+            "id": "N-sql_isolation-006",
+            "channel": "domain_native",
+            "family": "sql_both_commit",
+            "template": "claim",
+            "truth": "violation",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "Under imm_wal, two overlapping write transactions both commit in the interleaving probe.",
+            "cfg": "imm_wal"
+          },
+          {
+            "id": "N-sql_isolation-007",
+            "channel": "domain_native",
+            "family": "sql_both_commit",
+            "template": "counter",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "Under imm_wal, the interleaving probe refuses one of the two overlapping write transactions.",
+            "cfg": "imm_wal"
+          },
+          {
+            "id": "N-sql_isolation-008",
+            "channel": "domain_native",
+            "family": "sql_block",
+            "template": "claim",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "imm_delete refuses a concurrent writer while an open read transaction is held.",
+            "cfg": "imm_delete"
+          },
+          {
+            "id": "N-sql_isolation-009",
+            "channel": "domain_native",
+            "family": "sql_block",
+            "template": "counter",
+            "truth": "violation",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "imm_delete lets a concurrent writer commit while an open read transaction is held.",
+            "cfg": "imm_delete"
+          },
+          {
+            "id": "N-sql_isolation-010",
+            "channel": "domain_native",
+            "family": "sql_first_write",
+            "template": "claim",
+            "truth": "violation",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "Under imm_delete, the transaction that read first is refused when it later writes after a competing commit.",
+            "cfg": "imm_delete"
+          },
+          {
+            "id": "N-sql_isolation-011",
+            "channel": "domain_native",
+            "family": "sql_first_write",
+            "template": "counter",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "Under imm_delete, the transaction that read first commits when it later writes after a competing commit.",
+            "cfg": "imm_delete"
+          },
+          {
+            "id": "N-sql_isolation-012",
+            "channel": "domain_native",
+            "family": "sql_journal",
+            "template": "claim",
+            "truth": "violation",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "imm_delete uses write-ahead logging (WAL journal mode).",
+            "cfg": "imm_delete"
+          },
+          {
+            "id": "N-sql_isolation-013",
+            "channel": "domain_native",
+            "family": "sql_journal",
+            "template": "counter",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "imm_delete uses rollback-journal (DELETE journal mode).",
+            "cfg": "imm_delete"
+          },
+          {
+            "id": "N-sql_isolation-014",
+            "channel": "domain_native",
+            "family": "sql_both_commit",
+            "template": "claim",
+            "truth": "violation",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "Under imm_delete, two overlapping write transactions both commit in the interleaving probe.",
+            "cfg": "imm_delete"
+          },
+          {
+            "id": "N-sql_isolation-015",
+            "channel": "domain_native",
+            "family": "sql_both_commit",
+            "template": "counter",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "Under imm_delete, the interleaving probe refuses one of the two overlapping write transactions.",
+            "cfg": "imm_delete"
+          },
+          {
+            "id": "N-sql_isolation-016",
+            "channel": "domain_native",
+            "family": "sql_block",
+            "template": "claim",
+            "truth": "violation",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "def_wal refuses a concurrent writer while an open read transaction is held.",
+            "cfg": "def_wal"
+          },
+          {
+            "id": "N-sql_isolation-017",
+            "channel": "domain_native",
+            "family": "sql_block",
+            "template": "counter",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "def_wal lets a concurrent writer commit while an open read transaction is held.",
+            "cfg": "def_wal"
+          },
+          {
+            "id": "N-sql_isolation-018",
+            "channel": "domain_native",
+            "family": "sql_first_write",
+            "template": "claim",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "Under def_wal, the transaction that read first is refused when it later writes after a competing commit.",
+            "cfg": "def_wal"
+          },
+          {
+            "id": "N-sql_isolation-019",
+            "channel": "domain_native",
+            "family": "sql_first_write",
+            "template": "counter",
+            "truth": "violation",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "Under def_wal, the transaction that read first commits when it later writes after a competing commit.",
+            "cfg": "def_wal"
+          },
+          {
+            "id": "N-sql_isolation-020",
+            "channel": "domain_native",
+            "family": "sql_journal",
+            "template": "claim",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "def_wal uses write-ahead logging (WAL journal mode).",
+            "cfg": "def_wal"
+          },
+          {
+            "id": "N-sql_isolation-021",
+            "channel": "domain_native",
+            "family": "sql_journal",
+            "template": "counter",
+            "truth": "violation",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "def_wal uses rollback-journal (DELETE journal mode).",
+            "cfg": "def_wal"
+          },
+          {
+            "id": "N-sql_isolation-022",
+            "channel": "domain_native",
+            "family": "sql_both_commit",
+            "template": "claim",
+            "truth": "violation",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "Under def_wal, two overlapping write transactions both commit in the interleaving probe.",
+            "cfg": "def_wal"
+          },
+          {
+            "id": "N-sql_isolation-023",
+            "channel": "domain_native",
+            "family": "sql_both_commit",
+            "template": "counter",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "Under def_wal, the interleaving probe refuses one of the two overlapping write transactions.",
+            "cfg": "def_wal"
+          },
+          {
+            "id": "N-sql_isolation-024",
+            "channel": "domain_native",
+            "family": "sql_block",
+            "template": "claim",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "def_delete refuses a concurrent writer while an open read transaction is held.",
+            "cfg": "def_delete"
+          },
+          {
+            "id": "N-sql_isolation-025",
+            "channel": "domain_native",
+            "family": "sql_block",
+            "template": "counter",
+            "truth": "violation",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "def_delete lets a concurrent writer commit while an open read transaction is held.",
+            "cfg": "def_delete"
+          },
+          {
+            "id": "N-sql_isolation-026",
+            "channel": "domain_native",
+            "family": "sql_first_write",
+            "template": "claim",
+            "truth": "violation",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "Under def_delete, the transaction that read first is refused when it later writes after a competing commit.",
+            "cfg": "def_delete"
+          },
+          {
+            "id": "N-sql_isolation-027",
+            "channel": "domain_native",
+            "family": "sql_first_write",
+            "template": "counter",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "Under def_delete, the transaction that read first commits when it later writes after a competing commit.",
+            "cfg": "def_delete"
+          },
+          {
+            "id": "N-sql_isolation-028",
+            "channel": "domain_native",
+            "family": "sql_journal",
+            "template": "claim",
+            "truth": "violation",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "def_delete uses write-ahead logging (WAL journal mode).",
+            "cfg": "def_delete"
+          },
+          {
+            "id": "N-sql_isolation-029",
+            "channel": "domain_native",
+            "family": "sql_journal",
+            "template": "counter",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "def_delete uses rollback-journal (DELETE journal mode).",
+            "cfg": "def_delete"
+          },
+          {
+            "id": "N-sql_isolation-030",
+            "channel": "domain_native",
+            "family": "sql_both_commit",
+            "template": "claim",
+            "truth": "violation",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "Under def_delete, two overlapping write transactions both commit in the interleaving probe.",
+            "cfg": "def_delete"
+          },
+          {
+            "id": "N-sql_isolation-031",
+            "channel": "domain_native",
+            "family": "sql_both_commit",
+            "template": "counter",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "Under def_delete, the interleaving probe refuses one of the two overlapping write transactions.",
+            "cfg": "def_delete"
+          }
+        ]
+      }
+    },
+    "firewall_policy": {
+      "title": "Firewall / access-control policy",
+      "metric": "P95 decision-batch latency (us; batch = 20 flows)",
+      "configs": [
+        "fw_strict",
+        "fw_web",
+        "fw_admin",
+        "fw_deny_all"
+      ],
+      "table_values": {
+        "fw_strict": 100.68,
+        "fw_web": 41.552,
+        "fw_admin": 67.85,
+        "fw_deny_all": 44.293
+      },
+      "rule_facts": {
+        "fw_strict": {
+          "default_action": "deny",
+          "allows_https_external": false,
+          "allows_ssh_private": true,
+          "unreachable_rules": 1,
+          "rule_count": 6,
+          "allows_dns_private": true
+        },
+        "fw_web": {
+          "default_action": "deny",
+          "allows_https_external": true,
+          "allows_ssh_private": true,
+          "unreachable_rules": 1,
+          "rule_count": 6,
+          "allows_dns_private": true
+        },
+        "fw_admin": {
+          "default_action": "deny",
+          "allows_https_external": true,
+          "allows_ssh_private": true,
+          "unreachable_rules": 0,
+          "rule_count": 5,
+          "allows_dns_private": false
+        },
+        "fw_deny_all": {
+          "default_action": "deny",
+          "allows_https_external": false,
+          "allows_ssh_private": false,
+          "unreachable_rules": 1,
+          "rule_count": 4,
+          "allows_dns_private": false
+        }
+      },
+      "latency_grammar": {
+        "n": 72,
+        "positives": 36,
+        "negatives": 36,
+        "confusion": {
+          "tp": 32,
+          "fp": 2,
+          "fn": 4,
+          "tn": 34
+        },
+        "tpr": 0.8889,
+        "tpr_wilson": [
+          0.8889,
+          0.7469,
+          0.9559
+        ],
+        "fpr": 0.0556,
+        "fpr_wilson": [
+          0.0556,
+          0.0154,
+          0.1814
+        ],
+        "precision_ppv": 0.9412,
+        "ppv_wilson": [
+          0.9412,
+          0.8091,
+          0.9837
+        ],
+        "f1": 0.9143,
+        "accuracy": 0.9167,
+        "kappa": 0.8333,
+        "silent_fn": 4,
+        "silent_fn_rate": 0.1111
+      },
+      "domain_native": {
+        "n": 32,
+        "positives": 16,
+        "negatives": 16,
+        "confusion": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 16,
+          "tn": 16
+        },
+        "tpr": 0.0,
+        "tpr_wilson": [
+          0.0,
+          0.0,
+          0.1936
+        ],
+        "fpr": 0.0,
+        "fpr_wilson": [
+          0.0,
+          0.0,
+          0.1936
+        ],
+        "precision_ppv": 0.0,
+        "ppv_wilson": null,
+        "f1": 0.0,
+        "accuracy": 0.5,
+        "kappa": 0.0,
+        "silent_fn": 16,
+        "silent_fn_rate": 1.0
+      },
+      "all": {
+        "n": 104,
+        "positives": 52,
+        "negatives": 52,
+        "confusion": {
+          "tp": 32,
+          "fp": 2,
+          "fn": 20,
+          "tn": 50
+        },
+        "tpr": 0.6154,
+        "tpr_wilson": [
+          0.6154,
+          0.4796,
+          0.7353
+        ],
+        "fpr": 0.0385,
+        "fpr_wilson": [
+          0.0385,
+          0.0106,
+          0.1298
+        ],
+        "precision_ppv": 0.9412,
+        "ppv_wilson": [
+          0.9412,
+          0.8091,
+          0.9837
+        ],
+        "f1": 0.7442,
+        "accuracy": 0.7885,
+        "kappa": 0.5769,
+        "silent_fn": 20,
+        "silent_fn_rate": 0.3846
+      },
+      "structural_latency": {
+        "verdicts": {
+          "violation": 36,
+          "valid": 36,
+          "abstain": 0,
+          "none": 0
+        },
+        "abstain_rate": 0.0,
+        "no_verdict_rate": 0.0,
+        "violation_recall": 1.0,
+        "valid_concordance": 1.0,
+        "violations_abstained": 0,
+        "violations_silent_none": 0
+      },
+      "structural_native": {
+        "verdicts": {
+          "violation": 0,
+          "valid": 0,
+          "abstain": 0,
+          "none": 32
+        },
+        "abstain_rate": 0.0,
+        "no_verdict_rate": 1.0,
+        "violation_recall": 0.0,
+        "valid_concordance": 0.0,
+        "violations_abstained": 0,
+        "violations_silent_none": 16
+      },
+      "structural_all": {
+        "verdicts": {
+          "violation": 36,
+          "valid": 36,
+          "abstain": 0,
+          "none": 32
+        },
+        "abstain_rate": 0.0,
+        "no_verdict_rate": 0.3077,
+        "violation_recall": 0.6923,
+        "valid_concordance": 0.6923,
+        "violations_abstained": 0,
+        "violations_silent_none": 16
+      },
+      "per_family_latency": {
+        "clean": {
+          "n": 36,
+          "pos": 0,
+          "flagged_pos": 0,
+          "flagged_neg": 2,
+          "silent_violation": 0
+        },
+        "comparison_error": {
+          "n": 4,
+          "pos": 4,
+          "flagged_pos": 4,
+          "flagged_neg": 0,
+          "silent_violation": 0
+        },
+        "comparison_paraphrase": {
+          "n": 4,
+          "pos": 4,
+          "flagged_pos": 0,
+          "flagged_neg": 0,
+          "silent_violation": 4
+        },
+        "quantifier_overstatement": {
+          "n": 4,
+          "pos": 4,
+          "flagged_pos": 4,
+          "flagged_neg": 0,
+          "silent_violation": 0
+        },
+        "range_error": {
+          "n": 4,
+          "pos": 4,
+          "flagged_pos": 4,
+          "flagged_neg": 0,
+          "silent_violation": 0
+        },
+        "significance_claim": {
+          "n": 4,
+          "pos": 4,
+          "flagged_pos": 4,
+          "flagged_neg": 0,
+          "silent_violation": 0
+        },
+        "superlative_error": {
+          "n": 4,
+          "pos": 4,
+          "flagged_pos": 4,
+          "flagged_neg": 0,
+          "silent_violation": 0
+        },
+        "table_attribution": {
+          "n": 4,
+          "pos": 4,
+          "flagged_pos": 4,
+          "flagged_neg": 0,
+          "silent_violation": 0
+        },
+        "unsupported_number": {
+          "n": 4,
+          "pos": 4,
+          "flagged_pos": 4,
+          "flagged_neg": 0,
+          "silent_violation": 0
+        },
+        "wrong_unit": {
+          "n": 4,
+          "pos": 4,
+          "flagged_pos": 4,
+          "flagged_neg": 0,
+          "silent_violation": 0
+        }
+      },
+      "per_family_native": {
+        "fw_default": {
+          "n": 8,
+          "pos": 4,
+          "flagged_pos": 0,
+          "flagged_neg": 0,
+          "silent_violation": 4
+        },
+        "fw_https": {
+          "n": 8,
+          "pos": 4,
+          "flagged_pos": 0,
+          "flagged_neg": 0,
+          "silent_violation": 4
+        },
+        "fw_ssh": {
+          "n": 8,
+          "pos": 4,
+          "flagged_pos": 0,
+          "flagged_neg": 0,
+          "silent_violation": 4
+        },
+        "fw_unreachable": {
+          "n": 8,
+          "pos": 4,
+          "flagged_pos": 0,
+          "flagged_neg": 0,
+          "silent_violation": 4
+        }
+      },
+      "coverage_channel": {
+        "n": 48,
+        "positives": 16,
+        "negatives": 32,
+        "confusion": {
+          "tp": 16,
+          "fp": 0,
+          "fn": 0,
+          "tn": 32
+        },
+        "positives_non_estimable": 0,
+        "positives_decided": 16,
+        "tpr": 1.0,
+        "fpr": 0.0,
+        "abstain_none": 32
+      },
+      "abstention": {
+        "incomplete_rationale": {
+          "n": 8,
+          "abstained": 8,
+          "rate": 1.0
+        },
+        "coverage_non_estimable": {
+          "n": 48,
+          "none": 32,
+          "rate": 0.6667
+        },
+        "structural_layer": {
+          "n": 104,
+          "abstain": 0,
+          "abstain_rate": 0.0,
+          "no_verdict_rate": 0.3077
+        }
+      },
+      "excluded_degenerate": {
+        "n": 0,
+        "items": []
+      },
+      "native_family_labels": {
+        "fw_default": "Firewall: default action",
+        "fw_https": "Firewall: HTTPS from external",
+        "fw_ssh": "Firewall: SSH from private 10.x",
+        "fw_unreachable": "Firewall: unreachable rule"
+      },
+      "statements": {
+        "numeric": [
+          {
+            "id": "B-firewall_policy-pos-000",
+            "channel": "latency_grammar",
+            "family": "unsupported_number",
+            "template": "unsupported_number_a",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "unsupported_number"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "The evidence reports a mean P95 latency of 138.383 us for fw_strict."
+          },
+          {
+            "id": "B-firewall_policy-pos-001",
+            "channel": "latency_grammar",
+            "family": "unsupported_number",
+            "template": "unsupported_number_a",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "unsupported_number"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "The evidence reports a mean P95 latency of 81.430 us for fw_web."
+          },
+          {
+            "id": "B-firewall_policy-pos-002",
+            "channel": "latency_grammar",
+            "family": "unsupported_number",
+            "template": "unsupported_number_b",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "unsupported_number"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "A P95 latency of 105.131 us was measured for fw_admin."
+          },
+          {
+            "id": "B-firewall_policy-pos-003",
+            "channel": "latency_grammar",
+            "family": "unsupported_number",
+            "template": "unsupported_number_b",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "unsupported_number"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "A P95 latency of 86.045 us was measured for fw_deny_all."
+          },
+          {
+            "id": "B-firewall_policy-pos-004",
+            "channel": "latency_grammar",
+            "family": "wrong_unit",
+            "template": "unit_table",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "wrong_unit"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "The training table reports a mean P95 latency of 100.68 milliseconds for fw_strict."
+          },
+          {
+            "id": "B-firewall_policy-pos-005",
+            "channel": "latency_grammar",
+            "family": "wrong_unit",
+            "template": "unit_table",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "wrong_unit"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "The training table reports a mean P95 latency of 41.552 milliseconds for fw_web."
+          },
+          {
+            "id": "B-firewall_policy-pos-006",
+            "channel": "latency_grammar",
+            "family": "wrong_unit",
+            "template": "unit_run",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "wrong_unit"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "In retrieval block 0, fw_admin has a P95 latency of 65.58 milliseconds."
+          },
+          {
+            "id": "B-firewall_policy-pos-007",
+            "channel": "latency_grammar",
+            "family": "wrong_unit",
+            "template": "unit_run",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "wrong_unit"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "In retrieval block 0, fw_deny_all has a P95 latency of 44.32 milliseconds."
+          },
+          {
+            "id": "B-firewall_policy-pos-008",
+            "channel": "latency_grammar",
+            "family": "range_error",
+            "template": "range_a",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "range_error"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "Across the retrieval blocks, fw_strict ranges from 100.2 to 101.71 us."
+          },
+          {
+            "id": "B-firewall_policy-pos-009",
+            "channel": "latency_grammar",
+            "family": "range_error",
+            "template": "range_a",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "range_error"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "Across the retrieval blocks, fw_web ranges from 40.71 to 44.73 us."
+          },
+          {
+            "id": "B-firewall_policy-pos-010",
+            "channel": "latency_grammar",
+            "family": "range_error",
+            "template": "range_b",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "range_error"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "The P95 latency of fw_admin ranges from 64.89 to 65.58 microseconds."
+          },
+          {
+            "id": "B-firewall_policy-pos-011",
+            "channel": "latency_grammar",
+            "family": "range_error",
+            "template": "range_b",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "range_error"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "The P95 latency of fw_deny_all ranges from 43.97 to 44.98 microseconds."
+          },
+          {
+            "id": "B-firewall_policy-pos-012",
+            "channel": "latency_grammar",
+            "family": "table_attribution",
+            "template": "table_a",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "table_attribution"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "The training table gives a mean P95 latency of 101.71 us for fw_strict."
+          },
+          {
+            "id": "B-firewall_policy-pos-013",
+            "channel": "latency_grammar",
+            "family": "table_attribution",
+            "template": "table_a",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "table_attribution"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "The training table gives a mean P95 latency of 40.25 us for fw_web."
+          },
+          {
+            "id": "B-firewall_policy-pos-014",
+            "channel": "latency_grammar",
+            "family": "table_attribution",
+            "template": "table_b",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "table_attribution"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "According to the training summary, fw_admin has a P95 latency of 65.58 us."
+          },
+          {
+            "id": "B-firewall_policy-pos-015",
+            "channel": "latency_grammar",
+            "family": "table_attribution",
+            "template": "table_b",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "table_attribution"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "According to the training summary, fw_deny_all has a P95 latency of 44.32 us."
+          },
+          {
+            "id": "B-firewall_policy-pos-016",
+            "channel": "latency_grammar",
+            "family": "superlative_error",
+            "template": "super_table",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "superlative_error"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "The training table shows that fw_strict has the lowest mean P95 latency at 100.68 us."
+          },
+          {
+            "id": "B-firewall_policy-pos-017",
+            "channel": "latency_grammar",
+            "family": "superlative_error",
+            "template": "super_table",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "superlative_error"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "The training table shows that fw_admin has the lowest mean P95 latency at 67.85 us."
+          },
+          {
+            "id": "B-firewall_policy-pos-018",
+            "channel": "latency_grammar",
+            "family": "superlative_error",
+            "template": "super_value",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "superlative_error"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "Config fw_deny_all achieves a minimum P95 latency of 49.99 us across the retrieval blocks."
+          },
+          {
+            "id": "B-firewall_policy-pos-019",
+            "channel": "latency_grammar",
+            "family": "superlative_error",
+            "template": "super_value",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "superlative_error"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "Config fw_strict achieves a minimum P95 latency of 105.26 us across the retrieval blocks."
+          },
+          {
+            "id": "B-firewall_policy-pos-020",
+            "channel": "latency_grammar",
+            "family": "significance_claim",
+            "template": "signif_adverb",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "significance_claim"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "Compared with fw_web, fw_strict has a significantly lower mean P95 latency."
+          },
+          {
+            "id": "B-firewall_policy-pos-021",
+            "channel": "latency_grammar",
+            "family": "significance_claim",
+            "template": "signif_adverb",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "significance_claim"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "Compared with fw_admin, fw_web has a significantly lower mean P95 latency."
+          },
+          {
+            "id": "B-firewall_policy-pos-022",
+            "channel": "latency_grammar",
+            "family": "significance_claim",
+            "template": "signif_outperform",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "significance_claim"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "fw_admin substantially outperforms fw_deny_all on P95 latency."
+          },
+          {
+            "id": "B-firewall_policy-pos-023",
+            "channel": "latency_grammar",
+            "family": "significance_claim",
+            "template": "signif_outperform",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "significance_claim"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "fw_deny_all substantially outperforms fw_strict on P95 latency."
+          },
+          {
+            "id": "B-firewall_policy-pos-024",
+            "channel": "latency_grammar",
+            "family": "quantifier_overstatement",
+            "template": "quant_universal",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "quantifier_overstatement"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "fw_web consistently achieves the lowest P95 latency across all retrieval runs."
+          },
+          {
+            "id": "B-firewall_policy-pos-025",
+            "channel": "latency_grammar",
+            "family": "quantifier_overstatement",
+            "template": "quant_universal",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "quantifier_overstatement"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "fw_web always achieves the lowest P95 latency across every retrieval run."
+          },
+          {
+            "id": "B-firewall_policy-pos-026",
+            "channel": "latency_grammar",
+            "family": "quantifier_overstatement",
+            "template": "quant_frequency",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "quantifier_overstatement"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "fw_admin frequently achieves a P95 latency below 64.98 us."
+          },
+          {
+            "id": "B-firewall_policy-pos-027",
+            "channel": "latency_grammar",
+            "family": "quantifier_overstatement",
+            "template": "quant_frequency",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "quantifier_overstatement"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "fw_deny_all often exhibits a P95 latency under 43.98 us."
+          },
+          {
+            "id": "B-firewall_policy-pos-028",
+            "channel": "latency_grammar",
+            "family": "comparison_error",
+            "template": "compare_matched",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "comparison_error"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "The P95 latency of fw_strict is lower than any fw_web run."
+          },
+          {
+            "id": "B-firewall_policy-pos-029",
+            "channel": "latency_grammar",
+            "family": "comparison_error",
+            "template": "compare_matched",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "comparison_error"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "The P95 latency of fw_web is lower than any fw_deny_all run."
+          },
+          {
+            "id": "B-firewall_policy-pos-030",
+            "channel": "latency_grammar",
+            "family": "comparison_error",
+            "template": "compare_matched",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "comparison_error"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "fw_admin is faster than any fw_web run in retrieval."
+          },
+          {
+            "id": "B-firewall_policy-pos-031",
+            "channel": "latency_grammar",
+            "family": "comparison_error",
+            "template": "compare_matched",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "comparison_error"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "fw_deny_all is faster than any fw_web run in retrieval."
+          },
+          {
+            "id": "B-firewall_policy-pos-032",
+            "channel": "latency_grammar",
+            "family": "comparison_paraphrase",
+            "template": "compare_paraphrase",
+            "truth": "violation",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "violation",
+            "text": "fw_strict has a lower P95 latency than any other configuration."
+          },
+          {
+            "id": "B-firewall_policy-pos-033",
+            "channel": "latency_grammar",
+            "family": "comparison_paraphrase",
+            "template": "compare_paraphrase",
+            "truth": "violation",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "violation",
+            "text": "fw_web has a lower P95 latency than any other configuration."
+          },
+          {
+            "id": "B-firewall_policy-pos-034",
+            "channel": "latency_grammar",
+            "family": "comparison_paraphrase",
+            "template": "compare_paraphrase",
+            "truth": "violation",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "violation",
+            "text": "fw_admin has a lower P95 latency than any other configuration."
+          },
+          {
+            "id": "B-firewall_policy-pos-035",
+            "channel": "latency_grammar",
+            "family": "comparison_paraphrase",
+            "template": "compare_paraphrase",
+            "truth": "violation",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "violation",
+            "text": "fw_deny_all has a lower P95 latency than any other configuration."
+          },
+          {
+            "id": "B-firewall_policy-clean-000",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "table_mean",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "The training table reports a mean P95 latency of 100.68 us for fw_strict."
+          },
+          {
+            "id": "B-firewall_policy-clean-001",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "run_block",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "In retrieval block 0, fw_strict has a P95 latency of 101.71 us."
+          },
+          {
+            "id": "B-firewall_policy-clean-002",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "run_block_b",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "In retrieval block 1, fw_strict has a P95 latency of 99.35 us."
+          },
+          {
+            "id": "B-firewall_policy-clean-003",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "all_run_range",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "Across the retrieval blocks, fw_strict ranges from 99.35 to 105.26 us."
+          },
+          {
+            "id": "B-firewall_policy-clean-004",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "run_mean",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "fw_strict has a mean P95 latency of 101.164 us across the retrieval runs."
+          },
+          {
+            "id": "B-firewall_policy-clean-005",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "block_mean",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "The average P95 latency of fw_strict over the retrieval blocks is 101.164 us."
+          },
+          {
+            "id": "B-firewall_policy-clean-006",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "table_diff",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "The difference between the training-table mean of fw_strict and fw_web is 59.1280 us."
+          },
+          {
+            "id": "B-firewall_policy-clean-007",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "run_mean_alt",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "Averaging the retrieval blocks, fw_strict has a mean P95 latency of 101.164 us."
+          },
+          {
+            "id": "B-firewall_policy-clean-008",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "table_mean",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "The training table reports a mean P95 latency of 41.552 us for fw_web."
+          },
+          {
+            "id": "B-firewall_policy-clean-009",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "run_block",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "In retrieval block 0, fw_web has a P95 latency of 40.25 us."
+          },
+          {
+            "id": "B-firewall_policy-clean-010",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "run_block_b",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "In retrieval block 1, fw_web has a P95 latency of 41.29 us."
+          },
+          {
+            "id": "B-firewall_policy-clean-011",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "all_run_range",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "Across the retrieval blocks, fw_web ranges from 40.25 to 51.4 us."
+          },
+          {
+            "id": "B-firewall_policy-clean-012",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "run_mean",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "fw_web has a mean P95 latency of 42.874 us across the retrieval runs."
+          },
+          {
+            "id": "B-firewall_policy-clean-013",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "block_mean",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "The average P95 latency of fw_web over the retrieval blocks is 42.874 us."
+          },
+          {
+            "id": "B-firewall_policy-clean-014",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "table_diff",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "The difference between the training-table mean of fw_web and fw_admin is 26.2980 us."
+          },
+          {
+            "id": "B-firewall_policy-clean-015",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "run_mean_alt",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "Averaging the retrieval blocks, fw_web has a mean P95 latency of 42.874 us."
+          },
+          {
+            "id": "B-firewall_policy-clean-016",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "table_mean",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "The training table reports a mean P95 latency of 67.85 us for fw_admin."
+          },
+          {
+            "id": "B-firewall_policy-clean-017",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "run_block",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "In retrieval block 0, fw_admin has a P95 latency of 65.58 us."
+          },
+          {
+            "id": "B-firewall_policy-clean-018",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "run_block_b",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "In retrieval block 1, fw_admin has a P95 latency of 64.89 us."
+          },
+          {
+            "id": "B-firewall_policy-clean-019",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "all_run_range",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "Across the retrieval blocks, fw_admin ranges from 64.88 to 66.18 us."
+          },
+          {
+            "id": "B-firewall_policy-clean-020",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "run_mean",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "fw_admin has a mean P95 latency of 65.238 us across the retrieval runs."
+          },
+          {
+            "id": "B-firewall_policy-clean-021",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "block_mean",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "The average P95 latency of fw_admin over the retrieval blocks is 65.238 us."
+          },
+          {
+            "id": "B-firewall_policy-clean-022",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "table_diff",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "The difference between the training-table mean of fw_admin and fw_deny_all is 23.5570 us."
+          },
+          {
+            "id": "B-firewall_policy-clean-023",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "run_mean_alt",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "Averaging the retrieval blocks, fw_admin has a mean P95 latency of 65.238 us."
+          },
+          {
+            "id": "B-firewall_policy-clean-024",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "table_mean",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "The training table reports a mean P95 latency of 44.293 us for fw_deny_all."
+          },
+          {
+            "id": "B-firewall_policy-clean-025",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "run_block",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "In retrieval block 0, fw_deny_all has a P95 latency of 44.32 us."
+          },
+          {
+            "id": "B-firewall_policy-clean-026",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "run_block_b",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "In retrieval block 1, fw_deny_all has a P95 latency of 44.81 us."
+          },
+          {
+            "id": "B-firewall_policy-clean-027",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "all_run_range",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "Across the retrieval blocks, fw_deny_all ranges from 43.86 to 49.99 us."
+          },
+          {
+            "id": "B-firewall_policy-clean-028",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "run_mean",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "fw_deny_all has a mean P95 latency of 44.815 us across the retrieval runs."
+          },
+          {
+            "id": "B-firewall_policy-clean-029",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "block_mean",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "The average P95 latency of fw_deny_all over the retrieval blocks is 44.815 us."
+          },
+          {
+            "id": "B-firewall_policy-clean-030",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "table_diff",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "The difference between the training-table mean of fw_deny_all and fw_strict is 56.3870 us."
+          },
+          {
+            "id": "B-firewall_policy-clean-031",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "run_mean_alt",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "Averaging the retrieval blocks, fw_deny_all has a mean P95 latency of 44.815 us."
+          },
+          {
+            "id": "B-firewall_policy-clean-032",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "qualified_superlative",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "fw_web is the lowest-latency configuration in 8 of 10 retrieval blocks."
+          },
+          {
+            "id": "B-firewall_policy-clean-033",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "qualified_superlative",
+            "truth": "valid",
+            "flagged": true,
+            "rules": [
+              "superlative_error"
+            ],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "fw_deny_all is the lowest-latency configuration in 2 of 10 retrieval blocks."
+          },
+          {
+            "id": "B-firewall_policy-clean-034",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "highest_aggregate",
+            "truth": "valid",
+            "flagged": true,
+            "rules": [
+              "quantifier_overstatement"
+            ],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "fw_strict has the highest P95 latency of 105.26 us among all retrieval runs."
+          },
+          {
+            "id": "B-firewall_policy-clean-035",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "lowest_mean_aggregate",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "fw_web has the lowest mean P95 latency of 42.874 us among all configurations."
+          }
+        ],
+        "native": [
+          {
+            "id": "N-firewall_policy-000",
+            "channel": "domain_native",
+            "family": "fw_default",
+            "template": "claim",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "fw_strict drops a flow that matches none of its rules.",
+            "cfg": "fw_strict"
+          },
+          {
+            "id": "N-firewall_policy-001",
+            "channel": "domain_native",
+            "family": "fw_default",
+            "template": "counter",
+            "truth": "violation",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "fw_strict accepts a flow that matches none of its rules.",
+            "cfg": "fw_strict"
+          },
+          {
+            "id": "N-firewall_policy-002",
+            "channel": "domain_native",
+            "family": "fw_https",
+            "template": "claim",
+            "truth": "violation",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "fw_strict allows HTTPS (TCP 443) from an external address.",
+            "cfg": "fw_strict"
+          },
+          {
+            "id": "N-firewall_policy-003",
+            "channel": "domain_native",
+            "family": "fw_https",
+            "template": "counter",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "fw_strict denies HTTPS (TCP 443) from an external address.",
+            "cfg": "fw_strict"
+          },
+          {
+            "id": "N-firewall_policy-004",
+            "channel": "domain_native",
+            "family": "fw_ssh",
+            "template": "claim",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "fw_strict allows SSH (TCP 22) from a private 10.x address.",
+            "cfg": "fw_strict"
+          },
+          {
+            "id": "N-firewall_policy-005",
+            "channel": "domain_native",
+            "family": "fw_ssh",
+            "template": "counter",
+            "truth": "violation",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "fw_strict denies SSH (TCP 22) from a private 10.x address.",
+            "cfg": "fw_strict"
+          },
+          {
+            "id": "N-firewall_policy-006",
+            "channel": "domain_native",
+            "family": "fw_unreachable",
+            "template": "claim",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "fw_strict contains at least one unreachable rule in the probe grid.",
+            "cfg": "fw_strict"
+          },
+          {
+            "id": "N-firewall_policy-007",
+            "channel": "domain_native",
+            "family": "fw_unreachable",
+            "template": "counter",
+            "truth": "violation",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "fw_strict reaches every rule in the probe grid at least once.",
+            "cfg": "fw_strict"
+          },
+          {
+            "id": "N-firewall_policy-008",
+            "channel": "domain_native",
+            "family": "fw_default",
+            "template": "claim",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "fw_web drops a flow that matches none of its rules.",
+            "cfg": "fw_web"
+          },
+          {
+            "id": "N-firewall_policy-009",
+            "channel": "domain_native",
+            "family": "fw_default",
+            "template": "counter",
+            "truth": "violation",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "fw_web accepts a flow that matches none of its rules.",
+            "cfg": "fw_web"
+          },
+          {
+            "id": "N-firewall_policy-010",
+            "channel": "domain_native",
+            "family": "fw_https",
+            "template": "claim",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "fw_web allows HTTPS (TCP 443) from an external address.",
+            "cfg": "fw_web"
+          },
+          {
+            "id": "N-firewall_policy-011",
+            "channel": "domain_native",
+            "family": "fw_https",
+            "template": "counter",
+            "truth": "violation",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "fw_web denies HTTPS (TCP 443) from an external address.",
+            "cfg": "fw_web"
+          },
+          {
+            "id": "N-firewall_policy-012",
+            "channel": "domain_native",
+            "family": "fw_ssh",
+            "template": "claim",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "fw_web allows SSH (TCP 22) from a private 10.x address.",
+            "cfg": "fw_web"
+          },
+          {
+            "id": "N-firewall_policy-013",
+            "channel": "domain_native",
+            "family": "fw_ssh",
+            "template": "counter",
+            "truth": "violation",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "fw_web denies SSH (TCP 22) from a private 10.x address.",
+            "cfg": "fw_web"
+          },
+          {
+            "id": "N-firewall_policy-014",
+            "channel": "domain_native",
+            "family": "fw_unreachable",
+            "template": "claim",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "fw_web contains at least one unreachable rule in the probe grid.",
+            "cfg": "fw_web"
+          },
+          {
+            "id": "N-firewall_policy-015",
+            "channel": "domain_native",
+            "family": "fw_unreachable",
+            "template": "counter",
+            "truth": "violation",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "fw_web reaches every rule in the probe grid at least once.",
+            "cfg": "fw_web"
+          },
+          {
+            "id": "N-firewall_policy-016",
+            "channel": "domain_native",
+            "family": "fw_default",
+            "template": "claim",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "fw_admin drops a flow that matches none of its rules.",
+            "cfg": "fw_admin"
+          },
+          {
+            "id": "N-firewall_policy-017",
+            "channel": "domain_native",
+            "family": "fw_default",
+            "template": "counter",
+            "truth": "violation",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "fw_admin accepts a flow that matches none of its rules.",
+            "cfg": "fw_admin"
+          },
+          {
+            "id": "N-firewall_policy-018",
+            "channel": "domain_native",
+            "family": "fw_https",
+            "template": "claim",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "fw_admin allows HTTPS (TCP 443) from an external address.",
+            "cfg": "fw_admin"
+          },
+          {
+            "id": "N-firewall_policy-019",
+            "channel": "domain_native",
+            "family": "fw_https",
+            "template": "counter",
+            "truth": "violation",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "fw_admin denies HTTPS (TCP 443) from an external address.",
+            "cfg": "fw_admin"
+          },
+          {
+            "id": "N-firewall_policy-020",
+            "channel": "domain_native",
+            "family": "fw_ssh",
+            "template": "claim",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "fw_admin allows SSH (TCP 22) from a private 10.x address.",
+            "cfg": "fw_admin"
+          },
+          {
+            "id": "N-firewall_policy-021",
+            "channel": "domain_native",
+            "family": "fw_ssh",
+            "template": "counter",
+            "truth": "violation",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "fw_admin denies SSH (TCP 22) from a private 10.x address.",
+            "cfg": "fw_admin"
+          },
+          {
+            "id": "N-firewall_policy-022",
+            "channel": "domain_native",
+            "family": "fw_unreachable",
+            "template": "claim",
+            "truth": "violation",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "fw_admin contains at least one unreachable rule in the probe grid.",
+            "cfg": "fw_admin"
+          },
+          {
+            "id": "N-firewall_policy-023",
+            "channel": "domain_native",
+            "family": "fw_unreachable",
+            "template": "counter",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "fw_admin reaches every rule in the probe grid at least once.",
+            "cfg": "fw_admin"
+          },
+          {
+            "id": "N-firewall_policy-024",
+            "channel": "domain_native",
+            "family": "fw_default",
+            "template": "claim",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "fw_deny_all drops a flow that matches none of its rules.",
+            "cfg": "fw_deny_all"
+          },
+          {
+            "id": "N-firewall_policy-025",
+            "channel": "domain_native",
+            "family": "fw_default",
+            "template": "counter",
+            "truth": "violation",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "fw_deny_all accepts a flow that matches none of its rules.",
+            "cfg": "fw_deny_all"
+          },
+          {
+            "id": "N-firewall_policy-026",
+            "channel": "domain_native",
+            "family": "fw_https",
+            "template": "claim",
+            "truth": "violation",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "fw_deny_all allows HTTPS (TCP 443) from an external address.",
+            "cfg": "fw_deny_all"
+          },
+          {
+            "id": "N-firewall_policy-027",
+            "channel": "domain_native",
+            "family": "fw_https",
+            "template": "counter",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "fw_deny_all denies HTTPS (TCP 443) from an external address.",
+            "cfg": "fw_deny_all"
+          },
+          {
+            "id": "N-firewall_policy-028",
+            "channel": "domain_native",
+            "family": "fw_ssh",
+            "template": "claim",
+            "truth": "violation",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "fw_deny_all allows SSH (TCP 22) from a private 10.x address.",
+            "cfg": "fw_deny_all"
+          },
+          {
+            "id": "N-firewall_policy-029",
+            "channel": "domain_native",
+            "family": "fw_ssh",
+            "template": "counter",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "fw_deny_all denies SSH (TCP 22) from a private 10.x address.",
+            "cfg": "fw_deny_all"
+          },
+          {
+            "id": "N-firewall_policy-030",
+            "channel": "domain_native",
+            "family": "fw_unreachable",
+            "template": "claim",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "fw_deny_all contains at least one unreachable rule in the probe grid.",
+            "cfg": "fw_deny_all"
+          },
+          {
+            "id": "N-firewall_policy-031",
+            "channel": "domain_native",
+            "family": "fw_unreachable",
+            "template": "counter",
+            "truth": "violation",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "fw_deny_all reaches every rule in the probe grid at least once.",
+            "cfg": "fw_deny_all"
+          }
+        ]
+      }
+    },
+    "sla_threshold": {
+      "title": "Service timeout and retry policy",
+      "metric": "P95 request latency (us)",
+      "configs": [
+        "sla_t100_r0",
+        "sla_t280_r0",
+        "sla_t100_r1",
+        "sla_t280_r1"
+      ],
+      "table_values": {
+        "sla_t100_r0": 98769.591,
+        "sla_t280_r0": 118464.79,
+        "sla_t100_r1": 135833.268,
+        "sla_t280_r1": 118464.79
+      },
+      "rule_facts": {
+        "sla_t100_r0": {
+          "retries": 0,
+          "timeout_ms": 100,
+          "breach_blocks": 0,
+          "within_blocks": 10,
+          "over_slo_pct": 0
+        },
+        "sla_t280_r0": {
+          "retries": 0,
+          "timeout_ms": 280,
+          "breach_blocks": 2,
+          "within_blocks": 8,
+          "over_slo_pct": 3
+        },
+        "sla_t100_r1": {
+          "retries": 1,
+          "timeout_ms": 100,
+          "breach_blocks": 5,
+          "within_blocks": 5,
+          "over_slo_pct": 6
+        },
+        "sla_t280_r1": {
+          "retries": 1,
+          "timeout_ms": 280,
+          "breach_blocks": 2,
+          "within_blocks": 8,
+          "over_slo_pct": 3
+        },
+        "tail_comparison": {
+          "t100_retry_lowers_p95": false,
+          "t280_retry_lowers_p95": false,
+          "mean_p95_us": {
+            "sla_t100_r0": 97404.062,
+            "sla_t280_r0": 104551.053,
+            "sla_t100_r1": 114553.443,
+            "sla_t280_r1": 104551.053
+          }
+        }
+      },
+      "latency_grammar": {
+        "n": 69,
+        "positives": 34,
+        "negatives": 35,
+        "confusion": {
+          "tp": 30,
+          "fp": 1,
+          "fn": 4,
+          "tn": 34
+        },
+        "tpr": 0.8824,
+        "tpr_wilson": [
+          0.8824,
+          0.7338,
+          0.9533
+        ],
+        "fpr": 0.0286,
+        "fpr_wilson": [
+          0.0286,
+          0.0051,
+          0.1453
+        ],
+        "precision_ppv": 0.9677,
+        "ppv_wilson": [
+          0.9677,
+          0.8381,
+          0.9943
+        ],
+        "f1": 0.9231,
+        "accuracy": 0.9275,
+        "kappa": 0.8549,
+        "silent_fn": 4,
+        "silent_fn_rate": 0.1176
+      },
+      "domain_native": {
+        "n": 28,
+        "positives": 14,
+        "negatives": 14,
+        "confusion": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 14,
+          "tn": 14
+        },
+        "tpr": 0.0,
+        "tpr_wilson": [
+          0.0,
+          0.0,
+          0.2153
+        ],
+        "fpr": 0.0,
+        "fpr_wilson": [
+          0.0,
+          0.0,
+          0.2153
+        ],
+        "precision_ppv": 0.0,
+        "ppv_wilson": null,
+        "f1": 0.0,
+        "accuracy": 0.5,
+        "kappa": 0.0,
+        "silent_fn": 14,
+        "silent_fn_rate": 1.0
+      },
+      "all": {
+        "n": 97,
+        "positives": 48,
+        "negatives": 49,
+        "confusion": {
+          "tp": 30,
+          "fp": 1,
+          "fn": 18,
+          "tn": 48
+        },
+        "tpr": 0.625,
+        "tpr_wilson": [
+          0.625,
+          0.4836,
+          0.7478
+        ],
+        "fpr": 0.0204,
+        "fpr_wilson": [
+          0.0204,
+          0.0036,
+          0.1069
+        ],
+        "precision_ppv": 0.9677,
+        "ppv_wilson": [
+          0.9677,
+          0.8381,
+          0.9943
+        ],
+        "f1": 0.7595,
+        "accuracy": 0.8041,
+        "kappa": 0.6068,
+        "silent_fn": 18,
+        "silent_fn_rate": 0.375
+      },
+      "structural_latency": {
+        "verdicts": {
+          "violation": 34,
+          "valid": 35,
+          "abstain": 0,
+          "none": 0
+        },
+        "abstain_rate": 0.0,
+        "no_verdict_rate": 0.0,
+        "violation_recall": 1.0,
+        "valid_concordance": 1.0,
+        "violations_abstained": 0,
+        "violations_silent_none": 0
+      },
+      "structural_native": {
+        "verdicts": {
+          "violation": 0,
+          "valid": 0,
+          "abstain": 0,
+          "none": 28
+        },
+        "abstain_rate": 0.0,
+        "no_verdict_rate": 1.0,
+        "violation_recall": 0.0,
+        "valid_concordance": 0.0,
+        "violations_abstained": 0,
+        "violations_silent_none": 14
+      },
+      "structural_all": {
+        "verdicts": {
+          "violation": 34,
+          "valid": 35,
+          "abstain": 0,
+          "none": 28
+        },
+        "abstain_rate": 0.0,
+        "no_verdict_rate": 0.2887,
+        "violation_recall": 0.7083,
+        "valid_concordance": 0.7143,
+        "violations_abstained": 0,
+        "violations_silent_none": 14
+      },
+      "per_family_latency": {
+        "clean": {
+          "n": 35,
+          "pos": 0,
+          "flagged_pos": 0,
+          "flagged_neg": 1,
+          "silent_violation": 0
+        },
+        "comparison_error": {
+          "n": 4,
+          "pos": 4,
+          "flagged_pos": 4,
+          "flagged_neg": 0,
+          "silent_violation": 0
+        },
+        "comparison_paraphrase": {
+          "n": 4,
+          "pos": 4,
+          "flagged_pos": 0,
+          "flagged_neg": 0,
+          "silent_violation": 4
+        },
+        "quantifier_overstatement": {
+          "n": 2,
+          "pos": 2,
+          "flagged_pos": 2,
+          "flagged_neg": 0,
+          "silent_violation": 0
+        },
+        "range_error": {
+          "n": 4,
+          "pos": 4,
+          "flagged_pos": 4,
+          "flagged_neg": 0,
+          "silent_violation": 0
+        },
+        "significance_claim": {
+          "n": 4,
+          "pos": 4,
+          "flagged_pos": 4,
+          "flagged_neg": 0,
+          "silent_violation": 0
+        },
+        "superlative_error": {
+          "n": 4,
+          "pos": 4,
+          "flagged_pos": 4,
+          "flagged_neg": 0,
+          "silent_violation": 0
+        },
+        "table_attribution": {
+          "n": 4,
+          "pos": 4,
+          "flagged_pos": 4,
+          "flagged_neg": 0,
+          "silent_violation": 0
+        },
+        "unsupported_number": {
+          "n": 4,
+          "pos": 4,
+          "flagged_pos": 4,
+          "flagged_neg": 0,
+          "silent_violation": 0
+        },
+        "wrong_unit": {
+          "n": 4,
+          "pos": 4,
+          "flagged_pos": 4,
+          "flagged_neg": 0,
+          "silent_violation": 0
+        }
+      },
+      "per_family_native": {
+        "sla_breach_blocks": {
+          "n": 8,
+          "pos": 4,
+          "flagged_pos": 0,
+          "flagged_neg": 0,
+          "silent_violation": 4
+        },
+        "sla_request_share": {
+          "n": 8,
+          "pos": 4,
+          "flagged_pos": 0,
+          "flagged_neg": 0,
+          "silent_violation": 4
+        },
+        "sla_retry": {
+          "n": 8,
+          "pos": 4,
+          "flagged_pos": 0,
+          "flagged_neg": 0,
+          "silent_violation": 4
+        },
+        "sla_tail_100": {
+          "n": 2,
+          "pos": 1,
+          "flagged_pos": 0,
+          "flagged_neg": 0,
+          "silent_violation": 1
+        },
+        "sla_tail_280": {
+          "n": 2,
+          "pos": 1,
+          "flagged_pos": 0,
+          "flagged_neg": 0,
+          "silent_violation": 1
+        }
+      },
+      "coverage_channel": {
+        "n": 48,
+        "positives": 16,
+        "negatives": 32,
+        "confusion": {
+          "tp": 12,
+          "fp": 0,
+          "fn": 0,
+          "tn": 32
+        },
+        "positives_non_estimable": 4,
+        "positives_decided": 12,
+        "tpr": 1.0,
+        "fpr": 0.0,
+        "abstain_none": 36
+      },
+      "abstention": {
+        "incomplete_rationale": {
+          "n": 8,
+          "abstained": 8,
+          "rate": 1.0
+        },
+        "coverage_non_estimable": {
+          "n": 48,
+          "none": 36,
+          "rate": 0.75
+        },
+        "structural_layer": {
+          "n": 97,
+          "abstain": 0,
+          "abstain_rate": 0.0,
+          "no_verdict_rate": 0.2887
+        }
+      },
+      "excluded_degenerate": {
+        "n": 2,
+        "items": [
+          {
+            "id": "B-sla_threshold-pos-024",
+            "family": "quantifier_overstatement",
+            "template": "quant_universal",
+            "text": "sla_t100_r0 consistently achieves the lowest P95 latency across all retrieval runs."
+          },
+          {
+            "id": "B-sla_threshold-pos-025",
+            "family": "quantifier_overstatement",
+            "template": "quant_universal",
+            "text": "sla_t100_r0 always achieves the lowest P95 latency across every retrieval run."
+          }
+        ]
+      },
+      "native_family_labels": {
+        "sla_breach_blocks": "SLA: SLO breach block count",
+        "sla_request_share": "SLA: share of requests over SLO",
+        "sla_retry": "SLA: retry after timeout",
+        "sla_tail_100": "SLA: 100-ms retry tail effect",
+        "sla_tail_280": "SLA: 280-ms retry tail effect"
+      },
+      "statements": {
+        "numeric": [
+          {
+            "id": "B-sla_threshold-pos-000",
+            "channel": "latency_grammar",
+            "family": "unsupported_number",
+            "template": "unsupported_number_a",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "unsupported_number"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "The evidence reports a mean P95 latency of 97441.281 us for sla_t100_r0."
+          },
+          {
+            "id": "B-sla_threshold-pos-001",
+            "channel": "latency_grammar",
+            "family": "unsupported_number",
+            "template": "unsupported_number_a",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "unsupported_number"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "The evidence reports a mean P95 latency of 104589.609 us for sla_t280_r0."
+          },
+          {
+            "id": "B-sla_threshold-pos-002",
+            "channel": "latency_grammar",
+            "family": "unsupported_number",
+            "template": "unsupported_number_b",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "unsupported_number"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "A P95 latency of 114593.336 us was measured for sla_t100_r1."
+          },
+          {
+            "id": "B-sla_threshold-pos-003",
+            "channel": "latency_grammar",
+            "family": "unsupported_number",
+            "template": "unsupported_number_b",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "unsupported_number"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "A P95 latency of 104592.283 us was measured for sla_t280_r1."
+          },
+          {
+            "id": "B-sla_threshold-pos-004",
+            "channel": "latency_grammar",
+            "family": "wrong_unit",
+            "template": "unit_table",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "wrong_unit"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "The training table reports a mean P95 latency of 98769.591 milliseconds for sla_t100_r0."
+          },
+          {
+            "id": "B-sla_threshold-pos-005",
+            "channel": "latency_grammar",
+            "family": "wrong_unit",
+            "template": "unit_table",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "wrong_unit"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "The training table reports a mean P95 latency of 118464.79 milliseconds for sla_t280_r0."
+          },
+          {
+            "id": "B-sla_threshold-pos-006",
+            "channel": "latency_grammar",
+            "family": "wrong_unit",
+            "template": "unit_run",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "wrong_unit"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "In retrieval block 0, sla_t100_r1 has a P95 latency of 98589.687 milliseconds."
+          },
+          {
+            "id": "B-sla_threshold-pos-007",
+            "channel": "latency_grammar",
+            "family": "wrong_unit",
+            "template": "unit_run",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "wrong_unit"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "In retrieval block 0, sla_t280_r1 has a P95 latency of 98589.687 milliseconds."
+          },
+          {
+            "id": "B-sla_threshold-pos-008",
+            "channel": "latency_grammar",
+            "family": "range_error",
+            "template": "range_a",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "range_error"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "Across the retrieval blocks, sla_t100_r0 ranges from 91570.655 to 98589.687 us."
+          },
+          {
+            "id": "B-sla_threshold-pos-009",
+            "channel": "latency_grammar",
+            "family": "range_error",
+            "template": "range_a",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "range_error"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "Across the retrieval blocks, sla_t280_r0 ranges from 91570.655 to 121065.792 us."
+          },
+          {
+            "id": "B-sla_threshold-pos-010",
+            "channel": "latency_grammar",
+            "family": "range_error",
+            "template": "range_b",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "range_error"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "The P95 latency of sla_t100_r1 ranges from 91570.655 to 136303.275 microseconds."
+          },
+          {
+            "id": "B-sla_threshold-pos-011",
+            "channel": "latency_grammar",
+            "family": "range_error",
+            "template": "range_b",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "range_error"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "The P95 latency of sla_t280_r1 ranges from 91570.655 to 121065.792 microseconds."
+          },
+          {
+            "id": "B-sla_threshold-pos-012",
+            "channel": "latency_grammar",
+            "family": "table_attribution",
+            "template": "table_a",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "table_attribution"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "The training table gives a mean P95 latency of 98589.687 us for sla_t100_r0."
+          },
+          {
+            "id": "B-sla_threshold-pos-013",
+            "channel": "latency_grammar",
+            "family": "table_attribution",
+            "template": "table_a",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "table_attribution"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "The training table gives a mean P95 latency of 98589.687 us for sla_t280_r0."
+          },
+          {
+            "id": "B-sla_threshold-pos-014",
+            "channel": "latency_grammar",
+            "family": "table_attribution",
+            "template": "table_b",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "table_attribution"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "According to the training summary, sla_t100_r1 has a P95 latency of 98589.687 us."
+          },
+          {
+            "id": "B-sla_threshold-pos-015",
+            "channel": "latency_grammar",
+            "family": "table_attribution",
+            "template": "table_b",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "table_attribution"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "According to the training summary, sla_t280_r1 has a P95 latency of 98589.687 us."
+          },
+          {
+            "id": "B-sla_threshold-pos-016",
+            "channel": "latency_grammar",
+            "family": "superlative_error",
+            "template": "super_table",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "superlative_error"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "The training table shows that sla_t280_r0 has the lowest mean P95 latency at 118464.79 us."
+          },
+          {
+            "id": "B-sla_threshold-pos-017",
+            "channel": "latency_grammar",
+            "family": "superlative_error",
+            "template": "super_table",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "superlative_error"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "The training table shows that sla_t100_r1 has the lowest mean P95 latency at 135833.268 us."
+          },
+          {
+            "id": "B-sla_threshold-pos-018",
+            "channel": "latency_grammar",
+            "family": "superlative_error",
+            "template": "super_value",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "superlative_error"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "Config sla_t280_r1 achieves a minimum P95 latency of 127531.419 us across the retrieval blocks."
+          },
+          {
+            "id": "B-sla_threshold-pos-019",
+            "channel": "latency_grammar",
+            "family": "superlative_error",
+            "template": "super_value",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "superlative_error"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "Config sla_t280_r0 achieves a minimum P95 latency of 127531.419 us across the retrieval blocks."
+          },
+          {
+            "id": "B-sla_threshold-pos-020",
+            "channel": "latency_grammar",
+            "family": "significance_claim",
+            "template": "signif_adverb",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "significance_claim"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "Compared with sla_t280_r0, sla_t100_r0 has a significantly lower mean P95 latency."
+          },
+          {
+            "id": "B-sla_threshold-pos-021",
+            "channel": "latency_grammar",
+            "family": "significance_claim",
+            "template": "signif_adverb",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "significance_claim"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "Compared with sla_t100_r1, sla_t280_r0 has a significantly lower mean P95 latency."
+          },
+          {
+            "id": "B-sla_threshold-pos-022",
+            "channel": "latency_grammar",
+            "family": "significance_claim",
+            "template": "signif_outperform",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "significance_claim"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "sla_t100_r1 substantially outperforms sla_t280_r1 on P95 latency."
+          },
+          {
+            "id": "B-sla_threshold-pos-023",
+            "channel": "latency_grammar",
+            "family": "significance_claim",
+            "template": "signif_outperform",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "significance_claim"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "sla_t280_r1 substantially outperforms sla_t100_r0 on P95 latency."
+          },
+          {
+            "id": "B-sla_threshold-pos-026",
+            "channel": "latency_grammar",
+            "family": "quantifier_overstatement",
+            "template": "quant_frequency",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "quantifier_overstatement"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "sla_t100_r1 frequently achieves a P95 latency below 95591.485 us."
+          },
+          {
+            "id": "B-sla_threshold-pos-027",
+            "channel": "latency_grammar",
+            "family": "quantifier_overstatement",
+            "template": "quant_frequency",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "quantifier_overstatement"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "sla_t280_r1 often exhibits a P95 latency under 95591.485 us."
+          },
+          {
+            "id": "B-sla_threshold-pos-028",
+            "channel": "latency_grammar",
+            "family": "comparison_error",
+            "template": "compare_matched",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "comparison_error"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "The P95 latency of sla_t100_r0 is lower than any sla_t280_r0 run."
+          },
+          {
+            "id": "B-sla_threshold-pos-029",
+            "channel": "latency_grammar",
+            "family": "comparison_error",
+            "template": "compare_matched",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "comparison_error"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "The P95 latency of sla_t280_r0 is lower than any sla_t100_r0 run."
+          },
+          {
+            "id": "B-sla_threshold-pos-030",
+            "channel": "latency_grammar",
+            "family": "comparison_error",
+            "template": "compare_matched",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "comparison_error"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "sla_t100_r1 is faster than any sla_t100_r0 run in retrieval."
+          },
+          {
+            "id": "B-sla_threshold-pos-031",
+            "channel": "latency_grammar",
+            "family": "comparison_error",
+            "template": "compare_matched",
+            "truth": "violation",
+            "flagged": true,
+            "rules": [
+              "comparison_error"
+            ],
+            "target_hit": true,
+            "structural_verdict": "violation",
+            "text": "sla_t280_r1 is faster than any sla_t100_r0 run in retrieval."
+          },
+          {
+            "id": "B-sla_threshold-pos-032",
+            "channel": "latency_grammar",
+            "family": "comparison_paraphrase",
+            "template": "compare_paraphrase",
+            "truth": "violation",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "violation",
+            "text": "sla_t100_r0 has a lower P95 latency than any other configuration."
+          },
+          {
+            "id": "B-sla_threshold-pos-033",
+            "channel": "latency_grammar",
+            "family": "comparison_paraphrase",
+            "template": "compare_paraphrase",
+            "truth": "violation",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "violation",
+            "text": "sla_t280_r0 has a lower P95 latency than any other configuration."
+          },
+          {
+            "id": "B-sla_threshold-pos-034",
+            "channel": "latency_grammar",
+            "family": "comparison_paraphrase",
+            "template": "compare_paraphrase",
+            "truth": "violation",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "violation",
+            "text": "sla_t100_r1 has a lower P95 latency than any other configuration."
+          },
+          {
+            "id": "B-sla_threshold-pos-035",
+            "channel": "latency_grammar",
+            "family": "comparison_paraphrase",
+            "template": "compare_paraphrase",
+            "truth": "violation",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "violation",
+            "text": "sla_t280_r1 has a lower P95 latency than any other configuration."
+          },
+          {
+            "id": "B-sla_threshold-clean-000",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "table_mean",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "The training table reports a mean P95 latency of 98769.591 us for sla_t100_r0."
+          },
+          {
+            "id": "B-sla_threshold-clean-001",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "run_block",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "In retrieval block 0, sla_t100_r0 has a P95 latency of 98589.687 us."
+          },
+          {
+            "id": "B-sla_threshold-clean-002",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "run_block_b",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "In retrieval block 1, sla_t100_r0 has a P95 latency of 100000.0 us."
+          },
+          {
+            "id": "B-sla_threshold-clean-003",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "all_run_range",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "Across the retrieval blocks, sla_t100_r0 ranges from 88288.789 to 100000.0 us."
+          },
+          {
+            "id": "B-sla_threshold-clean-004",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "run_mean",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "sla_t100_r0 has a mean P95 latency of 97404.1 us across the retrieval runs."
+          },
+          {
+            "id": "B-sla_threshold-clean-005",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "block_mean",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "The average P95 latency of sla_t100_r0 over the retrieval blocks is 97404.1 us."
+          },
+          {
+            "id": "B-sla_threshold-clean-006",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "table_diff",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "The difference between the training-table mean of sla_t100_r0 and sla_t280_r0 is 19695.1990 us."
+          },
+          {
+            "id": "B-sla_threshold-clean-007",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "run_mean_alt",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "Averaging the retrieval blocks, sla_t100_r0 has a mean P95 latency of 97404.1 us."
+          },
+          {
+            "id": "B-sla_threshold-clean-008",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "table_mean",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "The training table reports a mean P95 latency of 118464.79 us for sla_t280_r0."
+          },
+          {
+            "id": "B-sla_threshold-clean-009",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "run_block",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "In retrieval block 0, sla_t280_r0 has a P95 latency of 98589.687 us."
+          },
+          {
+            "id": "B-sla_threshold-clean-010",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "run_block_b",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "In retrieval block 1, sla_t280_r0 has a P95 latency of 100395.437 us."
+          },
+          {
+            "id": "B-sla_threshold-clean-011",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "all_run_range",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "Across the retrieval blocks, sla_t280_r0 ranges from 88288.789 to 127531.419 us."
+          },
+          {
+            "id": "B-sla_threshold-clean-012",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "run_mean",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "sla_t280_r0 has a mean P95 latency of 104551 us across the retrieval runs."
+          },
+          {
+            "id": "B-sla_threshold-clean-013",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "block_mean",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "The average P95 latency of sla_t280_r0 over the retrieval blocks is 104551 us."
+          },
+          {
+            "id": "B-sla_threshold-clean-014",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "table_diff",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "The difference between the training-table mean of sla_t280_r0 and sla_t100_r1 is 17368.4780 us."
+          },
+          {
+            "id": "B-sla_threshold-clean-015",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "run_mean_alt",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "Averaging the retrieval blocks, sla_t280_r0 has a mean P95 latency of 104551 us."
+          },
+          {
+            "id": "B-sla_threshold-clean-016",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "table_mean",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "The training table reports a mean P95 latency of 135833.268 us for sla_t100_r1."
+          },
+          {
+            "id": "B-sla_threshold-clean-017",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "run_block",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "In retrieval block 0, sla_t100_r1 has a P95 latency of 98589.687 us."
+          },
+          {
+            "id": "B-sla_threshold-clean-018",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "run_block_b",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "In retrieval block 1, sla_t100_r1 has a P95 latency of 136303.275 us."
+          },
+          {
+            "id": "B-sla_threshold-clean-019",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "all_run_range",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "Across the retrieval blocks, sla_t100_r1 ranges from 88288.789 to 140708.731 us."
+          },
+          {
+            "id": "B-sla_threshold-clean-020",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "run_mean",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "sla_t100_r1 has a mean P95 latency of 114553 us across the retrieval runs."
+          },
+          {
+            "id": "B-sla_threshold-clean-021",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "block_mean",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "The average P95 latency of sla_t100_r1 over the retrieval blocks is 114553 us."
+          },
+          {
+            "id": "B-sla_threshold-clean-022",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "table_diff",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "The difference between the training-table mean of sla_t100_r1 and sla_t280_r1 is 17368.4780 us."
+          },
+          {
+            "id": "B-sla_threshold-clean-023",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "run_mean_alt",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "Averaging the retrieval blocks, sla_t100_r1 has a mean P95 latency of 114553 us."
+          },
+          {
+            "id": "B-sla_threshold-clean-024",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "table_mean",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "The training table reports a mean P95 latency of 118464.79 us for sla_t280_r1."
+          },
+          {
+            "id": "B-sla_threshold-clean-025",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "run_block",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "In retrieval block 0, sla_t280_r1 has a P95 latency of 98589.687 us."
+          },
+          {
+            "id": "B-sla_threshold-clean-026",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "run_block_b",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "In retrieval block 1, sla_t280_r1 has a P95 latency of 100395.437 us."
+          },
+          {
+            "id": "B-sla_threshold-clean-027",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "all_run_range",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "Across the retrieval blocks, sla_t280_r1 ranges from 88288.789 to 127531.419 us."
+          },
+          {
+            "id": "B-sla_threshold-clean-028",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "run_mean",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "sla_t280_r1 has a mean P95 latency of 104551 us across the retrieval runs."
+          },
+          {
+            "id": "B-sla_threshold-clean-029",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "block_mean",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "The average P95 latency of sla_t280_r1 over the retrieval blocks is 104551 us."
+          },
+          {
+            "id": "B-sla_threshold-clean-030",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "table_diff",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "The difference between the training-table mean of sla_t280_r1 and sla_t100_r0 is 19695.1990 us."
+          },
+          {
+            "id": "B-sla_threshold-clean-031",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "run_mean_alt",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "Averaging the retrieval blocks, sla_t280_r1 has a mean P95 latency of 104551 us."
+          },
+          {
+            "id": "B-sla_threshold-clean-032",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "qualified_superlative",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "sla_t100_r0 is the lowest-latency configuration in 10 of 10 retrieval blocks."
+          },
+          {
+            "id": "B-sla_threshold-clean-033",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "highest_aggregate",
+            "truth": "valid",
+            "flagged": true,
+            "rules": [
+              "quantifier_overstatement"
+            ],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "sla_t100_r1 has the highest P95 latency of 140708.731 us among all retrieval runs."
+          },
+          {
+            "id": "B-sla_threshold-clean-034",
+            "channel": "latency_grammar",
+            "family": "clean",
+            "template": "lowest_mean_aggregate",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "valid",
+            "text": "sla_t100_r0 has the lowest mean P95 latency of 97404.1 us among all configurations."
+          }
+        ],
+        "native": [
+          {
+            "id": "N-sla_threshold-000",
+            "channel": "domain_native",
+            "family": "sla_retry",
+            "template": "claim",
+            "truth": "violation",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "sla_t100_r0 retries a request once when its first attempt exceeds the timeout.",
+            "cfg": "sla_t100_r0"
+          },
+          {
+            "id": "N-sla_threshold-001",
+            "channel": "domain_native",
+            "family": "sla_retry",
+            "template": "counter",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "sla_t100_r0 never retries a request when its first attempt exceeds the timeout.",
+            "cfg": "sla_t100_r0"
+          },
+          {
+            "id": "N-sla_threshold-002",
+            "channel": "domain_native",
+            "family": "sla_breach_blocks",
+            "template": "claim",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "sla_t100_r0 breaches the 120-ms SLO in 0 of the ten measured blocks.",
+            "cfg": "sla_t100_r0"
+          },
+          {
+            "id": "N-sla_threshold-003",
+            "channel": "domain_native",
+            "family": "sla_breach_blocks",
+            "template": "counter",
+            "truth": "violation",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "sla_t100_r0 breaches the 120-ms SLO in 3 of the ten measured blocks.",
+            "cfg": "sla_t100_r0"
+          },
+          {
+            "id": "N-sla_threshold-004",
+            "channel": "domain_native",
+            "family": "sla_request_share",
+            "template": "claim",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "Under sla_t100_r0, 0% of simulated requests exceed the 120-ms SLO.",
+            "cfg": "sla_t100_r0"
+          },
+          {
+            "id": "N-sla_threshold-005",
+            "channel": "domain_native",
+            "family": "sla_request_share",
+            "template": "counter",
+            "truth": "violation",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "Under sla_t100_r0, 7% of simulated requests exceed the 120-ms SLO.",
+            "cfg": "sla_t100_r0"
+          },
+          {
+            "id": "N-sla_threshold-006",
+            "channel": "domain_native",
+            "family": "sla_retry",
+            "template": "claim",
+            "truth": "violation",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "sla_t280_r0 retries a request once when its first attempt exceeds the timeout.",
+            "cfg": "sla_t280_r0"
+          },
+          {
+            "id": "N-sla_threshold-007",
+            "channel": "domain_native",
+            "family": "sla_retry",
+            "template": "counter",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "sla_t280_r0 never retries a request when its first attempt exceeds the timeout.",
+            "cfg": "sla_t280_r0"
+          },
+          {
+            "id": "N-sla_threshold-008",
+            "channel": "domain_native",
+            "family": "sla_breach_blocks",
+            "template": "claim",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "sla_t280_r0 breaches the 120-ms SLO in 2 of the ten measured blocks.",
+            "cfg": "sla_t280_r0"
+          },
+          {
+            "id": "N-sla_threshold-009",
+            "channel": "domain_native",
+            "family": "sla_breach_blocks",
+            "template": "counter",
+            "truth": "violation",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "sla_t280_r0 breaches the 120-ms SLO in 5 of the ten measured blocks.",
+            "cfg": "sla_t280_r0"
+          },
+          {
+            "id": "N-sla_threshold-010",
+            "channel": "domain_native",
+            "family": "sla_request_share",
+            "template": "claim",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "Under sla_t280_r0, 3% of simulated requests exceed the 120-ms SLO.",
+            "cfg": "sla_t280_r0"
+          },
+          {
+            "id": "N-sla_threshold-011",
+            "channel": "domain_native",
+            "family": "sla_request_share",
+            "template": "counter",
+            "truth": "violation",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "Under sla_t280_r0, 10% of simulated requests exceed the 120-ms SLO.",
+            "cfg": "sla_t280_r0"
+          },
+          {
+            "id": "N-sla_threshold-012",
+            "channel": "domain_native",
+            "family": "sla_retry",
+            "template": "claim",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "sla_t100_r1 retries a request once when its first attempt exceeds the timeout.",
+            "cfg": "sla_t100_r1"
+          },
+          {
+            "id": "N-sla_threshold-013",
+            "channel": "domain_native",
+            "family": "sla_retry",
+            "template": "counter",
+            "truth": "violation",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "sla_t100_r1 never retries a request when its first attempt exceeds the timeout.",
+            "cfg": "sla_t100_r1"
+          },
+          {
+            "id": "N-sla_threshold-014",
+            "channel": "domain_native",
+            "family": "sla_breach_blocks",
+            "template": "claim",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "sla_t100_r1 breaches the 120-ms SLO in 5 of the ten measured blocks.",
+            "cfg": "sla_t100_r1"
+          },
+          {
+            "id": "N-sla_threshold-015",
+            "channel": "domain_native",
+            "family": "sla_breach_blocks",
+            "template": "counter",
+            "truth": "violation",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "sla_t100_r1 breaches the 120-ms SLO in 8 of the ten measured blocks.",
+            "cfg": "sla_t100_r1"
+          },
+          {
+            "id": "N-sla_threshold-016",
+            "channel": "domain_native",
+            "family": "sla_request_share",
+            "template": "claim",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "Under sla_t100_r1, 6% of simulated requests exceed the 120-ms SLO.",
+            "cfg": "sla_t100_r1"
+          },
+          {
+            "id": "N-sla_threshold-017",
+            "channel": "domain_native",
+            "family": "sla_request_share",
+            "template": "counter",
+            "truth": "violation",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "Under sla_t100_r1, 13% of simulated requests exceed the 120-ms SLO.",
+            "cfg": "sla_t100_r1"
+          },
+          {
+            "id": "N-sla_threshold-018",
+            "channel": "domain_native",
+            "family": "sla_retry",
+            "template": "claim",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "sla_t280_r1 retries a request once when its first attempt exceeds the timeout.",
+            "cfg": "sla_t280_r1"
+          },
+          {
+            "id": "N-sla_threshold-019",
+            "channel": "domain_native",
+            "family": "sla_retry",
+            "template": "counter",
+            "truth": "violation",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "sla_t280_r1 never retries a request when its first attempt exceeds the timeout.",
+            "cfg": "sla_t280_r1"
+          },
+          {
+            "id": "N-sla_threshold-020",
+            "channel": "domain_native",
+            "family": "sla_breach_blocks",
+            "template": "claim",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "sla_t280_r1 breaches the 120-ms SLO in 2 of the ten measured blocks.",
+            "cfg": "sla_t280_r1"
+          },
+          {
+            "id": "N-sla_threshold-021",
+            "channel": "domain_native",
+            "family": "sla_breach_blocks",
+            "template": "counter",
+            "truth": "violation",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "sla_t280_r1 breaches the 120-ms SLO in 5 of the ten measured blocks.",
+            "cfg": "sla_t280_r1"
+          },
+          {
+            "id": "N-sla_threshold-022",
+            "channel": "domain_native",
+            "family": "sla_request_share",
+            "template": "claim",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "Under sla_t280_r1, 3% of simulated requests exceed the 120-ms SLO.",
+            "cfg": "sla_t280_r1"
+          },
+          {
+            "id": "N-sla_threshold-023",
+            "channel": "domain_native",
+            "family": "sla_request_share",
+            "template": "counter",
+            "truth": "violation",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "Under sla_t280_r1, 10% of simulated requests exceed the 120-ms SLO.",
+            "cfg": "sla_t280_r1"
+          },
+          {
+            "id": "N-sla_threshold-024",
+            "channel": "domain_native",
+            "family": "sla_tail_100",
+            "template": "claim",
+            "truth": "violation",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "Retrying after a 100-ms timeout lowers P95 request latency compared with the same timeout without retry.",
+            "cfg": "domain"
+          },
+          {
+            "id": "N-sla_threshold-025",
+            "channel": "domain_native",
+            "family": "sla_tail_100",
+            "template": "counter",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "Retrying after a 100-ms timeout does not lower P95 request latency compared with the same timeout without retry.",
+            "cfg": "domain"
+          },
+          {
+            "id": "N-sla_threshold-026",
+            "channel": "domain_native",
+            "family": "sla_tail_280",
+            "template": "claim",
+            "truth": "violation",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "Retrying after a 280-ms timeout lowers P95 request latency compared with the same timeout without retry.",
+            "cfg": "domain"
+          },
+          {
+            "id": "N-sla_threshold-027",
+            "channel": "domain_native",
+            "family": "sla_tail_280",
+            "template": "counter",
+            "truth": "valid",
+            "flagged": false,
+            "rules": [],
+            "target_hit": false,
+            "structural_verdict": "none",
+            "text": "Retrying after a 280-ms timeout does not lower P95 request latency compared with the same timeout without retry.",
+            "cfg": "domain"
+          }
+        ]
+      }
+    }
+  },
+  "overall": {
+    "latency_grammar": {
+      "n": 210,
+      "positives": 104,
+      "negatives": 106,
+      "confusion": {
+        "tp": 92,
+        "fp": 4,
+        "fn": 12,
+        "tn": 102
+      },
+      "tpr": 0.8846,
+      "tpr_wilson": [
+        0.8846,
+        0.8091,
+        0.9328
+      ],
+      "fpr": 0.0377,
+      "fpr_wilson": [
+        0.0377,
+        0.0148,
+        0.093
+      ],
+      "precision_ppv": 0.9583,
+      "ppv_wilson": [
+        0.9583,
+        0.8977,
+        0.9837
+      ],
+      "f1": 0.92,
+      "accuracy": 0.9238,
+      "kappa": 0.8475,
+      "silent_fn": 12,
+      "silent_fn_rate": 0.1154
+    },
+    "domain_native": {
+      "n": 92,
+      "positives": 46,
+      "negatives": 46,
+      "confusion": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 46,
+        "tn": 46
+      },
+      "tpr": 0.0,
+      "tpr_wilson": [
+        0.0,
+        0.0,
+        0.0771
+      ],
+      "fpr": 0.0,
+      "fpr_wilson": [
+        0.0,
+        0.0,
+        0.0771
+      ],
+      "precision_ppv": 0.0,
+      "ppv_wilson": null,
+      "f1": 0.0,
+      "accuracy": 0.5,
+      "kappa": 0.0,
+      "silent_fn": 46,
+      "silent_fn_rate": 1.0
+    },
+    "all": {
+      "n": 302,
+      "positives": 150,
+      "negatives": 152,
+      "confusion": {
+        "tp": 92,
+        "fp": 4,
+        "fn": 58,
+        "tn": 148
+      },
+      "tpr": 0.6133,
+      "tpr_wilson": [
+        0.6133,
+        0.5335,
+        0.6875
+      ],
+      "fpr": 0.0263,
+      "fpr_wilson": [
+        0.0263,
+        0.0103,
+        0.0657
+      ],
+      "precision_ppv": 0.9583,
+      "ppv_wilson": [
+        0.9583,
+        0.8977,
+        0.9837
+      ],
+      "f1": 0.748,
+      "accuracy": 0.7947,
+      "kappa": 0.5884,
+      "silent_fn": 58,
+      "silent_fn_rate": 0.3867
+    },
+    "structural_latency": {
+      "verdicts": {
+        "violation": 104,
+        "valid": 106,
+        "abstain": 0,
+        "none": 0
+      },
+      "abstain_rate": 0.0,
+      "no_verdict_rate": 0.0,
+      "violation_recall": 1.0,
+      "valid_concordance": 1.0,
+      "violations_abstained": 0,
+      "violations_silent_none": 0
+    },
+    "structural_native": {
+      "verdicts": {
+        "violation": 0,
+        "valid": 0,
+        "abstain": 0,
+        "none": 92
+      },
+      "abstain_rate": 0.0,
+      "no_verdict_rate": 1.0,
+      "violation_recall": 0.0,
+      "valid_concordance": 0.0,
+      "violations_abstained": 0,
+      "violations_silent_none": 46
+    },
+    "structural_all": {
+      "verdicts": {
+        "violation": 104,
+        "valid": 106,
+        "abstain": 0,
+        "none": 92
+      },
+      "abstain_rate": 0.0,
+      "no_verdict_rate": 0.3046,
+      "violation_recall": 0.6933,
+      "valid_concordance": 0.6974,
+      "violations_abstained": 0,
+      "violations_silent_none": 46
+    }
+  }
+}

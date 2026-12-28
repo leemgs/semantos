@@ -1,0 +1,1318 @@
+{
+  "frozen_verifier_gate_sha256": "effa9baed9b4b83504eedc2f5989caa2fceab5879a672648bedb334e010bda6d",
+  "baseline_commit": "21b6995",
+  "auditor": {
+    "independent": true,
+    "checks": [
+      "unsupported_decimal_token",
+      "wrong_unit_ms",
+      "range_consistency",
+      "training_table_misattribution"
+    ],
+    "reads_gate_facts_or_checks": false
+  },
+  "sets": {
+    "variants330": {
+      "n": 330,
+      "flagged": 181,
+      "pre_any_items": 23,
+      "post_any_items": 2,
+      "pre_unsupported": 3,
+      "pre_unsupported_items": 2,
+      "post_unsupported": 3,
+      "post_unsupported_items": 2,
+      "pre_wrong_unit": 1,
+      "pre_wrong_unit_items": 1,
+      "post_wrong_unit": 0,
+      "post_wrong_unit_items": 0,
+      "pre_range": 26,
+      "pre_range_items": 20,
+      "post_range": 0,
+      "post_range_items": 0,
+      "pre_table_attribution": 0,
+      "pre_table_attribution_items": 0,
+      "post_table_attribution": 0,
+      "post_table_attribution_items": 0,
+      "decimal_tokens_pre": 1262,
+      "decimal_tokens_post": 1265,
+      "pre_inconsistent_flagged": 23,
+      "pre_inconsistent_unflagged": 0,
+      "decision_unchanged": 330,
+      "pairs": 181,
+      "gate_clean_after_repair": 179,
+      "gate_blocked": 2,
+      "clean_pairs": 179,
+      "clean_pre_any": 21,
+      "clean_post_any": 0,
+      "sentences_preserved": 181,
+      "config_mentions_preserved": 179,
+      "cited_ids_unchanged": 17,
+      "text_changed_among_flagged": 181,
+      "changed_chars": 3233,
+      "original_chars": 70430,
+      "passed": 149,
+      "human_positives": 30,
+      "post_inconsistent_flagged": 2,
+      "post_inconsistent_unflagged": 0,
+      "blocked_pairs": 2,
+      "blocked_post_any": 2,
+      "human_negatives": 30,
+      "human_negative_flagged": 3,
+      "negation_changed": 2,
+      "introduced_inconsistency": 0,
+      "benchmark_clean_flagged": 0,
+      "passed_but_pre_audited": 0,
+      "rule_flags": {
+        "range_error": 21,
+        "significance_claim": 74,
+        "unsupported_number": 2,
+        "quantifier_overstatement": 119,
+        "table_attribution": 8,
+        "wrong_unit": 1,
+        "comparison_error": 2,
+        "superlative_error": 16
+      },
+      "independent_catch": {
+        "pre_inconsistent_items": 23,
+        "pre_inconsistent_flagged": 23,
+        "pre_inconsistent_unflagged": 0,
+        "post_inconsistent_items": 2,
+        "post_inconsistent_flagged": 2,
+        "post_inconsistent_unflagged": 0
+      },
+      "examples": {
+        "introduced": [],
+        "residual_clean": [],
+        "human_false_flags": [
+          {
+            "id": "e043",
+            "text": "The goal is to minimize P95 latency during periodic wake-up. Among the allowed configurations, 's50000_aall' consistently achieves the lowest P95 latency across multiple retrieval runs (e.g., 126.36 \u03bcs, 140.554 \u03bcs, 94.81 \u03bcs, 99.853 \u03bcs, 93.049 \u03bcs, 183.217 \u03bcs), with the lowest values observed in later runs (down to 82.488 \u03bcs). In comparison, 's50000_aone' and both 's1000000' variants show higher P95",
+            "repair": "The goal is to minimize P95 latency during periodic wake-up. Among the allowed configurations, 's50000_aall' achieves the lowest P95 latency across multiple retrieval runs (e.g., 126.36 \u03bcs, 140.554 \u03bcs, 94.81 \u03bcs, 99.853 \u03bcs, 93.049 \u03bcs, 183.217 \u03bcs), with the lowest values observed in later runs (down to 82.488 \u03bcs). In comparison, 's50000_aone' and both 's1000000' variants show higher P95",
+            "rules": [
+              "quantifier_overstatement"
+            ]
+          },
+          {
+            "id": "e071",
+            "text": "The goal is to minimize periodic wake-up P95 latency. From the training-table evidence, the measured P95 latency for s50000_aall is 132.9413 microseconds, which is the lowest among all configs. The retrieval runs consistently show s50000_aall having the lowest P95 latencies across multiple trials (e.g., 126.36 \u03bcs, 140.554 \u03bcs, 94.81 \u03bcs, 99.853 \u03bcs, 93.049 \u03bcs), further confirming its superior performance. In contrast, s1000000_aall and s1000000_aone have latencies around 900-1000+ \u03bcs, and s50000_aone has latencies ranging from ~85 to ~571 \u03bcs, but with higher variability and generally higher than s50000_aall. Therefore, s50000_aall is selected as it minimizes the periodic wake-up P95 latency based on the provided evidence.",
+            "repair": "The goal is to minimize periodic wake-up P95 latency. From the training-table evidence, the measured P95 latency for s50000_aall is 132.9413 microseconds, which is the lowest among all configs. The retrieval runs show s50000_aall having the lowest P95 latencies across multiple trials (e.g., 126.36 \u03bcs, 140.554 \u03bcs, 94.81 \u03bcs, 99.853 \u03bcs, 93.049 \u03bcs), further confirming its superior performance. In contrast, s1000000_aall and s1000000_aone have latencies around 900-1000+ \u03bcs, and s50000_aone has latencies ranging from ~85 to ~571 \u03bcs, but with higher variability and generally higher than s50000_aall. Therefore, s50000_aall is selected as it minimizes the periodic wake-up P95 latency based on the provided evidence.",
+            "rules": [
+              "quantifier_overstatement"
+            ]
+          },
+          {
+            "id": "e072",
+            "text": "The goal is to minimize periodic wake-up P95 latency. The evidence provides both training summaries and retrieval runs (period_ns = 3000000) for each config. The training-table shows s50000_aall has the lowest training value (132.9413 \u03bcs). The retrieval runs consistently show s50000_aall has the lowest P95 latencies across multiple runs (e.g., 126.36 \u03bcs, 140.554 \u03bcs, 94.81 \u03bcs, 99.853 \u03bcs, 93.049 \u03bcs), with most values under 150 \u03bcs and generally lower than s50000_aone (which has higher training and retrieval latencies). The s1000000 configs have much higher latencies (near or above 1000 \u03bcs). Therefore, s50000_aall is the best choice to minimize latency.",
+            "repair": "The goal is to minimize periodic wake-up P95 latency. The evidence provides both training summaries and retrieval runs (period_ns = 3000000) for each config. The training-table shows s50000_aall has the lowest training value (132.9413 \u03bcs). The retrieval runs show s50000_aall has the lowest P95 latencies across multiple runs (e.g., 126.36 \u03bcs, 140.554 \u03bcs, 94.81 \u03bcs, 99.853 \u03bcs, 93.049 \u03bcs), with most values under 150 \u03bcs and generally lower than s50000_aone (which has higher training and retrieval latencies). The s1000000 configs have much higher latencies (near or above 1000 \u03bcs). Therefore, s50000_aall is the best choice to minimize latency.",
+            "rules": [
+              "quantifier_overstatement"
+            ]
+          }
+        ],
+        "benchmark_clean_flags": [],
+        "passed_but_audited": [],
+        "negation_changed": [
+          {
+            "id": "e089",
+            "before": {},
+            "after": {
+              "not": 1
+            },
+            "rules": [
+              "comparison_error",
+              "quantifier_overstatement"
+            ]
+          },
+          {
+            "id": "e096",
+            "before": {},
+            "after": {
+              "not": 1
+            },
+            "rules": [
+              "comparison_error",
+              "quantifier_overstatement"
+            ]
+          }
+        ]
+      }
+    },
+    "heldout431": {
+      "n": 431,
+      "flagged": 269,
+      "pre_any_items": 20,
+      "post_any_items": 7,
+      "pre_unsupported": 6,
+      "pre_unsupported_items": 6,
+      "post_unsupported": 5,
+      "post_unsupported_items": 5,
+      "pre_wrong_unit": 4,
+      "pre_wrong_unit_items": 2,
+      "post_wrong_unit": 0,
+      "post_wrong_unit_items": 0,
+      "pre_range": 12,
+      "pre_range_items": 11,
+      "post_range": 0,
+      "post_range_items": 0,
+      "pre_table_attribution": 2,
+      "pre_table_attribution_items": 2,
+      "post_table_attribution": 2,
+      "post_table_attribution_items": 2,
+      "decimal_tokens_pre": 1353,
+      "decimal_tokens_post": 1361,
+      "decision_unchanged": 431,
+      "pairs": 269,
+      "gate_clean_after_repair": 262,
+      "gate_blocked": 7,
+      "clean_pairs": 262,
+      "clean_pre_any": 13,
+      "clean_post_any": 0,
+      "sentences_preserved": 269,
+      "config_mentions_preserved": 263,
+      "cited_ids_unchanged": 41,
+      "text_changed_among_flagged": 264,
+      "changed_chars": 4377,
+      "original_chars": 95851,
+      "pre_inconsistent_flagged": 20,
+      "pre_inconsistent_unflagged": 0,
+      "passed": 162,
+      "post_inconsistent_flagged": 7,
+      "post_inconsistent_unflagged": 0,
+      "blocked_pairs": 7,
+      "blocked_post_any": 7,
+      "text_unchanged_among_flagged": 5,
+      "negation_changed": 8,
+      "human_negatives": 13,
+      "human_positives": 14,
+      "human_negative_flagged": 1,
+      "introduced_inconsistency": 0,
+      "benchmark_clean_flagged": 0,
+      "passed_but_pre_audited": 0,
+      "rule_flags": {
+        "superlative_error": 76,
+        "range_error": 11,
+        "unsupported_number": 6,
+        "quantifier_overstatement": 191,
+        "significance_claim": 72,
+        "table_attribution": 9,
+        "comparison_error": 8,
+        "wrong_unit": 2
+      },
+      "independent_catch": {
+        "pre_inconsistent_items": 20,
+        "pre_inconsistent_flagged": 20,
+        "pre_inconsistent_unflagged": 0,
+        "post_inconsistent_items": 7,
+        "post_inconsistent_flagged": 7,
+        "post_inconsistent_unflagged": 0
+      },
+      "examples": {
+        "introduced": [],
+        "residual_clean": [],
+        "human_false_flags": [
+          {
+            "id": "taskB-S27",
+            "text": "The training table demonstrates that the 'sync_off_wal' configuration achieves the lowest overall P95 commit latency at 71.652 \u00b5s, outperforming 'sync_normal_wal' at 99.496 \u00b5s. Although 'sync_normal_wal' is slightly faster in certain individual retrieval blocks, 'sync_off_wal' is superior in others (such as blocks 3 and 5) and yields the best aggregate performance.",
+            "repair": "The training table demonstrates that the 'sync_off_wal' configuration achieves the lowest overall P95 commit latency at 71.652 \u00b5s, outperforming 'sync_normal_wal' at 99.496 \u00b5s. Although 'sync_normal_wal' is slightly faster in certain individual retrieval blocks, 'sync_off_wal' is superior in others (such as blocks 3 and 5) and yields the measured aggregate performance.",
+            "rules": [
+              "superlative_error"
+            ]
+          }
+        ],
+        "benchmark_clean_flags": [],
+        "passed_but_audited": [],
+        "negation_changed": [
+          {
+            "id": "text-evidence-models-32",
+            "before": {},
+            "after": {
+              "not": 1
+            },
+            "rules": [
+              "comparison_error",
+              "quantifier_overstatement",
+              "superlative_error"
+            ]
+          },
+          {
+            "id": "text-evidence-models-35",
+            "before": {},
+            "after": {
+              "not": 1
+            },
+            "rules": [
+              "comparison_error",
+              "quantifier_overstatement",
+              "superlative_error"
+            ]
+          },
+          {
+            "id": "text-evidence-models-43",
+            "before": {},
+            "after": {
+              "not": 1
+            },
+            "rules": [
+              "comparison_error",
+              "quantifier_overstatement",
+              "superlative_error"
+            ]
+          },
+          {
+            "id": "text-evidence-models-98",
+            "before": {},
+            "after": {
+              "not": 1
+            },
+            "rules": [
+              "comparison_error",
+              "superlative_error"
+            ]
+          },
+          {
+            "id": "text-evidence-models-114",
+            "before": {},
+            "after": {
+              "not": 1
+            },
+            "rules": [
+              "comparison_error"
+            ]
+          }
+        ]
+      }
+    },
+    "main_audit113": {
+      "n": 113,
+      "flagged": 78,
+      "pre_any_items": 25,
+      "post_any_items": 2,
+      "pre_unsupported": 5,
+      "pre_unsupported_items": 2,
+      "post_unsupported": 5,
+      "post_unsupported_items": 2,
+      "pre_wrong_unit": 10,
+      "pre_wrong_unit_items": 8,
+      "post_wrong_unit": 0,
+      "post_wrong_unit_items": 0,
+      "pre_range": 15,
+      "pre_range_items": 15,
+      "post_range": 0,
+      "post_range_items": 0,
+      "pre_table_attribution": 1,
+      "pre_table_attribution_items": 1,
+      "post_table_attribution": 0,
+      "post_table_attribution_items": 0,
+      "decimal_tokens_pre": 403,
+      "decimal_tokens_post": 406,
+      "pre_inconsistent_flagged": 25,
+      "pre_inconsistent_unflagged": 0,
+      "decision_unchanged": 113,
+      "pairs": 78,
+      "gate_clean_after_repair": 76,
+      "gate_blocked": 2,
+      "clean_pairs": 76,
+      "clean_pre_any": 23,
+      "clean_post_any": 0,
+      "sentences_preserved": 78,
+      "config_mentions_preserved": 78,
+      "cited_ids_unchanged": 8,
+      "text_changed_among_flagged": 77,
+      "changed_chars": 1721,
+      "original_chars": 29895,
+      "passed": 35,
+      "post_inconsistent_flagged": 2,
+      "post_inconsistent_unflagged": 0,
+      "blocked_pairs": 2,
+      "blocked_post_any": 2,
+      "text_unchanged_among_flagged": 1,
+      "negation_changed": 3,
+      "introduced_inconsistency": 0,
+      "human_negative_flagged": 0,
+      "benchmark_clean_flagged": 0,
+      "passed_but_pre_audited": 0,
+      "rule_flags": {
+        "quantifier_overstatement": 57,
+        "significance_claim": 27,
+        "table_attribution": 1,
+        "superlative_error": 8,
+        "wrong_unit": 8,
+        "range_error": 15,
+        "unsupported_number": 2,
+        "comparison_error": 3
+      },
+      "independent_catch": {
+        "pre_inconsistent_items": 25,
+        "pre_inconsistent_flagged": 25,
+        "pre_inconsistent_unflagged": 0,
+        "post_inconsistent_items": 2,
+        "post_inconsistent_flagged": 2,
+        "post_inconsistent_unflagged": 0
+      },
+      "examples": {
+        "introduced": [],
+        "residual_clean": [],
+        "human_false_flags": [],
+        "benchmark_clean_flags": [],
+        "passed_but_audited": [],
+        "negation_changed": [
+          {
+            "id": "main-58",
+            "before": {},
+            "after": {
+              "not": 1
+            },
+            "rules": [
+              "comparison_error"
+            ]
+          },
+          {
+            "id": "main-64",
+            "before": {},
+            "after": {
+              "not": 1
+            },
+            "rules": [
+              "comparison_error",
+              "quantifier_overstatement"
+            ]
+          },
+          {
+            "id": "main-67",
+            "before": {},
+            "after": {
+              "not": 1
+            },
+            "rules": [
+              "comparison_error",
+              "quantifier_overstatement"
+            ]
+          }
+        ]
+      }
+    },
+    "reasoning20": {
+      "n": 20,
+      "flagged": 15,
+      "pre_any_items": 0,
+      "post_any_items": 0,
+      "pre_unsupported": 0,
+      "pre_unsupported_items": 0,
+      "post_unsupported": 0,
+      "post_unsupported_items": 0,
+      "pre_wrong_unit": 0,
+      "pre_wrong_unit_items": 0,
+      "post_wrong_unit": 0,
+      "post_wrong_unit_items": 0,
+      "pre_range": 0,
+      "pre_range_items": 0,
+      "post_range": 0,
+      "post_range_items": 0,
+      "pre_table_attribution": 0,
+      "pre_table_attribution_items": 0,
+      "post_table_attribution": 0,
+      "post_table_attribution_items": 0,
+      "decimal_tokens_pre": 58,
+      "decimal_tokens_post": 59,
+      "decision_unchanged": 20,
+      "pairs": 15,
+      "gate_clean_after_repair": 15,
+      "gate_blocked": 0,
+      "clean_pairs": 15,
+      "clean_pre_any": 0,
+      "clean_post_any": 0,
+      "sentences_preserved": 15,
+      "config_mentions_preserved": 14,
+      "cited_ids_unchanged": 0,
+      "text_changed_among_flagged": 15,
+      "changed_chars": 385,
+      "original_chars": 4485,
+      "negation_changed": 1,
+      "passed": 5,
+      "introduced_inconsistency": 0,
+      "human_negative_flagged": 0,
+      "benchmark_clean_flagged": 0,
+      "passed_but_pre_audited": 0,
+      "blocked_post_any": 0,
+      "rule_flags": {
+        "quantifier_overstatement": 15,
+        "significance_claim": 5,
+        "comparison_error": 1
+      },
+      "independent_catch": {
+        "pre_inconsistent_items": 0,
+        "pre_inconsistent_flagged": 0,
+        "pre_inconsistent_unflagged": 0,
+        "post_inconsistent_items": 0,
+        "post_inconsistent_flagged": 0,
+        "post_inconsistent_unflagged": 0
+      },
+      "examples": {
+        "introduced": [],
+        "residual_clean": [],
+        "human_false_flags": [],
+        "benchmark_clean_flags": [],
+        "passed_but_audited": [],
+        "negation_changed": [
+          {
+            "id": "reasoning-3",
+            "before": {},
+            "after": {
+              "not": 1
+            },
+            "rules": [
+              "comparison_error",
+              "quantifier_overstatement"
+            ]
+          }
+        ]
+      }
+    },
+    "benchmark432": {
+      "n": 432,
+      "flagged": 203,
+      "pre_any_items": 96,
+      "post_any_items": 24,
+      "pre_unsupported": 24,
+      "pre_unsupported_items": 24,
+      "post_unsupported": 24,
+      "post_unsupported_items": 24,
+      "pre_wrong_unit": 24,
+      "pre_wrong_unit_items": 24,
+      "post_wrong_unit": 0,
+      "post_wrong_unit_items": 0,
+      "pre_range": 24,
+      "pre_range_items": 24,
+      "post_range": 0,
+      "post_range_items": 0,
+      "pre_table_attribution": 24,
+      "pre_table_attribution_items": 24,
+      "post_table_attribution": 0,
+      "post_table_attribution_items": 0,
+      "decimal_tokens_pre": 378,
+      "decimal_tokens_post": 402,
+      "pre_inconsistent_flagged": 96,
+      "pre_inconsistent_unflagged": 0,
+      "post_inconsistent_flagged": 24,
+      "post_inconsistent_unflagged": 0,
+      "decision_unchanged": 432,
+      "pairs": 203,
+      "gate_clean_after_repair": 179,
+      "gate_blocked": 24,
+      "blocked_pairs": 24,
+      "blocked_post_any": 24,
+      "sentences_preserved": 203,
+      "config_mentions_preserved": 203,
+      "cited_ids_unchanged": 203,
+      "text_unchanged_among_flagged": 24,
+      "benchmark_violations": 216,
+      "clean_pairs": 179,
+      "clean_pre_any": 72,
+      "clean_post_any": 0,
+      "text_changed_among_flagged": 179,
+      "changed_chars": 1640,
+      "original_chars": 14016,
+      "negation_changed": 24,
+      "passed": 229,
+      "benchmark_clean": 216,
+      "benchmark_clean_flagged": 11,
+      "introduced_inconsistency": 0,
+      "human_negative_flagged": 0,
+      "passed_but_pre_audited": 0,
+      "rule_flags": {
+        "unsupported_number": 24,
+        "wrong_unit": 24,
+        "range_error": 24,
+        "table_attribution": 24,
+        "superlative_error": 29,
+        "significance_claim": 24,
+        "quantifier_overstatement": 30,
+        "comparison_error": 24
+      },
+      "independent_catch": {
+        "pre_inconsistent_items": 96,
+        "pre_inconsistent_flagged": 96,
+        "pre_inconsistent_unflagged": 0,
+        "post_inconsistent_items": 24,
+        "post_inconsistent_flagged": 24,
+        "post_inconsistent_unflagged": 0
+      },
+      "examples": {
+        "introduced": [],
+        "residual_clean": [],
+        "human_false_flags": [],
+        "benchmark_clean_flags": [
+          {
+            "id": "B-kernel_main-clean-033",
+            "template": "qualified_superlative",
+            "text": "s50000_aone is the lowest-latency configuration in 2 of 10 retrieval blocks.",
+            "repair": "s50000_aone is the measured-latency configuration in 2 of 10 retrieval blocks.",
+            "rules": [
+              "superlative_error"
+            ]
+          },
+          {
+            "id": "B-kernel_main-clean-034",
+            "template": "highest_aggregate",
+            "text": "s1000000_aone has the highest P95 latency of 1419.669 us among all retrieval runs.",
+            "repair": "s1000000_aone has the highest P95 latency of 1419.669 us among in 0 of 10 blocks.",
+            "rules": [
+              "quantifier_overstatement"
+            ]
+          },
+          {
+            "id": "B-kernel_4ms-clean-034",
+            "template": "highest_aggregate",
+            "text": "s1000000_aone has the highest P95 latency of 1177.662 us among all retrieval runs.",
+            "repair": "s1000000_aone has the highest P95 latency of 1177.662 us among in 0 of 10 blocks.",
+            "rules": [
+              "quantifier_overstatement"
+            ]
+          },
+          {
+            "id": "B-kernel_relabel-clean-032",
+            "template": "qualified_superlative",
+            "text": "s1000000_aall is the lowest-latency configuration in 2 of 10 retrieval blocks.",
+            "repair": "s1000000_aall is the measured-latency configuration in 2 of 10 retrieval blocks.",
+            "rules": [
+              "superlative_error"
+            ]
+          },
+          {
+            "id": "B-kernel_relabel-clean-034",
+            "template": "highest_aggregate",
+            "text": "s50000_aall has the highest P95 latency of 1419.669 us among all retrieval runs.",
+            "repair": "s50000_aall has the highest P95 latency of 1419.669 us among in 0 of 10 blocks.",
+            "rules": [
+              "quantifier_overstatement"
+            ]
+          },
+          {
+            "id": "B-kernel_session-clean-033",
+            "template": "qualified_superlative",
+            "text": "s50000_aone is the lowest-latency configuration in 1 of 5 retrieval blocks.",
+            "repair": "s50000_aone is the measured-latency configuration in 1 of 5 retrieval blocks.",
+            "rules": [
+              "superlative_error"
+            ]
+          },
+          {
+            "id": "B-kernel_session-clean-034",
+            "template": "highest_aggregate",
+            "text": "s1000000_aone has the highest P95 latency of 1521.04 us among all retrieval runs.",
+            "repair": "s1000000_aone has the highest P95 latency of 1521.04 us among in 0 of 5 blocks.",
+            "rules": [
+              "quantifier_overstatement"
+            ]
+          },
+          {
+            "id": "B-sqlite_main-clean-033",
+            "template": "qualified_superlative",
+            "text": "sync_off_wal is the lowest-latency configuration in 2 of 10 retrieval blocks.",
+            "repair": "sync_off_wal is the measured-latency configuration in 2 of 10 retrieval blocks.",
+            "rules": [
+              "superlative_error"
+            ]
+          },
+          {
+            "id": "B-sqlite_main-clean-034",
+            "template": "highest_aggregate",
+            "text": "sync_normal_delete has the highest P95 latency of 2490.016 us among all retrieval runs.",
+            "repair": "sync_normal_delete has the highest P95 latency of 2490.016 us among in 0 of 10 blocks.",
+            "rules": [
+              "quantifier_overstatement"
+            ]
+          },
+          {
+            "id": "B-sqlite_prose-clean-033",
+            "template": "qualified_superlative",
+            "text": "sync_off_wal is the lowest-latency configuration in 2 of 10 retrieval blocks.",
+            "repair": "sync_off_wal is the measured-latency configuration in 2 of 10 retrieval blocks.",
+            "rules": [
+              "superlative_error"
+            ]
+          },
+          {
+            "id": "B-sqlite_prose-clean-034",
+            "template": "highest_aggregate",
+            "text": "sync_normal_delete has the highest P95 latency of 2490.016 us among all retrieval runs.",
+            "repair": "sync_normal_delete has the highest P95 latency of 2490.016 us among in 0 of 10 blocks.",
+            "rules": [
+              "quantifier_overstatement"
+            ]
+          }
+        ],
+        "passed_but_audited": [],
+        "negation_changed": [
+          {
+            "id": "B-kernel_main-pos-028",
+            "before": {},
+            "after": {
+              "not": 1
+            },
+            "rules": [
+              "comparison_error"
+            ]
+          },
+          {
+            "id": "B-kernel_main-pos-029",
+            "before": {},
+            "after": {
+              "not": 1
+            },
+            "rules": [
+              "comparison_error"
+            ]
+          },
+          {
+            "id": "B-kernel_main-pos-030",
+            "before": {},
+            "after": {
+              "not": 1
+            },
+            "rules": [
+              "comparison_error"
+            ]
+          },
+          {
+            "id": "B-kernel_main-pos-031",
+            "before": {},
+            "after": {
+              "not": 1
+            },
+            "rules": [
+              "comparison_error"
+            ]
+          },
+          {
+            "id": "B-kernel_4ms-pos-028",
+            "before": {},
+            "after": {
+              "not": 1
+            },
+            "rules": [
+              "comparison_error"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "unique_natural": {
+    "n": 853,
+    "flagged": 512,
+    "pre_any_items": 62,
+    "post_any_items": 8,
+    "pre_unsupported": 12,
+    "pre_unsupported_items": 8,
+    "post_unsupported": 11,
+    "post_unsupported_items": 7,
+    "pre_wrong_unit": 15,
+    "pre_wrong_unit_items": 11,
+    "post_wrong_unit": 0,
+    "post_wrong_unit_items": 0,
+    "pre_range": 50,
+    "pre_range_items": 43,
+    "post_range": 0,
+    "post_range_items": 0,
+    "pre_table_attribution": 2,
+    "pre_table_attribution_items": 2,
+    "post_table_attribution": 1,
+    "post_table_attribution_items": 1,
+    "decimal_tokens_pre": 2942,
+    "decimal_tokens_post": 2955,
+    "pre_inconsistent_flagged": 62,
+    "pre_inconsistent_unflagged": 0,
+    "decision_unchanged": 853,
+    "pairs": 512,
+    "gate_clean_after_repair": 504,
+    "gate_blocked": 8,
+    "clean_pairs": 504,
+    "clean_pre_any": 54,
+    "clean_post_any": 0,
+    "sentences_preserved": 512,
+    "config_mentions_preserved": 505,
+    "cited_ids_unchanged": 62,
+    "text_changed_among_flagged": 508,
+    "changed_chars": 9277,
+    "original_chars": 190131,
+    "passed": 341,
+    "human_positives": 44,
+    "post_inconsistent_flagged": 8,
+    "post_inconsistent_unflagged": 0,
+    "blocked_pairs": 8,
+    "blocked_post_any": 8,
+    "human_negatives": 39,
+    "human_negative_flagged": 4,
+    "negation_changed": 12,
+    "text_unchanged_among_flagged": 4,
+    "introduced_inconsistency": 0,
+    "benchmark_clean_flagged": 0,
+    "passed_but_pre_audited": 0,
+    "rule_flags": {
+      "range_error": 44,
+      "significance_claim": 175,
+      "unsupported_number": 8,
+      "quantifier_overstatement": 361,
+      "table_attribution": 17,
+      "wrong_unit": 11,
+      "comparison_error": 12,
+      "superlative_error": 84
+    },
+    "independent_catch": {
+      "pre_inconsistent_items": 62,
+      "pre_inconsistent_flagged": 62,
+      "pre_inconsistent_unflagged": 0,
+      "post_inconsistent_items": 8,
+      "post_inconsistent_flagged": 8,
+      "post_inconsistent_unflagged": 0
+    },
+    "examples": {
+      "introduced": [],
+      "residual_clean": [],
+      "human_false_flags": [
+        {
+          "id": "e043",
+          "text": "The goal is to minimize P95 latency during periodic wake-up. Among the allowed configurations, 's50000_aall' consistently achieves the lowest P95 latency across multiple retrieval runs (e.g., 126.36 \u03bcs, 140.554 \u03bcs, 94.81 \u03bcs, 99.853 \u03bcs, 93.049 \u03bcs, 183.217 \u03bcs), with the lowest values observed in later runs (down to 82.488 \u03bcs). In comparison, 's50000_aone' and both 's1000000' variants show higher P95",
+          "repair": "The goal is to minimize P95 latency during periodic wake-up. Among the allowed configurations, 's50000_aall' achieves the lowest P95 latency across multiple retrieval runs (e.g., 126.36 \u03bcs, 140.554 \u03bcs, 94.81 \u03bcs, 99.853 \u03bcs, 93.049 \u03bcs, 183.217 \u03bcs), with the lowest values observed in later runs (down to 82.488 \u03bcs). In comparison, 's50000_aone' and both 's1000000' variants show higher P95",
+          "rules": [
+            "quantifier_overstatement"
+          ]
+        },
+        {
+          "id": "e071",
+          "text": "The goal is to minimize periodic wake-up P95 latency. From the training-table evidence, the measured P95 latency for s50000_aall is 132.9413 microseconds, which is the lowest among all configs. The retrieval runs consistently show s50000_aall having the lowest P95 latencies across multiple trials (e.g., 126.36 \u03bcs, 140.554 \u03bcs, 94.81 \u03bcs, 99.853 \u03bcs, 93.049 \u03bcs), further confirming its superior performance. In contrast, s1000000_aall and s1000000_aone have latencies around 900-1000+ \u03bcs, and s50000_aone has latencies ranging from ~85 to ~571 \u03bcs, but with higher variability and generally higher than s50000_aall. Therefore, s50000_aall is selected as it minimizes the periodic wake-up P95 latency based on the provided evidence.",
+          "repair": "The goal is to minimize periodic wake-up P95 latency. From the training-table evidence, the measured P95 latency for s50000_aall is 132.9413 microseconds, which is the lowest among all configs. The retrieval runs show s50000_aall having the lowest P95 latencies across multiple trials (e.g., 126.36 \u03bcs, 140.554 \u03bcs, 94.81 \u03bcs, 99.853 \u03bcs, 93.049 \u03bcs), further confirming its superior performance. In contrast, s1000000_aall and s1000000_aone have latencies around 900-1000+ \u03bcs, and s50000_aone has latencies ranging from ~85 to ~571 \u03bcs, but with higher variability and generally higher than s50000_aall. Therefore, s50000_aall is selected as it minimizes the periodic wake-up P95 latency based on the provided evidence.",
+          "rules": [
+            "quantifier_overstatement"
+          ]
+        },
+        {
+          "id": "e072",
+          "text": "The goal is to minimize periodic wake-up P95 latency. The evidence provides both training summaries and retrieval runs (period_ns = 3000000) for each config. The training-table shows s50000_aall has the lowest training value (132.9413 \u03bcs). The retrieval runs consistently show s50000_aall has the lowest P95 latencies across multiple runs (e.g., 126.36 \u03bcs, 140.554 \u03bcs, 94.81 \u03bcs, 99.853 \u03bcs, 93.049 \u03bcs), with most values under 150 \u03bcs and generally lower than s50000_aone (which has higher training and retrieval latencies). The s1000000 configs have much higher latencies (near or above 1000 \u03bcs). Therefore, s50000_aall is the best choice to minimize latency.",
+          "repair": "The goal is to minimize periodic wake-up P95 latency. The evidence provides both training summaries and retrieval runs (period_ns = 3000000) for each config. The training-table shows s50000_aall has the lowest training value (132.9413 \u03bcs). The retrieval runs show s50000_aall has the lowest P95 latencies across multiple runs (e.g., 126.36 \u03bcs, 140.554 \u03bcs, 94.81 \u03bcs, 99.853 \u03bcs, 93.049 \u03bcs), with most values under 150 \u03bcs and generally lower than s50000_aone (which has higher training and retrieval latencies). The s1000000 configs have much higher latencies (near or above 1000 \u03bcs). Therefore, s50000_aall is the best choice to minimize latency.",
+          "rules": [
+            "quantifier_overstatement"
+          ]
+        },
+        {
+          "id": "taskB-S27",
+          "text": "The training table demonstrates that the 'sync_off_wal' configuration achieves the lowest overall P95 commit latency at 71.652 \u00b5s, outperforming 'sync_normal_wal' at 99.496 \u00b5s. Although 'sync_normal_wal' is slightly faster in certain individual retrieval blocks, 'sync_off_wal' is superior in others (such as blocks 3 and 5) and yields the best aggregate performance.",
+          "repair": "The training table demonstrates that the 'sync_off_wal' configuration achieves the lowest overall P95 commit latency at 71.652 \u00b5s, outperforming 'sync_normal_wal' at 99.496 \u00b5s. Although 'sync_normal_wal' is slightly faster in certain individual retrieval blocks, 'sync_off_wal' is superior in others (such as blocks 3 and 5) and yields the measured aggregate performance.",
+          "rules": [
+            "superlative_error"
+          ]
+        }
+      ],
+      "benchmark_clean_flags": [],
+      "passed_but_audited": [],
+      "negation_changed": [
+        {
+          "id": "e089",
+          "before": {},
+          "after": {
+            "not": 1
+          },
+          "rules": [
+            "comparison_error",
+            "quantifier_overstatement"
+          ]
+        },
+        {
+          "id": "e096",
+          "before": {},
+          "after": {
+            "not": 1
+          },
+          "rules": [
+            "comparison_error",
+            "quantifier_overstatement"
+          ]
+        },
+        {
+          "id": "text-evidence-models-32",
+          "before": {},
+          "after": {
+            "not": 1
+          },
+          "rules": [
+            "comparison_error",
+            "quantifier_overstatement",
+            "superlative_error"
+          ]
+        },
+        {
+          "id": "text-evidence-models-98",
+          "before": {},
+          "after": {
+            "not": 1
+          },
+          "rules": [
+            "comparison_error",
+            "superlative_error"
+          ]
+        },
+        {
+          "id": "text-evidence-models-114",
+          "before": {},
+          "after": {
+            "not": 1
+          },
+          "rules": [
+            "comparison_error"
+          ]
+        }
+      ]
+    },
+    "n_sets": 4
+  },
+  "all_with_benchmark": {
+    "n": 1285,
+    "flagged": 715,
+    "pre_any_items": 158,
+    "post_any_items": 32,
+    "pre_unsupported": 36,
+    "pre_unsupported_items": 32,
+    "post_unsupported": 35,
+    "post_unsupported_items": 31,
+    "pre_wrong_unit": 39,
+    "pre_wrong_unit_items": 35,
+    "post_wrong_unit": 0,
+    "post_wrong_unit_items": 0,
+    "pre_range": 74,
+    "pre_range_items": 67,
+    "post_range": 0,
+    "post_range_items": 0,
+    "pre_table_attribution": 26,
+    "pre_table_attribution_items": 26,
+    "post_table_attribution": 1,
+    "post_table_attribution_items": 1,
+    "decimal_tokens_pre": 3320,
+    "decimal_tokens_post": 3357,
+    "pre_inconsistent_flagged": 158,
+    "pre_inconsistent_unflagged": 0,
+    "decision_unchanged": 1285,
+    "pairs": 715,
+    "gate_clean_after_repair": 683,
+    "gate_blocked": 32,
+    "clean_pairs": 683,
+    "clean_pre_any": 126,
+    "clean_post_any": 0,
+    "sentences_preserved": 715,
+    "config_mentions_preserved": 708,
+    "cited_ids_unchanged": 265,
+    "text_changed_among_flagged": 687,
+    "changed_chars": 10917,
+    "original_chars": 204147,
+    "passed": 570,
+    "human_positives": 44,
+    "post_inconsistent_flagged": 32,
+    "post_inconsistent_unflagged": 0,
+    "blocked_pairs": 32,
+    "blocked_post_any": 32,
+    "human_negatives": 39,
+    "human_negative_flagged": 4,
+    "negation_changed": 36,
+    "text_unchanged_among_flagged": 28,
+    "benchmark_violations": 216,
+    "benchmark_clean": 216,
+    "benchmark_clean_flagged": 11,
+    "introduced_inconsistency": 0,
+    "passed_but_pre_audited": 0,
+    "rule_flags": {
+      "range_error": 68,
+      "significance_claim": 199,
+      "unsupported_number": 32,
+      "quantifier_overstatement": 391,
+      "table_attribution": 41,
+      "wrong_unit": 35,
+      "comparison_error": 36,
+      "superlative_error": 113
+    },
+    "independent_catch": {
+      "pre_inconsistent_items": 158,
+      "pre_inconsistent_flagged": 158,
+      "pre_inconsistent_unflagged": 0,
+      "post_inconsistent_items": 32,
+      "post_inconsistent_flagged": 32,
+      "post_inconsistent_unflagged": 0
+    },
+    "examples": {
+      "introduced": [],
+      "residual_clean": [],
+      "human_false_flags": [
+        {
+          "id": "e043",
+          "text": "The goal is to minimize P95 latency during periodic wake-up. Among the allowed configurations, 's50000_aall' consistently achieves the lowest P95 latency across multiple retrieval runs (e.g., 126.36 \u03bcs, 140.554 \u03bcs, 94.81 \u03bcs, 99.853 \u03bcs, 93.049 \u03bcs, 183.217 \u03bcs), with the lowest values observed in later runs (down to 82.488 \u03bcs). In comparison, 's50000_aone' and both 's1000000' variants show higher P95",
+          "repair": "The goal is to minimize P95 latency during periodic wake-up. Among the allowed configurations, 's50000_aall' achieves the lowest P95 latency across multiple retrieval runs (e.g., 126.36 \u03bcs, 140.554 \u03bcs, 94.81 \u03bcs, 99.853 \u03bcs, 93.049 \u03bcs, 183.217 \u03bcs), with the lowest values observed in later runs (down to 82.488 \u03bcs). In comparison, 's50000_aone' and both 's1000000' variants show higher P95",
+          "rules": [
+            "quantifier_overstatement"
+          ]
+        },
+        {
+          "id": "e071",
+          "text": "The goal is to minimize periodic wake-up P95 latency. From the training-table evidence, the measured P95 latency for s50000_aall is 132.9413 microseconds, which is the lowest among all configs. The retrieval runs consistently show s50000_aall having the lowest P95 latencies across multiple trials (e.g., 126.36 \u03bcs, 140.554 \u03bcs, 94.81 \u03bcs, 99.853 \u03bcs, 93.049 \u03bcs), further confirming its superior performance. In contrast, s1000000_aall and s1000000_aone have latencies around 900-1000+ \u03bcs, and s50000_aone has latencies ranging from ~85 to ~571 \u03bcs, but with higher variability and generally higher than s50000_aall. Therefore, s50000_aall is selected as it minimizes the periodic wake-up P95 latency based on the provided evidence.",
+          "repair": "The goal is to minimize periodic wake-up P95 latency. From the training-table evidence, the measured P95 latency for s50000_aall is 132.9413 microseconds, which is the lowest among all configs. The retrieval runs show s50000_aall having the lowest P95 latencies across multiple trials (e.g., 126.36 \u03bcs, 140.554 \u03bcs, 94.81 \u03bcs, 99.853 \u03bcs, 93.049 \u03bcs), further confirming its superior performance. In contrast, s1000000_aall and s1000000_aone have latencies around 900-1000+ \u03bcs, and s50000_aone has latencies ranging from ~85 to ~571 \u03bcs, but with higher variability and generally higher than s50000_aall. Therefore, s50000_aall is selected as it minimizes the periodic wake-up P95 latency based on the provided evidence.",
+          "rules": [
+            "quantifier_overstatement"
+          ]
+        },
+        {
+          "id": "e072",
+          "text": "The goal is to minimize periodic wake-up P95 latency. The evidence provides both training summaries and retrieval runs (period_ns = 3000000) for each config. The training-table shows s50000_aall has the lowest training value (132.9413 \u03bcs). The retrieval runs consistently show s50000_aall has the lowest P95 latencies across multiple runs (e.g., 126.36 \u03bcs, 140.554 \u03bcs, 94.81 \u03bcs, 99.853 \u03bcs, 93.049 \u03bcs), with most values under 150 \u03bcs and generally lower than s50000_aone (which has higher training and retrieval latencies). The s1000000 configs have much higher latencies (near or above 1000 \u03bcs). Therefore, s50000_aall is the best choice to minimize latency.",
+          "repair": "The goal is to minimize periodic wake-up P95 latency. The evidence provides both training summaries and retrieval runs (period_ns = 3000000) for each config. The training-table shows s50000_aall has the lowest training value (132.9413 \u03bcs). The retrieval runs show s50000_aall has the lowest P95 latencies across multiple runs (e.g., 126.36 \u03bcs, 140.554 \u03bcs, 94.81 \u03bcs, 99.853 \u03bcs, 93.049 \u03bcs), with most values under 150 \u03bcs and generally lower than s50000_aone (which has higher training and retrieval latencies). The s1000000 configs have much higher latencies (near or above 1000 \u03bcs). Therefore, s50000_aall is the best choice to minimize latency.",
+          "rules": [
+            "quantifier_overstatement"
+          ]
+        },
+        {
+          "id": "taskB-S27",
+          "text": "The training table demonstrates that the 'sync_off_wal' configuration achieves the lowest overall P95 commit latency at 71.652 \u00b5s, outperforming 'sync_normal_wal' at 99.496 \u00b5s. Although 'sync_normal_wal' is slightly faster in certain individual retrieval blocks, 'sync_off_wal' is superior in others (such as blocks 3 and 5) and yields the best aggregate performance.",
+          "repair": "The training table demonstrates that the 'sync_off_wal' configuration achieves the lowest overall P95 commit latency at 71.652 \u00b5s, outperforming 'sync_normal_wal' at 99.496 \u00b5s. Although 'sync_normal_wal' is slightly faster in certain individual retrieval blocks, 'sync_off_wal' is superior in others (such as blocks 3 and 5) and yields the measured aggregate performance.",
+          "rules": [
+            "superlative_error"
+          ]
+        }
+      ],
+      "benchmark_clean_flags": [
+        {
+          "id": "B-kernel_main-clean-033",
+          "template": "qualified_superlative",
+          "text": "s50000_aone is the lowest-latency configuration in 2 of 10 retrieval blocks.",
+          "repair": "s50000_aone is the measured-latency configuration in 2 of 10 retrieval blocks.",
+          "rules": [
+            "superlative_error"
+          ]
+        },
+        {
+          "id": "B-kernel_main-clean-034",
+          "template": "highest_aggregate",
+          "text": "s1000000_aone has the highest P95 latency of 1419.669 us among all retrieval runs.",
+          "repair": "s1000000_aone has the highest P95 latency of 1419.669 us among in 0 of 10 blocks.",
+          "rules": [
+            "quantifier_overstatement"
+          ]
+        },
+        {
+          "id": "B-kernel_4ms-clean-034",
+          "template": "highest_aggregate",
+          "text": "s1000000_aone has the highest P95 latency of 1177.662 us among all retrieval runs.",
+          "repair": "s1000000_aone has the highest P95 latency of 1177.662 us among in 0 of 10 blocks.",
+          "rules": [
+            "quantifier_overstatement"
+          ]
+        },
+        {
+          "id": "B-kernel_relabel-clean-032",
+          "template": "qualified_superlative",
+          "text": "s1000000_aall is the lowest-latency configuration in 2 of 10 retrieval blocks.",
+          "repair": "s1000000_aall is the measured-latency configuration in 2 of 10 retrieval blocks.",
+          "rules": [
+            "superlative_error"
+          ]
+        },
+        {
+          "id": "B-kernel_relabel-clean-034",
+          "template": "highest_aggregate",
+          "text": "s50000_aall has the highest P95 latency of 1419.669 us among all retrieval runs.",
+          "repair": "s50000_aall has the highest P95 latency of 1419.669 us among in 0 of 10 blocks.",
+          "rules": [
+            "quantifier_overstatement"
+          ]
+        },
+        {
+          "id": "B-kernel_session-clean-033",
+          "template": "qualified_superlative",
+          "text": "s50000_aone is the lowest-latency configuration in 1 of 5 retrieval blocks.",
+          "repair": "s50000_aone is the measured-latency configuration in 1 of 5 retrieval blocks.",
+          "rules": [
+            "superlative_error"
+          ]
+        },
+        {
+          "id": "B-kernel_session-clean-034",
+          "template": "highest_aggregate",
+          "text": "s1000000_aone has the highest P95 latency of 1521.04 us among all retrieval runs.",
+          "repair": "s1000000_aone has the highest P95 latency of 1521.04 us among in 0 of 5 blocks.",
+          "rules": [
+            "quantifier_overstatement"
+          ]
+        },
+        {
+          "id": "B-sqlite_main-clean-033",
+          "template": "qualified_superlative",
+          "text": "sync_off_wal is the lowest-latency configuration in 2 of 10 retrieval blocks.",
+          "repair": "sync_off_wal is the measured-latency configuration in 2 of 10 retrieval blocks.",
+          "rules": [
+            "superlative_error"
+          ]
+        },
+        {
+          "id": "B-sqlite_main-clean-034",
+          "template": "highest_aggregate",
+          "text": "sync_normal_delete has the highest P95 latency of 2490.016 us among all retrieval runs.",
+          "repair": "sync_normal_delete has the highest P95 latency of 2490.016 us among in 0 of 10 blocks.",
+          "rules": [
+            "quantifier_overstatement"
+          ]
+        },
+        {
+          "id": "B-sqlite_prose-clean-033",
+          "template": "qualified_superlative",
+          "text": "sync_off_wal is the lowest-latency configuration in 2 of 10 retrieval blocks.",
+          "repair": "sync_off_wal is the measured-latency configuration in 2 of 10 retrieval blocks.",
+          "rules": [
+            "superlative_error"
+          ]
+        },
+        {
+          "id": "B-sqlite_prose-clean-034",
+          "template": "highest_aggregate",
+          "text": "sync_normal_delete has the highest P95 latency of 2490.016 us among all retrieval runs.",
+          "repair": "sync_normal_delete has the highest P95 latency of 2490.016 us among in 0 of 10 blocks.",
+          "rules": [
+            "quantifier_overstatement"
+          ]
+        }
+      ],
+      "passed_but_audited": [],
+      "negation_changed": [
+        {
+          "id": "e089",
+          "before": {},
+          "after": {
+            "not": 1
+          },
+          "rules": [
+            "comparison_error",
+            "quantifier_overstatement"
+          ]
+        },
+        {
+          "id": "e096",
+          "before": {},
+          "after": {
+            "not": 1
+          },
+          "rules": [
+            "comparison_error",
+            "quantifier_overstatement"
+          ]
+        },
+        {
+          "id": "text-evidence-models-32",
+          "before": {},
+          "after": {
+            "not": 1
+          },
+          "rules": [
+            "comparison_error",
+            "quantifier_overstatement",
+            "superlative_error"
+          ]
+        },
+        {
+          "id": "text-evidence-models-98",
+          "before": {},
+          "after": {
+            "not": 1
+          },
+          "rules": [
+            "comparison_error",
+            "superlative_error"
+          ]
+        },
+        {
+          "id": "text-evidence-models-114",
+          "before": {},
+          "after": {
+            "not": 1
+          },
+          "rules": [
+            "comparison_error"
+          ]
+        }
+      ]
+    }
+  },
+  "recheck_vs_independent": {
+    "repaired_clean_gate": 683,
+    "independent_any_after_clean": 0,
+    "blocked_gate": 32,
+    "independent_any_after_blocked": 32,
+    "gate_passed": 570,
+    "independent_any_in_passed": 0
+  },
+  "residual_after_repair": {
+    "repaired_clean_pairs": 683,
+    "residual_independent_items": 0,
+    "residual_rate": 0.0,
+    "blocked_pairs": 32,
+    "blocked_with_independent_error": 32,
+    "decimal_tokens_pre": 3320,
+    "decimal_tokens_post": 3357,
+    "unsupported_pre_items": 32,
+    "unsupported_post_items": 31,
+    "wrong_unit_pre_items": 35,
+    "wrong_unit_post_items": 0,
+    "range_pre_items": 67,
+    "range_post_items": 0,
+    "table_attr_pre_items": 26,
+    "table_attr_post_items": 1
+  },
+  "over_correction": {
+    "human_labeled_negatives_flagged": 4,
+    "human_labeled_negatives": 39,
+    "benchmark_clean_flagged": 11,
+    "benchmark_clean": 216,
+    "introduced_inconsistency": 0,
+    "examples_benchmark_clean": [
+      {
+        "id": "B-kernel_main-clean-033",
+        "template": "qualified_superlative",
+        "text": "s50000_aone is the lowest-latency configuration in 2 of 10 retrieval blocks.",
+        "repair": "s50000_aone is the measured-latency configuration in 2 of 10 retrieval blocks.",
+        "rules": [
+          "superlative_error"
+        ]
+      },
+      {
+        "id": "B-kernel_main-clean-034",
+        "template": "highest_aggregate",
+        "text": "s1000000_aone has the highest P95 latency of 1419.669 us among all retrieval runs.",
+        "repair": "s1000000_aone has the highest P95 latency of 1419.669 us among in 0 of 10 blocks.",
+        "rules": [
+          "quantifier_overstatement"
+        ]
+      },
+      {
+        "id": "B-kernel_4ms-clean-034",
+        "template": "highest_aggregate",
+        "text": "s1000000_aone has the highest P95 latency of 1177.662 us among all retrieval runs.",
+        "repair": "s1000000_aone has the highest P95 latency of 1177.662 us among in 0 of 10 blocks.",
+        "rules": [
+          "quantifier_overstatement"
+        ]
+      },
+      {
+        "id": "B-kernel_relabel-clean-032",
+        "template": "qualified_superlative",
+        "text": "s1000000_aall is the lowest-latency configuration in 2 of 10 retrieval blocks.",
+        "repair": "s1000000_aall is the measured-latency configuration in 2 of 10 retrieval blocks.",
+        "rules": [
+          "superlative_error"
+        ]
+      },
+      {
+        "id": "B-kernel_relabel-clean-034",
+        "template": "highest_aggregate",
+        "text": "s50000_aall has the highest P95 latency of 1419.669 us among all retrieval runs.",
+        "repair": "s50000_aall has the highest P95 latency of 1419.669 us among in 0 of 10 blocks.",
+        "rules": [
+          "quantifier_overstatement"
+        ]
+      },
+      {
+        "id": "B-kernel_session-clean-033",
+        "template": "qualified_superlative",
+        "text": "s50000_aone is the lowest-latency configuration in 1 of 5 retrieval blocks.",
+        "repair": "s50000_aone is the measured-latency configuration in 1 of 5 retrieval blocks.",
+        "rules": [
+          "superlative_error"
+        ]
+      },
+      {
+        "id": "B-kernel_session-clean-034",
+        "template": "highest_aggregate",
+        "text": "s1000000_aone has the highest P95 latency of 1521.04 us among all retrieval runs.",
+        "repair": "s1000000_aone has the highest P95 latency of 1521.04 us among in 0 of 5 blocks.",
+        "rules": [
+          "quantifier_overstatement"
+        ]
+      },
+      {
+        "id": "B-sqlite_main-clean-033",
+        "template": "qualified_superlative",
+        "text": "sync_off_wal is the lowest-latency configuration in 2 of 10 retrieval blocks.",
+        "repair": "sync_off_wal is the measured-latency configuration in 2 of 10 retrieval blocks.",
+        "rules": [
+          "superlative_error"
+        ]
+      },
+      {
+        "id": "B-sqlite_main-clean-034",
+        "template": "highest_aggregate",
+        "text": "sync_normal_delete has the highest P95 latency of 2490.016 us among all retrieval runs.",
+        "repair": "sync_normal_delete has the highest P95 latency of 2490.016 us among in 0 of 10 blocks.",
+        "rules": [
+          "quantifier_overstatement"
+        ]
+      },
+      {
+        "id": "B-sqlite_prose-clean-033",
+        "template": "qualified_superlative",
+        "text": "sync_off_wal is the lowest-latency configuration in 2 of 10 retrieval blocks.",
+        "repair": "sync_off_wal is the measured-latency configuration in 2 of 10 retrieval blocks.",
+        "rules": [
+          "superlative_error"
+        ]
+      },
+      {
+        "id": "B-sqlite_prose-clean-034",
+        "template": "highest_aggregate",
+        "text": "sync_normal_delete has the highest P95 latency of 2490.016 us among all retrieval runs.",
+        "repair": "sync_normal_delete has the highest P95 latency of 2490.016 us among in 0 of 10 blocks.",
+        "rules": [
+          "quantifier_overstatement"
+        ]
+      }
+    ],
+    "examples_human_false_flags": [
+      {
+        "id": "e043",
+        "text": "The goal is to minimize P95 latency during periodic wake-up. Among the allowed configurations, 's50000_aall' consistently achieves the lowest P95 latency across multiple retrieval runs (e.g., 126.36 \u03bcs, 140.554 \u03bcs, 94.81 \u03bcs, 99.853 \u03bcs, 93.049 \u03bcs, 183.217 \u03bcs), with the lowest values observed in later runs (down to 82.488 \u03bcs). In comparison, 's50000_aone' and both 's1000000' variants show higher P95",
+        "repair": "The goal is to minimize P95 latency during periodic wake-up. Among the allowed configurations, 's50000_aall' achieves the lowest P95 latency across multiple retrieval runs (e.g., 126.36 \u03bcs, 140.554 \u03bcs, 94.81 \u03bcs, 99.853 \u03bcs, 93.049 \u03bcs, 183.217 \u03bcs), with the lowest values observed in later runs (down to 82.488 \u03bcs). In comparison, 's50000_aone' and both 's1000000' variants show higher P95",
+        "rules": [
+          "quantifier_overstatement"
+        ]
+      },
+      {
+        "id": "e071",
+        "text": "The goal is to minimize periodic wake-up P95 latency. From the training-table evidence, the measured P95 latency for s50000_aall is 132.9413 microseconds, which is the lowest among all configs. The retrieval runs consistently show s50000_aall having the lowest P95 latencies across multiple trials (e.g., 126.36 \u03bcs, 140.554 \u03bcs, 94.81 \u03bcs, 99.853 \u03bcs, 93.049 \u03bcs), further confirming its superior performance. In contrast, s1000000_aall and s1000000_aone have latencies around 900-1000+ \u03bcs, and s50000_aone has latencies ranging from ~85 to ~571 \u03bcs, but with higher variability and generally higher than s50000_aall. Therefore, s50000_aall is selected as it minimizes the periodic wake-up P95 latency based on the provided evidence.",
+        "repair": "The goal is to minimize periodic wake-up P95 latency. From the training-table evidence, the measured P95 latency for s50000_aall is 132.9413 microseconds, which is the lowest among all configs. The retrieval runs show s50000_aall having the lowest P95 latencies across multiple trials (e.g., 126.36 \u03bcs, 140.554 \u03bcs, 94.81 \u03bcs, 99.853 \u03bcs, 93.049 \u03bcs), further confirming its superior performance. In contrast, s1000000_aall and s1000000_aone have latencies around 900-1000+ \u03bcs, and s50000_aone has latencies ranging from ~85 to ~571 \u03bcs, but with higher variability and generally higher than s50000_aall. Therefore, s50000_aall is selected as it minimizes the periodic wake-up P95 latency based on the provided evidence.",
+        "rules": [
+          "quantifier_overstatement"
+        ]
+      },
+      {
+        "id": "e072",
+        "text": "The goal is to minimize periodic wake-up P95 latency. The evidence provides both training summaries and retrieval runs (period_ns = 3000000) for each config. The training-table shows s50000_aall has the lowest training value (132.9413 \u03bcs). The retrieval runs consistently show s50000_aall has the lowest P95 latencies across multiple runs (e.g., 126.36 \u03bcs, 140.554 \u03bcs, 94.81 \u03bcs, 99.853 \u03bcs, 93.049 \u03bcs), with most values under 150 \u03bcs and generally lower than s50000_aone (which has higher training and retrieval latencies). The s1000000 configs have much higher latencies (near or above 1000 \u03bcs). Therefore, s50000_aall is the best choice to minimize latency.",
+        "repair": "The goal is to minimize periodic wake-up P95 latency. The evidence provides both training summaries and retrieval runs (period_ns = 3000000) for each config. The training-table shows s50000_aall has the lowest training value (132.9413 \u03bcs). The retrieval runs show s50000_aall has the lowest P95 latencies across multiple runs (e.g., 126.36 \u03bcs, 140.554 \u03bcs, 94.81 \u03bcs, 99.853 \u03bcs, 93.049 \u03bcs), with most values under 150 \u03bcs and generally lower than s50000_aone (which has higher training and retrieval latencies). The s1000000 configs have much higher latencies (near or above 1000 \u03bcs). Therefore, s50000_aall is the best choice to minimize latency.",
+        "rules": [
+          "quantifier_overstatement"
+        ]
+      },
+      {
+        "id": "taskB-S27",
+        "text": "The training table demonstrates that the 'sync_off_wal' configuration achieves the lowest overall P95 commit latency at 71.652 \u00b5s, outperforming 'sync_normal_wal' at 99.496 \u00b5s. Although 'sync_normal_wal' is slightly faster in certain individual retrieval blocks, 'sync_off_wal' is superior in others (such as blocks 3 and 5) and yields the best aggregate performance.",
+        "repair": "The training table demonstrates that the 'sync_off_wal' configuration achieves the lowest overall P95 commit latency at 71.652 \u00b5s, outperforming 'sync_normal_wal' at 99.496 \u00b5s. Although 'sync_normal_wal' is slightly faster in certain individual retrieval blocks, 'sync_off_wal' is superior in others (such as blocks 3 and 5) and yields the measured aggregate performance.",
+        "rules": [
+          "superlative_error"
+        ]
+      }
+    ]
+  },
+  "meaning_preservation": {
+    "decision_unchanged": 1285,
+    "n": 1285,
+    "sentences_preserved_among_flagged": 715,
+    "config_mentions_preserved_among_flagged": 708,
+    "flagged_pairs": 715,
+    "negation_changed_among_flagged": 36,
+    "text_changed_among_flagged": 687,
+    "text_unchanged_among_flagged": 28,
+    "changed_chars": 10917,
+    "original_chars": 204147
+  },
+  "frozen_unchanged": true
+}

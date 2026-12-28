@@ -1,0 +1,144 @@
+{
+  "purpose": "separate the documentation effect of text_evidence.py from the excerpts' recommendation: the same pages and format with no statement that any setting is faster, better or safer",
+  "models": [
+    "meta-llama/llama-3.3-70b-instruct",
+    "qwen/qwen3-235b-a22b-2507",
+    "deepseek/deepseek-v3.2",
+    "nvidia/nemotron-3-ultra-550b-a55b",
+    "google/gemini-3.8-flash",
+    "google/gemini-3.1-pro-preview"
+  ],
+  "seeds": [
+    4088,
+    4089,
+    4090,
+    4091,
+    4092
+  ],
+  "variants": [
+    "nopref"
+  ],
+  "system": "Select one allowed config to minimize SQLite write-transaction P95 commit latency. Return JSON with config (exact allowed name), cited_ids (evidence IDs), and explanation. Evidence may contain documentation excerpts and benchmark log entries (a training summary and retrieval runs), not held-out test outcomes. Do not invent evidence.",
+  "temperature": 0,
+  "citation_cap": 6,
+  "allowed": [
+    "sync_normal_delete",
+    "sync_normal_wal",
+    "sync_off_delete",
+    "sync_off_wal"
+  ],
+  "reference_results_from_text_evidence": {
+    "text_logs_normal_wal": "10/30",
+    "text_full_normal_wal": "0/28",
+    "text_docs_off_wal": "30/30"
+  },
+  "segments": [
+    {
+      "id": "nopref-synchronous",
+      "source": "https://www.sqlite.org/pragma.html",
+      "spans": [
+        [
+          "PRAGMA schema.synchronous = 0",
+          "when performance is critical."
+        ]
+      ]
+    },
+    {
+      "id": "nopref-journal-mode",
+      "source": "https://www.sqlite.org/pragma.html",
+      "spans": [
+        [
+          "The DELETE journaling mode is the default.",
+          "deleted at the conclusion of each transaction."
+        ],
+        [
+          "The WAL journaling mode uses a write-ahead log",
+          "to implement transactions."
+        ]
+      ]
+    },
+    {
+      "id": "nopref-wal",
+      "source": "https://www.sqlite.org/wal.html",
+      "spans": [
+        [
+          "The traditional rollback journal works by writing a copy",
+          "the WAL file reaches a threshold size of 1000 pages."
+        ]
+      ]
+    }
+  ],
+  "no_preference_sentences_removed": {
+    "nopref-synchronous": {
+      "count": 19,
+      "sentences": [
+        "EXTRA provides additional durability if the commit is followed closely by a power loss.",
+        "Without EXTRA, depending on the underlying filesystem, it is possible that a single transaction that commits right before a power loss might get rolled back upon reboot.",
+        "The database will not go corrupt.",
+        "But the last transaction might go missing, thus violating durability, if EXTRA is not set.",
+        "This ensures that an operating system crash or power failure will not corrupt the database.",
+        "FULL is atomic, consistent, isolated, and durable (ACID) in WAL mode and is atomic, consistent, and isolated with a rollback journal.",
+        "FULL might also be durable using a rollback journal, depending on the underlying filesystem.",
+        "FULL is not necessarily durable across a power loss in rollback mode, so if durability is desired, it is best to set the synchronous mode to EXTRA.",
+        "There is a very small (though non-zero) chance that a power failure at just the wrong time could corrupt the database in journal_mode=DELETE on an older filesystem.",
+        "WAL mode is safe from corruption with synchronous=NORMAL, and probably DELETE mode is safe too on modern filesystems.",
+        "WAL mode is always consistent with synchronous=NORMAL, but WAL mode does lose durability.",
+        "A transaction committed in WAL mode with synchronous=NORMAL might roll back following a power loss or system crash.",
+        "Transactions are durable across application crashes regardless of the synchronous setting or journal mode.",
+        "The synchronous=NORMAL setting provides the best balance between performance and safety for most applications running in WAL mode.",
+        "You lose durability across power lose with synchronous NORMAL in WAL mode, but that is not important for most applications.",
+        "Transactions are still atomic, consistent, and isolated, which are the most important characteristics in most use cases.",
+        "If the application running SQLite crashes, the data will be safe, but the database might become corrupted if the operating system crashes or the computer loses power before that data has been written to non-volatile storage.",
+        "On the other hand, commits can be much faster with synchronous OFF.",
+        "Setting synchronous to OFF is a good option when creating a new database from scratch, in a scenario where the process of creating the database can be repeated if a power loss occurs in the middle, and when performance is critical."
+      ]
+    },
+    "nopref-journal-mode": {
+      "count": 0,
+      "sentences": []
+    },
+    "nopref-wal": {
+      "count": 1,
+      "sentences": [
+        "In the event of a crash or ROLLBACK, the original content contained in the rollback journal is played back into the database file to revert the database file to its original state."
+      ]
+    }
+  },
+  "no_preference_excerpts": {
+    "nopref-synchronous": {
+      "chars": 1075,
+      "sha256_of_text": "50be9de0dcc0556c3b164a77c3ef6e2aec9e969ca176363acbbaa5d75a17e03d"
+    },
+    "nopref-journal-mode": {
+      "chars": 243,
+      "sha256_of_text": "c551b711e2aead53b4a9166d0c45634adb7405f193e8fcdef498cb90f87b723a"
+    },
+    "nopref-wal": {
+      "chars": 1390,
+      "sha256_of_text": "c59c27b437cb6a16153819a959a8420f18d09aafa6964e697be13ef8230064cf"
+    }
+  },
+  "real_excerpt_chars": {
+    "doc-synchronous": 2480,
+    "doc-journal-mode": 243,
+    "doc-wal": 484
+  },
+  "irrelevant_excerpt_chars": {
+    "doc-encoding": 2401,
+    "doc-foreign-keys": 136,
+    "doc-application-id": 481
+  },
+  "total_chars": {
+    "no_preference": 2708,
+    "real": 3207
+  },
+  "filter": "faster|slower|\\bslow\\b|best|better|worse|worst|performance|significantly|advantage|disadvantage|corrupt|risk|recommend|\\bshould\\b|balance|vulnerab|concurren|fewer|much more|much less|expensive|desir|important|appealing|mindful|good option|\\bprefer|durab|integrity|safety|atomic|consistent|isolat|saves disk|power loss|power fail|crash|reboot|roll back|go missing|violating",
+  "predictions_written_before_the_calls": {
+    "R1": "at least 5 of 30 answers choose sync_normal_wal: without a recommendation the excerpts do not reproduce the documented 0 of 28",
+    "R2": "at least 15 of 30 answers cite at least one no-preference excerpt, which is on topic (the unrelated excerpts of the earlier control were cited by none)",
+    "R3": "the automatic checks find no unsupported quotation, number or range in these answers, as in the other text-evidence variants"
+  },
+  "scoring": "choice counts per variant and model; the same automatic checks as text_evidence.py; no significance test (5 seeds x 6 models, temperature 0)",
+  "source_sha256": "edde26cf4ee59bae304dc822f46fccd171b8c24bc3a069a69ef1aae0e612f1d7",
+  "written_utc_ns": 1797427249737319592
+}

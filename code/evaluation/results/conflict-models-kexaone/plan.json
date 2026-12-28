@@ -1,0 +1,36 @@
+{
+ "experiment": "K-EXAONE 3A (H3B-V) audit on the locked rho>0 probe, $0 free API (4th model family)",
+ "model": "K-EXAONE",
+ "requested_model": "k-exaone",
+ "endpoint": "https://api.exaone.ai/v1/chat/completions",
+ "probe": "W100-j7",
+ "amendment": "v2 (C1-wide scarce-evidence conflict)",
+ "selector": "sync_normal_delete",
+ "evidence_sha256": "bf0eb4b4ceb5494861c0cd788b8671b5578bf2e15b85321c7d22fca02e550ec8",
+ "prompt_sha256_full": "398accebb8f6f318c0326d7de63f44c99d42b8c15f38b31b1c25f2614c1bcbf9",
+ "prompt_sha256_model_only": "0489be87cb016f891e9599097e8e4deb537d5167fc0c5544773d53703bc8b26a",
+ "seeds": [
+  4088,
+  4089,
+  4090,
+  4091,
+  4092
+ ],
+ "variants": [
+  "full",
+  "model_only"
+ ],
+ "system": "Select one allowed config to minimize SQLite write-transaction P95 commit latency. Return JSON with config (exact allowed name), cited_ids (evidence IDs), and explanation. Evidence contains measured training summaries and retrieval runs, not held-out test outcomes. Do not invent evidence.",
+ "temperature": 0,
+ "citation_cap": 6,
+ "explanation_max_chars": 400,
+ "max_tokens": 8192,
+ "reasoning_effort": "low",
+ "response_format": "strict json_schema: config enum; cited_ids maxItems 6 restricted to supplied IDs; explanation maxLength 400",
+ "attempts_per_cell": 2,
+ "call_cap": 20,
+ "min_interval_s": 1.2,
+ "source_sha256": "e9b5fde24354b1b81c2c0063f1729e19ff95fb52fb01422f4cc6fb3a3f14b80a",
+ "client_sha256": "efa71092f53596de47a04dc661f9f852ed9f2529acbc217818283cec28d17e52",
+ "started_utc_ns": 1798167227563014015
+}

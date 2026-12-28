@@ -1,0 +1,141 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% ACL 2027 (ACL Rolling Review) anonymous submission, built on the official
+% Change "review" to "final" for the camera-ready version.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\documentclass[11pt]{article}
+\usepackage[review]{acl}
+
+% Standard package includes (from the ACL template)
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{inconsolata}
+\usepackage{graphicx}
+\usepackage{adjustbox} % shrink over-wide floats to the column
+\usepackage{xurl}      % allow line breaks anywhere in long reference URLs
+\usepackage[normalem]{ulem} % \uline in Figure 1
+
+% Algorithms (used by Algorithm 1)
+\usepackage{algorithm}
+\usepackage{algorithmic}
+
+% Better-looking tables
+\usepackage{booktabs}
+\usepackage{tabularx} % Appendix Guide table (R19)
+\usepackage{array}
+
+% Vector figures
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{tcolorbox} % Fig. 1 vector card (R19 redesign)
+\tcbuselibrary{skins,raster}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Project-specific packages/macros
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{threeparttable}
+\usepackage{xspace}
+\usepackage{pifont}
+\usepackage{enumitem}
+\usepackage{textcomp}
+
+\newtheorem{example}{Example}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{definition}{Definition}
+
+\DeclareMathOperator{\E}{\mathbb{E}}
+\DeclareMathOperator{\Var}{\mathrm{Var}}
+\newcommand{\Xsafe}{\mathcal{X}_{\mathrm{safe}}}
+\newcommand{\given}{\;\vert\;}
+\newcommand{\cmark}{\ding{51}} % check mark (tables)
+\newcommand{\xmark}{\ding{55}} % cross mark (tables)
+
+% Name of the testbed system; change it here only.
+\newcommand{\sysname}{GroundKern\xspace}
+
+% Each .bib entry carries note={\refurl{<url>}}. ACL permits hyperref, so the
+% reference URL is printed as a clickable link. The bst emits
+% `\newblock \refurl{URL}.', so the trailing period is kept.
+\newcommand{\refurl}[1]{\url{#1}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%% document %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\makeatletter\def\input@path{{../}{./}}\makeatother
+\graphicspath{{../}{./}}
+\title{Supplementary Appendix (moved appendices of the GroundKern submission)}
+\author{Anonymous ACL Submission}
+\begin{document}
+\maketitle
+
+% Cross-reference bridge (prints nothing): labels of items kept in the main
+% paper, with their (unchanged) numbers, so refs from the moved appendices resolve.
+\makeatletter
+\begingroup
+\phantomsection\def\@currentlabel{Q}\label{app:assigned}%
+\phantomsection\def\@currentlabel{P}\label{app:checklist}%
+\phantomsection\def\@currentlabel{F}\label{app:mitigation}%
+\phantomsection\def\@currentlabel{C}\label{app:prompt}%
+\phantomsection\def\@currentlabel{I}\label{app:reliance}%
+\phantomsection\def\@currentlabel{L}\label{app:sqlite}%
+\phantomsection\def\@currentlabel{1}\label{fig:teaser}%
+\phantomsection\def\@currentlabel{4}\label{sec:protocol}%
+\phantomsection\def\@currentlabel{5}\label{sec:results}%
+\phantomsection\def\@currentlabel{5.2}\label{subsec:citations}%
+\phantomsection\def\@currentlabel{5.3}\label{subsec:claims}%
+\phantomsection\def\@currentlabel{5.1}\label{subsec:decisions}%
+\phantomsection\def\@currentlabel{5.5}\label{subsec:generality}%
+\phantomsection\def\@currentlabel{5.6}\label{subsec:verifier}%
+\phantomsection\def\@currentlabel{3}\label{tab:claims}%
+\phantomsection\def\@currentlabel{7}\label{tab:gate}%
+\phantomsection\def\@currentlabel{2}\label{tab:model-audit}%
+\phantomsection\def\@currentlabel{6}\label{tab:regime-map}%
+\phantomsection\def\@currentlabel{23}\label{tab:reliance-power}%
+\phantomsection\def\@currentlabel{28}\label{tab:sqlite}%
+\endgroup
+\makeatother
+
+\noindent\emph{Supplementary appendix of the GroundKern submission.} This file contains the appendices of the paper that are stored in the folder \texttt{appendix\_moved/}. They are printed with the same appendix letters and table numbers as the full-length appendix (Tables~1--91); a letter or number that is not in the main PDF is here. The table sources are read from the paper folder (\texttt{../}), as in the main build; the source files of these appendices are \texttt{S1}--\texttt{S10} next to this file.
+
+\begin{itemize}[leftmargin=*]
+  \item \textbf{App.~B} --- Additional Measurements (\texttt{S1\_\allowbreak additional\_\allowbreak measurements.tex}): Selector replay on the follow-up; sensitivity to the objective; matched-budget optimizers; gate replay; staged actuation; local baseline measurements; temporal-holdout kernel interventions.
+  \item \textbf{App.~M} --- Textual Evidence for the Database Task (\texttt{S2\_\allowbreak textual\_\allowbreak evidence\_\allowbreak database\_\allowbreak task.tex}): SQLite evidence-format and textual-evidence measurements: five evidence formats, eight further hosted models, model-level choices, control variants and the no-preference control.
+  \item \textbf{App.~N} --- Independent-Model Cross-Check (Multi-LLM, Not Human Annotation) (\texttt{S3\_\allowbreak independent\_\allowbreak model\_\allowbreak crosscheck.tex}): Multi-LLM cross-validation of claim labels, explanations and re-extraction (not human annotation); judge agreement (Cohen's kappa) and judge-flag envelope.
+  \item \textbf{App.~O} --- Answer-Level Decomposition, Exact Tests and Formal Definitions (\texttt{S4\_\allowbreak answer\_\allowbreak level\_\allowbreak decomposition\_\allowbreak formal.tex}): Notation table; answer-level decomposition of the three promises and the evidence ablation; call and distinct-answer denominators; failure taxonomy of the 41 verified misstatements; selector regret; measured regimes (decision value) and regime-boundary comparison; block-level counter-defaults and power.
+  \item \textbf{App.~S} --- Stratified Proxy--Judge Divergence (\texttt{S5\_\allowbreak stratified\_\allowbreak proxy\_\allowbreak judge\_\allowbreak divergence.tex}): Proxy--judge divergence by stratum (330 distinct explanations); surface forms of the quoted misstatements; blind human audit of the 60-item stratified sample; calibration of the automatic proxy.
+  \item \textbf{App.~T} --- Evidence-Regime Boundary of Added Value (\texttt{S6\_\allowbreak evidence\_\allowbreak regime\_\allowbreak boundary.tex}): Evidence regimes and the boundary of added value; controlled contrast at the success boundary (saved results only).
+  \item \textbf{App.~U} --- Deterministic Claim-to-Evidence Verifier and Repair Gate (\texttt{S7\_\allowbreak claim\_\allowbreak evidence\_\allowbreak verifier\_\allowbreak repair\_\allowbreak gate.tex}): Held-out evaluation of the frozen verifier gate; atomic-claim audit, stress benchmark, repair-consistency audit, Wilson intervals by completeness; rule-ablation ladder; label-boundary sensitivity; repair versus abstain/flag-only deployment; second blind reading, unseen sample and reader evaluation.
+  \item \textbf{App.~X} --- Disagreement Decomposition and Gate Baselines (\texttt{S8\_\allowbreak disagreement\_\allowbreak decomposition\_\allowbreak gate\_\allowbreak baselines.tex}): Disagreement decomposition of the 97-claim blind panel; SQLite Task B two blind readings; agreement of the blind annotators with verified labels; trivial baselines versus the frozen gate.
+  \item \textbf{App.~Y} --- Paraphrase-Robust Structural Layer: Construction, Nested Validation and Boundary (\texttt{S9\_\allowbreak paraphrase\_\allowbreak robust\_\allowbreak structural\_\allowbreak layer.tex}): Constructed 432-statement benchmark: violations caught and over-flags; router threshold sweep; surface perturbations of the structural layer; literal-gate-versus-structural boundary.
+  \item \textbf{App.~Z} --- Second Host: A Positive-Regret Conflict Regime and a Reliance Evidence Family (\texttt{S10\_\allowbreak second\_\allowbreak host\_\allowbreak conflict\_\allowbreak reliance.tex}): Second host (SQLite): pre-registered conflict probes (phase 1 exploratory, phase 2 confirmatory), widened amendment, open-weight 3A audit and K-EXAONE 3A audit, reliance evidence family, open-weight 3B matched-deletion run (H3B; \$0 substitute), K-EXAONE reliance pilot, pre-registration lock hash history, model versions and run dates.
+\end{itemize}
+
+\appendix
+\makeatletter\ifcsname c@section\endcsname\setcounter{section}{1}\fi\ifcsname c@subsection\endcsname\setcounter{subsection}{0}\fi\ifcsname c@table\endcsname\setcounter{table}{7}\fi\ifcsname c@figure\endcsname\setcounter{figure}{2}\fi\ifcsname c@equation\endcsname\setcounter{equation}{0}\fi\ifcsname c@theorem\endcsname\setcounter{theorem}{1}\fi\ifcsname c@proposition\endcsname\setcounter{proposition}{1}\fi\ifcsname c@definition\endcsname\setcounter{definition}{0}\fi\ifcsname c@algorithm\endcsname\setcounter{algorithm}{1}\fi\ifcsname c@example\endcsname\setcounter{example}{0}\fi\makeatother%
+\input{S1_additional_measurements}
+\makeatletter\ifcsname c@section\endcsname\setcounter{section}{12}\fi\ifcsname c@subsection\endcsname\setcounter{subsection}{0}\fi\ifcsname c@table\endcsname\setcounter{table}{28}\fi\ifcsname c@figure\endcsname\setcounter{figure}{3}\fi\ifcsname c@equation\endcsname\setcounter{equation}{0}\fi\ifcsname c@theorem\endcsname\setcounter{theorem}{1}\fi\ifcsname c@proposition\endcsname\setcounter{proposition}{1}\fi\ifcsname c@definition\endcsname\setcounter{definition}{0}\fi\ifcsname c@algorithm\endcsname\setcounter{algorithm}{1}\fi\ifcsname c@example\endcsname\setcounter{example}{0}\fi\makeatother%
+\input{S2_textual_evidence_database_task}
+\makeatletter\ifcsname c@section\endcsname\setcounter{section}{13}\fi\ifcsname c@subsection\endcsname\setcounter{subsection}{0}\fi\ifcsname c@table\endcsname\setcounter{table}{34}\fi\ifcsname c@figure\endcsname\setcounter{figure}{3}\fi\ifcsname c@equation\endcsname\setcounter{equation}{0}\fi\ifcsname c@theorem\endcsname\setcounter{theorem}{1}\fi\ifcsname c@proposition\endcsname\setcounter{proposition}{1}\fi\ifcsname c@definition\endcsname\setcounter{definition}{0}\fi\ifcsname c@algorithm\endcsname\setcounter{algorithm}{1}\fi\ifcsname c@example\endcsname\setcounter{example}{0}\fi\makeatother%
+\input{S3_independent_model_crosscheck}
+\makeatletter\ifcsname c@section\endcsname\setcounter{section}{14}\fi\ifcsname c@subsection\endcsname\setcounter{subsection}{0}\fi\ifcsname c@table\endcsname\setcounter{table}{39}\fi\ifcsname c@figure\endcsname\setcounter{figure}{3}\fi\ifcsname c@equation\endcsname\setcounter{equation}{0}\fi\ifcsname c@theorem\endcsname\setcounter{theorem}{1}\fi\ifcsname c@proposition\endcsname\setcounter{proposition}{1}\fi\ifcsname c@definition\endcsname\setcounter{definition}{0}\fi\ifcsname c@algorithm\endcsname\setcounter{algorithm}{1}\fi\ifcsname c@example\endcsname\setcounter{example}{0}\fi\makeatother%
+\input{S4_answer_level_decomposition_formal}
+\makeatletter\ifcsname c@section\endcsname\setcounter{section}{18}\fi\ifcsname c@subsection\endcsname\setcounter{subsection}{0}\fi\ifcsname c@table\endcsname\setcounter{table}{50}\fi\ifcsname c@figure\endcsname\setcounter{figure}{3}\fi\ifcsname c@equation\endcsname\setcounter{equation}{0}\fi\ifcsname c@theorem\endcsname\setcounter{theorem}{1}\fi\ifcsname c@proposition\endcsname\setcounter{proposition}{7}\fi\ifcsname c@definition\endcsname\setcounter{definition}{0}\fi\ifcsname c@algorithm\endcsname\setcounter{algorithm}{1}\fi\ifcsname c@example\endcsname\setcounter{example}{0}\fi\makeatother%
+\input{S5_stratified_proxy_judge_divergence}
+\makeatletter\ifcsname c@section\endcsname\setcounter{section}{19}\fi\ifcsname c@subsection\endcsname\setcounter{subsection}{2}\fi\ifcsname c@table\endcsname\setcounter{table}{54}\fi\ifcsname c@figure\endcsname\setcounter{figure}{3}\fi\ifcsname c@equation\endcsname\setcounter{equation}{0}\fi\ifcsname c@theorem\endcsname\setcounter{theorem}{1}\fi\ifcsname c@proposition\endcsname\setcounter{proposition}{7}\fi\ifcsname c@definition\endcsname\setcounter{definition}{0}\fi\ifcsname c@algorithm\endcsname\setcounter{algorithm}{1}\fi\ifcsname c@example\endcsname\setcounter{example}{0}\fi\makeatother%
+\input{S6_evidence_regime_boundary}
+\makeatletter\ifcsname c@section\endcsname\setcounter{section}{20}\fi\ifcsname c@subsection\endcsname\setcounter{subsection}{0}\fi\ifcsname c@table\endcsname\setcounter{table}{56}\fi\ifcsname c@figure\endcsname\setcounter{figure}{3}\fi\ifcsname c@equation\endcsname\setcounter{equation}{0}\fi\ifcsname c@theorem\endcsname\setcounter{theorem}{1}\fi\ifcsname c@proposition\endcsname\setcounter{proposition}{7}\fi\ifcsname c@definition\endcsname\setcounter{definition}{0}\fi\ifcsname c@algorithm\endcsname\setcounter{algorithm}{1}\fi\ifcsname c@example\endcsname\setcounter{example}{0}\fi\makeatother%
+\input{S7_claim_evidence_verifier_repair_gate}
+\makeatletter\ifcsname c@section\endcsname\setcounter{section}{23}\fi\ifcsname c@subsection\endcsname\setcounter{subsection}{0}\fi\ifcsname c@table\endcsname\setcounter{table}{72}\fi\ifcsname c@figure\endcsname\setcounter{figure}{3}\fi\ifcsname c@equation\endcsname\setcounter{equation}{0}\fi\ifcsname c@theorem\endcsname\setcounter{theorem}{1}\fi\ifcsname c@proposition\endcsname\setcounter{proposition}{7}\fi\ifcsname c@definition\endcsname\setcounter{definition}{1}\fi\ifcsname c@algorithm\endcsname\setcounter{algorithm}{1}\fi\ifcsname c@example\endcsname\setcounter{example}{0}\fi\makeatother%
+\input{S8_disagreement_decomposition_gate_baselines}
+\makeatletter\ifcsname c@section\endcsname\setcounter{section}{24}\fi\ifcsname c@subsection\endcsname\setcounter{subsection}{0}\fi\ifcsname c@table\endcsname\setcounter{table}{76}\fi\ifcsname c@figure\endcsname\setcounter{figure}{3}\fi\ifcsname c@equation\endcsname\setcounter{equation}{0}\fi\ifcsname c@theorem\endcsname\setcounter{theorem}{1}\fi\ifcsname c@proposition\endcsname\setcounter{proposition}{7}\fi\ifcsname c@definition\endcsname\setcounter{definition}{1}\fi\ifcsname c@algorithm\endcsname\setcounter{algorithm}{1}\fi\ifcsname c@example\endcsname\setcounter{example}{0}\fi\makeatother%
+\input{S9_paraphrase_robust_structural_layer}
+\makeatletter\ifcsname c@section\endcsname\setcounter{section}{25}\fi\ifcsname c@subsection\endcsname\setcounter{subsection}{0}\fi\ifcsname c@table\endcsname\setcounter{table}{79}\fi\ifcsname c@figure\endcsname\setcounter{figure}{3}\fi\ifcsname c@equation\endcsname\setcounter{equation}{0}\fi\ifcsname c@theorem\endcsname\setcounter{theorem}{1}\fi\ifcsname c@proposition\endcsname\setcounter{proposition}{7}\fi\ifcsname c@definition\endcsname\setcounter{definition}{1}\fi\ifcsname c@algorithm\endcsname\setcounter{algorithm}{1}\fi\ifcsname c@example\endcsname\setcounter{example}{0}\fi\makeatother%
+\input{S10_second_host_conflict_reliance}
+
+\bibliography{reference-data}
+\end{document}

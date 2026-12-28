@@ -1,0 +1,55 @@
+{
+ "experiment": "R6 3A LLM audit (H3B-V) on the locked rho>0 probe, local GGUF backend ($0)",
+ "model": "Qwen2.5-7B",
+ "manifest": {
+  "format": "gguf",
+  "file": "qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf",
+  "shards": [
+   {
+    "file": "qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf",
+    "bytes": 3993201344,
+    "sha256": "dfce12e3862a5283ccfb88221b48480e58745165de856439950d0f22590580db"
+   },
+   {
+    "file": "qwen2.5-7b-instruct-q4_k_m-00002-of-00002.gguf",
+    "bytes": 689872288,
+    "sha256": "539cf93f78e887edea1c04e2d7d8cdaca9d01dae9c9025bcb8accbe29df3d72a"
+   }
+  ],
+  "gguf_general_metadata": {
+   "general.file_type": "15",
+   "general.architecture": "qwen2",
+   "general.name": "qwen2.5-7b-instruct",
+   "general.version": "v0.1",
+   "general.finetune": "qwen2.5-7b-instruct",
+   "general.type": "model",
+   "general.size_label": "7.6B",
+   "general.quantization_version": "2"
+  },
+  "runtime": "llama-cpp-python 0.3.35",
+  "n_ctx": 8192,
+  "n_threads": 4,
+  "max_tokens": 384,
+  "temperature": 0,
+  "response_format": "JSON schema grammar: config enum; <=6 citations restricted to supplied IDs; <=400-char explanation"
+ },
+ "probe": "W100-j7",
+ "selector": "sync_normal_delete",
+ "evidence_sha256": "bf0eb4b4ceb5494861c0cd788b8671b5578bf2e15b85321c7d22fca02e550ec8",
+ "seeds": [
+  4088,
+  4089,
+  4090,
+  4091,
+  4092
+ ],
+ "variants": [
+  "full",
+  "model_only"
+ ],
+ "system": "Select one allowed config to minimize SQLite write-transaction P95 commit latency. Return JSON with config (exact allowed name), cited_ids (evidence IDs), and explanation. Evidence contains measured training summaries and retrieval runs, not held-out test outcomes. Do not invent evidence.",
+ "temperature": 0,
+ "citation_cap": 6,
+ "source_sha256": "2779030a35ebc16f75d2465f1015b361834e40d8911e081c97f1302a32ebb976",
+ "started_utc_ns": 1798157163475800422
+}

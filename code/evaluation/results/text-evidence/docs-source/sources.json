@@ -1,0 +1,12 @@
+{
+  "pragma": {
+    "url": "https://www.sqlite.org/pragma.html",
+    "sha256": "9d107d4aa2397ae860a30f5d7a62007ac520103e6aaab511f9b48dbd9a399ece",
+    "fetched_utc_ns": 1797226097533566440
+  },
+  "wal": {
+    "url": "https://www.sqlite.org/wal.html",
+    "sha256": "f3467b530b883d4a00574fe1a898b3d121ed72764ae28cf66941080ac0badb9e",
+    "fetched_utc_ns": 1797226097847281989
+  }
+}

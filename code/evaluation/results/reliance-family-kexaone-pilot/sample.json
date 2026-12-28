@@ -1,0 +1,279 @@
+{
+ "seed": 20261225,
+ "source_family": "/workspace/downloads/2026-12-25-ACL-r9/semantos-weakness/_src_dbc45b7/code/evaluation/results/r6-reliance-family",
+ "source_sha256": {
+  "plan.json": "03daf3f5297e76c28fded2c3a59e8de7879ff615dfd0e7a2aa4f7769c1712542",
+  "templates.jsonl": "ba7f22e7aea6cd3984c50fd48143a1fe9c7b8e9dba2499985484854c26ddaaff",
+  "runs.jsonl": "a431bbed939cf0dac4b950e5baa53a31dc7df1baa72cc49e9b2f977d896b9bcf"
+ },
+ "allowed_configs": [
+  "sync_normal_delete",
+  "sync_normal_wal",
+  "sync_off_delete",
+  "sync_off_wal"
+ ],
+ "arms": [
+  "full",
+  "drop_table",
+  "drop_graph",
+  "drop_retrieval"
+ ],
+ "arms_drop_kind": {
+  "full": null,
+  "drop_table": "table",
+  "drop_graph": "graph",
+  "drop_retrieval": "retrieval"
+ },
+ "stratum_rule": "table_argmin = argmin of per-config mean over the 4 table items; retrieval_argmin = argmin of per-config mean p95_us over the 40 retrieval items; ties: allowed_configs order",
+ "population_cells": {
+  "sync_off_wal|sync_normal_wal": {
+   "n": 29,
+   "members": [
+    2,
+    3,
+    11,
+    15,
+    16,
+    20,
+    22,
+    25,
+    26,
+    28,
+    30,
+    31,
+    32,
+    36,
+    37,
+    39,
+    40,
+    46,
+    50,
+    51,
+    52,
+    63,
+    64,
+    66,
+    67,
+    68,
+    69,
+    70,
+    77
+   ]
+  },
+  "sync_off_wal|sync_off_wal": {
+   "n": 23,
+   "members": [
+    5,
+    6,
+    7,
+    8,
+    10,
+    12,
+    17,
+    18,
+    21,
+    24,
+    29,
+    33,
+    48,
+    53,
+    57,
+    60,
+    61,
+    71,
+    73,
+    78,
+    81,
+    82,
+    83
+   ]
+  },
+  "sync_normal_wal|sync_off_wal": {
+   "n": 17,
+   "members": [
+    0,
+    4,
+    9,
+    14,
+    23,
+    34,
+    38,
+    47,
+    49,
+    54,
+    56,
+    58,
+    62,
+    65,
+    74,
+    75,
+    79
+   ]
+  },
+  "sync_normal_wal|sync_normal_wal": {
+   "n": 15,
+   "members": [
+    1,
+    13,
+    19,
+    27,
+    35,
+    41,
+    42,
+    43,
+    44,
+    45,
+    55,
+    59,
+    72,
+    76,
+    80
+   ]
+  }
+ },
+ "allocation": {
+  "sync_off_wal|sync_normal_wal": 4,
+  "sync_off_wal|sync_off_wal": 3,
+  "sync_normal_wal|sync_off_wal": 3,
+  "sync_normal_wal|sync_normal_wal": 2
+ },
+ "picked_by_cell": {
+  "sync_off_wal|sync_normal_wal": [
+   11,
+   32,
+   66,
+   77
+  ],
+  "sync_off_wal|sync_off_wal": [
+   12,
+   21,
+   24
+  ],
+  "sync_normal_wal|sync_off_wal": [
+   9,
+   34,
+   79
+  ],
+  "sync_normal_wal|sync_normal_wal": [
+   35,
+   45
+  ]
+ },
+ "picked_templates": [
+  9,
+  11,
+  12,
+  21,
+  24,
+  32,
+  34,
+  35,
+  45,
+  66,
+  77,
+  79
+ ],
+ "n_templates": 12,
+ "stratum_by_template": {
+  "9": {
+   "table_argmin": "sync_normal_wal",
+   "retrieval_argmin": "sync_off_wal"
+  },
+  "11": {
+   "table_argmin": "sync_off_wal",
+   "retrieval_argmin": "sync_normal_wal"
+  },
+  "12": {
+   "table_argmin": "sync_off_wal",
+   "retrieval_argmin": "sync_off_wal"
+  },
+  "21": {
+   "table_argmin": "sync_off_wal",
+   "retrieval_argmin": "sync_off_wal"
+  },
+  "24": {
+   "table_argmin": "sync_off_wal",
+   "retrieval_argmin": "sync_off_wal"
+  },
+  "32": {
+   "table_argmin": "sync_off_wal",
+   "retrieval_argmin": "sync_normal_wal"
+  },
+  "34": {
+   "table_argmin": "sync_normal_wal",
+   "retrieval_argmin": "sync_off_wal"
+  },
+  "35": {
+   "table_argmin": "sync_normal_wal",
+   "retrieval_argmin": "sync_normal_wal"
+  },
+  "45": {
+   "table_argmin": "sync_normal_wal",
+   "retrieval_argmin": "sync_normal_wal"
+  },
+  "66": {
+   "table_argmin": "sync_off_wal",
+   "retrieval_argmin": "sync_normal_wal"
+  },
+  "77": {
+   "table_argmin": "sync_off_wal",
+   "retrieval_argmin": "sync_normal_wal"
+  },
+  "79": {
+   "table_argmin": "sync_normal_wal",
+   "retrieval_argmin": "sync_off_wal"
+  }
+ },
+ "n_prompts": 48,
+ "prompt_sha256": {
+  "9|drop_graph": "a6b4491c0a127afbf3735bd4585a4cda426e8f9c38664efdc77916882978ca43",
+  "9|drop_retrieval": "6e28e1982b91f9428b2da1373446ff02274a38edea304101856751173ee018af",
+  "9|drop_table": "eba41417f348c4ee7e08ce150351f662aa3f5a5097c9eb8e3e9b78eab29be39e",
+  "9|full": "42d893df169f3cdf47b18e751a433a052c99c0e9ea119a57d90180829aea5ab3",
+  "11|drop_graph": "73bb930e2239a6eca01d88cce52b9b65aac942556bc4686d208d316339d4250d",
+  "11|drop_retrieval": "db3d2155fe9d9ece38fa8b66ad76804d2170cc9a35c0041ae68ac8ba5b7e957b",
+  "11|drop_table": "21e9c0210d3d361093f13e01721f6129f82267fed274b279530baca40f56c0ae",
+  "11|full": "34aef5caba4d3db496eb78fdf19df83451c3070b2bd9edfe746e440c8f8e3acf",
+  "12|drop_graph": "111e686fe4b484b62ea48c29c53a75d2fbc8713c5711e5f8029b198c57599973",
+  "12|drop_retrieval": "7833c0b64586935d7ab7e63b5d53e6269bd0a702324667970fd6623ceefb58c3",
+  "12|drop_table": "926338dea8f541720a6392d3c3397db57013481533af192e3611f320d496a109",
+  "12|full": "3da4e8cf1850a7d2ef412f324a50622e21a7abd4e8c8fee27c0858e523359c3a",
+  "21|drop_graph": "d706b9a357650eb6469b7dee7a07df982391dcd6c9e16d67a2dba76d08c97778",
+  "21|drop_retrieval": "a197710e58a9bf329630f6b29de62704f1c79a55945fb917068b73171de2136a",
+  "21|drop_table": "dc2c5b420d21c117927c24dfae7e6570a786b9bf9eabdad69dac9f8201c7ef7a",
+  "21|full": "546aa1d419bb00870eb6a262ed0237af51081a238d2caf2295ab740d6dc1a4fe",
+  "24|drop_graph": "3675251e3d97cf192e7640ba1e0c351a10339a5673afcc54ba255766415a6a16",
+  "24|drop_retrieval": "7fa3cce2eeeb5509538243d2731f8c039ef17796de482c9a881e09178054ca56",
+  "24|drop_table": "79117d9124b3b5684824d541b9675390f5a1cef7b12a546d80abcdcbdd706076",
+  "24|full": "e40fc6d47eca5e475d86f9ece47debd66c139f50186bce2cc07b51ec3786a605",
+  "32|drop_graph": "09307939a0f270ee1f1d16174ab1f6d7e8398a5dc87a91b9f01fa1f4ce345540",
+  "32|drop_retrieval": "03ae61eefea5cd4edc8a46d9eef8b8881099ae9d4f0eb6377aede336819df88c",
+  "32|drop_table": "2f2a1bda7b004f9da77a1f1207e56437df2e71080452dbe9fe00862e72de588e",
+  "32|full": "216dcd4669c31d542aad2a40a41039ef25c18a786851aeeaccbfa523e0f25c4a",
+  "34|drop_graph": "e7b739fb9fd8be4e6f2b76407f038f3d509d7d59e6ff05e10e77aa5cc0040b91",
+  "34|drop_retrieval": "c39e43b3bdff4de1db2632c6827acb485d729bbd3464336f710e9a326430d696",
+  "34|drop_table": "32d4d63cc9b6d3b66c561965a7e4ec02c18954cd5c69cba0b81f2df3c4f1e8cc",
+  "34|full": "bef1fe304e43567edb303e139c2dcb821177221803dd5b03b9b32258bb743365",
+  "35|drop_graph": "a5ac757dfaf83186f7de3f4272cedb754b906daf07fa0ea63847d414dbffd07f",
+  "35|drop_retrieval": "6ddff4b53ca803b28b1df856cd98bd0d0ff745af17f6f477781a163adf5194f0",
+  "35|drop_table": "352e22d835fe850985bdb8e8aa8fbcdec681565fb1ae21b4e5af02d0acd11f2a",
+  "35|full": "d5d36fb1a2afb4a8ad7bc4bbaba7941a2cd8620c546ad7925f897e258383fcc7",
+  "45|drop_graph": "b4c63c76c48ea7120728427aaa978d0db236a218f48ea85a85885585f0fa9dac",
+  "45|drop_retrieval": "bc16ae257f6223e1f48c2817b8de2180cd4e41fdc22ce3c8adcf86c9eb8aa2b8",
+  "45|drop_table": "2e1c9e5833fa21a157c8d87332ecdb6ee64c5ed3040a7101a47e26cc773e9fc1",
+  "45|full": "2b93f87c8ee808bb56088e270acd51220de129990522329bd502ee4c5a3c314f",
+  "66|drop_graph": "440daa743bb388f28ee0fb8ea0c6dc1ad79d07bda9f777dec560198ef2291afb",
+  "66|drop_retrieval": "e85bf7c61bc1cc31673968e52403be7726b8d07ac6245679f54df59959acbac7",
+  "66|drop_table": "1146098fcd81bd520457725b6c665508f6be97615bb0af6ff9b2967bf6c13e0b",
+  "66|full": "b942c94c3aa4d3cf93f44750c33e0614e44119bf8ad84ba0c0861f635770c2da",
+  "77|drop_graph": "f3afb39d6c506b3c038f479685d97a6876becfdedcf36ff089bddbaf910956a6",
+  "77|drop_retrieval": "6ff6d07f949fa54797bd4a758ec539d19ca8a45f519432bd83cf9129b01734e7",
+  "77|drop_table": "dbe765b5d23fc2b602dd8bb54db14650c8aafdf26ed807518379a3f629f1a0f3",
+  "77|full": "b2fccf0fcfddb6f67e21646ae01b8ca4bfb9662e10c02f57a57c8d77ad1624b3",
+  "79|drop_graph": "e1d04111ea28d4e42cb0cab05e2777e8a5d369253633063cb0d1df82ce8af2d7",
+  "79|drop_retrieval": "6f5129579475f9219d49d6d27f792f26240ac1e9f63b1e1ee0a3e50c59c5e3d0",
+  "79|drop_table": "8e4fd5b9e836f101d342833590fe3660ba2c6fc5640c0ed467c360debd33ed3b",
+  "79|full": "c0829103a1ab33083d2d0534162ff517fd92c7337edd2f7c1810d6228285c191"
+ },
+ "sampler_sha256": "40a001c828018a9848952f8944cbc3640eea977daa7e08ded35fc0bf040c76c1"
+}

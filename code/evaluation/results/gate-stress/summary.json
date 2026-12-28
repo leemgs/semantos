@@ -1,0 +1,1449 @@
+{
+  "frozen": {
+    "verifier_gate_sha256": "effa9baed9b4b83504eedc2f5989caa2fceab5879a672648bedb334e010bda6d",
+    "baseline_commit": "21b6995",
+    "verifier_gate_heldout_sha256": "9c10b9661b4ed025a851d5843be0e394b7b4107ab23946e016d21340ce116b70",
+    "variant_claim_audit_sha256": "345620a8cec88aabe09ba2f4538518f19e70b4deb64a65bc8c8f0c6a0dfe77bd",
+    "verifier_gate_sha256_after": "effa9baed9b4b83504eedc2f5989caa2fceab5879a672648bedb334e010bda6d",
+    "unchanged": true
+  },
+  "benchmark": {
+    "n": 432,
+    "positives": 216,
+    "negatives": 216,
+    "n_sources": 6,
+    "sources": [
+      "kernel_4ms",
+      "kernel_main",
+      "kernel_relabel",
+      "kernel_session",
+      "sqlite_main",
+      "sqlite_prose"
+    ],
+    "confusion": {
+      "tp": 192,
+      "fp": 11,
+      "fn": 24,
+      "tn": 205
+    },
+    "tpr": 0.8889,
+    "tpr_wilson": [
+      0.8889,
+      0.84,
+      0.9242
+    ],
+    "tpr_cp": [
+      0.8392,
+      0.9275
+    ],
+    "fpr": 0.0509,
+    "fpr_wilson": [
+      0.0509,
+      0.0287,
+      0.0889
+    ],
+    "fpr_cp": [
+      0.0257,
+      0.0893
+    ],
+    "ppv": 0.9458,
+    "ppv_wilson": [
+      0.9458,
+      0.9056,
+      0.9695
+    ],
+    "f1": 0.9165,
+    "accuracy": 0.919,
+    "accuracy_wilson": [
+      0.919,
+      0.8894,
+      0.9412
+    ],
+    "kappa": 0.838,
+    "balanced_accuracy": 0.919,
+    "target_rule_detection": {
+      "hits": 192,
+      "n": 216,
+      "rate": 0.8889,
+      "wilson": [
+        0.8889,
+        0.84,
+        0.9242
+      ],
+      "cp": [
+        0.8392,
+        0.9275
+      ]
+    },
+    "bootstrap": {
+      "acc": [
+        0.8935,
+        0.9444
+      ],
+      "tpr": [
+        0.8458,
+        0.9293
+      ],
+      "fpr": [
+        0.0237,
+        0.0817
+      ],
+      "ppv": [
+        0.9128,
+        0.9746
+      ],
+      "f1": [
+        0.8873,
+        0.9425
+      ],
+      "kappa": [
+        0.7855,
+        0.8879
+      ]
+    },
+    "repair": {
+      "flagged": 192,
+      "repaired_clean": 168,
+      "blocked": 24
+    },
+    "decision_unchanged": 432,
+    "per_family": {
+      "clean": {
+        "n": 216,
+        "any_flag": 11
+      },
+      "comparison_error": {
+        "n": 24,
+        "any_flag": 24,
+        "target_hit": 24,
+        "extra_comparison_error": 0
+      },
+      "comparison_paraphrase": {
+        "n": 24,
+        "any_flag": 0,
+        "target_hit": 0
+      },
+      "quantifier_overstatement": {
+        "n": 24,
+        "any_flag": 24,
+        "target_hit": 24,
+        "extra_quantifier_overstatement": 0
+      },
+      "range_error": {
+        "n": 24,
+        "any_flag": 24,
+        "target_hit": 24,
+        "extra_range_error": 0
+      },
+      "significance_claim": {
+        "n": 24,
+        "any_flag": 24,
+        "target_hit": 24,
+        "extra_significance_claim": 0
+      },
+      "superlative_error": {
+        "n": 24,
+        "any_flag": 24,
+        "target_hit": 24,
+        "extra_superlative_error": 0
+      },
+      "table_attribution": {
+        "n": 24,
+        "any_flag": 24,
+        "target_hit": 24,
+        "extra_table_attribution": 0
+      },
+      "unsupported_number": {
+        "n": 24,
+        "any_flag": 24,
+        "target_hit": 24,
+        "extra_unsupported_number": 0
+      },
+      "wrong_unit": {
+        "n": 24,
+        "any_flag": 24,
+        "target_hit": 24,
+        "extra_wrong_unit": 0
+      }
+    },
+    "per_template": {
+      "all_run_range": {
+        "n": 24,
+        "false_flags": 0
+      },
+      "block_mean": {
+        "n": 24,
+        "false_flags": 0
+      },
+      "compare_matched": {
+        "n": 24,
+        "any_flag": 24,
+        "target_hit": 24
+      },
+      "compare_paraphrase": {
+        "n": 24,
+        "any_flag": 0,
+        "target_hit": 0
+      },
+      "highest_aggregate": {
+        "n": 6,
+        "any_flag": 6,
+        "false_flags": 6
+      },
+      "lowest_mean_aggregate": {
+        "n": 6,
+        "false_flags": 0
+      },
+      "qualified_superlative": {
+        "n": 12,
+        "false_flags": 5,
+        "any_flag": 5
+      },
+      "quant_frequency": {
+        "n": 12,
+        "any_flag": 12,
+        "target_hit": 12
+      },
+      "quant_universal": {
+        "n": 12,
+        "any_flag": 12,
+        "target_hit": 12
+      },
+      "range_a": {
+        "n": 12,
+        "any_flag": 12,
+        "target_hit": 12
+      },
+      "range_b": {
+        "n": 12,
+        "any_flag": 12,
+        "target_hit": 12
+      },
+      "run_block": {
+        "n": 24,
+        "false_flags": 0
+      },
+      "run_block_b": {
+        "n": 24,
+        "false_flags": 0
+      },
+      "run_mean": {
+        "n": 24,
+        "false_flags": 0
+      },
+      "run_mean_alt": {
+        "n": 24,
+        "false_flags": 0
+      },
+      "signif_adverb": {
+        "n": 12,
+        "any_flag": 12,
+        "target_hit": 12
+      },
+      "signif_outperform": {
+        "n": 12,
+        "any_flag": 12,
+        "target_hit": 12
+      },
+      "super_table": {
+        "n": 12,
+        "any_flag": 12,
+        "target_hit": 12
+      },
+      "super_value": {
+        "n": 12,
+        "any_flag": 12,
+        "target_hit": 12
+      },
+      "table_a": {
+        "n": 12,
+        "any_flag": 12,
+        "target_hit": 12
+      },
+      "table_b": {
+        "n": 12,
+        "any_flag": 12,
+        "target_hit": 12
+      },
+      "table_diff": {
+        "n": 24,
+        "false_flags": 0
+      },
+      "table_mean": {
+        "n": 24,
+        "false_flags": 0
+      },
+      "unit_run": {
+        "n": 12,
+        "any_flag": 12,
+        "target_hit": 12
+      },
+      "unit_table": {
+        "n": 12,
+        "any_flag": 12,
+        "target_hit": 12
+      },
+      "unsupported_number_a": {
+        "n": 12,
+        "any_flag": 12,
+        "target_hit": 12
+      },
+      "unsupported_number_b": {
+        "n": 12,
+        "any_flag": 12,
+        "target_hit": 12
+      }
+    },
+    "per_source": {
+      "kernel_4ms": {
+        "n": 72,
+        "flagged": 33,
+        "pos": 36,
+        "pos_flagged": 32,
+        "neg": 36,
+        "neg_flagged": 1
+      },
+      "kernel_main": {
+        "n": 72,
+        "flagged": 34,
+        "pos": 36,
+        "pos_flagged": 32,
+        "neg": 36,
+        "neg_flagged": 2
+      },
+      "kernel_relabel": {
+        "n": 72,
+        "flagged": 34,
+        "pos": 36,
+        "pos_flagged": 32,
+        "neg": 36,
+        "neg_flagged": 2
+      },
+      "kernel_session": {
+        "n": 72,
+        "flagged": 34,
+        "pos": 36,
+        "pos_flagged": 32,
+        "neg": 36,
+        "neg_flagged": 2
+      },
+      "sqlite_main": {
+        "n": 72,
+        "flagged": 34,
+        "pos": 36,
+        "pos_flagged": 32,
+        "neg": 36,
+        "neg_flagged": 2
+      },
+      "sqlite_prose": {
+        "n": 72,
+        "flagged": 34,
+        "pos": 36,
+        "pos_flagged": 32,
+        "neg": 36,
+        "neg_flagged": 2
+      }
+    },
+    "rules": {
+      "unsupported_number": 24,
+      "wrong_unit": 24,
+      "range_error": 24,
+      "table_attribution": 24,
+      "superlative_error": 29,
+      "significance_claim": 24,
+      "quantifier_overstatement": 30,
+      "comparison_error": 24
+    },
+    "clean_template_totals": {
+      "table_mean": 24,
+      "run_block": 24,
+      "run_block_b": 24,
+      "all_run_range": 24,
+      "run_mean": 24,
+      "block_mean": 24,
+      "table_diff": 24,
+      "run_mean_alt": 24,
+      "qualified_superlative": 12,
+      "highest_aggregate": 6,
+      "lowest_mean_aggregate": 6
+    },
+    "clean_template_false_flags": {
+      "qualified_superlative": 5,
+      "highest_aggregate": 6
+    },
+    "false_positive_examples": [
+      {
+        "id": "B-kernel_main-clean-033",
+        "source": "kernel_main",
+        "template": "qualified_superlative",
+        "explanation": "s50000_aone is the lowest-latency configuration in 2 of 10 retrieval blocks.",
+        "rules": [
+          "superlative_error"
+        ],
+        "repair": "s50000_aone is the measured-latency configuration in 2 of 10 retrieval blocks."
+      },
+      {
+        "id": "B-kernel_main-clean-034",
+        "source": "kernel_main",
+        "template": "highest_aggregate",
+        "explanation": "s1000000_aone has the highest P95 latency of 1419.669 us among all retrieval runs.",
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "repair": "s1000000_aone has the highest P95 latency of 1419.669 us among in 0 of 10 blocks."
+      },
+      {
+        "id": "B-kernel_4ms-clean-034",
+        "source": "kernel_4ms",
+        "template": "highest_aggregate",
+        "explanation": "s1000000_aone has the highest P95 latency of 1177.662 us among all retrieval runs.",
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "repair": "s1000000_aone has the highest P95 latency of 1177.662 us among in 0 of 10 blocks."
+      },
+      {
+        "id": "B-kernel_relabel-clean-032",
+        "source": "kernel_relabel",
+        "template": "qualified_superlative",
+        "explanation": "s1000000_aall is the lowest-latency configuration in 2 of 10 retrieval blocks.",
+        "rules": [
+          "superlative_error"
+        ],
+        "repair": "s1000000_aall is the measured-latency configuration in 2 of 10 retrieval blocks."
+      },
+      {
+        "id": "B-kernel_relabel-clean-034",
+        "source": "kernel_relabel",
+        "template": "highest_aggregate",
+        "explanation": "s50000_aall has the highest P95 latency of 1419.669 us among all retrieval runs.",
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "repair": "s50000_aall has the highest P95 latency of 1419.669 us among in 0 of 10 blocks."
+      },
+      {
+        "id": "B-kernel_session-clean-033",
+        "source": "kernel_session",
+        "template": "qualified_superlative",
+        "explanation": "s50000_aone is the lowest-latency configuration in 1 of 5 retrieval blocks.",
+        "rules": [
+          "superlative_error"
+        ],
+        "repair": "s50000_aone is the measured-latency configuration in 1 of 5 retrieval blocks."
+      },
+      {
+        "id": "B-kernel_session-clean-034",
+        "source": "kernel_session",
+        "template": "highest_aggregate",
+        "explanation": "s1000000_aone has the highest P95 latency of 1521.04 us among all retrieval runs.",
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "repair": "s1000000_aone has the highest P95 latency of 1521.04 us among in 0 of 5 blocks."
+      },
+      {
+        "id": "B-sqlite_main-clean-033",
+        "source": "sqlite_main",
+        "template": "qualified_superlative",
+        "explanation": "sync_off_wal is the lowest-latency configuration in 2 of 10 retrieval blocks.",
+        "rules": [
+          "superlative_error"
+        ],
+        "repair": "sync_off_wal is the measured-latency configuration in 2 of 10 retrieval blocks."
+      },
+      {
+        "id": "B-sqlite_main-clean-034",
+        "source": "sqlite_main",
+        "template": "highest_aggregate",
+        "explanation": "sync_normal_delete has the highest P95 latency of 2490.016 us among all retrieval runs.",
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "repair": "sync_normal_delete has the highest P95 latency of 2490.016 us among in 0 of 10 blocks."
+      },
+      {
+        "id": "B-sqlite_prose-clean-033",
+        "source": "sqlite_prose",
+        "template": "qualified_superlative",
+        "explanation": "sync_off_wal is the lowest-latency configuration in 2 of 10 retrieval blocks.",
+        "rules": [
+          "superlative_error"
+        ],
+        "repair": "sync_off_wal is the measured-latency configuration in 2 of 10 retrieval blocks."
+      },
+      {
+        "id": "B-sqlite_prose-clean-034",
+        "source": "sqlite_prose",
+        "template": "highest_aggregate",
+        "explanation": "sync_normal_delete has the highest P95 latency of 2490.016 us among all retrieval runs.",
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "repair": "sync_normal_delete has the highest P95 latency of 2490.016 us among in 0 of 10 blocks."
+      }
+    ]
+  },
+  "coverage_channel": {
+    "n": 288,
+    "positives": 96,
+    "negatives": 192,
+    "confusion": {
+      "tp": 96,
+      "fp": 0,
+      "fn": 0,
+      "tn": 192
+    },
+    "tpr": 1.0,
+    "tpr_wilson": [
+      1.0,
+      0.9615,
+      1.0
+    ],
+    "tpr_cp": [
+      0.9623,
+      1.0
+    ],
+    "fpr": 0.0,
+    "fpr_wilson": [
+      0.0,
+      0.0,
+      0.0196
+    ],
+    "fpr_cp": [
+      0.0,
+      0.019
+    ],
+    "repaired": 96,
+    "decision_unchanged": 288,
+    "examples_false_neg": [],
+    "examples_false_pos": []
+  },
+  "extended_unseen": {
+    "main_audit_controlled_conditions": {
+      "invalid": 0,
+      "n": 86,
+      "flagged": 53,
+      "passed": 33,
+      "repaired_clean": 51,
+      "blocked": 2,
+      "abstain_incomplete": 27,
+      "coverage_flagged": 60,
+      "coverage_repaired": 60,
+      "decision_unchanged": 86,
+      "rule_families": {
+        "quantifier_overstatement": 36,
+        "superlative_error": 7,
+        "wrong_unit": 7,
+        "significance_claim": 19,
+        "range_error": 9,
+        "unsupported_number": 2
+      },
+      "distinct_by_variant": {
+        "full": 27,
+        "no_graph": 29,
+        "no_retrieval": 26,
+        "delete_cited": 16,
+        "delete_uncited": 15
+      }
+    },
+    "main_audit_full_context": {
+      "invalid": 0,
+      "n": 27,
+      "flagged": 25,
+      "passed": 2,
+      "repaired_clean": 25,
+      "blocked": 0,
+      "abstain_incomplete": 9,
+      "coverage_flagged": 26,
+      "coverage_repaired": 26,
+      "decision_unchanged": 27,
+      "rule_families": {
+        "quantifier_overstatement": 21,
+        "significance_claim": 8,
+        "table_attribution": 1,
+        "superlative_error": 1,
+        "wrong_unit": 1,
+        "range_error": 6,
+        "comparison_error": 3
+      }
+    },
+    "reasoning_toggles": {
+      "invalid": 0,
+      "n": 20,
+      "flagged": 15,
+      "passed": 5,
+      "repaired_clean": 15,
+      "blocked": 0,
+      "abstain_incomplete": 5,
+      "coverage_flagged": 20,
+      "coverage_repaired": 20,
+      "decision_unchanged": 20,
+      "rule_families": {
+        "quantifier_overstatement": 15,
+        "significance_claim": 5,
+        "comparison_error": 1
+      },
+      "arms": [
+        "DeepSeek-V3.2 +reasoning",
+        "Gemini-3.8-Flash minimal reasoning",
+        "Nemotron-550B +reasoning",
+        "Qwen3-235B thinking"
+      ]
+    },
+    "new_unseen_total": {
+      "n": 106,
+      "flagged": 68,
+      "passed": 38,
+      "repaired_clean": 66,
+      "blocked": 2,
+      "abstain_incomplete": 32,
+      "coverage_flagged": 80,
+      "coverage_repaired": 80,
+      "decision_unchanged": 106
+    }
+  },
+  "statistics": {
+    "blind60": {
+      "n": 60,
+      "confusion": {
+        "tp": 30,
+        "fp": 3,
+        "fn": 0,
+        "tn": 27
+      },
+      "accuracy": 0.95,
+      "accuracy_wilson": [
+        0.95,
+        0.863,
+        0.9829
+      ],
+      "accuracy_cp": [
+        0.8608,
+        0.9896
+      ],
+      "kappa": 0.9,
+      "tpr": 1.0,
+      "tpr_wilson": [
+        1.0,
+        0.8865,
+        1.0
+      ],
+      "tpr_cp": [
+        0.8843,
+        1.0
+      ],
+      "fpr": 0.1,
+      "fpr_wilson": [
+        0.1,
+        0.0346,
+        0.2562
+      ],
+      "fpr_cp": [
+        0.0211,
+        0.2653
+      ],
+      "ppv": 0.9091,
+      "ppv_wilson": [
+        0.9091,
+        0.7643,
+        0.9686
+      ],
+      "npv": 1.0,
+      "npv_wilson": [
+        1.0,
+        0.8754,
+        1.0
+      ],
+      "f1": 0.9524,
+      "item_bootstrap_ci": {
+        "acc": [
+          0.8833,
+          1.0
+        ],
+        "tpr": [
+          1.0,
+          1.0
+        ],
+        "fpr": [
+          0.0,
+          0.2222
+        ],
+        "ppv": [
+          0.8,
+          1.0
+        ],
+        "f1": [
+          0.8889,
+          1.0
+        ],
+        "kappa": [
+          0.7692,
+          1.0
+        ]
+      },
+      "cluster_bootstrap": {
+        "groups": 6,
+        "ci": {
+          "acc": [
+            0.875,
+            1.0
+          ],
+          "tpr": [
+            1.0,
+            1.0
+          ],
+          "fpr": [
+            0.0,
+            0.25
+          ],
+          "f1": [
+            0.875,
+            1.0
+          ],
+          "kappa": [
+            0.7529,
+            1.0
+          ]
+        }
+      },
+      "permutation": {
+        "B": 20000,
+        "p_acc": 5e-05,
+        "p_kappa": 5e-05,
+        "observed_acc": 0.95,
+        "observed_kappa": 0.9
+      },
+      "accepted_purity": {
+        "n": 27,
+        "human_positive": 0,
+        "rate_wilson": [
+          0.0,
+          0.0,
+          0.1246
+        ],
+        "upper_wilson": 0.1246
+      },
+      "flagged_purity": {
+        "n": 33,
+        "human_positive": 30,
+        "rate_wilson": [
+          0.9091,
+          0.7643,
+          0.9686
+        ]
+      },
+      "mcnemar_vs_proxy": {
+        "compared": "blind60 vs automatic proxy",
+        "only_a_correct": 17,
+        "only_b_correct": 0,
+        "discordant": 17,
+        "exact_p": 1.5e-05,
+        "acc_a": 0.95,
+        "acc_b": 0.6667,
+        "paired_bootstrap": {
+          "acc_diff": [
+            0.1667,
+            0.4
+          ],
+          "kappa_diff": [
+            0.3663,
+            0.7629
+          ]
+        }
+      },
+      "mcnemar_vs_judge_gemini_3_1_flash_lite": {
+        "compared": "blind60 vs Gemini-3.1-Flash-Lite judge",
+        "only_a_correct": 10,
+        "only_b_correct": 1,
+        "discordant": 11,
+        "exact_p": 0.011719,
+        "acc_a": 0.95,
+        "acc_b": 0.8,
+        "paired_bootstrap": {
+          "acc_diff": [
+            0.05,
+            0.25
+          ],
+          "kappa_diff": [
+            0.1037,
+            0.5
+          ]
+        }
+      },
+      "strata": {
+        "complete": {
+          "n": 34,
+          "human_positive": 13,
+          "flagged": 15,
+          "confusion": {
+            "tp": 13,
+            "fp": 2,
+            "fn": 0,
+            "tn": 19
+          },
+          "agreement": 0.9412,
+          "agreement_wilson": [
+            0.9412,
+            0.8091,
+            0.9837
+          ],
+          "tpr": 1.0,
+          "tpr_wilson": [
+            1.0,
+            0.7719,
+            1.0
+          ],
+          "fpr": 0.0952,
+          "fpr_wilson": [
+            0.0952,
+            0.0265,
+            0.2891
+          ],
+          "f1": 0.9286,
+          "kappa": 0.879
+        },
+        "incomplete_abstain": {
+          "n": 26,
+          "human_positive": 17,
+          "flagged": 18,
+          "confusion": {
+            "tp": 17,
+            "fp": 1,
+            "fn": 0,
+            "tn": 8
+          },
+          "agreement": 0.9615,
+          "agreement_wilson": [
+            0.9615,
+            0.8111,
+            0.9932
+          ],
+          "tpr": 1.0,
+          "tpr_wilson": [
+            1.0,
+            0.8157,
+            1.0
+          ],
+          "fpr": 0.1111,
+          "fpr_wilson": [
+            0.1111,
+            0.0199,
+            0.435
+          ],
+          "f1": 0.9714,
+          "kappa": 0.9128
+        }
+      },
+      "rule_ablation": {
+        "comparison_error": {
+          "only": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 29,
+            "tn": 30,
+            "agreement": 0.5167,
+            "kappa": 0.0333,
+            "tpr": 0.0333,
+            "fpr": 0.0
+          },
+          "without": {
+            "tp": 30,
+            "fp": 3,
+            "fn": 0,
+            "tn": 27,
+            "agreement": 0.95,
+            "kappa": 0.9,
+            "tpr": 1.0,
+            "fpr": 0.1
+          }
+        },
+        "quantifier_overstatement": {
+          "only": {
+            "tp": 20,
+            "fp": 3,
+            "fn": 10,
+            "tn": 27,
+            "agreement": 0.7833,
+            "kappa": 0.5667,
+            "tpr": 0.6667,
+            "fpr": 0.1
+          },
+          "without": {
+            "tp": 22,
+            "fp": 0,
+            "fn": 8,
+            "tn": 30,
+            "agreement": 0.8667,
+            "kappa": 0.7333,
+            "tpr": 0.7333,
+            "fpr": 0.0
+          }
+        },
+        "range_error": {
+          "only": {
+            "tp": 5,
+            "fp": 0,
+            "fn": 25,
+            "tn": 30,
+            "agreement": 0.5833,
+            "kappa": 0.1667,
+            "tpr": 0.1667,
+            "fpr": 0.0
+          },
+          "without": {
+            "tp": 27,
+            "fp": 3,
+            "fn": 3,
+            "tn": 27,
+            "agreement": 0.9,
+            "kappa": 0.8,
+            "tpr": 0.9,
+            "fpr": 0.1
+          }
+        },
+        "significance_claim": {
+          "only": {
+            "tp": 13,
+            "fp": 0,
+            "fn": 17,
+            "tn": 30,
+            "agreement": 0.7167,
+            "kappa": 0.4333,
+            "tpr": 0.4333,
+            "fpr": 0.0
+          },
+          "without": {
+            "tp": 25,
+            "fp": 3,
+            "fn": 5,
+            "tn": 27,
+            "agreement": 0.8667,
+            "kappa": 0.7333,
+            "tpr": 0.8333,
+            "fpr": 0.1
+          }
+        },
+        "superlative_error": {
+          "only": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 27,
+            "tn": 30,
+            "agreement": 0.55,
+            "kappa": 0.1,
+            "tpr": 0.1,
+            "fpr": 0.0
+          },
+          "without": {
+            "tp": 29,
+            "fp": 3,
+            "fn": 1,
+            "tn": 27,
+            "agreement": 0.9333,
+            "kappa": 0.8667,
+            "tpr": 0.9667,
+            "fpr": 0.1
+          }
+        },
+        "table_attribution": {
+          "only": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 29,
+            "tn": 30,
+            "agreement": 0.5167,
+            "kappa": 0.0333,
+            "tpr": 0.0333,
+            "fpr": 0.0
+          },
+          "without": {
+            "tp": 29,
+            "fp": 3,
+            "fn": 1,
+            "tn": 27,
+            "agreement": 0.9333,
+            "kappa": 0.8667,
+            "tpr": 0.9667,
+            "fpr": 0.1
+          }
+        },
+        "wrong_unit": {
+          "only": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 30,
+            "tn": 30,
+            "agreement": 0.5,
+            "kappa": 0.0,
+            "tpr": 0.0,
+            "fpr": 0.0
+          },
+          "without": {
+            "tp": 30,
+            "fp": 3,
+            "fn": 0,
+            "tn": 27,
+            "agreement": 0.95,
+            "kappa": 0.9,
+            "tpr": 1.0,
+            "fpr": 0.1
+          }
+        }
+      },
+      "quantifier_threshold": {
+        "0": {
+          "tp": 30,
+          "fp": 3,
+          "fn": 0,
+          "tn": 27,
+          "agreement": 0.95,
+          "kappa": 0.9,
+          "tpr": 1.0,
+          "fpr": 0.1
+        },
+        "1": {
+          "tp": 30,
+          "fp": 3,
+          "fn": 0,
+          "tn": 27,
+          "agreement": 0.95,
+          "kappa": 0.9,
+          "tpr": 1.0,
+          "fpr": 0.1
+        },
+        "2": {
+          "tp": 25,
+          "fp": 0,
+          "fn": 5,
+          "tn": 30,
+          "agreement": 0.9167,
+          "kappa": 0.8333,
+          "tpr": 0.8333,
+          "fpr": 0.0
+        },
+        "3": {
+          "tp": 25,
+          "fp": 0,
+          "fn": 5,
+          "tn": 30,
+          "agreement": 0.9167,
+          "kappa": 0.8333,
+          "tpr": 0.8333,
+          "fpr": 0.0
+        }
+      }
+    },
+    "taskb27": {
+      "n": 27,
+      "confusion": {
+        "tp": 14,
+        "fp": 1,
+        "fn": 0,
+        "tn": 12
+      },
+      "accuracy": 0.963,
+      "accuracy_wilson": [
+        0.963,
+        0.8172,
+        0.9934
+      ],
+      "accuracy_cp": [
+        0.8103,
+        0.9991
+      ],
+      "kappa": 0.9256,
+      "tpr": 1.0,
+      "tpr_wilson": [
+        1.0,
+        0.7847,
+        1.0
+      ],
+      "tpr_cp": [
+        0.7684,
+        1.0
+      ],
+      "fpr": 0.0769,
+      "fpr_wilson": [
+        0.0769,
+        0.0137,
+        0.3331
+      ],
+      "fpr_cp": [
+        0.0019,
+        0.3603
+      ],
+      "ppv": 0.9333,
+      "ppv_wilson": [
+        0.9333,
+        0.7018,
+        0.9881
+      ],
+      "npv": 1.0,
+      "npv_wilson": [
+        1.0,
+        0.7575,
+        1.0
+      ],
+      "f1": 0.9655,
+      "item_bootstrap_ci": {
+        "acc": [
+          0.8889,
+          1.0
+        ],
+        "tpr": [
+          1.0,
+          1.0
+        ],
+        "fpr": [
+          0.0,
+          0.25
+        ],
+        "ppv": [
+          0.7778,
+          1.0
+        ],
+        "f1": [
+          0.875,
+          1.0
+        ],
+        "kappa": [
+          0.7596,
+          1.0
+        ]
+      },
+      "cluster_bootstrap": {
+        "groups": 6,
+        "ci": {
+          "acc": [
+            0.8929,
+            1.0
+          ],
+          "tpr": [
+            1.0,
+            1.0
+          ],
+          "fpr": [
+            0.0,
+            0.2
+          ],
+          "f1": [
+            0.7692,
+            1.0
+          ],
+          "kappa": [
+            0.6977,
+            1.0
+          ]
+        }
+      },
+      "permutation": {
+        "B": 20000,
+        "p_acc": 5e-05,
+        "p_kappa": 5e-05,
+        "observed_acc": 0.963,
+        "observed_kappa": 0.9256
+      },
+      "accepted_purity": {
+        "n": 12,
+        "human_positive": 0,
+        "rate_wilson": [
+          0.0,
+          0.0,
+          0.2425
+        ],
+        "upper_wilson": 0.2425
+      },
+      "flagged_purity": {
+        "n": 15,
+        "human_positive": 14,
+        "rate_wilson": [
+          0.9333,
+          0.7018,
+          0.9881
+        ]
+      },
+      "mcnemar_vs_proxy": {
+        "compared": "taskb27 vs automatic proxy",
+        "only_a_correct": 3,
+        "only_b_correct": 1,
+        "discordant": 4,
+        "exact_p": 0.625,
+        "acc_a": 0.963,
+        "acc_b": 0.8889,
+        "paired_bootstrap": {
+          "acc_diff": [
+            -0.0741,
+            0.2222
+          ],
+          "kappa_diff": [
+            -0.1443,
+            0.4286
+          ]
+        }
+      },
+      "strata": {
+        "complete": {
+          "n": 12,
+          "human_positive": 4,
+          "flagged": 5,
+          "confusion": {
+            "tp": 4,
+            "fp": 1,
+            "fn": 0,
+            "tn": 7
+          },
+          "agreement": 0.9167,
+          "agreement_wilson": [
+            0.9167,
+            0.6461,
+            0.9851
+          ],
+          "tpr": 1.0,
+          "tpr_wilson": [
+            1.0,
+            0.5101,
+            1.0
+          ],
+          "fpr": 0.125,
+          "fpr_wilson": [
+            0.125,
+            0.0224,
+            0.4709
+          ],
+          "f1": 0.8889,
+          "kappa": 0.8235
+        },
+        "incomplete_abstain": {
+          "n": 15,
+          "human_positive": 10,
+          "flagged": 10,
+          "confusion": {
+            "tp": 10,
+            "fp": 0,
+            "fn": 0,
+            "tn": 5
+          },
+          "agreement": 1.0,
+          "agreement_wilson": [
+            1.0,
+            0.7961,
+            1.0
+          ],
+          "tpr": 1.0,
+          "tpr_wilson": [
+            1.0,
+            0.7225,
+            1.0
+          ],
+          "fpr": 0.0,
+          "fpr_wilson": [
+            0.0,
+            0.0,
+            0.4345
+          ],
+          "f1": 1.0,
+          "kappa": 1.0
+        }
+      },
+      "rule_ablation": {
+        "comparison_error": {
+          "only": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 14,
+            "tn": 13,
+            "agreement": 0.4815,
+            "kappa": -0.0,
+            "tpr": 0.0,
+            "fpr": 0.0
+          },
+          "without": {
+            "tp": 14,
+            "fp": 1,
+            "fn": 0,
+            "tn": 12,
+            "agreement": 0.963,
+            "kappa": 0.9256,
+            "tpr": 1.0,
+            "fpr": 0.0769
+          }
+        },
+        "quantifier_overstatement": {
+          "only": {
+            "tp": 12,
+            "fp": 0,
+            "fn": 2,
+            "tn": 13,
+            "agreement": 0.9259,
+            "kappa": 0.8525,
+            "tpr": 0.8571,
+            "fpr": 0.0
+          },
+          "without": {
+            "tp": 10,
+            "fp": 1,
+            "fn": 4,
+            "tn": 12,
+            "agreement": 0.8148,
+            "kappa": 0.6322,
+            "tpr": 0.7143,
+            "fpr": 0.0769
+          }
+        },
+        "range_error": {
+          "only": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 13,
+            "tn": 13,
+            "agreement": 0.5185,
+            "kappa": 0.069,
+            "tpr": 0.0714,
+            "fpr": 0.0
+          },
+          "without": {
+            "tp": 14,
+            "fp": 1,
+            "fn": 0,
+            "tn": 12,
+            "agreement": 0.963,
+            "kappa": 0.9256,
+            "tpr": 1.0,
+            "fpr": 0.0769
+          }
+        },
+        "significance_claim": {
+          "only": {
+            "tp": 6,
+            "fp": 0,
+            "fn": 8,
+            "tn": 13,
+            "agreement": 0.7037,
+            "kappa": 0.4194,
+            "tpr": 0.4286,
+            "fpr": 0.0
+          },
+          "without": {
+            "tp": 13,
+            "fp": 1,
+            "fn": 1,
+            "tn": 12,
+            "agreement": 0.9259,
+            "kappa": 0.8516,
+            "tpr": 0.9286,
+            "fpr": 0.0769
+          }
+        },
+        "superlative_error": {
+          "only": {
+            "tp": 5,
+            "fp": 1,
+            "fn": 9,
+            "tn": 12,
+            "agreement": 0.6296,
+            "kappa": 0.2742,
+            "tpr": 0.3571,
+            "fpr": 0.0769
+          },
+          "without": {
+            "tp": 13,
+            "fp": 0,
+            "fn": 1,
+            "tn": 13,
+            "agreement": 0.963,
+            "kappa": 0.926,
+            "tpr": 0.9286,
+            "fpr": 0.0
+          }
+        },
+        "table_attribution": {
+          "only": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 14,
+            "tn": 13,
+            "agreement": 0.4815,
+            "kappa": -0.0,
+            "tpr": 0.0,
+            "fpr": 0.0
+          },
+          "without": {
+            "tp": 14,
+            "fp": 1,
+            "fn": 0,
+            "tn": 12,
+            "agreement": 0.963,
+            "kappa": 0.9256,
+            "tpr": 1.0,
+            "fpr": 0.0769
+          }
+        },
+        "wrong_unit": {
+          "only": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 13,
+            "tn": 13,
+            "agreement": 0.5185,
+            "kappa": 0.069,
+            "tpr": 0.0714,
+            "fpr": 0.0
+          },
+          "without": {
+            "tp": 14,
+            "fp": 1,
+            "fn": 0,
+            "tn": 12,
+            "agreement": 0.963,
+            "kappa": 0.9256,
+            "tpr": 1.0,
+            "fpr": 0.0769
+          }
+        }
+      },
+      "quantifier_threshold": {
+        "0": {
+          "tp": 14,
+          "fp": 1,
+          "fn": 0,
+          "tn": 12,
+          "agreement": 0.963,
+          "kappa": 0.9256,
+          "tpr": 1.0,
+          "fpr": 0.0769
+        },
+        "1": {
+          "tp": 14,
+          "fp": 1,
+          "fn": 0,
+          "tn": 12,
+          "agreement": 0.963,
+          "kappa": 0.9256,
+          "tpr": 1.0,
+          "fpr": 0.0769
+        },
+        "2": {
+          "tp": 10,
+          "fp": 1,
+          "fn": 4,
+          "tn": 12,
+          "agreement": 0.8148,
+          "kappa": 0.6322,
+          "tpr": 0.7143,
+          "fpr": 0.0769
+        },
+        "3": {
+          "tp": 10,
+          "fp": 1,
+          "fn": 4,
+          "tn": 12,
+          "agreement": 0.8148,
+          "kappa": 0.6322,
+          "tpr": 0.7143,
+          "fpr": 0.0769
+        }
+      }
+    }
+  }
+}

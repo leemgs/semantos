@@ -1,0 +1,84 @@
+{
+ "experiment": "R6 3B powered reliance deletion run (H3B), local GGUF backend ($0), Kaggle 2x Tesla T4",
+ "note": "$0 open-weight 3-model substitute; NOT the pre-registered hosted 3-model 3B (still unexecuted)",
+ "pin": "3f1c0de12959775265b9addae6619361106802f1",
+ "git_sha": "3f1c0de12959775265b9addae6619361106802f1",
+ "patch_commit": "349ff34aa3abf6a1c3bb92d21f3e4256a2fd6035",
+ "patched_files_sha256": {
+  "code/evaluation/conflict_local_models.py": "16b7f6267bd90647195d430081ee09f79624589df7f2ff3773946b4ff95da1d5",
+  "code/evaluation/conflict_free_gpu.ipynb": "f2ea3555b18da569d5d9f64c5a23b502bf348704ad2caa19b31d928e19875e9d",
+  "code/tests/test_conflict_audit.py": "3b59ba9ddbad38eb2a8c7601fde030417e809ef05052d585618e8bf93a00c6d0"
+ },
+ "install": "llama-cpp-python==0.3.35 cu130 wheel index https://abetlen.github.io/llama-cpp-python/whl/cu130",
+ "cuda_libdirs": [
+  "/usr/local/cuda-13.0/lib64",
+  "/usr/local/cuda-13.0/targets/x86_64-linux/lib",
+  "/usr/local/cuda-13/lib64",
+  "/usr/local/cuda-13/targets/x86_64-linux/lib",
+  "/usr/local/cuda/lib64",
+  "/usr/local/cuda/targets/x86_64-linux/lib",
+  "/usr/local/lib/python3.13/dist-packages/nvidia/cu13/lib",
+  "/usr/local/lib/python3.13/dist-packages/nvidia/cublas/lib",
+  "/usr/local/lib/python3.13/dist-packages/nvidia/cuda_runtime/lib"
+ ],
+ "ld_library_path": "/usr/local/cuda-13.0/lib64:/usr/local/cuda-13.0/targets/x86_64-linux/lib:/usr/local/cuda-13/lib64:/usr/local/cuda-13/targets/x86_64-linux/lib:/usr/local/cuda/lib64:/usr/local/cuda/targets/x86_64-linux/lib:/usr/local/lib/python3.13/dist-packages/nvidia/cu13/lib:/usr/local/lib/python3.13/dist-packages/nvidia/cublas/lib:/usr/local/lib/python3.13/dist-packages/nvidia/cuda_runtime/lib:/usr/local/nvidia/lib64:/usr/local/cuda/lib64:/usr/local/nvidia/lib:/usr/local/nvidia/lib64:/usr/local/cuda/lib64",
+ "nvidia_smi": "name, memory.total [MiB]\nTesla T4, 15360 MiB\nTesla T4, 15360 MiB\n",
+ "timing": [
+  {
+   "label": "Qwen2.5-7B",
+   "key": "qwen2.5-7b",
+   "download_s": 21.3,
+   "run_s": 1073.1,
+   "rc": 0,
+   "records": 84,
+   "complete": 1
+  },
+  {
+   "label": "Llama-3.1-8B",
+   "key": "llama3.1-8b",
+   "download_s": 8.7,
+   "run_s": 2856.3,
+   "rc": 0,
+   "records": 84,
+   "complete": 71
+  },
+  {
+   "label": "Phi-4",
+   "key": "phi-4",
+   "download_s": 85.7,
+   "run_s": 1892.3,
+   "rc": 0,
+   "records": 84,
+   "complete": 12
+  }
+ ],
+ "model_files": {
+  "qwen2.5-7b": [
+   {
+    "file": "qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf",
+    "bytes": 3993201344,
+    "sha256": "dfce12e3862a5283ccfb88221b48480e58745165de856439950d0f22590580db"
+   },
+   {
+    "file": "qwen2.5-7b-instruct-q4_k_m-00002-of-00002.gguf",
+    "bytes": 689872288,
+    "sha256": "539cf93f78e887edea1c04e2d7d8cdaca9d01dae9c9025bcb8accbe29df3d72a"
+   }
+  ],
+  "llama3.1-8b": [
+   {
+    "file": "Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf",
+    "bytes": 4920739232,
+    "sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c"
+   }
+  ],
+  "phi-4": [
+   {
+    "file": "phi-4-Q4_K.gguf",
+    "bytes": 9053114560,
+    "sha256": "5652b9be0ea4ae2842130d04fe31bc869fcb99a2b7106c53b4e754a343fd688f"
+   }
+  ]
+ },
+ "written_utc_ns": 1798340940690324554
+}

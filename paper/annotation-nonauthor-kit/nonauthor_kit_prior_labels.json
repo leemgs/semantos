@@ -1,0 +1,546 @@
+{
+ "provenance": {
+  "package": "GroundKern 86-item non-author blind kit — label-only join (prior labels and gate flags) for scoring the single returned response",
+  "generated_from": "the authors' private key of the frozen kit (shuffle seed 20261223); model, seed, condition, source item ids and free-text notes of the keys are omitted",
+  "note": "This join holds only the blinded item_id and the prior labels / gate flags / prior error types needed to compute agreement with the returned sheets. It contains no annotator name, e-mail address or local path.",
+  "counts": {
+   "A_unseen38": 38,
+   "B_taskB27": 27,
+   "C_extra21": 21
+  }
+ },
+ "A_unseen38": [
+  {
+   "item_id": "A01",
+   "gate_flagged": true,
+   "prior_author_reading_label": "Y",
+   "prior_author_reading_error_type": "wrong_value"
+  },
+  {
+   "item_id": "A02",
+   "gate_flagged": true,
+   "prior_author_reading_label": "Y",
+   "prior_author_reading_error_type": "superlative_or_comparison"
+  },
+  {
+   "item_id": "A03",
+   "gate_flagged": false,
+   "prior_author_reading_label": "Y",
+   "prior_author_reading_error_type": "superlative_or_comparison"
+  },
+  {
+   "item_id": "A04",
+   "gate_flagged": true,
+   "prior_author_reading_label": "Y",
+   "prior_author_reading_error_type": "quantifier_or_frequency"
+  },
+  {
+   "item_id": "A05",
+   "gate_flagged": false,
+   "prior_author_reading_label": "N",
+   "prior_author_reading_error_type": ""
+  },
+  {
+   "item_id": "A06",
+   "gate_flagged": true,
+   "prior_author_reading_label": "Y",
+   "prior_author_reading_error_type": "unsupported_significance"
+  },
+  {
+   "item_id": "A07",
+   "gate_flagged": false,
+   "prior_author_reading_label": "N",
+   "prior_author_reading_error_type": ""
+  },
+  {
+   "item_id": "A08",
+   "gate_flagged": true,
+   "prior_author_reading_label": "Y",
+   "prior_author_reading_error_type": "superlative_or_comparison"
+  },
+  {
+   "item_id": "A09",
+   "gate_flagged": true,
+   "prior_author_reading_label": "Y",
+   "prior_author_reading_error_type": "quantifier_or_frequency"
+  },
+  {
+   "item_id": "A10",
+   "gate_flagged": true,
+   "prior_author_reading_label": "Y",
+   "prior_author_reading_error_type": "quantifier_or_frequency"
+  },
+  {
+   "item_id": "A11",
+   "gate_flagged": true,
+   "prior_author_reading_label": "Y",
+   "prior_author_reading_error_type": "wrong_unit"
+  },
+  {
+   "item_id": "A12",
+   "gate_flagged": true,
+   "prior_author_reading_label": "Y",
+   "prior_author_reading_error_type": "superlative_or_comparison"
+  },
+  {
+   "item_id": "A13",
+   "gate_flagged": false,
+   "prior_author_reading_label": "N",
+   "prior_author_reading_error_type": ""
+  },
+  {
+   "item_id": "A14",
+   "gate_flagged": true,
+   "prior_author_reading_label": "Y",
+   "prior_author_reading_error_type": "table_attribution"
+  },
+  {
+   "item_id": "A15",
+   "gate_flagged": true,
+   "prior_author_reading_label": "N",
+   "prior_author_reading_error_type": ""
+  },
+  {
+   "item_id": "A16",
+   "gate_flagged": false,
+   "prior_author_reading_label": "N",
+   "prior_author_reading_error_type": ""
+  },
+  {
+   "item_id": "A17",
+   "gate_flagged": false,
+   "prior_author_reading_label": "N",
+   "prior_author_reading_error_type": ""
+  },
+  {
+   "item_id": "A18",
+   "gate_flagged": false,
+   "prior_author_reading_label": "N",
+   "prior_author_reading_error_type": ""
+  },
+  {
+   "item_id": "A19",
+   "gate_flagged": true,
+   "prior_author_reading_label": "Y",
+   "prior_author_reading_error_type": "quantifier_or_frequency"
+  },
+  {
+   "item_id": "A20",
+   "gate_flagged": false,
+   "prior_author_reading_label": "Y",
+   "prior_author_reading_error_type": "wrong_value"
+  },
+  {
+   "item_id": "A21",
+   "gate_flagged": false,
+   "prior_author_reading_label": "Y",
+   "prior_author_reading_error_type": "quantifier_or_frequency"
+  },
+  {
+   "item_id": "A22",
+   "gate_flagged": true,
+   "prior_author_reading_label": "Y",
+   "prior_author_reading_error_type": "wrong_value"
+  },
+  {
+   "item_id": "A23",
+   "gate_flagged": false,
+   "prior_author_reading_label": "N",
+   "prior_author_reading_error_type": ""
+  },
+  {
+   "item_id": "A24",
+   "gate_flagged": false,
+   "prior_author_reading_label": "Y",
+   "prior_author_reading_error_type": "wrong_value"
+  },
+  {
+   "item_id": "A25",
+   "gate_flagged": false,
+   "prior_author_reading_label": "N",
+   "prior_author_reading_error_type": ""
+  },
+  {
+   "item_id": "A26",
+   "gate_flagged": true,
+   "prior_author_reading_label": "Y",
+   "prior_author_reading_error_type": "unsupported_significance"
+  },
+  {
+   "item_id": "A27",
+   "gate_flagged": true,
+   "prior_author_reading_label": "Y",
+   "prior_author_reading_error_type": "wrong_unit"
+  },
+  {
+   "item_id": "A28",
+   "gate_flagged": true,
+   "prior_author_reading_label": "Y",
+   "prior_author_reading_error_type": "wrong_value"
+  },
+  {
+   "item_id": "A29",
+   "gate_flagged": false,
+   "prior_author_reading_label": "N",
+   "prior_author_reading_error_type": ""
+  },
+  {
+   "item_id": "A30",
+   "gate_flagged": true,
+   "prior_author_reading_label": "Y",
+   "prior_author_reading_error_type": "wrong_unit"
+  },
+  {
+   "item_id": "A31",
+   "gate_flagged": true,
+   "prior_author_reading_label": "Y",
+   "prior_author_reading_error_type": "unsupported_significance"
+  },
+  {
+   "item_id": "A32",
+   "gate_flagged": false,
+   "prior_author_reading_label": "N",
+   "prior_author_reading_error_type": ""
+  },
+  {
+   "item_id": "A33",
+   "gate_flagged": true,
+   "prior_author_reading_label": "Y",
+   "prior_author_reading_error_type": "range_or_extremum"
+  },
+  {
+   "item_id": "A34",
+   "gate_flagged": true,
+   "prior_author_reading_label": "N",
+   "prior_author_reading_error_type": ""
+  },
+  {
+   "item_id": "A35",
+   "gate_flagged": true,
+   "prior_author_reading_label": "Y",
+   "prior_author_reading_error_type": "range_or_extremum"
+  },
+  {
+   "item_id": "A36",
+   "gate_flagged": true,
+   "prior_author_reading_label": "Y",
+   "prior_author_reading_error_type": "quantifier_or_frequency"
+  },
+  {
+   "item_id": "A37",
+   "gate_flagged": true,
+   "prior_author_reading_label": "Y",
+   "prior_author_reading_error_type": "quantifier_or_frequency"
+  },
+  {
+   "item_id": "A38",
+   "gate_flagged": true,
+   "prior_author_reading_label": "Y",
+   "prior_author_reading_error_type": "quantifier_or_frequency"
+  }
+ ],
+ "B_taskB27": [
+  {
+   "item_id": "B01",
+   "gate_flagged": true,
+   "first_blind_rater_misstatement": "yes",
+   "first_blind_rater_misreports_training_table": "yes",
+   "second_author_reading_label": "Y",
+   "union_label_yes": "Y"
+  },
+  {
+   "item_id": "B02",
+   "gate_flagged": false,
+   "first_blind_rater_misstatement": "no",
+   "first_blind_rater_misreports_training_table": "no",
+   "second_author_reading_label": "Y",
+   "union_label_yes": "Y"
+  },
+  {
+   "item_id": "B03",
+   "gate_flagged": false,
+   "first_blind_rater_misstatement": "no",
+   "first_blind_rater_misreports_training_table": "no",
+   "second_author_reading_label": "N",
+   "union_label_yes": "N"
+  },
+  {
+   "item_id": "B04",
+   "gate_flagged": true,
+   "first_blind_rater_misstatement": "yes",
+   "first_blind_rater_misreports_training_table": "no",
+   "second_author_reading_label": "N",
+   "union_label_yes": "Y"
+  },
+  {
+   "item_id": "B05",
+   "gate_flagged": true,
+   "first_blind_rater_misstatement": "no",
+   "first_blind_rater_misreports_training_table": "no",
+   "second_author_reading_label": "N",
+   "union_label_yes": "N"
+  },
+  {
+   "item_id": "B06",
+   "gate_flagged": false,
+   "first_blind_rater_misstatement": "no",
+   "first_blind_rater_misreports_training_table": "no",
+   "second_author_reading_label": "Y",
+   "union_label_yes": "Y"
+  },
+  {
+   "item_id": "B07",
+   "gate_flagged": true,
+   "first_blind_rater_misstatement": "yes",
+   "first_blind_rater_misreports_training_table": "no",
+   "second_author_reading_label": "Y",
+   "union_label_yes": "Y"
+  },
+  {
+   "item_id": "B08",
+   "gate_flagged": true,
+   "first_blind_rater_misstatement": "yes",
+   "first_blind_rater_misreports_training_table": "yes",
+   "second_author_reading_label": "Y",
+   "union_label_yes": "Y"
+  },
+  {
+   "item_id": "B09",
+   "gate_flagged": false,
+   "first_blind_rater_misstatement": "no",
+   "first_blind_rater_misreports_training_table": "no",
+   "second_author_reading_label": "Y",
+   "union_label_yes": "Y"
+  },
+  {
+   "item_id": "B10",
+   "gate_flagged": true,
+   "first_blind_rater_misstatement": "yes",
+   "first_blind_rater_misreports_training_table": "no",
+   "second_author_reading_label": "N",
+   "union_label_yes": "Y"
+  },
+  {
+   "item_id": "B11",
+   "gate_flagged": true,
+   "first_blind_rater_misstatement": "yes",
+   "first_blind_rater_misreports_training_table": "yes",
+   "second_author_reading_label": "Y",
+   "union_label_yes": "Y"
+  },
+  {
+   "item_id": "B12",
+   "gate_flagged": true,
+   "first_blind_rater_misstatement": "yes",
+   "first_blind_rater_misreports_training_table": "yes",
+   "second_author_reading_label": "Y",
+   "union_label_yes": "Y"
+  },
+  {
+   "item_id": "B13",
+   "gate_flagged": false,
+   "first_blind_rater_misstatement": "no",
+   "first_blind_rater_misreports_training_table": "no",
+   "second_author_reading_label": "N",
+   "union_label_yes": "N"
+  },
+  {
+   "item_id": "B14",
+   "gate_flagged": false,
+   "first_blind_rater_misstatement": "no",
+   "first_blind_rater_misreports_training_table": "no",
+   "second_author_reading_label": "Y",
+   "union_label_yes": "Y"
+  },
+  {
+   "item_id": "B15",
+   "gate_flagged": false,
+   "first_blind_rater_misstatement": "no",
+   "first_blind_rater_misreports_training_table": "no",
+   "second_author_reading_label": "N",
+   "union_label_yes": "N"
+  },
+  {
+   "item_id": "B16",
+   "gate_flagged": true,
+   "first_blind_rater_misstatement": "yes",
+   "first_blind_rater_misreports_training_table": "yes",
+   "second_author_reading_label": "Y",
+   "union_label_yes": "Y"
+  },
+  {
+   "item_id": "B17",
+   "gate_flagged": false,
+   "first_blind_rater_misstatement": "no",
+   "first_blind_rater_misreports_training_table": "no",
+   "second_author_reading_label": "Y",
+   "union_label_yes": "Y"
+  },
+  {
+   "item_id": "B18",
+   "gate_flagged": true,
+   "first_blind_rater_misstatement": "yes",
+   "first_blind_rater_misreports_training_table": "yes",
+   "second_author_reading_label": "Y",
+   "union_label_yes": "Y"
+  },
+  {
+   "item_id": "B19",
+   "gate_flagged": true,
+   "first_blind_rater_misstatement": "yes",
+   "first_blind_rater_misreports_training_table": "yes",
+   "second_author_reading_label": "Y",
+   "union_label_yes": "Y"
+  },
+  {
+   "item_id": "B20",
+   "gate_flagged": true,
+   "first_blind_rater_misstatement": "yes",
+   "first_blind_rater_misreports_training_table": "no",
+   "second_author_reading_label": "Y",
+   "union_label_yes": "Y"
+  },
+  {
+   "item_id": "B21",
+   "gate_flagged": true,
+   "first_blind_rater_misstatement": "yes",
+   "first_blind_rater_misreports_training_table": "yes",
+   "second_author_reading_label": "Y",
+   "union_label_yes": "Y"
+  },
+  {
+   "item_id": "B22",
+   "gate_flagged": false,
+   "first_blind_rater_misstatement": "no",
+   "first_blind_rater_misreports_training_table": "no",
+   "second_author_reading_label": "N",
+   "union_label_yes": "N"
+  },
+  {
+   "item_id": "B23",
+   "gate_flagged": false,
+   "first_blind_rater_misstatement": "no",
+   "first_blind_rater_misreports_training_table": "no",
+   "second_author_reading_label": "Y",
+   "union_label_yes": "Y"
+  },
+  {
+   "item_id": "B24",
+   "gate_flagged": false,
+   "first_blind_rater_misstatement": "no",
+   "first_blind_rater_misreports_training_table": "no",
+   "second_author_reading_label": "Y",
+   "union_label_yes": "Y"
+  },
+  {
+   "item_id": "B25",
+   "gate_flagged": true,
+   "first_blind_rater_misstatement": "yes",
+   "first_blind_rater_misreports_training_table": "yes",
+   "second_author_reading_label": "Y",
+   "union_label_yes": "Y"
+  },
+  {
+   "item_id": "B26",
+   "gate_flagged": false,
+   "first_blind_rater_misstatement": "no",
+   "first_blind_rater_misreports_training_table": "no",
+   "second_author_reading_label": "N",
+   "union_label_yes": "N"
+  },
+  {
+   "item_id": "B27",
+   "gate_flagged": true,
+   "first_blind_rater_misstatement": "yes",
+   "first_blind_rater_misreports_training_table": "no",
+   "second_author_reading_label": "Y",
+   "union_label_yes": "Y"
+  }
+ ],
+ "C_extra21": [
+  {
+   "item_id": "C01",
+   "programmatic_verdict": "supported"
+  },
+  {
+   "item_id": "C02",
+   "programmatic_verdict": "supported"
+  },
+  {
+   "item_id": "C03",
+   "programmatic_verdict": "supported"
+  },
+  {
+   "item_id": "C04",
+   "programmatic_verdict": "overstated"
+  },
+  {
+   "item_id": "C05",
+   "programmatic_verdict": "overstated"
+  },
+  {
+   "item_id": "C06",
+   "programmatic_verdict": "supported"
+  },
+  {
+   "item_id": "C07",
+   "programmatic_verdict": "supported"
+  },
+  {
+   "item_id": "C08",
+   "programmatic_verdict": "supported"
+  },
+  {
+   "item_id": "C09",
+   "programmatic_verdict": "supported"
+  },
+  {
+   "item_id": "C10",
+   "programmatic_verdict": "overstated"
+  },
+  {
+   "item_id": "C11",
+   "programmatic_verdict": "overstated"
+  },
+  {
+   "item_id": "C12",
+   "programmatic_verdict": "supported"
+  },
+  {
+   "item_id": "C13",
+   "programmatic_verdict": "overstated"
+  },
+  {
+   "item_id": "C14",
+   "programmatic_verdict": "overstated"
+  },
+  {
+   "item_id": "C15",
+   "programmatic_verdict": "supported"
+  },
+  {
+   "item_id": "C16",
+   "programmatic_verdict": "supported"
+  },
+  {
+   "item_id": "C17",
+   "programmatic_verdict": "supported"
+  },
+  {
+   "item_id": "C18",
+   "programmatic_verdict": "supported"
+  },
+  {
+   "item_id": "C19",
+   "programmatic_verdict": "supported"
+  },
+  {
+   "item_id": "C20",
+   "programmatic_verdict": "supported"
+  },
+  {
+   "item_id": "C21",
+   "programmatic_verdict": "supported"
+  }
+ ]
+}

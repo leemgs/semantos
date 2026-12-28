@@ -1,0 +1,161 @@
+{
+  "scope": "main kernel audit: 10 models x 5 seeds, full-context answers; saved records only",
+  "answers": {
+    "full_valid": 50,
+    "optimal_choice": 45,
+    "models_optimal_in_every_seed": 9,
+    "models": 10,
+    "valid_citation_ids": 50,
+    "cited_training_table": 25,
+    "one_sided": 46,
+    "one_sided_and_optimal": 41,
+    "contrary_citation_answers": 4,
+    "contrary_citation_models": [
+      "api-gemini-3.1-pro"
+    ],
+    "retrieval_citations": 260,
+    "retrieval_chosen": 252,
+    "retrieval_first_half": 209,
+    "distinct_full_explanations": 27
+  },
+  "ablation": {
+    "no_graph_same": 50,
+    "no_graph_pairs": 50,
+    "no_retrieval_same": 50,
+    "no_retrieval_pairs": 50
+  },
+  "claims_full_context": {
+    "claims": 77,
+    "misstated": 32,
+    "models_with_misstatement": 10,
+    "local_claims": 8,
+    "local_misstated": 7,
+    "hosted_claims": 69,
+    "hosted_misstated": 25
+  },
+  "claims_all_variants": {
+    "claims": 97,
+    "misstated": 41,
+    "local_claims": 28,
+    "local_misstated": 16,
+    "hosted_claims": 69,
+    "hosted_misstated": 25
+  },
+  "wilson": {
+    "misstated_all": {
+      "k": 41,
+      "n": 97,
+      "pct": 42,
+      "lo": 33,
+      "hi": 52
+    },
+    "misstated_local": {
+      "k": 16,
+      "n": 28,
+      "pct": 57,
+      "lo": 39,
+      "hi": 73
+    },
+    "misstated_hosted": {
+      "k": 25,
+      "n": 69,
+      "pct": 36,
+      "lo": 26,
+      "hi": 48
+    },
+    "retrieval_chosen": {
+      "k": 252,
+      "n": 260,
+      "pct": 97,
+      "lo": 94,
+      "hi": 98
+    },
+    "retrieval_first_half": {
+      "k": 209,
+      "n": 260,
+      "pct": 80,
+      "lo": 75,
+      "hi": 85
+    }
+  },
+  "binomial": {
+    "one_sided_vs_quarter": {
+      "k": 252,
+      "n": 260,
+      "p0": 0.25,
+      "p": 8.974445423077195e-139
+    },
+    "first_half_vs_half": {
+      "k": 209,
+      "n": 260,
+      "p0": 0.5,
+      "p": 6.969600897766336e-24
+    }
+  },
+  "block_sign_test": {
+    "5ms": {
+      "blocks": 10,
+      "control_lower": 9,
+      "n": 10,
+      "p_two_sided": 0.0215
+    },
+    "8ms": {
+      "blocks": 10,
+      "control_lower": 8,
+      "n": 10,
+      "p_two_sided": 0.1094
+    }
+  },
+  "per_model": {
+    "qwen2.5-7b": {
+      "full_valid": 5,
+      "optimal": 5,
+      "distinct_explanations": 1
+    },
+    "llama3.1-8b": {
+      "full_valid": 5,
+      "optimal": 0,
+      "distinct_explanations": 1
+    },
+    "qwen2.5-14b": {
+      "full_valid": 5,
+      "optimal": 5,
+      "distinct_explanations": 1
+    },
+    "phi-4": {
+      "full_valid": 5,
+      "optimal": 5,
+      "distinct_explanations": 1
+    },
+    "api-llama3.3-70b": {
+      "full_valid": 5,
+      "optimal": 5,
+      "distinct_explanations": 4
+    },
+    "api-qwen3-235b": {
+      "full_valid": 5,
+      "optimal": 5,
+      "distinct_explanations": 2
+    },
+    "api-deepseek-v3.2": {
+      "full_valid": 5,
+      "optimal": 5,
+      "distinct_explanations": 5
+    },
+    "api-nemotron3-ultra-550b": {
+      "full_valid": 5,
+      "optimal": 5,
+      "distinct_explanations": 5
+    },
+    "api-gemini-3.8-flash": {
+      "full_valid": 5,
+      "optimal": 5,
+      "distinct_explanations": 5
+    },
+    "api-gemini-3.1-pro": {
+      "full_valid": 5,
+      "optimal": 5,
+      "distinct_explanations": 2
+    }
+  }
+}

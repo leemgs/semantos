@@ -1,0 +1,204 @@
+{
+  "datasets": {
+    "stress432": {
+      "n": 432,
+      "positive": 216,
+      "gate": {
+        "confusion": {
+          "tp": 192,
+          "fp": 11,
+          "fn": 24,
+          "tn": 205
+        },
+        "tpr": 0.8889,
+        "fpr": 0.0509,
+        "accuracy": 0.919,
+        "kappa": 0.838,
+        "f1": 0.9165,
+        "source": "gate-stress/summary.json benchmark.confusion"
+      },
+      "number_only": {
+        "n": 432,
+        "tp": 24,
+        "fp": 128,
+        "fn": 192,
+        "tn": 88,
+        "tpr": 0.1111,
+        "fpr": 0.5926,
+        "ppv": 0.1579,
+        "f1": 0.1304,
+        "accuracy": 0.2593,
+        "kappa": -0.4815
+      },
+      "keyword_only": {
+        "n": 432,
+        "tp": 120,
+        "fp": 48,
+        "fn": 96,
+        "tn": 168,
+        "tpr": 0.5556,
+        "fpr": 0.2222,
+        "ppv": 0.7143,
+        "f1": 0.625,
+        "accuracy": 0.6667,
+        "kappa": 0.3333
+      },
+      "lexical_jaccard": {
+        "auroc": 0.3909,
+        "mean_positive": 0.0314,
+        "mean_negative": 0.0375
+      }
+    },
+    "blind60": {
+      "n": 60,
+      "positive": 30,
+      "gate": {
+        "confusion": {
+          "tp": 30,
+          "fp": 3,
+          "fn": 0,
+          "tn": 27
+        },
+        "tpr": 1.0,
+        "fpr": 0.1,
+        "accuracy": 0.95,
+        "kappa": 0.9,
+        "f1": 0.9524,
+        "source": "gate-stress/summary.json statistics.blind60.confusion"
+      },
+      "number_only": {
+        "n": 60,
+        "tp": 18,
+        "fp": 11,
+        "fn": 12,
+        "tn": 19,
+        "tpr": 0.6,
+        "fpr": 0.3667,
+        "ppv": 0.6207,
+        "f1": 0.6102,
+        "accuracy": 0.6167,
+        "kappa": 0.2333
+      },
+      "keyword_only": {
+        "n": 60,
+        "tp": 30,
+        "fp": 29,
+        "fn": 0,
+        "tn": 1,
+        "tpr": 1.0,
+        "fpr": 0.9667,
+        "ppv": 0.5085,
+        "f1": 0.6742,
+        "accuracy": 0.5167,
+        "kappa": 0.0333
+      },
+      "lexical_jaccard": {
+        "auroc": 0.5544,
+        "mean_positive": 0.1242,
+        "mean_negative": 0.1078
+      }
+    },
+    "taskb27": {
+      "n": 27,
+      "positive": 14,
+      "gate": {
+        "confusion": {
+          "tp": 14,
+          "fp": 1,
+          "fn": 0,
+          "tn": 12
+        },
+        "tpr": 1.0,
+        "fpr": 0.0769,
+        "accuracy": 0.963,
+        "kappa": 0.9256,
+        "f1": 0.9655,
+        "source": "gate-stress/summary.json statistics.taskb27.confusion"
+      },
+      "number_only": {
+        "n": 27,
+        "tp": 9,
+        "fp": 3,
+        "fn": 5,
+        "tn": 10,
+        "tpr": 0.6429,
+        "fpr": 0.2308,
+        "ppv": 0.75,
+        "f1": 0.6923,
+        "accuracy": 0.7037,
+        "kappa": 0.4098
+      },
+      "keyword_only": {
+        "n": 27,
+        "tp": 14,
+        "fp": 13,
+        "fn": 0,
+        "tn": 0,
+        "tpr": 1.0,
+        "fpr": 1.0,
+        "ppv": 0.5185,
+        "f1": 0.6829,
+        "accuracy": 0.5185,
+        "kappa": 0.0
+      },
+      "lexical_jaccard": {
+        "auroc": 0.6868,
+        "mean_positive": 0.107,
+        "mean_negative": 0.0872
+      }
+    },
+    "unseen38": {
+      "n": 38,
+      "positive": 26,
+      "gate": {
+        "confusion": {
+          "tp": 22,
+          "fp": 2,
+          "fn": 4,
+          "tn": 10
+        },
+        "tpr": 0.8462,
+        "fpr": 0.1667,
+        "accuracy": 0.8421,
+        "kappa": 0.6503,
+        "f1": 0.88,
+        "source": "blind-extension/summary.json unseen.confusion"
+      },
+      "number_only": {
+        "n": 38,
+        "tp": 16,
+        "fp": 2,
+        "fn": 10,
+        "tn": 10,
+        "tpr": 0.6154,
+        "fpr": 0.1667,
+        "ppv": 0.8889,
+        "f1": 0.7273,
+        "accuracy": 0.6842,
+        "kappa": 0.3804
+      },
+      "keyword_only": {
+        "n": 38,
+        "tp": 26,
+        "fp": 12,
+        "fn": 0,
+        "tn": 0,
+        "tpr": 1.0,
+        "fpr": 1.0,
+        "ppv": 0.6842,
+        "f1": 0.8125,
+        "accuracy": 0.6842,
+        "kappa": 0.0
+      },
+      "lexical_jaccard": {
+        "auroc": 0.3269,
+        "mean_positive": 0.0988,
+        "mean_negative": 0.1648
+      }
+    }
+  },
+  "notes": {
+    "baselines": "number-only = flag if any number is absent from the evidence text/values; keyword-only = fixed trigger-word list; lexical = AUROC of token Jaccard similarity as a violation score (0.5 = chance)",
+    "gate": "from committed gate-stress and blind-extension summaries; no gate re-run"
+  }
+}

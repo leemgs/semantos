@@ -1,0 +1,20 @@
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Subset & $n$ & Opt. & Valid & Chosen & 1st half & Misst. \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{A. Main kernel audit, split by the chosen configuration (verified labels)}} \\
+Default chosen & 45 & 45/45 & 45/45 & 222/230 & 184/230 & 30/75 \\
+Non-default chosen & 5 & 0/5 & 5/5 & 30/30 & 25/30 & 2/2 \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{B. Hosted models, default-optimal and non-default settings (automatic proxies)}} \\
+Main hosted & 30 & 30/30 & 30/30 & 142/150 & 109/150 & 21/30 \\
+I3 session & 30 & 30/30 & 30/30 & 148/148 & 59/148 & 13/30 \\
+I2 relabel & 30 & 30/30 & 30/30 & 152/152 & 104/152 & 18/30 \\
+I1 4\,ms & 30 & 24/30 & 30/30 & 149/155 & 113/155 & 13/30 \\
+\quad I1 default choice & 24 & -- & 24/24 & 113/119 & 83/119 & 12/24 \\
+\quad I1 non-default choice & 6 & 0/6 & 6/6 & 36/36 & 30/36 & 1/6 \\
+Assigned best (default) & 30 & 30/30 & 30/30 & 132/136 & 119/136 & 18/30 \\
+Assigned worse & 29 & 0/29 & 29/29 & 129/139 & 91/139 & 9/29 \\
+Worse, invited & 30 & 0/30 & 30/30 & 95/133 & 117/133 & 19/30 \\
+\bottomrule
+\end{tabular}

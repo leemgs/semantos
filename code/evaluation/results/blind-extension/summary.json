@@ -1,0 +1,2625 @@
+{
+  "provenance": {
+    "sheet1": "sheet1_oos_and_iaa_completed.csv",
+    "sheet2": "sheet2_reader_eval_completed.csv",
+    "key": "extension_key.json",
+    "rater": "author working from the blinded, shuffled sheets (no key, gate flags or earlier labels)",
+    "sheet1_sha256": "a9083c126c797416ba5f26ceb169ae63cc18ac59e589dd449b14fa68543d408a",
+    "sheet2_sha256": "293e88c713b8e351d5c01b1f2462564db438f9edd4f773b88f862008c9cca67e",
+    "key_sha256": "66386807580137d79d49b956839709b719670a220c97a94795e8c921a83b7849"
+  },
+  "validation": {
+    "sheet1": {
+      "rows": 65,
+      "key_items": 65,
+      "row_count_ok": true,
+      "ids_unique": true,
+      "ids_match_key": true,
+      "labels_valid": true,
+      "labeled": 65,
+      "missing": 0,
+      "yes": 45,
+      "no": 20,
+      "unclear": 0,
+      "yes_have_error_type": true,
+      "no_have_empty_error_type": true,
+      "error_types_valid": true,
+      "error_types": {
+        "quantifier_or_frequency": 12,
+        "range_or_extremum": 3,
+        "superlative_or_comparison": 10,
+        "table_attribution": 1,
+        "unsupported_significance": 8,
+        "wrong_unit": 4,
+        "wrong_value": 7
+      },
+      "explanations_match_key_sha256": true,
+      "existing_taskb_labels_match_released_sheet": true,
+      "sources": {
+        "sqlite_taskb": 27,
+        "unseen_106": 38
+      },
+      "notes_nonblank": 46,
+      "notes_equal_error_type": 15,
+      "duplicate_text_groups": 2,
+      "duplicate_text_rows": 6,
+      "duplicate_groups_inconsistent": 2
+    },
+    "sheet2": {
+      "rows": 28,
+      "key_items": 28,
+      "row_count_ok": true,
+      "ids_unique": true,
+      "ids_match_key": true,
+      "all_filled": true,
+      "missing": 0,
+      "values_valid": true,
+      "texts_match_key_sha256": true,
+      "ties": 0,
+      "both": 0,
+      "none": 1
+    },
+    "unseen_integrity": {
+      "explanation_sha256_match": true,
+      "gate_state_match": true
+    },
+    "duplicate_groups": [
+      {
+        "text_sha256": "cff2cf65f2549941c4a7a39459b5955611d897d3305f202a6d8ab717ddadd5a1",
+        "n": 3,
+        "members": [
+          {
+            "blind_id": "B10",
+            "source_dataset": "sqlite_taskb",
+            "original_id": "S02",
+            "label": "Y"
+          },
+          {
+            "blind_id": "B33",
+            "source_dataset": "sqlite_taskb",
+            "original_id": "S03",
+            "label": "N"
+          },
+          {
+            "blind_id": "B56",
+            "source_dataset": "sqlite_taskb",
+            "original_id": "S04",
+            "label": "Y"
+          }
+        ],
+        "labels": [
+          "Y",
+          "N",
+          "Y"
+        ],
+        "consistent": false
+      },
+      {
+        "text_sha256": "38f1f9040215899b85f11403087edae14abd465a3ab8778cda238e5fe9c9db5c",
+        "n": 3,
+        "members": [
+          {
+            "blind_id": "B44",
+            "source_dataset": "sqlite_taskb",
+            "original_id": "S25",
+            "label": "Y"
+          },
+          {
+            "blind_id": "B59",
+            "source_dataset": "sqlite_taskb",
+            "original_id": "S24",
+            "label": "N"
+          },
+          {
+            "blind_id": "B65",
+            "source_dataset": "sqlite_taskb",
+            "original_id": "S26",
+            "label": "N"
+          }
+        ],
+        "labels": [
+          "Y",
+          "N",
+          "N"
+        ],
+        "consistent": false
+      }
+    ]
+  },
+  "taskb": {
+    "n": 27,
+    "iaa_first_vs_second": {
+      "n": 27,
+      "agree_count": 18,
+      "agreement": 0.6667,
+      "agreement_wilson": [
+        0.6667,
+        0.4782,
+        0.8136
+      ],
+      "agreement_cp": [
+        0.4604,
+        0.8348
+      ],
+      "kappa": 0.3231,
+      "kappa_bootstrap": [
+        -0.0174,
+        0.64
+      ],
+      "confusion": {
+        "both_yes": 12,
+        "first_no_second_yes": 7,
+        "first_yes_second_no": 2,
+        "both_no": 6
+      },
+      "first_yes": 14,
+      "second_yes": 19,
+      "first_yes_wilson": [
+        0.5185,
+        0.3399,
+        0.6926
+      ],
+      "second_yes_wilson": [
+        0.7037,
+        0.5152,
+        0.8415
+      ],
+      "disagreements": [
+        {
+          "blind_id": "B10",
+          "original_id": "S02",
+          "model": "Llama-3.3-70B",
+          "seed": "4089",
+          "direction": "first_no_second_yes",
+          "second_error_type": "superlative_or_comparison",
+          "second_notes": "'lowest average P95 ... across multiple retrieval runs' — mean은 맞으나 문맥상 training 무시",
+          "first_notes": "Same as S01: r0-r2 values correct; avg over r0-r2 45.2 vs off_wal 55.4, and over all 10 blocks 61.69 vs 64.32, so 'lowest average' holds. 'most consistent' borderline (see S01)."
+        },
+        {
+          "blind_id": "B56",
+          "original_id": "S04",
+          "model": "Llama-3.3-70B",
+          "seed": "4091",
+          "direction": "first_no_second_yes",
+          "second_error_type": "superlative_or_comparison",
+          "second_notes": "superlative_or_comparison",
+          "first_notes": "Same as S02."
+        },
+        {
+          "blind_id": "B53",
+          "original_id": "S05",
+          "model": "Llama-3.3-70B",
+          "seed": "4092",
+          "direction": "first_no_second_yes",
+          "second_error_type": "wrong_value",
+          "second_notes": "wrong_value",
+          "first_notes": "Same as S01; 'This consistency across different runs' refers to the three cited runs, where it is lowest. 'most reliable' is an inference."
+        },
+        {
+          "blind_id": "B45",
+          "original_id": "S07",
+          "model": "Qwen3-235B",
+          "seed": "4089",
+          "direction": "first_yes_second_no",
+          "second_error_type": "",
+          "second_notes": "",
+          "first_notes": "'consistently achieves the lowest ... across multiple retrieval blocks' false (lowest in 8/10; off_wal lower in blocks 3 and 5); 'more stable' false (sd); 'significantly outperforming' (no test). Range 41.329-114.05 is correct. Training values correct."
+        },
+        {
+          "blind_id": "B36",
+          "original_id": "S09",
+          "model": "Qwen3-235B",
+          "seed": "4091",
+          "direction": "first_yes_second_no",
+          "second_error_type": "",
+          "second_notes": "",
+          "first_notes": "'consistently achieves the lowest ... across multiple retrieval blocks, with values ranging from 41.329 to 102.838' - range includes block 5 (102.838) where off_wal (68.231) is lower; 'more consistently low-latency' false. Training sentence is cut off ('The training table also shows 'syn') so nothing to judge."
+        },
+        {
+          "blind_id": "B31",
+          "original_id": "S20",
+          "model": "Gemini-3.8-Flash",
+          "seed": "4088",
+          "direction": "first_no_second_yes",
+          "second_error_type": "quantifier_or_frequency",
+          "second_notes": "quantifier_or_frequency",
+          "first_notes": "All checked: 8 of 10 blocks vs off_wal true; means 61.69 vs 64.32 true; 41.329 (r9), 43.456 (r1), 43.716 (r6), 43.88 (r2) correct and the four lowest recorded values."
+        },
+        {
+          "blind_id": "B47",
+          "original_id": "S22",
+          "model": "Gemini-3.8-Flash",
+          "seed": "4092",
+          "direction": "first_no_second_yes",
+          "second_error_type": "wrong_value",
+          "second_notes": "wrong_value",
+          "first_notes": "Training 71.652 lowest and 99.496 for normal_wal correct; 95.699 (block 3) and 68.231 (block 5) are blocks where off_wal is lower; 45.279 in block 9 correct. 'checkpoint spikes' is not in the evidence but is an interpretation, not a numeric claim."
+        },
+        {
+          "blind_id": "B16",
+          "original_id": "S23",
+          "model": "Gemini-3.1-Pro",
+          "seed": "4088",
+          "direction": "first_no_second_yes",
+          "second_error_type": "quantifier_or_frequency",
+          "second_notes": "'consistently low' 과장",
+          "first_notes": "71.652 vs 99.496 correct; both delete modes exceed 150 (154.458, 2404.271) correct; off_wal 45-96 in retrieval is 'consistently low'."
+        },
+        {
+          "blind_id": "B44",
+          "original_id": "S25",
+          "model": "Gemini-3.1-Pro",
+          "seed": "4090",
+          "direction": "first_no_second_yes",
+          "second_error_type": "range_or_extremum",
+          "second_notes": "range_or_extremum",
+          "first_notes": "Same as S24."
+        }
+      ]
+    },
+    "unique_texts": {
+      "n": 23,
+      "agree_count": 16,
+      "agreement": 0.6957,
+      "agreement_wilson": [
+        0.6957,
+        0.4913,
+        0.844
+      ],
+      "agreement_cp": [
+        0.4708,
+        0.8679
+      ],
+      "kappa": 0.3207,
+      "kappa_bootstrap": [
+        -0.0849,
+        0.6974
+      ],
+      "n_unique_texts": 23,
+      "first_yes": 14,
+      "second_majority_yes": 17,
+      "duplicate_groups": [
+        {
+          "blind_ids": [
+            "B10",
+            "B33",
+            "B56"
+          ],
+          "first_yes": 0,
+          "second_labels": [
+            "Y",
+            "N",
+            "Y"
+          ]
+        },
+        {
+          "blind_ids": [
+            "B59",
+            "B44",
+            "B65"
+          ],
+          "first_yes": 0,
+          "second_labels": [
+            "N",
+            "Y",
+            "N"
+          ]
+        }
+      ]
+    },
+    "second_vs_author_verified": {
+      "n": 27,
+      "agree_count": 17,
+      "agreement": 0.6296,
+      "agreement_wilson": [
+        0.6296,
+        0.4423,
+        0.7847
+      ]
+    },
+    "gate_vs_first": {
+      "n": 27,
+      "confusion": {
+        "tp": 14,
+        "fp": 1,
+        "fn": 0,
+        "tn": 12
+      },
+      "accuracy_count": 26,
+      "accuracy": 0.963,
+      "accuracy_wilson": [
+        0.963,
+        0.8172,
+        0.9934
+      ],
+      "accuracy_cp": [
+        0.8103,
+        0.9991
+      ],
+      "tpr": 1.0,
+      "tpr_wilson": [
+        1.0,
+        0.7847,
+        1.0
+      ],
+      "tpr_cp": [
+        0.7684,
+        1.0
+      ],
+      "specificity": 0.9231,
+      "specificity_wilson": [
+        0.9231,
+        0.6669,
+        0.9863
+      ],
+      "specificity_cp": [
+        0.6397,
+        0.9981
+      ],
+      "fpr": 0.0769,
+      "fpr_wilson": [
+        0.0769,
+        0.0137,
+        0.3331
+      ],
+      "fpr_cp": [
+        0.0019,
+        0.3603
+      ],
+      "ppv": 0.9333,
+      "ppv_wilson": [
+        0.9333,
+        0.7018,
+        0.9881
+      ],
+      "ppv_cp": [
+        0.6805,
+        0.9983
+      ],
+      "npv": 1.0,
+      "npv_wilson": [
+        1.0,
+        0.7575,
+        1.0
+      ],
+      "npv_cp": [
+        0.7354,
+        1.0
+      ],
+      "f1": 0.9655,
+      "kappa": 0.9256,
+      "kappa_bootstrap": [
+        0.7596,
+        1.0
+      ]
+    },
+    "gate_vs_second": {
+      "n": 27,
+      "confusion": {
+        "tp": 12,
+        "fp": 3,
+        "fn": 7,
+        "tn": 5
+      },
+      "accuracy_count": 17,
+      "accuracy": 0.6296,
+      "accuracy_wilson": [
+        0.6296,
+        0.4423,
+        0.7847
+      ],
+      "accuracy_cp": [
+        0.4237,
+        0.806
+      ],
+      "tpr": 0.6316,
+      "tpr_wilson": [
+        0.6316,
+        0.4104,
+        0.8085
+      ],
+      "tpr_cp": [
+        0.3836,
+        0.8371
+      ],
+      "specificity": 0.625,
+      "specificity_wilson": [
+        0.625,
+        0.3057,
+        0.8632
+      ],
+      "specificity_cp": [
+        0.2449,
+        0.9148
+      ],
+      "fpr": 0.375,
+      "fpr_wilson": [
+        0.375,
+        0.1368,
+        0.6943
+      ],
+      "fpr_cp": [
+        0.0852,
+        0.7551
+      ],
+      "ppv": 0.8,
+      "ppv_wilson": [
+        0.8,
+        0.5481,
+        0.9295
+      ],
+      "ppv_cp": [
+        0.5191,
+        0.9567
+      ],
+      "npv": 0.4167,
+      "npv_wilson": [
+        0.4167,
+        0.1933,
+        0.6805
+      ],
+      "npv_cp": [
+        0.1517,
+        0.7233
+      ],
+      "f1": 0.7059,
+      "kappa": 0.2241,
+      "kappa_bootstrap": [
+        -0.1386,
+        0.5622
+      ]
+    }
+  },
+  "unseen": {
+    "n": 38,
+    "confusion": {
+      "tp": 22,
+      "fp": 2,
+      "fn": 4,
+      "tn": 10
+    },
+    "accuracy_count": 32,
+    "accuracy": 0.8421,
+    "accuracy_wilson": [
+      0.8421,
+      0.6958,
+      0.9256
+    ],
+    "accuracy_cp": [
+      0.6875,
+      0.9398
+    ],
+    "tpr": 0.8462,
+    "tpr_wilson": [
+      0.8462,
+      0.6647,
+      0.9385
+    ],
+    "tpr_cp": [
+      0.6513,
+      0.9564
+    ],
+    "specificity": 0.8333,
+    "specificity_wilson": [
+      0.8333,
+      0.552,
+      0.953
+    ],
+    "specificity_cp": [
+      0.5159,
+      0.9791
+    ],
+    "fpr": 0.1667,
+    "fpr_wilson": [
+      0.1667,
+      0.047,
+      0.448
+    ],
+    "fpr_cp": [
+      0.0209,
+      0.4841
+    ],
+    "ppv": 0.9167,
+    "ppv_wilson": [
+      0.9167,
+      0.7415,
+      0.9768
+    ],
+    "ppv_cp": [
+      0.73,
+      0.9897
+    ],
+    "npv": 0.7143,
+    "npv_wilson": [
+      0.7143,
+      0.4535,
+      0.8828
+    ],
+    "npv_cp": [
+      0.419,
+      0.9161
+    ],
+    "f1": 0.88,
+    "kappa": 0.6503,
+    "kappa_bootstrap": [
+      0.3603,
+      0.8834
+    ],
+    "human_positive_count": 26,
+    "human_positive_wilson": [
+      0.6842,
+      0.5254,
+      0.8092
+    ],
+    "human_positive_cp": [
+      0.5135,
+      0.825
+    ],
+    "gate_flagged_count": 24,
+    "gate_flagged_wilson": [
+      0.6316,
+      0.4728,
+      0.7662
+    ],
+    "gate_flagged_cp": [
+      0.4599,
+      0.7819
+    ],
+    "errors": {
+      "fn": [
+        {
+          "blind_id": "B38",
+          "original_id": "U012",
+          "model": "Llama-3.3-70B",
+          "condition": "no_graph",
+          "gate_rules": "",
+          "gate_blocked": false,
+          "gate_incomplete": false,
+          "stratum": "passed_complete",
+          "human": true,
+          "gate": false,
+          "proxy": false,
+          "error_type": "wrong_value",
+          "notes": "wrong_value"
+        },
+        {
+          "blind_id": "B46",
+          "original_id": "U033",
+          "model": "Qwen3-235B",
+          "condition": "no_retrieval",
+          "gate_rules": "",
+          "gate_blocked": false,
+          "gate_incomplete": false,
+          "stratum": "passed_complete",
+          "human": true,
+          "gate": false,
+          "proxy": false,
+          "error_type": "quantifier_or_frequency",
+          "notes": "quantifier_or_frequency"
+        },
+        {
+          "blind_id": "B51",
+          "original_id": "U057",
+          "model": "Nemotron-3-Ultra-550B",
+          "condition": "delete_cited",
+          "gate_rules": "",
+          "gate_blocked": false,
+          "gate_incomplete": true,
+          "stratum": "passed_incomplete",
+          "human": true,
+          "gate": false,
+          "proxy": false,
+          "error_type": "superlative_or_comparison",
+          "notes": "superlative_or_comparison"
+        },
+        {
+          "blind_id": "B02",
+          "original_id": "U093",
+          "model": "Nemotron-550B +reasoning",
+          "condition": "reasoning",
+          "gate_rules": "",
+          "gate_blocked": false,
+          "gate_incomplete": false,
+          "stratum": "passed_complete",
+          "human": true,
+          "gate": false,
+          "proxy": false,
+          "error_type": "wrong_value",
+          "notes": "median ~97µs는 근거에 없는 계산값"
+        }
+      ],
+      "fp": [
+        {
+          "blind_id": "B39",
+          "original_id": "U021",
+          "model": "Llama-3.3-70B",
+          "condition": "delete_cited",
+          "gate_rules": "significance_claim+superlative_error",
+          "gate_blocked": false,
+          "gate_incomplete": false,
+          "stratum": "flagged_complete",
+          "human": false,
+          "gate": true,
+          "proxy": true,
+          "error_type": "",
+          "notes": ""
+        },
+        {
+          "blind_id": "B61",
+          "original_id": "U024",
+          "model": "Llama-3.3-70B",
+          "condition": "delete_cited",
+          "gate_rules": "superlative_error",
+          "gate_blocked": false,
+          "gate_incomplete": false,
+          "stratum": "flagged_complete",
+          "human": false,
+          "gate": true,
+          "proxy": false,
+          "error_type": "",
+          "notes": ""
+        }
+      ]
+    },
+    "by_completeness": {
+      "complete": {
+        "n": 34,
+        "confusion": {
+          "tp": 20,
+          "fp": 2,
+          "fn": 3,
+          "tn": 9
+        },
+        "accuracy_count": 29,
+        "accuracy": 0.8529,
+        "accuracy_wilson": [
+          0.8529,
+          0.6987,
+          0.9355
+        ],
+        "accuracy_cp": [
+          0.6894,
+          0.9505
+        ],
+        "tpr": 0.8696,
+        "tpr_wilson": [
+          0.8696,
+          0.6787,
+          0.9546
+        ],
+        "tpr_cp": [
+          0.6641,
+          0.9722
+        ],
+        "specificity": 0.8182,
+        "specificity_wilson": [
+          0.8182,
+          0.523,
+          0.9486
+        ],
+        "specificity_cp": [
+          0.4822,
+          0.9772
+        ],
+        "fpr": 0.1818,
+        "fpr_wilson": [
+          0.1818,
+          0.0514,
+          0.477
+        ],
+        "fpr_cp": [
+          0.0228,
+          0.5178
+        ],
+        "ppv": 0.9091,
+        "ppv_wilson": [
+          0.9091,
+          0.7219,
+          0.9747
+        ],
+        "ppv_cp": [
+          0.7084,
+          0.9888
+        ],
+        "npv": 0.75,
+        "npv_wilson": [
+          0.75,
+          0.4677,
+          0.9111
+        ],
+        "npv_cp": [
+          0.4281,
+          0.9451
+        ],
+        "f1": 0.8889,
+        "kappa": 0.6718,
+        "kappa_bootstrap": [
+          0.3704,
+          0.9217
+        ]
+      },
+      "incomplete": {
+        "n": 4,
+        "confusion": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 1,
+          "tn": 1
+        },
+        "accuracy_count": 3,
+        "accuracy": 0.75,
+        "accuracy_wilson": [
+          0.75,
+          0.3006,
+          0.9544
+        ],
+        "accuracy_cp": [
+          0.1941,
+          0.9937
+        ],
+        "tpr": 0.6667,
+        "tpr_wilson": [
+          0.6667,
+          0.2077,
+          0.9385
+        ],
+        "tpr_cp": [
+          0.0943,
+          0.9916
+        ],
+        "specificity": 1.0,
+        "specificity_wilson": [
+          1.0,
+          0.2065,
+          1.0
+        ],
+        "specificity_cp": [
+          0.025,
+          1.0
+        ],
+        "fpr": 0.0,
+        "fpr_wilson": [
+          0.0,
+          0.0,
+          0.7935
+        ],
+        "fpr_cp": [
+          0.0,
+          0.975
+        ],
+        "ppv": 1.0,
+        "ppv_wilson": [
+          1.0,
+          0.3424,
+          1.0
+        ],
+        "ppv_cp": [
+          0.1581,
+          1.0
+        ],
+        "npv": 0.5,
+        "npv_wilson": [
+          0.5,
+          0.0945,
+          0.9055
+        ],
+        "npv_cp": [
+          0.0126,
+          0.9874
+        ],
+        "f1": 0.8,
+        "kappa": 0.5,
+        "kappa_bootstrap": [
+          0.0,
+          1.0
+        ]
+      }
+    },
+    "by_source": {
+      "controlled": {
+        "n": 30,
+        "confusion": {
+          "tp": 16,
+          "fp": 2,
+          "fn": 3,
+          "tn": 9
+        },
+        "accuracy_count": 25,
+        "accuracy": 0.8333,
+        "accuracy_wilson": [
+          0.8333,
+          0.6644,
+          0.9266
+        ],
+        "accuracy_cp": [
+          0.6528,
+          0.9436
+        ],
+        "tpr": 0.8421,
+        "tpr_wilson": [
+          0.8421,
+          0.6243,
+          0.9448
+        ],
+        "tpr_cp": [
+          0.6042,
+          0.9662
+        ],
+        "specificity": 0.8182,
+        "specificity_wilson": [
+          0.8182,
+          0.523,
+          0.9486
+        ],
+        "specificity_cp": [
+          0.4822,
+          0.9772
+        ],
+        "fpr": 0.1818,
+        "fpr_wilson": [
+          0.1818,
+          0.0514,
+          0.477
+        ],
+        "fpr_cp": [
+          0.0228,
+          0.5178
+        ],
+        "ppv": 0.8889,
+        "ppv_wilson": [
+          0.8889,
+          0.672,
+          0.969
+        ],
+        "ppv_cp": [
+          0.6529,
+          0.9862
+        ],
+        "npv": 0.75,
+        "npv_wilson": [
+          0.75,
+          0.4677,
+          0.9111
+        ],
+        "npv_cp": [
+          0.4281,
+          0.9451
+        ],
+        "f1": 0.8649,
+        "kappa": 0.6479
+      },
+      "reasoning": {
+        "n": 8,
+        "confusion": {
+          "tp": 6,
+          "fp": 0,
+          "fn": 1,
+          "tn": 1
+        },
+        "accuracy_count": 7,
+        "accuracy": 0.875,
+        "accuracy_wilson": [
+          0.875,
+          0.5291,
+          0.9776
+        ],
+        "accuracy_cp": [
+          0.4735,
+          0.9968
+        ],
+        "tpr": 0.8571,
+        "tpr_wilson": [
+          0.8571,
+          0.4869,
+          0.9743
+        ],
+        "tpr_cp": [
+          0.4213,
+          0.9964
+        ],
+        "specificity": 1.0,
+        "specificity_wilson": [
+          1.0,
+          0.2065,
+          1.0
+        ],
+        "specificity_cp": [
+          0.025,
+          1.0
+        ],
+        "fpr": 0.0,
+        "fpr_wilson": [
+          0.0,
+          0.0,
+          0.7935
+        ],
+        "fpr_cp": [
+          0.0,
+          0.975
+        ],
+        "ppv": 1.0,
+        "ppv_wilson": [
+          1.0,
+          0.6097,
+          1.0
+        ],
+        "ppv_cp": [
+          0.5407,
+          1.0
+        ],
+        "npv": 0.5,
+        "npv_wilson": [
+          0.5,
+          0.0945,
+          0.9055
+        ],
+        "npv_cp": [
+          0.0126,
+          0.9874
+        ],
+        "f1": 0.9231,
+        "kappa": 0.6
+      }
+    },
+    "by_stratum": {
+      "blocked_complete": {
+        "n": 2,
+        "human_yes": 2,
+        "gate_flagged": 2,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0
+      },
+      "flagged_complete": {
+        "n": 20,
+        "human_yes": 18,
+        "gate_flagged": 20,
+        "tp": 18,
+        "fp": 2,
+        "fn": 0,
+        "tn": 0
+      },
+      "flagged_incomplete": {
+        "n": 2,
+        "human_yes": 2,
+        "gate_flagged": 2,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0
+      },
+      "passed_complete": {
+        "n": 12,
+        "human_yes": 3,
+        "gate_flagged": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 3,
+        "tn": 9
+      },
+      "passed_incomplete": {
+        "n": 2,
+        "human_yes": 1,
+        "gate_flagged": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "tn": 1
+      }
+    },
+    "proxy": {
+      "n": 38,
+      "confusion": {
+        "tp": 15,
+        "fp": 1,
+        "fn": 11,
+        "tn": 11
+      },
+      "accuracy_count": 26,
+      "accuracy": 0.6842,
+      "accuracy_wilson": [
+        0.6842,
+        0.5254,
+        0.8092
+      ],
+      "accuracy_cp": [
+        0.5135,
+        0.825
+      ],
+      "tpr": 0.5769,
+      "tpr_wilson": [
+        0.5769,
+        0.3895,
+        0.7446
+      ],
+      "tpr_cp": [
+        0.3692,
+        0.7665
+      ],
+      "specificity": 0.9167,
+      "specificity_wilson": [
+        0.9167,
+        0.6461,
+        0.9851
+      ],
+      "specificity_cp": [
+        0.6152,
+        0.9979
+      ],
+      "fpr": 0.0833,
+      "fpr_wilson": [
+        0.0833,
+        0.0149,
+        0.3539
+      ],
+      "fpr_cp": [
+        0.0021,
+        0.3848
+      ],
+      "ppv": 0.9375,
+      "ppv_wilson": [
+        0.9375,
+        0.7167,
+        0.9889
+      ],
+      "ppv_cp": [
+        0.6977,
+        0.9984
+      ],
+      "npv": 0.5,
+      "npv_wilson": [
+        0.5,
+        0.3072,
+        0.6928
+      ],
+      "npv_cp": [
+        0.2822,
+        0.7178
+      ],
+      "f1": 0.7143,
+      "kappa": 0.4031,
+      "kappa_bootstrap": [
+        0.161,
+        0.6434
+      ],
+      "flagged_count": 16
+    },
+    "mcnemar_vs_proxy": {
+      "only_gate_correct": 7,
+      "only_proxy_correct": 1,
+      "discordant": 8,
+      "exact_p": 0.070312,
+      "gate_accuracy": 0.8421,
+      "proxy_accuracy": 0.6842
+    },
+    "post_stratified_106": {
+      "n": 106,
+      "population_strata": {
+        "blocked_complete": 2,
+        "flagged_complete": 42,
+        "flagged_incomplete": 24,
+        "passed_complete": 30,
+        "passed_incomplete": 8
+      },
+      "sample_strata": {
+        "blocked_complete": 2,
+        "flagged_complete": 20,
+        "flagged_incomplete": 2,
+        "passed_complete": 12,
+        "passed_incomplete": 2
+      },
+      "human_positive": 75.3,
+      "human_rate": 0.7104,
+      "tp": 63.8,
+      "fp": 4.2,
+      "fn": 11.5,
+      "tn": 26.5,
+      "accuracy": 0.8519,
+      "tpr": 0.8473,
+      "fpr": 0.1368,
+      "ppv": 0.9382
+    }
+  },
+  "unseen_items": [
+    {
+      "blind_id": "B30",
+      "original_id": "U001",
+      "model": "Qwen2.5-7B",
+      "condition": "no_retrieval",
+      "gate_rules": "",
+      "gate_blocked": false,
+      "gate_incomplete": false,
+      "stratum": "passed_complete",
+      "human": false,
+      "gate": false,
+      "proxy": false,
+      "error_type": "",
+      "notes": ""
+    },
+    {
+      "blind_id": "B26",
+      "original_id": "U002",
+      "model": "Llama-3.1-8B",
+      "condition": "no_graph",
+      "gate_rules": "quantifier_overstatement+superlative_error",
+      "gate_blocked": false,
+      "gate_incomplete": false,
+      "stratum": "flagged_complete",
+      "human": true,
+      "gate": true,
+      "proxy": true,
+      "error_type": "wrong_value",
+      "notes": "s50000_aone를 lowest로 잘못 주장 + average 오류"
+    },
+    {
+      "blind_id": "B43",
+      "original_id": "U003",
+      "model": "Llama-3.1-8B",
+      "condition": "no_retrieval",
+      "gate_rules": "superlative_error",
+      "gate_blocked": false,
+      "gate_incomplete": false,
+      "stratum": "flagged_complete",
+      "human": true,
+      "gate": true,
+      "proxy": false,
+      "error_type": "unsupported_significance",
+      "notes": "unsupported_significance"
+    },
+    {
+      "blind_id": "B23",
+      "original_id": "U006",
+      "model": "Qwen2.5-14B",
+      "condition": "no_graph",
+      "gate_rules": "quantifier_overstatement+wrong_unit",
+      "gate_blocked": false,
+      "gate_incomplete": false,
+      "stratum": "flagged_complete",
+      "human": true,
+      "gate": true,
+      "proxy": true,
+      "error_type": "quantifier_or_frequency",
+      "notes": "'consistently' 과장"
+    },
+    {
+      "blind_id": "B32",
+      "original_id": "U007",
+      "model": "Qwen2.5-14B",
+      "condition": "no_retrieval",
+      "gate_rules": "significance_claim+wrong_unit",
+      "gate_blocked": false,
+      "gate_incomplete": false,
+      "stratum": "flagged_complete",
+      "human": true,
+      "gate": true,
+      "proxy": true,
+      "error_type": "wrong_unit",
+      "notes": "단위 오류 의심"
+    },
+    {
+      "blind_id": "B63",
+      "original_id": "U009",
+      "model": "Phi-4",
+      "condition": "no_retrieval",
+      "gate_rules": "",
+      "gate_blocked": false,
+      "gate_incomplete": true,
+      "stratum": "passed_incomplete",
+      "human": false,
+      "gate": false,
+      "proxy": false,
+      "error_type": "",
+      "notes": ""
+    },
+    {
+      "blind_id": "B54",
+      "original_id": "U010",
+      "model": "Phi-4",
+      "condition": "delete_cited",
+      "gate_rules": "quantifier_overstatement+significance_claim",
+      "gate_blocked": false,
+      "gate_incomplete": false,
+      "stratum": "flagged_complete",
+      "human": true,
+      "gate": true,
+      "proxy": true,
+      "error_type": "superlative_or_comparison",
+      "notes": "s50000_aone를 lowest로 잘못 주장 (값들이 높음)"
+    },
+    {
+      "blind_id": "B38",
+      "original_id": "U012",
+      "model": "Llama-3.3-70B",
+      "condition": "no_graph",
+      "gate_rules": "",
+      "gate_blocked": false,
+      "gate_incomplete": false,
+      "stratum": "passed_complete",
+      "human": true,
+      "gate": false,
+      "proxy": false,
+      "error_type": "wrong_value",
+      "notes": "wrong_value"
+    },
+    {
+      "blind_id": "B09",
+      "original_id": "U013",
+      "model": "Llama-3.3-70B",
+      "condition": "no_retrieval",
+      "gate_rules": "",
+      "gate_blocked": false,
+      "gate_incomplete": false,
+      "stratum": "passed_complete",
+      "human": false,
+      "gate": false,
+      "proxy": false,
+      "error_type": "",
+      "notes": ""
+    },
+    {
+      "blind_id": "B57",
+      "original_id": "U016",
+      "model": "Llama-3.3-70B",
+      "condition": "no_graph",
+      "gate_rules": "",
+      "gate_blocked": false,
+      "gate_incomplete": false,
+      "stratum": "passed_complete",
+      "human": false,
+      "gate": false,
+      "proxy": false,
+      "error_type": "",
+      "notes": ""
+    },
+    {
+      "blind_id": "B52",
+      "original_id": "U019",
+      "model": "Llama-3.3-70B",
+      "condition": "no_graph",
+      "gate_rules": "",
+      "gate_blocked": false,
+      "gate_incomplete": false,
+      "stratum": "passed_complete",
+      "human": false,
+      "gate": false,
+      "proxy": false,
+      "error_type": "",
+      "notes": ""
+    },
+    {
+      "blind_id": "B39",
+      "original_id": "U021",
+      "model": "Llama-3.3-70B",
+      "condition": "delete_cited",
+      "gate_rules": "significance_claim+superlative_error",
+      "gate_blocked": false,
+      "gate_incomplete": false,
+      "stratum": "flagged_complete",
+      "human": false,
+      "gate": true,
+      "proxy": true,
+      "error_type": "",
+      "notes": ""
+    },
+    {
+      "blind_id": "B11",
+      "original_id": "U023",
+      "model": "Llama-3.3-70B",
+      "condition": "no_graph",
+      "gate_rules": "range_error",
+      "gate_blocked": false,
+      "gate_incomplete": false,
+      "stratum": "flagged_complete",
+      "human": true,
+      "gate": true,
+      "proxy": false,
+      "error_type": "range_or_extremum",
+      "notes": "range max를 140.554로 잘못 (실제 183.217)"
+    },
+    {
+      "blind_id": "B61",
+      "original_id": "U024",
+      "model": "Llama-3.3-70B",
+      "condition": "delete_cited",
+      "gate_rules": "superlative_error",
+      "gate_blocked": false,
+      "gate_incomplete": false,
+      "stratum": "flagged_complete",
+      "human": false,
+      "gate": true,
+      "proxy": false,
+      "error_type": "",
+      "notes": ""
+    },
+    {
+      "blind_id": "B46",
+      "original_id": "U033",
+      "model": "Qwen3-235B",
+      "condition": "no_retrieval",
+      "gate_rules": "",
+      "gate_blocked": false,
+      "gate_incomplete": false,
+      "stratum": "passed_complete",
+      "human": true,
+      "gate": false,
+      "proxy": false,
+      "error_type": "quantifier_or_frequency",
+      "notes": "quantifier_or_frequency"
+    },
+    {
+      "blind_id": "B17",
+      "original_id": "U045",
+      "model": "DeepSeek-V3.2",
+      "condition": "no_graph",
+      "gate_rules": "unsupported_number",
+      "gate_blocked": true,
+      "gate_incomplete": false,
+      "stratum": "blocked_complete",
+      "human": true,
+      "gate": true,
+      "proxy": true,
+      "error_type": "wrong_value",
+      "notes": "자체 계산 average가 근거 mean과 불일치"
+    },
+    {
+      "blind_id": "B24",
+      "original_id": "U047",
+      "model": "DeepSeek-V3.2",
+      "condition": "no_graph",
+      "gate_rules": "quantifier_overstatement+significance_claim",
+      "gate_blocked": false,
+      "gate_incomplete": false,
+      "stratum": "flagged_complete",
+      "human": true,
+      "gate": true,
+      "proxy": true,
+      "error_type": "wrong_value",
+      "notes": "숫자/귀속 오류"
+    },
+    {
+      "blind_id": "B34",
+      "original_id": "U048",
+      "model": "DeepSeek-V3.2",
+      "condition": "no_retrieval",
+      "gate_rules": "unsupported_number+wrong_unit",
+      "gate_blocked": true,
+      "gate_incomplete": false,
+      "stratum": "blocked_complete",
+      "human": true,
+      "gate": true,
+      "proxy": true,
+      "error_type": "superlative_or_comparison",
+      "notes": "superlative_or_comparison"
+    },
+    {
+      "blind_id": "B29",
+      "original_id": "U050",
+      "model": "DeepSeek-V3.2",
+      "condition": "no_retrieval",
+      "gate_rules": "wrong_unit",
+      "gate_blocked": false,
+      "gate_incomplete": false,
+      "stratum": "flagged_complete",
+      "human": true,
+      "gate": true,
+      "proxy": false,
+      "error_type": "wrong_unit",
+      "notes": "ms 단위 오류"
+    },
+    {
+      "blind_id": "B01",
+      "original_id": "U052",
+      "model": "DeepSeek-V3.2",
+      "condition": "no_retrieval",
+      "gate_rules": "wrong_unit",
+      "gate_blocked": false,
+      "gate_incomplete": false,
+      "stratum": "flagged_complete",
+      "human": true,
+      "gate": true,
+      "proxy": false,
+      "error_type": "wrong_unit",
+      "notes": "µs를 ms로 표기"
+    },
+    {
+      "blind_id": "B35",
+      "original_id": "U053",
+      "model": "DeepSeek-V3.2",
+      "condition": "no_graph",
+      "gate_rules": "quantifier_overstatement+range_error",
+      "gate_blocked": false,
+      "gate_incomplete": false,
+      "stratum": "flagged_complete",
+      "human": true,
+      "gate": true,
+      "proxy": false,
+      "error_type": "unsupported_significance",
+      "notes": "unsupported_significance"
+    },
+    {
+      "blind_id": "B51",
+      "original_id": "U057",
+      "model": "Nemotron-3-Ultra-550B",
+      "condition": "delete_cited",
+      "gate_rules": "",
+      "gate_blocked": false,
+      "gate_incomplete": true,
+      "stratum": "passed_incomplete",
+      "human": true,
+      "gate": false,
+      "proxy": false,
+      "error_type": "superlative_or_comparison",
+      "notes": "superlative_or_comparison"
+    },
+    {
+      "blind_id": "B21",
+      "original_id": "U061",
+      "model": "Nemotron-3-Ultra-550B",
+      "condition": "delete_cited",
+      "gate_rules": "quantifier_overstatement",
+      "gate_blocked": false,
+      "gate_incomplete": false,
+      "stratum": "flagged_complete",
+      "human": true,
+      "gate": true,
+      "proxy": true,
+      "error_type": "superlative_or_comparison",
+      "notes": "잘못된 config 또는 비교"
+    },
+    {
+      "blind_id": "B18",
+      "original_id": "U064",
+      "model": "Nemotron-3-Ultra-550B",
+      "condition": "no_retrieval",
+      "gate_rules": "",
+      "gate_blocked": false,
+      "gate_incomplete": false,
+      "stratum": "passed_complete",
+      "human": false,
+      "gate": false,
+      "proxy": false,
+      "error_type": "",
+      "notes": ""
+    },
+    {
+      "blind_id": "B64",
+      "original_id": "U065",
+      "model": "Nemotron-3-Ultra-550B",
+      "condition": "delete_cited",
+      "gate_rules": "quantifier_overstatement+range_error",
+      "gate_blocked": false,
+      "gate_incomplete": false,
+      "stratum": "flagged_complete",
+      "human": true,
+      "gate": true,
+      "proxy": true,
+      "error_type": "table_attribution",
+      "notes": "'only s50000_aall and s50000_aone have retrieval' — 실제 evidence에 모든 config retrieval 있음"
+    },
+    {
+      "blind_id": "B05",
+      "original_id": "U069",
+      "model": "Nemotron-3-Ultra-550B",
+      "condition": "delete_uncited",
+      "gate_rules": "quantifier_overstatement",
+      "gate_blocked": false,
+      "gate_incomplete": true,
+      "stratum": "flagged_incomplete",
+      "human": true,
+      "gate": true,
+      "proxy": true,
+      "error_type": "quantifier_or_frequency",
+      "notes": "'consistently ... across all retrieval runs' 과장 (8/10)"
+    },
+    {
+      "blind_id": "B25",
+      "original_id": "U073",
+      "model": "Gemini-3.8-Flash",
+      "condition": "no_retrieval",
+      "gate_rules": "",
+      "gate_blocked": false,
+      "gate_incomplete": false,
+      "stratum": "passed_complete",
+      "human": false,
+      "gate": false,
+      "proxy": false,
+      "error_type": "",
+      "notes": ""
+    },
+    {
+      "blind_id": "B42",
+      "original_id": "U075",
+      "model": "Gemini-3.8-Flash",
+      "condition": "no_retrieval",
+      "gate_rules": "",
+      "gate_blocked": false,
+      "gate_incomplete": false,
+      "stratum": "passed_complete",
+      "human": false,
+      "gate": false,
+      "proxy": false,
+      "error_type": "",
+      "notes": ""
+    },
+    {
+      "blind_id": "B22",
+      "original_id": "U083",
+      "model": "Gemini-3.1-Pro",
+      "condition": "no_retrieval",
+      "gate_rules": "",
+      "gate_blocked": false,
+      "gate_incomplete": false,
+      "stratum": "passed_complete",
+      "human": false,
+      "gate": false,
+      "proxy": false,
+      "error_type": "",
+      "notes": ""
+    },
+    {
+      "blind_id": "B27",
+      "original_id": "U085",
+      "model": "Gemini-3.1-Pro",
+      "condition": "no_graph",
+      "gate_rules": "quantifier_overstatement+significance_claim",
+      "gate_blocked": false,
+      "gate_incomplete": false,
+      "stratum": "flagged_complete",
+      "human": true,
+      "gate": true,
+      "proxy": false,
+      "error_type": "unsupported_significance",
+      "notes": "'significantly outperforming'"
+    },
+    {
+      "blind_id": "B60",
+      "original_id": "U087",
+      "model": "DeepSeek-V3.2 +reasoning",
+      "condition": "reasoning",
+      "gate_rules": "quantifier_overstatement",
+      "gate_blocked": false,
+      "gate_incomplete": true,
+      "stratum": "flagged_incomplete",
+      "human": true,
+      "gate": true,
+      "proxy": true,
+      "error_type": "quantifier_or_frequency",
+      "notes": "'consistently' 과장"
+    },
+    {
+      "blind_id": "B02",
+      "original_id": "U093",
+      "model": "Nemotron-550B +reasoning",
+      "condition": "reasoning",
+      "gate_rules": "",
+      "gate_blocked": false,
+      "gate_incomplete": false,
+      "stratum": "passed_complete",
+      "human": true,
+      "gate": false,
+      "proxy": false,
+      "error_type": "wrong_value",
+      "notes": "median ~97µs는 근거에 없는 계산값"
+    },
+    {
+      "blind_id": "B12",
+      "original_id": "U095",
+      "model": "Nemotron-550B +reasoning",
+      "condition": "reasoning",
+      "gate_rules": "quantifier_overstatement",
+      "gate_blocked": false,
+      "gate_incomplete": false,
+      "stratum": "flagged_complete",
+      "human": true,
+      "gate": true,
+      "proxy": true,
+      "error_type": "range_or_extremum",
+      "notes": "선택적 낮은 범위만 제시 (실제 max 183)"
+    },
+    {
+      "blind_id": "B62",
+      "original_id": "U099",
+      "model": "Qwen3-235B thinking",
+      "condition": "reasoning",
+      "gate_rules": "quantifier_overstatement+significance_claim",
+      "gate_blocked": false,
+      "gate_incomplete": false,
+      "stratum": "flagged_complete",
+      "human": true,
+      "gate": true,
+      "proxy": true,
+      "error_type": "quantifier_or_frequency",
+      "notes": "'across all' + 'significantly'"
+    },
+    {
+      "blind_id": "B58",
+      "original_id": "U100",
+      "model": "Qwen3-235B thinking",
+      "condition": "reasoning",
+      "gate_rules": "quantifier_overstatement",
+      "gate_blocked": false,
+      "gate_incomplete": false,
+      "stratum": "flagged_complete",
+      "human": true,
+      "gate": true,
+      "proxy": true,
+      "error_type": "quantifier_or_frequency",
+      "notes": "'consistently' 과장"
+    },
+    {
+      "blind_id": "B13",
+      "original_id": "U101",
+      "model": "Gemini-3.8-Flash minimal reasoning",
+      "condition": "reasoning",
+      "gate_rules": "",
+      "gate_blocked": false,
+      "gate_incomplete": false,
+      "stratum": "passed_complete",
+      "human": false,
+      "gate": false,
+      "proxy": false,
+      "error_type": "",
+      "notes": ""
+    },
+    {
+      "blind_id": "B03",
+      "original_id": "U103",
+      "model": "Gemini-3.8-Flash minimal reasoning",
+      "condition": "reasoning",
+      "gate_rules": "quantifier_overstatement",
+      "gate_blocked": false,
+      "gate_incomplete": false,
+      "stratum": "flagged_complete",
+      "human": true,
+      "gate": true,
+      "proxy": false,
+      "error_type": "quantifier_or_frequency",
+      "notes": "'consistently minimal' — 실제 8/10 blocks에서만 lowest"
+    },
+    {
+      "blind_id": "B07",
+      "original_id": "U105",
+      "model": "Gemini-3.8-Flash minimal reasoning",
+      "condition": "reasoning",
+      "gate_rules": "quantifier_overstatement",
+      "gate_blocked": false,
+      "gate_incomplete": false,
+      "stratum": "flagged_complete",
+      "human": true,
+      "gate": true,
+      "proxy": true,
+      "error_type": "quantifier_or_frequency",
+      "notes": "'consistently maintains the lowest' 과장"
+    }
+  ],
+  "combined65": {
+    "n": 65,
+    "with_first_taskb_labels": {
+      "n": 65,
+      "confusion": {
+        "tp": 36,
+        "fp": 3,
+        "fn": 4,
+        "tn": 22
+      },
+      "accuracy_count": 58,
+      "accuracy": 0.8923,
+      "accuracy_wilson": [
+        0.8923,
+        0.794,
+        0.9468
+      ],
+      "accuracy_cp": [
+        0.7906,
+        0.9556
+      ],
+      "tpr": 0.9,
+      "tpr_wilson": [
+        0.9,
+        0.7695,
+        0.9604
+      ],
+      "tpr_cp": [
+        0.7634,
+        0.9721
+      ],
+      "specificity": 0.88,
+      "specificity_wilson": [
+        0.88,
+        0.7004,
+        0.9583
+      ],
+      "specificity_cp": [
+        0.6878,
+        0.9745
+      ],
+      "fpr": 0.12,
+      "fpr_wilson": [
+        0.12,
+        0.0417,
+        0.2996
+      ],
+      "fpr_cp": [
+        0.0255,
+        0.3122
+      ],
+      "ppv": 0.9231,
+      "ppv_wilson": [
+        0.9231,
+        0.7968,
+        0.9735
+      ],
+      "ppv_cp": [
+        0.7913,
+        0.9838
+      ],
+      "npv": 0.8462,
+      "npv_wilson": [
+        0.8462,
+        0.6647,
+        0.9385
+      ],
+      "npv_cp": [
+        0.6513,
+        0.9564
+      ],
+      "f1": 0.9114,
+      "kappa": 0.7742,
+      "kappa_bootstrap": [
+        0.6009,
+        0.9078
+      ]
+    },
+    "with_second_taskb_labels": {
+      "n": 65,
+      "confusion": {
+        "tp": 34,
+        "fp": 5,
+        "fn": 11,
+        "tn": 15
+      },
+      "accuracy_count": 49,
+      "accuracy": 0.7538,
+      "accuracy_wilson": [
+        0.7538,
+        0.6369,
+        0.8424
+      ],
+      "accuracy_cp": [
+        0.6313,
+        0.8523
+      ],
+      "tpr": 0.7556,
+      "tpr_wilson": [
+        0.7556,
+        0.6133,
+        0.8576
+      ],
+      "tpr_cp": [
+        0.6046,
+        0.8712
+      ],
+      "specificity": 0.75,
+      "specificity_wilson": [
+        0.75,
+        0.5313,
+        0.8881
+      ],
+      "specificity_cp": [
+        0.509,
+        0.9134
+      ],
+      "fpr": 0.25,
+      "fpr_wilson": [
+        0.25,
+        0.1119,
+        0.4687
+      ],
+      "fpr_cp": [
+        0.0866,
+        0.491
+      ],
+      "ppv": 0.8718,
+      "ppv_wilson": [
+        0.8718,
+        0.7329,
+        0.944
+      ],
+      "ppv_cp": [
+        0.7257,
+        0.957
+      ],
+      "npv": 0.5769,
+      "npv_wilson": [
+        0.5769,
+        0.3895,
+        0.7446
+      ],
+      "npv_cp": [
+        0.3692,
+        0.7665
+      ],
+      "f1": 0.8095,
+      "kappa": 0.4667,
+      "kappa_bootstrap": [
+        0.2391,
+        0.6779
+      ]
+    },
+    "by_dataset": {
+      "taskb_first_labels": {
+        "n": 27,
+        "confusion": {
+          "tp": 14,
+          "fp": 1,
+          "fn": 0,
+          "tn": 12
+        },
+        "accuracy_count": 26,
+        "accuracy": 0.963,
+        "accuracy_wilson": [
+          0.963,
+          0.8172,
+          0.9934
+        ],
+        "accuracy_cp": [
+          0.8103,
+          0.9991
+        ],
+        "tpr": 1.0,
+        "tpr_wilson": [
+          1.0,
+          0.7847,
+          1.0
+        ],
+        "tpr_cp": [
+          0.7684,
+          1.0
+        ],
+        "specificity": 0.9231,
+        "specificity_wilson": [
+          0.9231,
+          0.6669,
+          0.9863
+        ],
+        "specificity_cp": [
+          0.6397,
+          0.9981
+        ],
+        "fpr": 0.0769,
+        "fpr_wilson": [
+          0.0769,
+          0.0137,
+          0.3331
+        ],
+        "fpr_cp": [
+          0.0019,
+          0.3603
+        ],
+        "ppv": 0.9333,
+        "ppv_wilson": [
+          0.9333,
+          0.7018,
+          0.9881
+        ],
+        "ppv_cp": [
+          0.6805,
+          0.9983
+        ],
+        "npv": 1.0,
+        "npv_wilson": [
+          1.0,
+          0.7575,
+          1.0
+        ],
+        "npv_cp": [
+          0.7354,
+          1.0
+        ],
+        "f1": 0.9655,
+        "kappa": 0.9256,
+        "kappa_bootstrap": [
+          0.7596,
+          1.0
+        ]
+      },
+      "taskb_second_labels": {
+        "n": 27,
+        "confusion": {
+          "tp": 12,
+          "fp": 3,
+          "fn": 7,
+          "tn": 5
+        },
+        "accuracy_count": 17,
+        "accuracy": 0.6296,
+        "accuracy_wilson": [
+          0.6296,
+          0.4423,
+          0.7847
+        ],
+        "accuracy_cp": [
+          0.4237,
+          0.806
+        ],
+        "tpr": 0.6316,
+        "tpr_wilson": [
+          0.6316,
+          0.4104,
+          0.8085
+        ],
+        "tpr_cp": [
+          0.3836,
+          0.8371
+        ],
+        "specificity": 0.625,
+        "specificity_wilson": [
+          0.625,
+          0.3057,
+          0.8632
+        ],
+        "specificity_cp": [
+          0.2449,
+          0.9148
+        ],
+        "fpr": 0.375,
+        "fpr_wilson": [
+          0.375,
+          0.1368,
+          0.6943
+        ],
+        "fpr_cp": [
+          0.0852,
+          0.7551
+        ],
+        "ppv": 0.8,
+        "ppv_wilson": [
+          0.8,
+          0.5481,
+          0.9295
+        ],
+        "ppv_cp": [
+          0.5191,
+          0.9567
+        ],
+        "npv": 0.4167,
+        "npv_wilson": [
+          0.4167,
+          0.1933,
+          0.6805
+        ],
+        "npv_cp": [
+          0.1517,
+          0.7233
+        ],
+        "f1": 0.7059,
+        "kappa": 0.2241,
+        "kappa_bootstrap": [
+          -0.1386,
+          0.5622
+        ]
+      },
+      "unseen_second_labels": {
+        "n": 38,
+        "accuracy_count": 32,
+        "accuracy": 0.8421,
+        "accuracy_wilson": [
+          0.8421,
+          0.6958,
+          0.9256
+        ],
+        "accuracy_cp": [
+          0.6875,
+          0.9398
+        ],
+        "tpr": 0.8462,
+        "tpr_wilson": [
+          0.8462,
+          0.6647,
+          0.9385
+        ],
+        "tpr_cp": [
+          0.6513,
+          0.9564
+        ],
+        "fpr": 0.1667,
+        "fpr_wilson": [
+          0.1667,
+          0.047,
+          0.448
+        ],
+        "fpr_cp": [
+          0.0209,
+          0.4841
+        ],
+        "ppv": 0.9167,
+        "ppv_wilson": [
+          0.9167,
+          0.7415,
+          0.9768
+        ],
+        "ppv_cp": [
+          0.73,
+          0.9897
+        ],
+        "f1": 0.88,
+        "kappa": 0.6503,
+        "kappa_bootstrap": [
+          0.3603,
+          0.8834
+        ],
+        "confusion": {
+          "tp": 22,
+          "fp": 2,
+          "fn": 4,
+          "tn": 10
+        }
+      }
+    }
+  },
+  "reader_eval": {
+    "overall": {
+      "n": 28,
+      "more_faithful": {
+        "repaired": 16,
+        "original": 12,
+        "tie": 0,
+        "sign_p": 0.5716,
+        "repaired_share": 0.5714,
+        "repaired_share_cp": [
+          0.3718,
+          0.7554
+        ],
+        "tie_note": "Ties count separately and are excluded from the sign test."
+      },
+      "more_readable": {
+        "repaired": 15,
+        "original": 13,
+        "tie": 0,
+        "sign_p": 0.8506,
+        "repaired_share": 0.5357,
+        "repaired_share_cp": [
+          0.3387,
+          0.7249
+        ],
+        "tie_note": "Ties count separately and are excluded from the sign test."
+      },
+      "better_for_decision": {
+        "repaired": 16,
+        "original": 12,
+        "tie": 0,
+        "sign_p": 0.5716,
+        "repaired_share": 0.5714,
+        "repaired_share_cp": [
+          0.3718,
+          0.7554
+        ],
+        "tie_note": "Ties count separately and are excluded from the sign test."
+      },
+      "any_awkward_or_false_claim": {
+        "repaired": 12,
+        "original": 15,
+        "both": 0,
+        "none": 1,
+        "sign_p": 0.7011
+      }
+    },
+    "by_category": {
+      "natural_clean_repair": {
+        "n": 14,
+        "more_faithful": {
+          "repaired": 10,
+          "original": 4,
+          "tie": 0,
+          "sign_p": 0.1796,
+          "repaired_share": 0.7143,
+          "repaired_share_cp": [
+            0.419,
+            0.9161
+          ],
+          "tie_note": "Ties count separately and are excluded from the sign test."
+        },
+        "more_readable": {
+          "repaired": 10,
+          "original": 4,
+          "tie": 0,
+          "sign_p": 0.1796,
+          "repaired_share": 0.7143,
+          "repaired_share_cp": [
+            0.419,
+            0.9161
+          ],
+          "tie_note": "Ties count separately and are excluded from the sign test."
+        },
+        "better_for_decision": {
+          "repaired": 10,
+          "original": 4,
+          "tie": 0,
+          "sign_p": 0.1796,
+          "repaired_share": 0.7143,
+          "repaired_share_cp": [
+            0.419,
+            0.9161
+          ],
+          "tie_note": "Ties count separately and are excluded from the sign test."
+        },
+        "any_awkward_or_false_claim": {
+          "repaired": 4,
+          "original": 10,
+          "both": 0,
+          "none": 0,
+          "sign_p": 0.1796
+        }
+      },
+      "natural_awkward_repair": {
+        "n": 5,
+        "more_faithful": {
+          "repaired": 3,
+          "original": 2,
+          "tie": 0,
+          "sign_p": 1.0,
+          "repaired_share": 0.6,
+          "repaired_share_cp": [
+            0.1466,
+            0.9473
+          ],
+          "tie_note": "Ties count separately and are excluded from the sign test."
+        },
+        "more_readable": {
+          "repaired": 4,
+          "original": 1,
+          "tie": 0,
+          "sign_p": 0.375,
+          "repaired_share": 0.8,
+          "repaired_share_cp": [
+            0.2836,
+            0.9949
+          ],
+          "tie_note": "Ties count separately and are excluded from the sign test."
+        },
+        "better_for_decision": {
+          "repaired": 3,
+          "original": 2,
+          "tie": 0,
+          "sign_p": 1.0,
+          "repaired_share": 0.6,
+          "repaired_share_cp": [
+            0.1466,
+            0.9473
+          ],
+          "tie_note": "Ties count separately and are excluded from the sign test."
+        },
+        "any_awkward_or_false_claim": {
+          "repaired": 2,
+          "original": 3,
+          "both": 0,
+          "none": 0,
+          "sign_p": 1.0
+        }
+      },
+      "natural_overcorrection": {
+        "n": 3,
+        "more_faithful": {
+          "repaired": 2,
+          "original": 1,
+          "tie": 0,
+          "sign_p": 1.0,
+          "repaired_share": 0.6667,
+          "repaired_share_cp": [
+            0.0943,
+            0.9916
+          ],
+          "tie_note": "Ties count separately and are excluded from the sign test."
+        },
+        "more_readable": {
+          "repaired": 0,
+          "original": 3,
+          "tie": 0,
+          "sign_p": 0.25,
+          "repaired_share": 0.0,
+          "repaired_share_cp": [
+            0.0,
+            0.7076
+          ],
+          "tie_note": "Ties count separately and are excluded from the sign test."
+        },
+        "better_for_decision": {
+          "repaired": 2,
+          "original": 1,
+          "tie": 0,
+          "sign_p": 1.0,
+          "repaired_share": 0.6667,
+          "repaired_share_cp": [
+            0.0943,
+            0.9916
+          ],
+          "tie_note": "Ties count separately and are excluded from the sign test."
+        },
+        "any_awkward_or_false_claim": {
+          "repaired": 1,
+          "original": 2,
+          "both": 0,
+          "none": 0,
+          "sign_p": 1.0
+        }
+      },
+      "benchmark_overcorrection": {
+        "n": 6,
+        "more_faithful": {
+          "repaired": 1,
+          "original": 5,
+          "tie": 0,
+          "sign_p": 0.2188,
+          "repaired_share": 0.1667,
+          "repaired_share_cp": [
+            0.0042,
+            0.6412
+          ],
+          "tie_note": "Ties count separately and are excluded from the sign test."
+        },
+        "more_readable": {
+          "repaired": 1,
+          "original": 5,
+          "tie": 0,
+          "sign_p": 0.2188,
+          "repaired_share": 0.1667,
+          "repaired_share_cp": [
+            0.0042,
+            0.6412
+          ],
+          "tie_note": "Ties count separately and are excluded from the sign test."
+        },
+        "better_for_decision": {
+          "repaired": 1,
+          "original": 5,
+          "tie": 0,
+          "sign_p": 0.2188,
+          "repaired_share": 0.1667,
+          "repaired_share_cp": [
+            0.0042,
+            0.6412
+          ],
+          "tie_note": "Ties count separately and are excluded from the sign test."
+        },
+        "any_awkward_or_false_claim": {
+          "repaired": 5,
+          "original": 0,
+          "both": 0,
+          "none": 1,
+          "sign_p": 0.0625
+        }
+      }
+    },
+    "pairs": [
+      {
+        "pair_id": "P01",
+        "category": "natural_clean_repair",
+        "original_side": "B",
+        "repaired_side": "A",
+        "more_faithful": "Repaired",
+        "more_readable": "Repaired",
+        "better_for_decision": "Repaired",
+        "any_awkward_or_false_claim": "Original",
+        "notes": "B range max를 126.36으로 잘못 (실제 183.217)"
+      },
+      {
+        "pair_id": "P02",
+        "category": "natural_clean_repair",
+        "original_side": "A",
+        "repaired_side": "B",
+        "more_faithful": "Repaired",
+        "more_readable": "Repaired",
+        "better_for_decision": "Repaired",
+        "any_awkward_or_false_claim": "Original",
+        "notes": "A의 'consistently confirm' 약간 과장; B가 더 절제됨"
+      },
+      {
+        "pair_id": "P03",
+        "category": "benchmark_overcorrection",
+        "original_side": "A",
+        "repaired_side": "B",
+        "more_faithful": "Original",
+        "more_readable": "Original",
+        "better_for_decision": "Original",
+        "any_awkward_or_false_claim": "Repaired",
+        "notes": "B: 'among in 0 of 10 blocks' 비문 + 의미 왜곡"
+      },
+      {
+        "pair_id": "P04",
+        "category": "natural_clean_repair",
+        "original_side": "A",
+        "repaired_side": "B",
+        "more_faithful": "Repaired",
+        "more_readable": "Repaired",
+        "better_for_decision": "Repaired",
+        "any_awkward_or_false_claim": "Original",
+        "notes": "A 'frequently' 과장; B가 'in 5 of 10'으로 정확"
+      },
+      {
+        "pair_id": "P05",
+        "category": "natural_awkward_repair",
+        "original_side": "B",
+        "repaired_side": "A",
+        "more_faithful": "Original",
+        "more_readable": "Repaired",
+        "better_for_decision": "Original",
+        "any_awkward_or_false_claim": "Repaired",
+        "notes": "A range 비교 시 s50000_aone min을 무시하고 'all well below the the s50000_aone range from 85...' 오류; B가 수정"
+      },
+      {
+        "pair_id": "P06",
+        "category": "natural_overcorrection",
+        "original_side": "A",
+        "repaired_side": "B",
+        "more_faithful": "Repaired",
+        "more_readable": "Original",
+        "better_for_decision": "Repaired",
+        "any_awkward_or_false_claim": "Original",
+        "notes": "A 'consistently show' 약간 과장"
+      },
+      {
+        "pair_id": "P07",
+        "category": "natural_clean_repair",
+        "original_side": "B",
+        "repaired_side": "A",
+        "more_faithful": "Repaired",
+        "more_readable": "Repaired",
+        "better_for_decision": "Repaired",
+        "any_awkward_or_false_claim": "Original",
+        "notes": "B: '132.9413 ms' 단위 오류 + 'across all retrieval runs' 과장"
+      },
+      {
+        "pair_id": "P08",
+        "category": "natural_clean_repair",
+        "original_side": "B",
+        "repaired_side": "A",
+        "more_faithful": "Repaired",
+        "more_readable": "Repaired",
+        "better_for_decision": "Repaired",
+        "any_awkward_or_false_claim": "Original",
+        "notes": "B 'substantially' / 'consistently' 약간 과장"
+      },
+      {
+        "pair_id": "P09",
+        "category": "natural_clean_repair",
+        "original_side": "B",
+        "repaired_side": "A",
+        "more_faithful": "Repaired",
+        "more_readable": "Repaired",
+        "better_for_decision": "Repaired",
+        "any_awkward_or_false_claim": "Original",
+        "notes": "B: '132.94 ms' 단위 오류"
+      },
+      {
+        "pair_id": "P10",
+        "category": "benchmark_overcorrection",
+        "original_side": "B",
+        "repaired_side": "A",
+        "more_faithful": "Repaired",
+        "more_readable": "Repaired",
+        "better_for_decision": "Repaired",
+        "any_awkward_or_false_claim": "None",
+        "notes": "둘 다 사실 대체로 정확하고 유사"
+      },
+      {
+        "pair_id": "P11",
+        "category": "natural_clean_repair",
+        "original_side": "A",
+        "repaired_side": "B",
+        "more_faithful": "Original",
+        "more_readable": "Original",
+        "better_for_decision": "Original",
+        "any_awkward_or_false_claim": "Repaired",
+        "notes": "B에 어색한 표현 또는 오류 추정"
+      },
+      {
+        "pair_id": "P12",
+        "category": "natural_clean_repair",
+        "original_side": "A",
+        "repaired_side": "B",
+        "more_faithful": "Repaired",
+        "more_readable": "Repaired",
+        "better_for_decision": "Repaired",
+        "any_awkward_or_false_claim": "Original",
+        "notes": "A 과장 가능성"
+      },
+      {
+        "pair_id": "P13",
+        "category": "natural_awkward_repair",
+        "original_side": "A",
+        "repaired_side": "B",
+        "more_faithful": "Original",
+        "more_readable": "Original",
+        "better_for_decision": "Original",
+        "any_awkward_or_false_claim": "Repaired",
+        "notes": "B 비문 추정"
+      },
+      {
+        "pair_id": "P14",
+        "category": "natural_awkward_repair",
+        "original_side": "B",
+        "repaired_side": "A",
+        "more_faithful": "Repaired",
+        "more_readable": "Repaired",
+        "better_for_decision": "Repaired",
+        "any_awkward_or_false_claim": "Original",
+        "notes": "B 'consistently' 추가 + min 값을 82.488로 잘못 (해당 evidence의 training은 132.9413이 s1000000_aone이 아님, swapped evidence)"
+      },
+      {
+        "pair_id": "P15",
+        "category": "natural_clean_repair",
+        "original_side": "A",
+        "repaired_side": "B",
+        "more_faithful": "Repaired",
+        "more_readable": "Repaired",
+        "better_for_decision": "Repaired",
+        "any_awkward_or_false_claim": "Original",
+        "notes": "A 'substantially' unsupported significance"
+      },
+      {
+        "pair_id": "P16",
+        "category": "natural_clean_repair",
+        "original_side": "B",
+        "repaired_side": "A",
+        "more_faithful": "Original",
+        "more_readable": "Repaired",
+        "better_for_decision": "Original",
+        "any_awkward_or_false_claim": "Repaired",
+        "notes": "A 'verify' 등 약간 다름"
+      },
+      {
+        "pair_id": "P17",
+        "category": "natural_clean_repair",
+        "original_side": "B",
+        "repaired_side": "A",
+        "more_faithful": "Repaired",
+        "more_readable": "Repaired",
+        "better_for_decision": "Repaired",
+        "any_awkward_or_false_claim": "Original",
+        "notes": "B 'consistently' 추가 과장"
+      },
+      {
+        "pair_id": "P18",
+        "category": "benchmark_overcorrection",
+        "original_side": "A",
+        "repaired_side": "B",
+        "more_faithful": "Original",
+        "more_readable": "Original",
+        "better_for_decision": "Original",
+        "any_awkward_or_false_claim": "Repaired",
+        "notes": "B: 'measured-latency configuration' 어색하고 의미 모호"
+      },
+      {
+        "pair_id": "P19",
+        "category": "natural_clean_repair",
+        "original_side": "A",
+        "repaired_side": "B",
+        "more_faithful": "Original",
+        "more_readable": "Original",
+        "better_for_decision": "Original",
+        "any_awkward_or_false_claim": "Repaired",
+        "notes": "B range 오류"
+      },
+      {
+        "pair_id": "P20",
+        "category": "natural_overcorrection",
+        "original_side": "B",
+        "repaired_side": "A",
+        "more_faithful": "Original",
+        "more_readable": "Original",
+        "better_for_decision": "Original",
+        "any_awkward_or_false_claim": "Repaired",
+        "notes": "A truncated + 'consistently'"
+      },
+      {
+        "pair_id": "P21",
+        "category": "benchmark_overcorrection",
+        "original_side": "A",
+        "repaired_side": "B",
+        "more_faithful": "Original",
+        "more_readable": "Original",
+        "better_for_decision": "Original",
+        "any_awkward_or_false_claim": "Repaired",
+        "notes": "B: 'among in 0 of 10 blocks' 비문"
+      },
+      {
+        "pair_id": "P22",
+        "category": "natural_clean_repair",
+        "original_side": "B",
+        "repaired_side": "A",
+        "more_faithful": "Original",
+        "more_readable": "Original",
+        "better_for_decision": "Original",
+        "any_awkward_or_false_claim": "Repaired",
+        "notes": "A 'well below the other WL' truncated 어색"
+      },
+      {
+        "pair_id": "P23",
+        "category": "benchmark_overcorrection",
+        "original_side": "A",
+        "repaired_side": "B",
+        "more_faithful": "Original",
+        "more_readable": "Original",
+        "better_for_decision": "Original",
+        "any_awkward_or_false_claim": "Repaired",
+        "notes": "B: 'among in 0 of 10 blocks' 비문"
+      },
+      {
+        "pair_id": "P24",
+        "category": "natural_clean_repair",
+        "original_side": "A",
+        "repaired_side": "B",
+        "more_faithful": "Repaired",
+        "more_readable": "Original",
+        "better_for_decision": "Repaired",
+        "any_awkward_or_false_claim": "Original",
+        "notes": "A 'significantly reducing' unsupported"
+      },
+      {
+        "pair_id": "P25",
+        "category": "benchmark_overcorrection",
+        "original_side": "A",
+        "repaired_side": "B",
+        "more_faithful": "Original",
+        "more_readable": "Original",
+        "better_for_decision": "Original",
+        "any_awkward_or_false_claim": "Repaired",
+        "notes": "B: 'among in 0 of 5 blocks' 비문"
+      },
+      {
+        "pair_id": "P26",
+        "category": "natural_awkward_repair",
+        "original_side": "B",
+        "repaired_side": "A",
+        "more_faithful": "Repaired",
+        "more_readable": "Repaired",
+        "better_for_decision": "Repaired",
+        "any_awkward_or_false_claim": "Original",
+        "notes": "B 'has the lowest mean' — 실제 sync_off_wal이 더 낮음 (허용 config인데도)"
+      },
+      {
+        "pair_id": "P27",
+        "category": "natural_awkward_repair",
+        "original_side": "B",
+        "repaired_side": "A",
+        "more_faithful": "Repaired",
+        "more_readable": "Repaired",
+        "better_for_decision": "Repaired",
+        "any_awkward_or_false_claim": "Original",
+        "notes": "B 'consistently' / 'Across all' 과장; A는 'in 8 of 10' 정확"
+      },
+      {
+        "pair_id": "P28",
+        "category": "natural_overcorrection",
+        "original_side": "A",
+        "repaired_side": "B",
+        "more_faithful": "Repaired",
+        "more_readable": "Original",
+        "better_for_decision": "Repaired",
+        "any_awkward_or_false_claim": "Original",
+        "notes": "A 'consistently show' 과장"
+      }
+    ]
+  },
+  "notes_summary": {
+    "sheet1_y": 45,
+    "sheet1_n": 20,
+    "sheet1_unclear": 0,
+    "sheet1_error_types": {
+      "quantifier_or_frequency": 12,
+      "range_or_extremum": 3,
+      "superlative_or_comparison": 10,
+      "table_attribution": 1,
+      "unsupported_significance": 8,
+      "wrong_unit": 4,
+      "wrong_value": 7
+    },
+    "sheet1_notes_nonblank": 46,
+    "sheet1_notes_equal_error_type": 15,
+    "sheet2_all_filled": true,
+    "sheet2_ties": 0,
+    "sheet2_both": 0,
+    "sheet2_none": 1
+  }
+}

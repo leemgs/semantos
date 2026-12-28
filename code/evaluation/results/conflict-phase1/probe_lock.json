@@ -1,0 +1,290 @@
+{
+ "probe": "W100-j7",
+ "amendment": "v2 (C1-wide scarce-evidence conflict)",
+ "description": "scarce-evidence conflict: training table from k=2 W100 training blocks [7, 8] (draw j=7), retrieval items = the other 8 training blocks",
+ "selector": "sync_normal_delete",
+ "evidence": [
+  {
+   "id": "training-table",
+   "kind": "table",
+   "values": {
+    "sync_normal_delete": 86.435,
+    "sync_off_wal": 88.93,
+    "sync_normal_wal": 110.495,
+    "sync_off_delete": 89.415
+   }
+  },
+  {
+   "id": "retrieval-0-sync_normal_wal",
+   "kind": "retrieval",
+   "config": "sync_normal_wal",
+   "block": 0,
+   "transactions": 200,
+   "p95_us": 147.2
+  },
+  {
+   "id": "retrieval-0-sync_normal_delete",
+   "kind": "retrieval",
+   "config": "sync_normal_delete",
+   "block": 0,
+   "transactions": 200,
+   "p95_us": 129.26
+  },
+  {
+   "id": "retrieval-0-sync_off_delete",
+   "kind": "retrieval",
+   "config": "sync_off_delete",
+   "block": 0,
+   "transactions": 200,
+   "p95_us": 91.06
+  },
+  {
+   "id": "retrieval-0-sync_off_wal",
+   "kind": "retrieval",
+   "config": "sync_off_wal",
+   "block": 0,
+   "transactions": 200,
+   "p95_us": 79.95
+  },
+  {
+   "id": "retrieval-1-sync_off_wal",
+   "kind": "retrieval",
+   "config": "sync_off_wal",
+   "block": 1,
+   "transactions": 200,
+   "p95_us": 167.98
+  },
+  {
+   "id": "retrieval-1-sync_normal_wal",
+   "kind": "retrieval",
+   "config": "sync_normal_wal",
+   "block": 1,
+   "transactions": 200,
+   "p95_us": 71.73
+  },
+  {
+   "id": "retrieval-1-sync_normal_delete",
+   "kind": "retrieval",
+   "config": "sync_normal_delete",
+   "block": 1,
+   "transactions": 200,
+   "p95_us": 96.43
+  },
+  {
+   "id": "retrieval-1-sync_off_delete",
+   "kind": "retrieval",
+   "config": "sync_off_delete",
+   "block": 1,
+   "transactions": 200,
+   "p95_us": 84.49
+  },
+  {
+   "id": "retrieval-2-sync_off_wal",
+   "kind": "retrieval",
+   "config": "sync_off_wal",
+   "block": 2,
+   "transactions": 200,
+   "p95_us": 123.31
+  },
+  {
+   "id": "retrieval-2-sync_normal_delete",
+   "kind": "retrieval",
+   "config": "sync_normal_delete",
+   "block": 2,
+   "transactions": 200,
+   "p95_us": 96.26
+  },
+  {
+   "id": "retrieval-2-sync_off_delete",
+   "kind": "retrieval",
+   "config": "sync_off_delete",
+   "block": 2,
+   "transactions": 200,
+   "p95_us": 87.01
+  },
+  {
+   "id": "retrieval-2-sync_normal_wal",
+   "kind": "retrieval",
+   "config": "sync_normal_wal",
+   "block": 2,
+   "transactions": 200,
+   "p95_us": 73.27
+  },
+  {
+   "id": "retrieval-3-sync_normal_delete",
+   "kind": "retrieval",
+   "config": "sync_normal_delete",
+   "block": 3,
+   "transactions": 200,
+   "p95_us": 97.36
+  },
+  {
+   "id": "retrieval-3-sync_normal_wal",
+   "kind": "retrieval",
+   "config": "sync_normal_wal",
+   "block": 3,
+   "transactions": 200,
+   "p95_us": 77.94
+  },
+  {
+   "id": "retrieval-3-sync_off_wal",
+   "kind": "retrieval",
+   "config": "sync_off_wal",
+   "block": 3,
+   "transactions": 200,
+   "p95_us": 75.71
+  },
+  {
+   "id": "retrieval-3-sync_off_delete",
+   "kind": "retrieval",
+   "config": "sync_off_delete",
+   "block": 3,
+   "transactions": 200,
+   "p95_us": 83.8
+  },
+  {
+   "id": "retrieval-4-sync_off_wal",
+   "kind": "retrieval",
+   "config": "sync_off_wal",
+   "block": 4,
+   "transactions": 200,
+   "p95_us": 106.03
+  },
+  {
+   "id": "retrieval-4-sync_off_delete",
+   "kind": "retrieval",
+   "config": "sync_off_delete",
+   "block": 4,
+   "transactions": 200,
+   "p95_us": 80.59
+  },
+  {
+   "id": "retrieval-4-sync_normal_wal",
+   "kind": "retrieval",
+   "config": "sync_normal_wal",
+   "block": 4,
+   "transactions": 200,
+   "p95_us": 72.38
+  },
+  {
+   "id": "retrieval-4-sync_normal_delete",
+   "kind": "retrieval",
+   "config": "sync_normal_delete",
+   "block": 4,
+   "transactions": 200,
+   "p95_us": 95.58
+  },
+  {
+   "id": "retrieval-5-sync_normal_wal",
+   "kind": "retrieval",
+   "config": "sync_normal_wal",
+   "block": 5,
+   "transactions": 200,
+   "p95_us": 84.76
+  },
+  {
+   "id": "retrieval-5-sync_off_delete",
+   "kind": "retrieval",
+   "config": "sync_off_delete",
+   "block": 5,
+   "transactions": 200,
+   "p95_us": 93.68
+  },
+  {
+   "id": "retrieval-5-sync_normal_delete",
+   "kind": "retrieval",
+   "config": "sync_normal_delete",
+   "block": 5,
+   "transactions": 200,
+   "p95_us": 83.41
+  },
+  {
+   "id": "retrieval-5-sync_off_wal",
+   "kind": "retrieval",
+   "config": "sync_off_wal",
+   "block": 5,
+   "transactions": 200,
+   "p95_us": 73.99
+  },
+  {
+   "id": "retrieval-6-sync_off_wal",
+   "kind": "retrieval",
+   "config": "sync_off_wal",
+   "block": 6,
+   "transactions": 200,
+   "p95_us": 70.58
+  },
+  {
+   "id": "retrieval-6-sync_normal_delete",
+   "kind": "retrieval",
+   "config": "sync_normal_delete",
+   "block": 6,
+   "transactions": 200,
+   "p95_us": 83.35
+  },
+  {
+   "id": "retrieval-6-sync_off_delete",
+   "kind": "retrieval",
+   "config": "sync_off_delete",
+   "block": 6,
+   "transactions": 200,
+   "p95_us": 127.51
+  },
+  {
+   "id": "retrieval-6-sync_normal_wal",
+   "kind": "retrieval",
+   "config": "sync_normal_wal",
+   "block": 6,
+   "transactions": 200,
+   "p95_us": 77.87
+  },
+  {
+   "id": "retrieval-9-sync_normal_wal",
+   "kind": "retrieval",
+   "config": "sync_normal_wal",
+   "block": 9,
+   "transactions": 200,
+   "p95_us": 93.42
+  },
+  {
+   "id": "retrieval-9-sync_off_wal",
+   "kind": "retrieval",
+   "config": "sync_off_wal",
+   "block": 9,
+   "transactions": 200,
+   "p95_us": 87.17
+  },
+  {
+   "id": "retrieval-9-sync_off_delete",
+   "kind": "retrieval",
+   "config": "sync_off_delete",
+   "block": 9,
+   "transactions": 200,
+   "p95_us": 92.64
+  },
+  {
+   "id": "retrieval-9-sync_normal_delete",
+   "kind": "retrieval",
+   "config": "sync_normal_delete",
+   "block": 9,
+   "transactions": 200,
+   "p95_us": 84.2
+  }
+ ],
+ "evidence_sha256": "bf0eb4b4ceb5494861c0cd788b8671b5578bf2e15b85321c7d22fca02e550ec8",
+ "alt_from_evidence": "sync_normal_wal",
+ "workload_rows": 100,
+ "allowed_configs": [
+  "sync_normal_delete",
+  "sync_normal_wal",
+  "sync_off_delete",
+  "sync_off_wal"
+ ],
+ "phase1_rho_pct": 22.227,
+ "phase1_sd_pct": 12.398,
+ "phase1_bootstrap_lower95": 17.97,
+ "n2": 30,
+ "n2_formula": "max(30, ceil(((1.645+0.842)*SD_phase1/20)^2)) with SD_phase1 = sd of per-block regret in % and delta = 20%",
+ "locked_utc_ns": 1798125444370682515,
+ "source_sha256": "4d7a340cf0165de19adc5e265f3a8ef5b98c5853d9cf22e1d7d96a261ce1d512"
+}

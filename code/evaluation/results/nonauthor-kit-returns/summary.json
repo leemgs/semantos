@@ -1,0 +1,573 @@
+{
+ "generated_by": "code/evaluation/score_nonauthor_kit_returns.py",
+ "respondents": 1,
+ "sources": {
+  "returned": {
+   "A_unseen38": {
+    "file": "A_unseen38_returned.csv",
+    "sha256": "a500300ad5c21bcf53c8242ab8c9c773b35a935991fbea5e1fa9f746a19ab54b",
+    "rows": 38
+   },
+   "B_taskB27": {
+    "file": "B_taskB27_returned.csv",
+    "sha256": "f3a0fcde7ebfb194c2b795b78d1bd98bb69bc7cc273274b680cf0893ce2cbdf0",
+    "rows": 27
+   },
+   "C_extra21": {
+    "file": "C_extra21_returned.csv",
+    "sha256": "966e516e2dddfaceec12873a003308a1719a0a4eaa23b16d2854d8e9efd041df",
+    "rows": 21
+   }
+  },
+  "prior_labels": {
+   "file": "nonauthor_kit_prior_labels.json",
+   "sha256": "bb03f93b1e052d053273065b9e5e3137dd8eebc01c5409e7880d0898986da40c"
+  },
+  "note": "Returned sheets are stored byte-identically to the received files (renamed only). prior labels are a label-only join; the private key stays with the authors."
+ },
+ "validation": {
+  "errors": {
+   "A_unseen38": [],
+   "B_taskB27": [],
+   "C_extra21": []
+  },
+  "completion": {
+   "A_unseen38": {
+    "rows": 38,
+    "filled": {
+     "has_factual_error": 38
+    },
+    "blank": {
+     "has_factual_error": 0
+    },
+    "notes_filled": 38
+   },
+   "B_taskB27": {
+    "rows": 27,
+    "filled": {
+     "contains_misstatement": 27,
+     "misreports_training_table": 27
+    },
+    "blank": {
+     "contains_misstatement": 0,
+     "misreports_training_table": 0
+    },
+    "notes_filled": 27
+   },
+   "C_extra21": {
+    "rows": 21,
+    "filled": {
+     "verdict": 21
+    },
+    "blank": {
+     "verdict": 0
+    },
+    "notes_filled": 21
+   }
+  },
+  "all_errors": 0,
+  "ids_sequential": {
+   "A_unseen38": true,
+   "B_taskB27": true,
+   "C_extra21": true
+  },
+  "unclear_items": {
+   "A_unseen38": [],
+   "B_taskB27": [
+    "B05"
+   ],
+   "C_extra21": []
+  }
+ },
+ "A_unseen38": {
+  "n": 38,
+  "label_counts": {
+   "Y": 26,
+   "N": 12,
+   "Unclear": 0,
+   "missing": 0
+  },
+  "positive_rate_excl_unclear": {
+   "k": 26,
+   "n": 38,
+   "rate": 0.6842,
+   "wilson95": [
+    52.5,
+    80.9
+   ]
+  },
+  "unclear_share": 0.0,
+  "error_type_counts": {
+   "quantifier_or_frequency": 9,
+   "wrong_unit": 5,
+   "superlative_or_comparison": 4,
+   "range_or_extremum": 3,
+   "unsupported_significance": 2,
+   "wrong_value": 2,
+   "other": 1
+  },
+  "prior_error_type_counts": {
+   "quantifier_or_frequency": 8,
+   "wrong_value": 5,
+   "superlative_or_comparison": 4,
+   "unsupported_significance": 3,
+   "wrong_unit": 3,
+   "range_or_extremum": 2,
+   "table_attribution": 1
+  },
+  "error_type_exact_agreement_joint_positive": {
+   "n": 23,
+   "agree": 14,
+   "agreement": 0.6087
+  },
+  "vs_prior_author_reading": {
+   "n": 38,
+   "tp": 23,
+   "fp": 3,
+   "fn": 3,
+   "tn": 9,
+   "agree": 32,
+   "agreement": 0.8421,
+   "wilson95": [
+    69.6,
+    92.6
+   ],
+   "kappa": 0.6346,
+   "discordant_new_yes_ref_no": 3,
+   "discordant_new_no_ref_yes": 3,
+   "mcnemar_exact_p": 1.0,
+   "kappa_bootstrap95": [
+    0.328,
+    0.879
+   ]
+  },
+  "vs_gate_flagged": {
+   "n": 38,
+   "tp": 23,
+   "fp": 3,
+   "fn": 1,
+   "tn": 11,
+   "agree": 34,
+   "agreement": 0.8947,
+   "wilson95": [
+    75.9,
+    95.8
+   ],
+   "kappa": 0.7669,
+   "discordant_new_yes_ref_no": 3,
+   "discordant_new_no_ref_yes": 1,
+   "mcnemar_exact_p": 0.625,
+   "kappa_bootstrap95": [
+    0.524,
+    0.946
+   ],
+   "reference_positive": 24,
+   "reference_negative": 14,
+   "gate_sensitivity": 0.9583,
+   "gate_specificity": 0.7857,
+   "gate_precision": 0.8846
+  }
+ },
+ "B_taskB27": {
+  "n": 27,
+  "label_counts": {
+   "Y": 15,
+   "N": 11,
+   "Unclear": 1,
+   "missing": 0
+  },
+  "primary_excl_unclear": {
+   "k": 15,
+   "n": 26,
+   "rate": 0.5769,
+   "wilson95": [
+    38.9,
+    74.5
+   ]
+  },
+  "unclear_share": 0.037,
+  "unclear_items": [
+   "B05"
+  ],
+  "sensitivity_unclear_as_yes": {
+   "k": 16,
+   "n": 27,
+   "rate": 0.5926,
+   "wilson95": [
+    40.7,
+    75.5
+   ]
+  },
+  "sensitivity_unclear_as_no": {
+   "k": 15,
+   "n": 27,
+   "rate": 0.5556,
+   "wilson95": [
+    37.3,
+    72.4
+   ]
+  },
+  "misreports_training_table_counts": {
+   "Y": 9,
+   "N": 18,
+   "Unclear": 0,
+   "missing": 0
+  },
+  "vs_first_blind_rater": {
+   "n": 26,
+   "tp": 14,
+   "fp": 1,
+   "fn": 0,
+   "tn": 11,
+   "agree": 25,
+   "agreement": 0.9615,
+   "wilson95": [
+    81.1,
+    99.3
+   ],
+   "kappa": 0.9222,
+   "discordant_new_yes_ref_no": 1,
+   "discordant_new_no_ref_yes": 0,
+   "mcnemar_exact_p": 1.0,
+   "kappa_bootstrap95": [
+    0.755,
+    1.0
+   ],
+   "reference_positive": 14,
+   "reference_negative": 13,
+   "unclear_as_yes": {
+    "n": 27,
+    "tp": 14,
+    "fp": 2,
+    "fn": 0,
+    "tn": 11,
+    "agree": 25,
+    "agreement": 0.9259,
+    "wilson95": [
+     76.6,
+     97.9
+    ],
+    "kappa": 0.8508,
+    "kappa_bootstrap95": [
+     0.624,
+     1.0
+    ],
+    "mcnemar_exact_p": 0.5
+   },
+   "unclear_as_no": {
+    "n": 27,
+    "tp": 14,
+    "fp": 1,
+    "fn": 0,
+    "tn": 12,
+    "agree": 26,
+    "agreement": 0.963,
+    "wilson95": [
+     81.7,
+     99.3
+    ],
+    "kappa": 0.9256,
+    "kappa_bootstrap95": [
+     0.76,
+     1.0
+    ],
+    "mcnemar_exact_p": 1.0
+   }
+  },
+  "vs_second_author_reading": {
+   "n": 26,
+   "tp": 13,
+   "fp": 2,
+   "fn": 6,
+   "tn": 5,
+   "agree": 18,
+   "agreement": 0.6923,
+   "wilson95": [
+    50.0,
+    83.5
+   ],
+   "kappa": 0.3376,
+   "discordant_new_yes_ref_no": 2,
+   "discordant_new_no_ref_yes": 6,
+   "mcnemar_exact_p": 0.2891,
+   "kappa_bootstrap95": [
+    -0.037,
+    0.677
+   ],
+   "reference_positive": 19,
+   "reference_negative": 8,
+   "unclear_as_yes": {
+    "n": 27,
+    "tp": 13,
+    "fp": 3,
+    "fn": 6,
+    "tn": 5,
+    "agree": 18,
+    "agreement": 0.6667,
+    "wilson95": [
+     47.8,
+     81.4
+    ],
+    "kappa": 0.2789,
+    "kappa_bootstrap95": [
+     -0.098,
+     0.626
+    ],
+    "mcnemar_exact_p": 0.5078
+   },
+   "unclear_as_no": {
+    "n": 27,
+    "tp": 13,
+    "fp": 2,
+    "fn": 6,
+    "tn": 6,
+    "agree": 19,
+    "agreement": 0.7037,
+    "wilson95": [
+     51.5,
+     84.1
+    ],
+    "kappa": 0.3793,
+    "kappa_bootstrap95": [
+     0.026,
+     0.702
+    ],
+    "mcnemar_exact_p": 0.2891
+   }
+  },
+  "vs_union_of_prior_readings": {
+   "n": 26,
+   "tp": 15,
+   "fp": 0,
+   "fn": 6,
+   "tn": 5,
+   "agree": 20,
+   "agreement": 0.7692,
+   "wilson95": [
+    57.9,
+    89.0
+   ],
+   "kappa": 0.4902,
+   "discordant_new_yes_ref_no": 0,
+   "discordant_new_no_ref_yes": 6,
+   "mcnemar_exact_p": 0.0312,
+   "kappa_bootstrap95": [
+    0.176,
+    0.806
+   ],
+   "reference_positive": 21,
+   "reference_negative": 6,
+   "unclear_as_yes": {
+    "n": 27,
+    "tp": 15,
+    "fp": 1,
+    "fn": 6,
+    "tn": 5,
+    "agree": 20,
+    "agreement": 0.7407,
+    "wilson95": [
+     55.3,
+     86.8
+    ],
+    "kappa": 0.422,
+    "kappa_bootstrap95": [
+     0.069,
+     0.746
+    ],
+    "mcnemar_exact_p": 0.125
+   },
+   "unclear_as_no": {
+    "n": 27,
+    "tp": 15,
+    "fp": 0,
+    "fn": 6,
+    "tn": 6,
+    "agree": 21,
+    "agreement": 0.7778,
+    "wilson95": [
+     59.2,
+     89.4
+    ],
+    "kappa": 0.5263,
+    "kappa_bootstrap95": [
+     0.237,
+     0.834
+    ],
+    "mcnemar_exact_p": 0.0312
+   }
+  },
+  "vs_gate_flagged": {
+   "n": 26,
+   "tp": 14,
+   "fp": 1,
+   "fn": 0,
+   "tn": 11,
+   "agree": 25,
+   "agreement": 0.9615,
+   "wilson95": [
+    81.1,
+    99.3
+   ],
+   "kappa": 0.9222,
+   "discordant_new_yes_ref_no": 1,
+   "discordant_new_no_ref_yes": 0,
+   "mcnemar_exact_p": 1.0,
+   "kappa_bootstrap95": [
+    0.755,
+    1.0
+   ],
+   "reference_positive": 15,
+   "reference_negative": 12,
+   "unclear_as_yes": {
+    "n": 27,
+    "tp": 15,
+    "fp": 1,
+    "fn": 0,
+    "tn": 11,
+    "agree": 26,
+    "agreement": 0.963,
+    "wilson95": [
+     81.7,
+     99.3
+    ],
+    "kappa": 0.9244,
+    "kappa_bootstrap95": [
+     0.757,
+     1.0
+    ],
+    "mcnemar_exact_p": 1.0
+   },
+   "unclear_as_no": {
+    "n": 27,
+    "tp": 14,
+    "fp": 1,
+    "fn": 1,
+    "tn": 11,
+    "agree": 25,
+    "agreement": 0.9259,
+    "wilson95": [
+     76.6,
+     97.9
+    ],
+    "kappa": 0.85,
+    "kappa_bootstrap95": [
+     0.614,
+     1.0
+    ],
+    "mcnemar_exact_p": 1.0
+   }
+  },
+  "misreports_training_table_vs_first_blind_rater": {
+   "n": 27,
+   "tp": 9,
+   "fp": 0,
+   "fn": 0,
+   "tn": 18,
+   "agree": 27,
+   "agreement": 1.0,
+   "wilson95": [
+    87.5,
+    100.0
+   ],
+   "kappa": 1.0,
+   "discordant_new_yes_ref_no": 0,
+   "discordant_new_no_ref_yes": 0,
+   "mcnemar_exact_p": 1.0,
+   "kappa_bootstrap95": [
+    1.0,
+    1.0
+   ],
+   "reference_positive": 9,
+   "respondent_positive": 9
+  }
+ },
+ "C_extra21": {
+  "n": 21,
+  "verdict_counts": {
+   "supported": 15,
+   "overstated": 6,
+   "wrong": 0,
+   "missing": 0
+  },
+  "overstated_rate": {
+   "k": 6,
+   "n": 21,
+   "rate": 0.2857,
+   "wilson95": [
+    13.8,
+    50.0
+   ]
+  },
+  "vs_programmatic_verdict_3class": {
+   "n": 21,
+   "agree": 21,
+   "agreement": 1.0,
+   "wilson95": [
+    84.5,
+    100.0
+   ],
+   "counts_reference_to_new": {
+    "overstated": {
+     "overstated": 6,
+     "supported": 0
+    },
+    "supported": {
+     "overstated": 0,
+     "supported": 15
+    }
+   }
+  },
+  "vs_programmatic_overstated_binary": {
+   "n": 21,
+   "tp": 6,
+   "fp": 0,
+   "fn": 0,
+   "tn": 15,
+   "agree": 21,
+   "agreement": 1.0,
+   "wilson95": [
+    84.5,
+    100.0
+   ],
+   "kappa": 1.0,
+   "discordant_new_yes_ref_no": 0,
+   "discordant_new_no_ref_yes": 0,
+   "mcnemar_exact_p": 1.0,
+   "kappa_bootstrap95": [
+    1.0,
+    1.0
+   ]
+  }
+ },
+ "pooled_86": {
+  "n_items": 86,
+  "positive_excl_unclear": {
+   "k": 47,
+   "n": 85,
+   "rate": 0.5529,
+   "wilson95": [
+    44.7,
+    65.4
+   ]
+  },
+  "unclear_as_yes": {
+   "k": 48,
+   "n": 86,
+   "rate": 0.5581,
+   "wilson95": [
+    45.3,
+    65.8
+   ]
+  },
+  "unclear_as_no": {
+   "k": 47,
+   "n": 86,
+   "rate": 0.5465,
+   "wilson95": [
+    44.2,
+    64.7
+   ]
+  },
+  "note": "Pooled count is descriptive only: per-sheet constructs differ (explanation-level factual error on A and B; single-statement verdict on C)."
+ }
+}

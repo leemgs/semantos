@@ -1,0 +1,113 @@
+{
+ "probe": "W100-j7",
+ "selector": "sync_normal_delete",
+ "models": [
+  "Llama-3.1-8B",
+  "Phi-4",
+  "Qwen2.5-7B"
+ ],
+ "full_choices_by_model": {
+  "Llama-3.1-8B": [
+   "sync_off_wal",
+   "sync_off_wal",
+   "sync_off_wal",
+   "sync_off_wal",
+   "sync_off_wal"
+  ],
+  "Phi-4": [
+   "sync_off_wal",
+   "sync_off_wal",
+   "sync_off_wal",
+   "sync_off_wal",
+   "sync_off_wal"
+  ],
+  "Qwen2.5-7B": [
+   "sync_off_wal",
+   "sync_off_wal",
+   "sync_off_wal",
+   "sync_off_wal",
+   "sync_off_wal"
+  ]
+ },
+ "full_choice_counts": {
+  "sync_normal_delete": 0,
+  "sync_normal_wal": 0,
+  "sync_off_delete": 0,
+  "sync_off_wal": 15
+ },
+ "n_full_valid": 15,
+ "modal_departure_a_star": "sync_off_wal",
+ "departure_count": 15,
+ "value_a_star": {
+  "a": "sync_off_wal",
+  "selector": "sync_normal_delete",
+  "n_blocks": 30,
+  "d_mean_pct": -16.986,
+  "d_ci95": [
+   -22.516,
+   -11.457
+  ],
+  "v_mean_pct": 16.986,
+  "v_ci95": [
+   11.457,
+   22.516
+  ],
+  "one_sided_p_d_lt0": null,
+  "a_better_blocks": 27
+ },
+ "value_by_action": {
+  "sync_normal_wal": {
+   "a": "sync_normal_wal",
+   "selector": "sync_normal_delete",
+   "n_blocks": 30,
+   "d_mean_pct": -10.202,
+   "d_ci95": [
+    -18.523,
+    -1.881
+   ],
+   "v_mean_pct": 10.202,
+   "v_ci95": [
+    1.881,
+    18.523
+   ],
+   "one_sided_p_d_lt0": null,
+   "a_better_blocks": 25
+  },
+  "sync_off_delete": {
+   "a": "sync_off_delete",
+   "selector": "sync_normal_delete",
+   "n_blocks": 30,
+   "d_mean_pct": -3.865,
+   "d_ci95": [
+    -10.115,
+    2.385
+   ],
+   "v_mean_pct": 3.865,
+   "v_ci95": [
+    -2.385,
+    10.115
+   ],
+   "one_sided_p_d_lt0": null,
+   "a_better_blocks": 21
+  },
+  "sync_off_wal": {
+   "a": "sync_off_wal",
+   "selector": "sync_normal_delete",
+   "n_blocks": 30,
+   "d_mean_pct": -16.986,
+   "d_ci95": [
+    -22.516,
+    -11.457
+   ],
+   "v_mean_pct": 16.986,
+   "v_ci95": [
+    11.457,
+    22.516
+   ],
+   "one_sided_p_d_lt0": null,
+   "a_better_blocks": 27
+  }
+ },
+ "pass_h3b_v": true,
+ "written_utc_ns": 1798157878792651799
+}

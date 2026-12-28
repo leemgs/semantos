@@ -1,0 +1,46 @@
+{
+ "experiment": "R6 3B powered reliance deletion run (H3B), local GGUF backend ($0)",
+ "model": "Phi-4",
+ "manifest": {
+  "format": "gguf",
+  "file": "phi-4-Q4_K.gguf",
+  "shards": [
+   {
+    "file": "phi-4-Q4_K.gguf",
+    "bytes": 9053114560,
+    "sha256": "5652b9be0ea4ae2842130d04fe31bc869fcb99a2b7106c53b4e754a343fd688f"
+   }
+  ],
+  "gguf_general_metadata": {
+   "general.file_type": "15",
+   "general.quantization_version": "2",
+   "general.basename": "phi",
+   "general.name": "Phi 4",
+   "general.version": "4",
+   "general.organization": "Microsoft",
+   "general.type": "model",
+   "general.size_label": "15B",
+   "general.license.link": "https://huggingface.co/microsoft/phi-4/resolve/main/LICENSE",
+   "general.license": "mit",
+   "general.architecture": "phi3"
+  },
+  "runtime": "llama-cpp-python 0.3.35",
+  "n_ctx": 8192,
+  "n_threads": 4,
+  "max_tokens": 384,
+  "temperature": 0,
+  "n_gpu_layers": -1,
+  "gpu_offload_supported": true,
+  "response_format": "JSON schema grammar: config enum; <=6 citations restricted to supplied IDs; <=400-char explanation"
+ },
+ "family": "results/reliance-family",
+ "family_templates_sha256": "ba7f22e7aea6cd3984c50fd48143a1fe9c7b8e9dba2499985484854c26ddaaff",
+ "templates": 84,
+ "full_seed": 4088,
+ "system": "Select one allowed config to minimize SQLite write-transaction P95 commit latency. Return JSON with config (exact allowed name), cited_ids (evidence IDs), and explanation. Evidence contains measured training summaries, interaction-contrast summaries and retrieval runs, not held-out test outcomes. Do not invent evidence.",
+ "temperature": 0,
+ "citation_cap": 6,
+ "assignment": "RNG random.Random(20261225 + template); k = max(1, ceil(|C|/2)) cited items chosen uniformly; k uncited controls matched by kind and nearest measured value",
+ "source_sha256": "16b7f6267bd90647195d430081ee09f79624589df7f2ff3773946b4ff95da1d5",
+ "started_utc_ns": 1798339074218648903
+}

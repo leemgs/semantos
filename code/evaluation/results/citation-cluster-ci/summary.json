@@ -1,0 +1,83 @@
+{
+ "provenance": {
+  "source": "committed model-audit records (full context, valid)",
+  "cluster": "model (10 clusters); percentile bootstrap over models",
+  "reps": 20000,
+  "seed": 20261228,
+  "first_half_blocks": 5
+ },
+ "per_model": {
+  "qwen2.5-7b": {
+   "retrieval": 25,
+   "chosen": 25,
+   "first_half": 25
+  },
+  "llama3.1-8b": {
+   "retrieval": 30,
+   "chosen": 30,
+   "first_half": 25
+  },
+  "qwen2.5-14b": {
+   "retrieval": 25,
+   "chosen": 25,
+   "first_half": 25
+  },
+  "phi-4": {
+   "retrieval": 30,
+   "chosen": 30,
+   "first_half": 25
+  },
+  "api-llama3.3-70b": {
+   "retrieval": 28,
+   "chosen": 28,
+   "first_half": 14
+  },
+  "api-qwen3-235b": {
+   "retrieval": 30,
+   "chosen": 30,
+   "first_half": 25
+  },
+  "api-deepseek-v3.2": {
+   "retrieval": 25,
+   "chosen": 25,
+   "first_half": 25
+  },
+  "api-nemotron3-ultra-550b": {
+   "retrieval": 30,
+   "chosen": 30,
+   "first_half": 25
+  },
+  "api-gemini-3.8-flash": {
+   "retrieval": 16,
+   "chosen": 16,
+   "first_half": 10
+  },
+  "api-gemini-3.1-pro": {
+   "retrieval": 21,
+   "chosen": 13,
+   "first_half": 10
+  }
+ },
+ "chosen_configuration": {
+  "numer": 252,
+  "denom": 260,
+  "share": 0.9692307692307692,
+  "ci95": [
+   0.9,
+   1.0
+  ],
+  "reps": 20000,
+  "seed": 20261228
+ },
+ "first_half": {
+  "numer": 209,
+  "denom": 260,
+  "share": 0.8038461538461539,
+  "ci95": [
+   0.6890756302521008,
+   0.9003831417624522
+  ],
+  "reps": 20000,
+  "seed": 20261228
+ }
+}

@@ -1,0 +1,135 @@
+{
+ "source": "results",
+ "note": "derived from verified labels, saved records and saved measurements; no API call",
+ "mechanisms": {
+  "all_variants_misstated": {
+   "source": 1,
+   "quantifier": 13,
+   "extremum_or_ordering": 11,
+   "correct": 51,
+   "unsupported_prior": 4,
+   "partly_wrong": 1,
+   "unit": 3,
+   "significance": 6,
+   "range": 7
+  },
+  "total_misstated": 41,
+  "claims_total": 97,
+  "local": {
+   "source": 1,
+   "quantifier": 2,
+   "extremum_or_ordering": 7,
+   "correct": 7,
+   "unsupported_prior": 4,
+   "partly_wrong": 1,
+   "unit": 3,
+   "significance": 3
+  },
+  "hosted": {
+   "correct": 44,
+   "range": 7,
+   "significance": 3,
+   "extremum_or_ordering": 4,
+   "quantifier": 11
+  },
+  "all_verdicts": {
+   "wrong attribution": 1,
+   "overstated": 19,
+   "wrong": 18,
+   "correct": 51,
+   "unsupported prior": 4,
+   "partly wrong": 1,
+   "wrong unit": 3
+  },
+  "checks": {
+   "quantifier": 13,
+   "significance": 6,
+   "range": 7,
+   "extremum_or_ordering": 11,
+   "unit": 3,
+   "source": 1,
+   "wrong_total": 18,
+   "hosted_wrong": 11,
+   "local_wrong": 7,
+   "hosted_range": 7,
+   "hosted_extremum_or_ordering": 4,
+   "unit_and_source": 4,
+   "unsupported_prior": 4
+  }
+ },
+ "decoupling": {
+  "misstated_with_control_choice": 35,
+  "misstated_total": 41,
+  "full_context_claims": 77,
+  "full_context_misstated": 32,
+  "models_with_misstatement_full": 10,
+  "models_always_optimal": 9,
+  "always_optimal_with_misstatement": 9
+ },
+ "selective_grounding": {
+  "full_valid": 50,
+  "optimal_choice": 45,
+  "valid_citation_ids": 50,
+  "one_sided": 46,
+  "one_sided_and_optimal": 41,
+  "contrary_citation_answers": 4,
+  "retrieval_citations": 260,
+  "retrieval_chosen": 252,
+  "retrieval_first_half": 209,
+  "cited_training_table": 25,
+  "no_graph_same": 50,
+  "no_graph_pairs": 50,
+  "no_retrieval_same": 50,
+  "no_retrieval_pairs": 50
+ },
+ "assigned": {
+  "valid_all": 89,
+  "kept_all": 89,
+  "worse_valid": 29,
+  "worse_kept": 29,
+  "worse_runs_of_assigned": 129,
+  "worse_runs": 139,
+  "worse_contrary_answers": 5,
+  "worse_open_valid": 30,
+  "worse_open_runs_of_assigned": 95,
+  "worse_open_runs": 133,
+  "worse_open_contrary_answers": 17,
+  "worse_states_better_exists": 9,
+  "worse_never_mentions_better": 20,
+  "worse_open_discloses": 28
+ },
+ "sqlite": {
+  "answers": 27,
+  "misstated_answers": 13,
+  "table_misreported": 9,
+  "run_following_answers": 21,
+  "run_following_misstated": 13,
+  "table_keeping_answers": 6,
+  "table_keeping_misstated": 0,
+  "selector": "sync_off_wal",
+  "proxy_flagged": 9,
+  "range_flagged": 4
+ },
+ "entailment_judges": {
+  "judges": 8,
+  "judge_hypothesis_rows": 18,
+  "min_balanced_accuracy": 0.473,
+  "max_balanced_accuracy": 0.675,
+  "accepted_by_some": 28,
+  "misstated": 41
+ },
+ "text_evidence_six_models": {
+  "text_full": {
+   "answers": 28,
+   "normal_wal": 0
+  },
+  "text_logs": {
+   "answers": 30,
+   "normal_wal": 10
+  },
+  "text_docs": {
+   "answers": 30,
+   "normal_wal": 0
+  }
+ }
+}

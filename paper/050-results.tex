@@ -1,0 +1,99 @@
+\section{Results}
+\label{sec:results}
+\label{subsec:followup}
+
+\subsection{Decisions: Evidence Is Necessary and Sufficient in This Task}
+\label{subsec:decisions}
+\begin{table}[t]
+\centering\fontsize{8}{9.0}\selectfont\renewcommand{\arraystretch}{0.86}\setlength{\tabcolsep}{2pt}
+\caption{LLM decisions (single host, four labels): evidence variants (150 calls), no evidence (50), cited / matched-uncited deletion (five models with a same-kind uncited control, 25 each); 250 calls, 249 schema-valid.}
+\label{tab:model-audit}
+\input{model-audit.tex}
+
+\vspace{2pt}
+{\scriptsize\raggedright
+\textit{Notes.} 250 calls $=$ 10 models $\times$ 5 seeds $\times$ 4 variants $+$ 5 estimable models $\times$ 5 seeds $\times$ 2 deletion arms; 249 schema-valid (one Qwen3-235B deletion call truncated). Evidence pools full, no graph and no retrieval (no choice differs); n/e: no deletion call; unmarked: all valid calls agree (15 calls in Evidence = 3 variants $\times$ 5 seeds; 5 seeds elsewhere); ($\times k$): calls choosing that code; $\dagger$: hosted. Paired P95 change vs.\ control A at 5 and 8\,ms (\%; 95\% half-width; the block-paired mean $V(a)=\mathrm{mean}_b\,100\times(1-\ell_b(\text{chosen})/\ell_b(\text{control}))$ over the ten held-out blocks); 0 for the control; \protect\input{model-audit-legend.tex}\unskip.\par}
+\end{table}
+
+The selector is the control, best on the test grid (App.~\ref{app:measurements}). With evidence, nine of ten models choose it: 45/50 full-context calls, 26/27 distinct answers (App.~\ref{app:denominators}); under all three evidence conditions (full, no graph and no retrieval) 135/150 calls, 45/50 each, same choices; Llama-3.1-8B picks \texttt{s50000\_aone}, worse on replay (block-paired $V=-145\pm125\%$, $-180\pm156\%$). Without evidence all but Nemotron pick a worse setting in $\ge$4 of 5 seeds. On the pooled held-out grid the selector's mean P95 is lowest: $\rho=\ell(s(E))-\min_a\ell(a)=0$ (nearest rival $+162.4\pm90.3\%$ worse, 95\% CI 72.1--252.7; Table~\ref{tab:scope-power}), though block winner in only 17/20 blocks (selector error 3/20; mean block regret 2.1\% of its P95; App.~\ref{app:rho}). Proposition~\ref{prop:epsilon}(iii) applies to the pooled $\ell$: no departure adds value here, the counterfactual baseline.
+
+\subsection{Citations: Valid, One-Sided and Front-Loaded}
+\label{subsec:citations}
+All citations are supplied: the 50 full-context answers have 285 citations: 260 retrieval runs (252, 96.9\%, of the chosen configuration; 88.4\% of all 285; exact binomial $p<10^{-100}$; Appendix~\ref{app:promises}) and 25 training-table items; only Gemini-3.1 Pro cites a rival run. Citations favor the start: 209 of 260 retrieval citations (80\%, $p<10^{-20}$) are in the first five blocks, and reversing the runs moves citations with position (Appendix~\ref{app:robust};~\cite{Liu2024LostMiddle}); and both shares stay far above chance under a model-cluster bootstrap (90.0--100.0\% and 68.9--90.0\%).
+
+Such \emph{selective grounding} (41 of the 45 optimal answers cite only runs of the chosen configuration; Table~\ref{tab:promises}) presents a confirming subset as the case for the decision.
+
+\subsection{Explanations: Cited but Not Correct}
+\label{subsec:claims}
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{2.5pt}
+\caption{Quantitative and comparative claims against the supplied evidence (AI-drafted, single-author-verified labels; three blind annotators give 35, 38 or 37 of 97; expanded: $+$21 rule-checked statements, 47 of 118, 39.8\%). Local per-model rows count all variants (sum $=$ all-variant subtotal); italic local rows are the full-context subtotal (8) and all-variant total (28); hosted claims are full-context only.}
+\label{tab:claims}
+\begin{adjustbox}{max width=\columnwidth}
+\input{claim-taxonomy.tex}
+\end{adjustbox}
+
+\vspace{2pt}
+{\scriptsize\raggedright
+\textit{Notes.} Corr./Over./Wrong/Unit/Src/Prior: correct, overstated, wrong or partly wrong value, wrong unit or source, unsupported prior; Misst.: wrong, misattributed, overstated or wrong unit; the one partly wrong claim and the four unsupported prior claims are not counted (\texttt{claim\_taxonomy.py}).\par}
+\end{table}
+
+\begin{table}[t]
+\centering\fontsize{8}{9.0}\selectfont\renewcommand{\arraystretch}{0.86}\setlength{\tabcolsep}{2pt}
+\caption{Label-boundary sensitivity of the 97 claims under seven labelings: misstated claims, Wilson 95\% CI, models with a misstated claim (full context, of 10); judge union: misstated claims accepted, of Misst.; gate TP/FP/FN: claim units on the 97 claims (Table~\ref{tab:gate} counts explanations); expanded: rule-checked bound. Blind annot.\ 1--3: the same non-author annotators in every table. Appendix~\ref{app:labelboundary}.}
+\label{tab:label-boundary}
+\input{label-boundary.tex}
+\end{table}
+
+Explanations often misstate the cited evidence (Table~\ref{tab:claims}): under full context 7 of 8 local and 25 of 69 hosted claims are misstated, and 16 of 28 across all local variants; blind annotators call 37, 38 or 35 of 97 misstated (agreement with the verified labels $\kappa=0.92$, $0.86$, $0.89$; non-author majority 36/97, co-primary; Appendix~\ref{app:disagreement}: decomposition of moved Appendix~X). We keep the author-verified 41/97 primary (Table~\ref{tab:annotation-audit}): $41=19$ overstatements $+18$ wrong values $+4$ unit or source errors (Table~\ref{tab:failure-taxonomy}); dropping the overstatements leaves 22/97 (22.7\%, strictest rung, Appendix~\ref{app:ablation}). Four no-evidence claims invent a prior, not counted in the 41 (Table~\ref{tab:claim-examples}). Blind extraction adds 21 unlisted statements (expanded 47/118, 39.8\%; Appendix~\ref{app:boundary}).
+
+\paragraph{Label-boundary sensitivity.} The rate holds across labelings (Table~\ref{tab:label-boundary}; Appendix~\ref{app:labelboundary}): blind non-author annotators give 37, 38 and 35, their majority 36/97, the strictest rung 22/97. Across rungs the rate stays above 20\% and judge failure (balanced accuracy 0.44--0.68 across rungs; 0.47--0.68 verified) persists; the local-vs-hosted open-weight gap (52 of 69 hosted claims) keeps direction only (4/8 vs.\ 11/52, Fisher $p=0.098$; Appendix~\ref{app:labelboundary}). Two conclusions move: models with a misstated claim fall from 10/10 to 6/10 under the strictest rung, and gate agreement falls there (TP 20, FP 19, $\kappa=0.52$; \S\ref{subsec:verifier}).
+
+\emph{Examples.} Thirteen of the 19 overstatements call it lowest ``consistently'' or in ``all'' runs though it is lowest in 8 of 10 blocks; six claim ``significant'' differences no test supports. Errors are decoupled from the decision: 35 of 41 accompany a control choice (exceptions: five Llama-3.1-8B claims and one Phi-4 cited-deletion claim that switches to \texttt{s50000\_aone}); every model misstates a full-context claim. The union over the claim and sentence hypothesis conditions accepts 28 of the 41 misstated claims across eight NLI and fact-checking judges (balanced accuracy 0.47--0.68, verified labels; Table~\ref{tab:entail}). Valid citations establish provenance, not correctness: refuting blocks stay uncited, so no per-citation score sees them (Proposition~\ref{prop:percitation}).
+
+\emph{Mitigations help but do not certify.} Verifying stated numbers cuts flagged quantifiers from 21 to 1 and range errors from 7 to 2 of 30, reasoning leaves all 20 toggled answers one-sided and overstatement in 12/20 (16/20 before; Appendices~\ref{app:mitigation}, \ref{app:reasoning}); proxies are narrow (96 of 98 flags use one quantifier template; recall 46.7\%, Appendix~\ref{app:proxycal}). A blind reading by one annotator (author status not recorded) of a stratified 60-item sample finds 30 of 60 misstated (50.0\%, 95\% CI 37.7--62.3\%: 14 of 18 proxy-flagged, 16 of 42 proxy-clean; Appendix~\ref{app:variantblind}).
+
+\subsection{Reliance: Non-Estimable for Half and Underpowered}
+\label{subsec:reliance}
+Matched deletion is non-estimable for 5 of 10 models: with one table item and one graph item, exactly the models citing the training-table item in every seed (25/25) have no same-kind uncited control, unlike 0/5 others (Fisher $p=0.008$; Appendix~\ref{app:relianceunits}); the estimable five are a citing-behaviour-selected, non-random subset, and the 24 seeds are 13 explanation units. Reliance is inconclusive with an upper bound, not null: 5/24 seeds (20.8\%, Wilson 9.2--40.5\%) are 1/13 explanation units (7.7\%, Clopper--Pearson (CP) 0.2--36.0\%) and 1/5 models (20.0\%, CP 0.5--71.6\%; ICC 1.0). The one unit is Phi-4 at 4 bits (cited deletion switches it to \texttt{s50000\_aone}; at bf16 it disappears; Appendix~\ref{app:precision}). At $n=5$ exact McNemar never rejects (smallest $p=0.0625$) and power is 0\%: 80\% power needs 25--157 pairs (Appendix~\ref{app:reliance}; Table~\ref{tab:reliance-mde}), and the 5 effective pairs need 37 for 20.8\%. The split-table redesign adds 2/23 and 1/28 units (Appendix~\ref{app:reliance}). The 84-template family reaches MDE$_{80}$ 9\%/20\%, but 5/12 pilot answers cite all four table items, leaving about 49/84 table-estimable (Appendix~\ref{app:secondhost}). On it a \$0 open-weight substitute (Llama-3.1-8B, Phi-4, Qwen2.5-7B; 4-bit GGUF; 756 calls; Table~\ref{tab:reliance-3b-local}) leaves 84/252 pairs estimable; Llama-3.1-8B and Qwen2.5-7B change nothing (71 and 1 pairs), and only Phi-4 changes more under cited than matched uncited deletion ($\delta{=}{+}0.50$ [95\% CI $+0.25$ to $+0.75$]; exact McNemar $p{=}0.03125$, $p_{\mathrm{Holm}}{=}0.09375$). The pre-registered pass rule ($p_{\mathrm{Holm}}<0.05$) is not met, so this substitute supports no confirmatory reliance claim; the hosted $3\times84\times3$ run remains unexecuted. So the design yields upper bounds only: 31.6\% per explanation unit, 65.7\% per model (Table~\ref{tab:reliance-units}).
+
+\subsection{Regime Boundary Across Evidence, Tasks and Hosts}
+\label{subsec:generality}
+\paragraph{The regime-boundary finding.} Added value tracks selector regret $\rho$ (Proposition~\ref{prop:epsilon}): in every first-host regime every modal departure loses (Table~\ref{tab:regime-comparison}); only the pre-locked second-host conflict yields positive value for open-weight and free-API K-EXAONE departures. Citation validity stays 50/50, 27/27, 90/90 while one-sidedness and misstatement persist; Table~\ref{tab:regime-map} summarises the regimes.
+
+\emph{Kernel evidence and non-default subsets.} Kernel instances I1 (calibration runs at 4\,ms), I2 (labels permuted) and I3 (a separate session), with an assigned worse decision, leave the promises decoupled (Appendices~\ref{app:nondefault}, \ref{app:success}): in I1 six of 30 choose the competitor: six non-default choices, 0/6 optimal yet 6/6 cite valid IDs; assigned worse is kept in 59/59 answers (89/89 including assigned-best), citing its runs 129/139 (93\%) uninvited and 95/133 (71\%) invited (Table~\ref{tab:assigned}). A blind annotator agreed on 26/27 SQLite readings; 15 text-evidence items were in the blind 60 (7/15 misstated), the other 88 being AI-read (Appendix~\ref{app:text}).
+
+\emph{SQLite and the $\varepsilon>0$ map (Table~\ref{tab:regime-map}).} SQLite settings cross \texttt{synchronous} with journal mode: the table favours OFF/WAL, the runs NORMAL/WAL (8/10 blocks), held-out OFF/WAL (7/10); runs choice $V=-20.6\pm26.7\%$, departure $V(a)$ CI $[-47.3,+6.1]$: no positive value. With evidence 21/27 answers follow the runs, 23/27 cite only the chosen one, and 13 of 21 misstate the evidence (a blind annotator reads one more); without evidence 25/30 stay with the table (Appendix~\ref{app:sqlite}). Format shifts departures on the same grid (Appendix~\ref{app:text}): prose logs 10/30, logs plus documentation 0/28, documentation 0/30, neutral excerpts 15/30; by model 5/6 follow the runs with JSON vs 2/6 prose logs (exact two-sided McNemar: $p=0.25$).
+
+\emph{A second host and a positive-regret regime.} On a second host we measured a 100-row SQLite write workload (W100; moved Appendix~Z; Tables~\ref{tab:conflict-phase2}--\ref{tab:conflict-3a-kexaone}). Six pre-registered probes give at most $\rho=7.48\%$; a pre-locked amendment fixes 24 candidates (12 block pairs $\times$ two workloads, 14 conflict probes) and one candidate qualifies (W100-j7; five full-evidence answers per model, 3$\times$5 open-weight and K-EXAONE 5), the W100 workload whose two-block training table comes from blocks 7--8. There the table chooses \texttt{sync\_normal\_delete} (86.4\,$\mu$s) while the 32 runs favour \texttt{sync\_normal\_wal}; on 30 fresh held-out blocks $\rho=21.56\%$ (bootstrap 95\% CI 17.96--25.26; one-sided $p=1.6\times10^{-12}$), and the selector is never the block minimum. The 4-bit open-weight models---Qwen2.5-7B-Instruct, Llama-3.1-8B-Instruct, Phi-4 (Table~\ref{tab:model-versions})---depart in 15/15 answers to \texttt{sync\_off\_wal} ($V=+17.0\%$, $+11.5$ to $+22.5\%$); K-EXAONE---LG AI Research's free API (requested \texttt{k-exaone}; 750B/31B active)~\cite{KEXAONE2026}---in 5/5 to \texttt{sync\_normal\_wal} ($V=+10.2\%$, $+1.9$ to $+18.5\%$). An existence result, not an effect estimate: one candidate, five answers per model, automatic checks only, a fourth free-API family, hosted roster not audited.
+
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{2pt}
+\caption{Measured regimes: block selector error (Sel.\ err.), decision value $V$ vs.\ the selector (negative = worse), one-sided answers and misstated claims (Misst.); cited IDs are valid in every citing regime (50/50, 27/27, 90/90). $V$: block-paired mean $-\bar d$ (\% of selector P95, 95\% interval); SQLite misstated: 13/21 run-following (Appendix~\ref{app:sqlite}). \texttt{epsilon\_regime\_map.py}.}
+\label{tab:regime-map}
+\label{tab:sqlite-regime}
+\begin{adjustbox}{max width=\columnwidth}
+\input{regime-map.tex}
+\end{adjustbox}
+\end{table}
+
+\paragraph{Transfer conditions.} The protocol needs addressable, portable, editable evidence and held-out outcomes; effect sizes and the $\varepsilon=0$ premise do not transfer (Limitations).
+
+\subsection{A Constructive Gate: Verify, Repair, or Abstain}
+\label{subsec:verifier}
+A deterministic rule gate (moved Appendix~U) reads the full evidence (Proposition~\ref{prop:selective}) and checks numbers, units, ranges, misattributions, superlatives, comparisons, quantifiers and strength words.
+
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Deterministic claim-to-evidence gate on the 60 in-sample blind human explanations (one blind annotator, 30 misstated); TP/FP/FN/TN compare each detector's flag with the human label. Automatic proxy: quantifier/significance regex plus unsupported-decimal check (Appendix~\ref{app:robust}); LLM judge: Gemini-3.1-Flash-Lite (Appendix~\ref{app:strata}). \texttt{verifier\_gate.py}.}
+\label{tab:gate}
+\begin{adjustbox}{max width=\columnwidth}
+\input{verifier-gate.tex}
+\end{adjustbox}
+\end{table}
+
+On 60 blind-labeled variant explanations (one blind annotator) the gate flags 33, containing all 30 human-flagged items (57 of 60, $\kappa=0.90$; Table~\ref{tab:gate}); across 330 variants, 181 flags leave the decision unchanged. On the constructed 432-statement benchmark it reaches TPR 88.9\%, FPR 5.1\% and $\kappa=0.84$, missing paraphrases (0/24; Appendices~\ref{app:gate}, \ref{app:para}). A second blind reading (an author) agrees on 32 of 38 unseen items ($\kappa=0.65$); on Task B the second (author) reading flags 19 of 27 against 14 by the first non-author annotator; the gate flags 15 and agrees with the first on 26 of 27 ($\kappa=0.93$) and with the second on 17 (63.0\%, $\kappa=0.22$; Table~\ref{tab:blind-extension}); the readings agree on 18/27 ($\kappa=0.32$). A blind reading prefers the repair in 16 of 28 pairs (10/14 natural clean, 3/5 natural awkward, 2/3 natural over-corrections, 1/6 benchmark over-corrections) and finds an issue in \mbox{12 repairs} (Table~\ref{tab:reader-eval}). Flag-only deployment serves 45.0\% of blind items (0/27 misstated, CP upper bound 12.8\%), but 4/14 served unseen items still misstate (pooled 4/53 = 7.5\% primary: 53 of 125 human-labelled items served---27 blind-60, 12 Task B, 14 unseen; 11/53 = 20.8\% second reading; 7/12 Task B union), while repair serves 94.4--100\% per set (lowest 408/432; pooled 123/125 = 98.4\%; Table~\ref{tab:gate-modes}). Provenance (Table~\ref{tab:annotation-audit}): in-sample from one annotator of unrecorded status; out-of-sample an author's; one non-author return agrees with the gate on 34/38 unseen and 25/26 Task B ($\kappa=0.77$, $0.92$) and matches the 21 rule checks 21/21 (App.~\ref{app:humanprotocol}); strictest rung TP 20, FP 19, $\kappa=0.52$. A three-domain probe (App.~\ref{app:gatedomain}) replicates the numeric families (TPR 88.5\%, FPR 3.8\%) but is silent on 46/46 domain-native false claims (structural layer: no verdict 92/92; abstains only on 24/24 incomplete rationales or non-estimable coverage). Natural-text gate accuracy remains provisional: one respondent (32/38 with the author's unseen reading, $\kappa=0.63$).
+
+\paragraph{Paraphrase-robust structural layer and its boundary.} A structural layer re-reads each sentence as a configuration-anchored claim graph and returns violation, valid or \emph{abstain} outside its grammar (moved Appendix~Y). On the constructed 432-statement benchmark it closes the paraphrase gap (0/24 to 24/24) and over-flags (11/216 to 0). A lexical router (AUROC 0.972) routes sentences to the structural layer or the literal gate (the two-tier router; Table~\ref{tab:gate-boundary}). On human-labelled rationales the layer alone agrees on 54/60 blind ($\kappa=0.80$), 26/27 Task B and 33/38 unseen vs.\ 57/60 ($\kappa=0.90$), 26/27 and 32/38 ($\kappa=0.65$) for the literal gate---non-inferior.
+
+\paragraph{Multiplicity.} Quoted $p$ values are raw unless marked $q$; Appendix~\ref{app:multiplicity} applies Holm and BH over 15 primary and 39 quoted tests: Holm keeps the two citation binomials and the blind-60 gate-vs-proxy McNemar; BH adds the judge comparison ($q=0.044$), scale tests and the 5\,ms sign test ($q=0.046$); over 39, the scale tests fail (Holm 0.60--0.62) and are exploratory.

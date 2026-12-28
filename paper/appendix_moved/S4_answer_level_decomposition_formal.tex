@@ -1,0 +1,312 @@
+\section{Answer-Level Decomposition, Exact Tests and Formal Definitions}
+\label{app:promises}
+\paragraph{Formal definitions.}
+An advisor maps an evidence list $E$ to a proposal $(a,C,r)$: an action $a\in A$, citations $C\subseteq E$ and a rationale $r$. Let $\ell(a)$ be the expected held-out loss of $a$ and $s(E)\in\arg\min_a\hat\ell_E(a)$ the evidence-only selector for a loss estimate $\hat\ell_E$. We audit three properties separately: (i)~\emph{decision value}, the change in $\ell$ from $s(E)$ to $a$; (ii)~\emph{claim correctness}, whether each quantitative or comparative claim in $r$ follows from $E$; and (iii)~\emph{citation-specific reliance}, $\delta=\mathbf{1}[a(E)\neq a(E\setminus C)]-\mathbf{1}[a(E)\neq a(E\setminus U)]$, where $U$ is a matched uncited set of the same kind and size and $\delta$ is undefined when no such $U$ exists. Schema validity, $C\subseteq E$, certifies only that the cited IDs exist. An answer $(a,C,r)$ is \emph{one-sided} when every cited retrieval run belongs to the chosen configuration: with $C_{\mathrm{run}}=\{c\in C: c\ \text{starts with \texttt{retrieval-}}\}$ and $\mathrm{cfg}(c)$ the configuration of run $c$, $\mathrm{one-sided}(a,C)\iff\forall c\in C_{\mathrm{run}}:\mathrm{cfg}(c)=a$. In the main kernel audit 46 of 50 answers are one-sided (41 of the 45 optimal) and the chosen configuration supplies 252 of the 260 cited runs.
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Notation of the main text and appendix: expected held-out loss $\ell$, selector $s(E)$, estimation error $\varepsilon$, selector regret $\rho$ (pooled) and $\rho_b$ (block-level), decision value $V(a)$, and the agreement and marker conventions.}
+\label{tab:notation}
+\input{notation.tex}
+\end{table}
+
+\begin{proposition}[Decision value, estimation error and independence]
+\label{prop:sufficiency}
+Let $\hat\ell_E$ be the loss estimate the evidence supports and $\varepsilon=\max_{a\in A}|\hat\ell_E(a)-\ell(a)|$.
+(i)~If $\varepsilon=0$ then $\ell(a)\ge\ell(s(E))$ for every $a\in A$, so no rule that uses only $E$ has positive decision value, and what remains to audit is the rationale.
+(ii)~For any $\varepsilon$, $\ell(s(E))\le\ell(s^\ast)+2\varepsilon$ for $s^\ast\in\arg\min_a\ell(a)$, and $\ell(a)\ge\ell(s(E))-2\varepsilon$ for every $a\in A$: what a rule can gain over the selector is at most twice the selector's own estimation error.
+(iii)~Validity ($C\subseteq E$), claim correctness about $E$ and citation-specific reliance $\delta$ are independent in the sense that none of the three certifies another: validity does not give correctness, correctness does not give reliance, and reliance does not give correctness.
+\end{proposition}
+\noindent\emph{Proof.} (i)~Immediate from the definition of the minimum. (ii)~For any $a$, $\hat\ell_E(s(E))\le\hat\ell_E(a)$ by definition of $s(E)$; adding and subtracting $\ell$ gives $\ell(s(E))\le\hat\ell_E(s(E))+\varepsilon\le\hat\ell_E(a)+\varepsilon\le\ell(a)+2\varepsilon$, and taking $a=s^\ast$ gives the first inequality and $a$ arbitrary the second. (iii)~Witnesses from \S\ref{sec:results}: the answer of Figure~\ref{fig:teaser} cites only valid IDs ($C\subseteq E$) and misstates a comparison, so validity does not give correctness; answers that cite retrieval runs correctly while the choice is unchanged when all 40 runs are deleted give correctness without reliance ($\delta=0$, \S\ref{subsec:decisions}); Phi-4 changes its choice under cited but not matched uncited deletion ($\delta\neq0$) while its explanations misstate claims, giving reliance without correctness. Each witness makes one implication fail while the other properties hold or are vacuous, so no one of the three certifies another. $\square$
+
+\begin{proposition}[What a free choice cannot identify]
+\label{prop:ident}
+Let $a(E)$ be the advisor's choice and let $C(a,E)$ be its citation set, so that the observable data of a free-choice answer are $(a(E),C(a(E),E))$. If the observed choice is a function of the evidence alone, $a(E)=f(E)$, then the data are $(f(E),C(f(E),E))$, which is a function of $E$: every citation policy $C'(\cdot,\cdot)$ that agrees at $a=f(E)$ yields the same data, so the free-choice distribution does not identify whether citations were conditioned on the decision or on the evidence. If instead the decision is assigned, $a=a_0$, with $E$ held fixed and $a_0\neq f(E)$, and the model complies, then a difference in the citation set between assignments at the same $E$ identifies a dependence on $a$, and a policy independent of $a$ is refuted.
+\end{proposition}
+\noindent\emph{Proof.} Under $a=f(E)$ the pair $(a,C(a,E))$ is determined by $E$, so any two policies that coincide at $a=f(E)$ induce the same distribution over observations; no functional of that distribution can separate them. Under assignment the argument of $C$ varies while $E$ is fixed, so the comparison of $C(a_0,E)$ with $C(a_1,E)$ is a controlled intervention on the first argument only. $\square$
+
+Proposition~\ref{prop:ident} explains why the main audit, in which 45 of 50 full-context answers and nine of ten models in every seed choose $s(E)$ (Table~\ref{tab:promises}), cannot by itself distinguish selective grounding from faithful citation of evidence that happens to favour the chosen configuration; the assigned-decision test of Appendix~\ref{app:assigned} supplies the missing variation, and its 59 of 59 valid \emph{worse} answers that keep the assigned configuration (89 of 89 assigned answers including best) show that the intervention was received. What the design does not identify is the model's reason: the assigned prompt can be followed as an instruction, so Appendix~\ref{app:assigned} reports what a rationale is conditioned on, not what the model believes.
+
+\begin{proposition}[Per-citation scores are blind to the uncited remainder]
+\label{prop:percitation}
+Let $m(r,C)=\mathrm{agg}\{\sigma(r,c):c\in C\}$ be an attribution score that aggregates per-citation scores $\sigma$ over the cited items, with $\sigma$ a function of the claim $r$ and the cited item $c$ only. Then for any two evidence lists $E,E'$ with $C\subseteq E\cap E'$, $m(r,C)$ is the same. In particular a rationale that cites only runs of the configuration it chose receives the same score when the uncited remainder contains the blocks in which a competitor wins as when it does not, and its score is unchanged if that remainder is deleted.
+\end{proposition}
+\noindent\emph{Proof.} The terms of the aggregate depend on $r$ and on $c\in C$ alone, and $C\subseteq E\cap E'$, so the multiset of terms is identical for $E$ and $E'$. $\square$
+
+\noindent\emph{Corollary.} If $\sigma\in\{0,1\}$ indicates support, a rationale that cites only the items supporting its claims attains the maximum of $m$ while presenting a one-sided list; perfect citation scores and selective grounding are compatible. Metrics whose per-citation score reads the whole context~\cite{Xu2025CiteEval}, and metrics that admit contradicting as well as supporting evidence~\cite{Chu2026ETracer}, are not of this form, but they still score support rather than what the decision required: an omitted item can only be scored if it is cited, and the choice of what to cite is what we audit.
+
+\begin{proposition}[Selective grounding: witness, score optimality and inspection bound]
+\label{prop:selective}
+Let $E$ have $m$ blocks with one run per configuration, and let an advisor output $(a,C,r)$ with $a\in A$ and $C\subseteq E$.
+(i)~For every $1\le w<m$ there is an evidence list on which $a$ is held-out optimal and lowest in $m-w$ blocks while $C$ contains only runs of $a$: the answer has valid citations, every cited item confirms the rationale's statements about $a$'s runs (per-citation support $1$), and the claim ``$a$ is lowest in all $m$ blocks'' is false in the $w$ uncited blocks. In the measured kernel task $m=10$, $w=2$ (blocks 6 and 8), $a$ is lowest in 8 of 10 blocks and held-out optimal in 17 of 20 test blocks, 252 of 260 cited runs belong to $a$ (209 in the first half), and 41 of the 45 optimal answers cite only $a$'s runs.
+(ii)~For mean per-citation support $m(r,C)=|C|^{-1}\sum_{c\in C}\sigma(r,c)$ with $\sigma(r,c)\in[0,1]$, deleting a cited item with $\sigma(r,c)<m(r,C)$ raises the score; a score-maximizing citation policy therefore omits items that do not support the rationale unless the metric adds a coverage term.
+(iii)~Any deterministic audit that reads at most $q<m$ evidence items and receives no aggregate summary cannot refute the universal claim on every $E$: with a refuting block outside the $q$ items it reads, its transcript equals that on an evidence list where the claim holds at that block. Verifying one universal block claim costs $\Omega(m)$ item reads in the worst case, whereas a supplied per-configuration summary gives the block count in $O(1)$.
+\end{proposition}
+\noindent\emph{Proof.} (i)~For general $w$, take $m$ blocks in which $a$ is lowest in $m-w$ and a competitor in the other $w$; the same argument applies. The measured retrieval runs of Appendix~\ref{app:measurements} realize the construction: \texttt{s50000\_aall} is lowest in blocks 0--5, 7 and 9 and \texttt{s50000\_aone} in blocks 6 and 8, so $m=10$ and $w=2$; a citation set drawn from $a$'s runs has $C\subseteq E$, every cited item supports a claim about $a$'s runs, and the universal claim fails in the two uncited blocks; the held-out grid confirms $a$ optimal in 17 of 20 blocks (9/10 at 5\,ms, 8/10 at 8\,ms). (ii)~The extended mean is $(|C|\mu+\sigma)/(|C|+1)<\mu$ exactly when $\sigma<\mu$; repeating removes every cited item below the current mean. (iii)~Pick a block $b$ whose competitor run is not among the $q$ items read. Let $E$ be an evidence list in which the competitor is lower in $b$, and $E'$ agree with $E$ everywhere except that competitor run, which in $E'$ is higher so that $a$ is lowest in all $m$ blocks. $E$ and $E'$ agree on all read items and on $C$ (which contains no competitor run of $b$), so the transcript and every per-citation score are identical while the claim is false on $E$ and true on $E'$; no deterministic audit is correct on both. $\square$
+
+\begin{proposition}[Residual risk of a sound rule gate]
+\label{prop:gate}
+Let $R$ be deterministic rules that are sound and complete for their declared claim classes (a rule fires iff the rationale violates $E$ in that class), let $F$ be the event that some rule fires, $M$ the event that $r$ contains a misstatement, and $U$ the event that a misstatement lies in a class outside $R$. Then the misstatement rate among accepted answers satisfies $\Pr(M\mid\neg F)=\Pr(M\wedge U\mid\neg F)$, so blocking or repairing every $F$ bounds residual risk by the prevalence of uncheckable misstatements among accepted answers. If each rule carries a replacement verified against $E$, the repaired answer contains no class-$R$ violation.
+\end{proposition}
+\noindent\emph{Proof.} Completeness gives $M\wedge\neg U\Rightarrow F$, so on $\neg F$ a misstatement can occur only through $U$. The repair clause holds because the replacement is applied to the flagged span and the rule is re-run (Appendix~\ref{app:gate}). $\square$
+
+\paragraph{What the propositions assume, and where each assumption is checked.}
+Proposition~\ref{prop:sufficiency}(i) assumes that the evidence determines the loss; here that is checked on the held-out grid and under the four summaries of Appendix~\ref{app:measurements}, so its strongest form applies to the measured grid, and part (ii) is what remains when the grid is unrepresentative: in the database task the test blocks favour the table's choice while the retrieval runs do not (\S\ref{subsec:generality}), and there $\varepsilon$ is unknown, which is why we report the departure from the selector without scoring it as value. Proposition~\ref{prop:ident} treats $a(E)=f(E)$ as a premise and we verify it (45 of 50 full-context answers; nine of ten models in every seed) instead of assuming it, and the receipt of the assigned decision is verified as well (59 of 59 valid \emph{worse} answers; 89 of 89 including the best-assigned arm). Proposition~\ref{prop:percitation} is a statement about metric structure and says nothing about model behaviour; it is why \S\ref{subsec:citations} counts what is left out and why Appendix~\ref{app:checklist} makes that count a reporting item. Proposition~\ref{prop:selective}(i)--(ii) are exact statements about the measured grid and mean support, and part (iii) is an information lower bound that the summary item of Appendix~\ref{app:mitigation} removes; the gate of Appendix~\ref{app:gate} reads the full evidence. Proposition~\ref{prop:gate} is the risk identity behind the gate's empirical residual rate (0 of 27 passed explanations blind-misstated, Wilson 95\% upper bound 12.5\%; the exact Clopper--Pearson bound for the same cell is 12.8\%, Table~\ref{tab:gate-modes}).
+
+Table~\ref{tab:promises} places the three promises side by side for the same 50 full-context answers of the main kernel audit. \texttt{promise\_audit.py} recomputes every row from the saved records and writes the table and a JSON summary, with no new calls. On the decision level, 45 of 50 answers choose the configuration that is best on the held-out grid; the five that do not are Llama-3.1-8B. On the citation level, all 50 cite only supplied IDs, 46 cite only runs of the chosen configuration (the four exceptions are four Gemini~3.1 Pro answers), and of the 45 optimal choices 41 cite only runs of that configuration. Across all citations, 252 of 260 retrieval citations are of the chosen configuration and 209 of 260 lie in the first half of the list; exact two-sided binomial tests against the random reference rates of 25\% and 50\% give $p=9.0\times10^{-139}$ and $p=7.0\times10^{-24}$. The script also re-derives the Wilson intervals of Appendix~C (42\% [33--52\%] overall, 57\% [39--73\%] local, 36\% [26--48\%] hosted; 97\% [94--98\%] chosen configuration; 80\% [75--85\%] first half). On the claim level, the 27 distinct full-context explanations contain 77 claims, 32 of them misstated, and each of the ten models misstates at least one full-context claim; restricted to the four local and 23 hosted full-context explanations, 7 of 8 local and 25 of 69 hosted claims are misstated. On the ablation level, removing all 40 retrieval items or the graph item leaves each seed-matched choice unchanged in 50 of 50 pairs, although the retrieval runs supply 260 of the 285 citations. As a block-level check of the held-out comparison, the control has the lower P95 against \texttt{s50000\_aone} in 9 of 10 test blocks at 5\,ms and 8 of 10 at 8\,ms (two-sided sign test $p=0.021$ and $0.109$); the paired interval of Appendix~B remains the primary summary.
+
+\begin{table}[h]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Answer-level decomposition of the three promises and of the evidence ablation in the main kernel audit (50 full-context answers; 77 claims of 27 distinct full-context explanations). Share is the percentage within the row's denominator. Generated by \texttt{promise\_audit.py}.}
+\label{tab:promises}
+\begin{adjustbox}{max width=\columnwidth}
+\input{promise-audit.tex}
+\end{adjustbox}
+\end{table}
+
+\subsection{Calls and distinct answers}
+\label{app:denominators}
+The 50 valid full-context answers are 27 distinct answers (identical
+configuration, cited IDs and explanation): the four local models return one
+byte-identical answer each over five seeds (20 calls, 4 distinct), and the six
+hosted models return 23 distinct answers over 30 calls (repeat groups: four of
+size 5, two of size 4, one of size 2 and twenty of size 1).
+\texttt{label\_denominator\_audit.py} recounts the headline numbers under both
+denominators (Table~\ref{tab:denominators}): the optimal-choice share is 45/50
+calls (90.0\%, Wilson 78.6--95.7\%) and 26/27 distinct answers (96.3\%,
+81.7--99.3\%); one-sided answers are 46/50 and 26/27; chosen retrieval
+citations 252/260 (96.9\%) and 134/136 (98.5\%); nine of ten models reproduce
+the optimum under either denominator. The 27 distinct full-context answers are
+the 27 distinct explanations whose 77 claims form the full-context part of the
+97 audited claims. Call-based counts in the text therefore weight the four
+local answers five times each; we report both, and the distinct-answer figures
+change no conclusion. Per model the distinct counts are 1 for each of the four
+local models and 4, 2, 5, 5, 5 and 2 for the six hosted models; the same nine
+of ten models are optimal under either denominator. Across the three evidence
+conditions (full, no graph and no retrieval) the ten models made 150 valid
+calls: 135/150 (90.0\%) choose the selector's configuration, 45/50 in each
+condition with identical choices across conditions; Llama-3.1-8B is the only
+non-optimal model (15 calls, \texttt{s50000\_aone}).
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{The 50 valid full-context answers recounted as calls and as distinct answers (identical configuration, cited IDs and explanation). Wilson 95\% intervals are given for the optimal-choice share. Generated by \texttt{label\_denominator\_audit.py}.}
+\label{tab:denominators}
+\input{answer-denominators.tex}
+\end{table}
+
+\paragraph{Mechanisms and propositions.}
+Table~\ref{tab:failure-taxonomy} maps the observed failure mechanisms to the proposition that explains why a standard score does not register them. The mechanism labels split the 41 verified misstatements (19 overstated + 18 wrong values + 4 unit/source) by deterministic rules on the audited claim text; the four unsupported priors are shown separately and are not counted in the 41; the control-choice counts read each claim's model and variant choice from the model records; the remaining columns repeat the answer-level, assigned-decision, SQLite and entailment-judge counts reported above and in Appendices~\ref{app:sqlite}, \ref{app:prompt} and~\ref{app:assigned}. \texttt{failure\_taxonomy.py} recomputes every cell from the saved labels and records.
+
+\begin{table*}[t]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Failure mechanisms behind the 41 verified misstatements (19 overstated + 18 wrong values + 4 unit/source = 41) and the one-sided citations, with the formal reason a standard score misses each. The four invented priors (no evidence) are additional and not counted in the 41. Counts are recomputed from the verified labels, model records and saved measurements by \texttt{failure\_taxonomy.py}; the propositions are in Appendix~\ref{app:promises}.}
+\label{tab:failure-taxonomy}
+\input{failure-taxonomy.tex}
+\end{table*}
+
+\subsection{Beyond $\varepsilon=0$: Decision Value Under Selector Error}
+\label{app:epsilon}
+
+\paragraph{Setting.}
+Definition~\ref{def:pipeline} (Appendix~\ref{app:gate}) gives a pipeline
+$(E,A,\ell,s,\pi)$ with evidence $E$, action set $A$, expected held-out loss
+$\ell$, evidence-only selector $s(E)\in\arg\min_a\hat\ell_E(a)$ and estimation
+error $\varepsilon=\max_{a\in A}|\hat\ell_E(a)-\ell(a)|$. Let the selector
+regret be $\rho=\ell(s(E))-\min_{a\in A}\ell(a)\ge0$ and the decision value of
+an action $a$ relative to the selector be $V(a)=\ell(s(E))-\ell(a)$.
+
+\begin{proposition}[Decision value under selector error]
+\label{prop:epsilon}
+(i)~For every $a\in A$, $V(a)\le\rho$ and $V(s(E))=0$; $V(a)>0$ holds if and
+only if $\ell(a)<\ell(s(E))$, so positive value requires departing from the
+selector.
+(ii)~$0\le\rho\le2\varepsilon$ and $V(a)\le2\varepsilon$ for every $a\in A$.
+(iii)~If the selector is held-out optimal on the measured grid ($\rho=0$), then
+$V(a)\le0$ for every $a$: on such a grid no rule that uses only $E$ adds value,
+whatever the quality of its rationale, citations or claims.
+(iv)~If a departure $a$ has a 95\% held-out paired interval $[L,U]$ for the
+loss difference $d(a)=\ell(a)-\ell(s(E))$ (positive = worse), then $V(a)$ has
+95\% interval $[-U,-L]$; in particular positive value above $-L$ is excluded
+at 95\%, and a measured interval containing zero cannot certify positive value.
+\end{proposition}
+\noindent\emph{Proof.} (i)~$V(a)=\ell(s(E))-\ell(a)=(\ell(s(E))-\min_{a'}\ell(a'))+(\min_{a'}\ell(a')-\ell(a))=\rho-(\ell(a)-\min_{a'}\ell(a'))\le\rho$; equality holds at $a=s(E)$; $V(a)>0$ iff $\ell(a)<\ell(s(E))$. (ii)~For every $a$, $\hat\ell_E(s(E))\le\hat\ell_E(a)$; adding and subtracting $\ell$ gives $\ell(s(E))\le\hat\ell_E(s(E))+\varepsilon\le\hat\ell_E(a)+\varepsilon\le\ell(a)+2\varepsilon$; taking $a\in\arg\min\ell$ gives $\rho\le2\varepsilon$ and taking arbitrary $a$ gives $V(a)\le2\varepsilon$. (iii)~Immediate from (i) with $\rho=0$. (iv)~$V(a)=-d(a)$, so the linear transformation negates the interval endpoints. $\square$
+
+\paragraph{What the proposition does and does not say.}
+Parts (i) and (ii) are direct consequences of the definition of the minimiser
+and a two-line algebraic bound; the content of the proposition is the measured
+map of \S\ref{subsec:generality}, not the inequality.
+It does not make $\varepsilon=0$ an assumption: the premise is checked on the
+held-out grid, not built into the task. Where the selector is held-out optimal
+on the measured grid ($\rho=0$), the bound is a property of that measured grid,
+and the seven-regime map below reports the measured selector error next to the
+decision value, citation validity and claim accuracy instead of interpreting a
+departure as value. Where the grid permits selector error, part (iv) gives the
+only honest summary when the paired interval includes zero: an upper bound on
+value. Tables~\ref{tab:regime-detail} and~\ref{tab:regime-detail-b} expand
+Table~\ref{tab:regime-map}.
+
+\paragraph{Selector regret on the kernel grid: definition, interval and the 3/20 block error.}
+\label{app:rho}
+Appendix~\ref{app:epsilon}'s $\rho$ is the pooled expected-loss gap
+$\rho=\ell(s(E))-\min_a\ell(a)$, with $\ell$ the mean held-out P95 over the 20
+test blocks (10 at 5\,ms, 10 at 8\,ms). \texttt{rho\_def\_audit.py} recomputes it
+from the committed runs: the selector's pooled mean is 167.7\,$\mu$s against
+367.3 (\texttt{s50000\_aone}), 967.9 and 1032.5\,$\mu$s, so the point estimate is
+$\rho=0.0\%$ (0.0\,$\mu$s) and the 95\% upper bound on $\rho$ is $0.0\%$: every
+rival is worse than the selector at 95\% (nearest rival gap $+162.4\pm90.3\%$,
+95\% CI 72.1--252.7; Table~\ref{tab:scope-power}), and a block bootstrap over
+the 20 blocks (20,000 resamples) keeps the selector the pooled-mean minimiser
+in every resample ($\rho^\ast=0$ in all). The result does not rest on the three
+exception blocks: without them the selector's mean is 147.2 against 389.7\,$\mu$s
+for the rival, and in all 20 leave-one-block-out grids the selector stays
+pooled-best.
+All percent gaps and intervals for a departure in this paper use the
+block-paired replay $d_b=100(\ell_b(a)-\ell_b(s)) /\ell_b(s)$ over held-out
+blocks and $V(a)=-\bar d=\mathrm{mean}_b\,100(\ell_b(s)-\ell_b(a))/\ell_b(s)$
+(Tables~\ref{tab:model-audit}, \ref{tab:rho}, \ref{tab:scope-power}); the ratio
+of the pooled means above, $+119.0\%$, and the per-period ratios of mean P95,
+$+91.5\%$ at 5\,ms and $+150.7\%$ at 8\,ms (Table~\ref{tab:metric}), weight
+blocks by absolute P95 and are different estimands, not the quantities for
+which the intervals are reported.
+By contrast the block-level regret $\rho_b=\ell_b(s(E))-\min_a\ell_b(a)$ is
+nonzero exactly where the selector is not the block winner (3/20 blocks;
+Table~\ref{tab:rho}): 5\,ms block 1 (573.9 vs.\ 480.3\,$\mu$s, 16.3\% of the
+selector), 8\,ms block 1 (150.9 vs.\ 123.1, 18.4\%) and 8\,ms block 6 (128.4
+vs.\ 119.0, 7.3\%). The equal-weight mean over 20 blocks is 2.1\% of the
+selector P95 (6.5\,$\mu$s; SD 5.5; 95\% CI $-0.5$ to 4.7\%), 14.0\% across the
+three blocks. The two estimands are different quantities: 3/20 is a per-block
+argmin error, not the pooled regret. Proposition~\ref{prop:epsilon}(iii) is
+stated for the pooled $\ell$, where $\rho=0$ holds; if $\ell$ were defined
+block-by-block the premise would fail at $\rho_{\mathrm{block}}=2.1\%$ and only
+parts (i), (ii) and (iv) would apply ($V(a)\le\rho_{\mathrm{block}}\le2\varepsilon$
+at block level; the measured departure $V=-162.4\%$ [$-252.7,-72.1$] is
+consistent). The negative quantity here is the decision value $V(a)$ ($-145\pm125\%$ at 5\,ms, $-180\pm156\%$ at
+8\,ms) of the modal departure, not the selector regret $\rho$, which is
+nonnegative by definition.
+
+\begin{table}[t]
+\centering\footnotesize
+\caption{Selector regret on the kernel held-out grid: pooled expected-loss regret $\rho$ and block-level regret $\rho_b$ (20 blocks). Rival gap: mean over the 20 held-out blocks of the per-block paired percent difference $d_b=100(\ell_b(a)-\ell_b(s))/\ell_b(s)$ of the nearest rival \texttt{s50000\_aone} against the selector (95\% $t$ interval over blocks); its negative is the modal departure $V(a)=-\bar d$. Generated by \texttt{rho\_def\_audit.py}.}
+\label{tab:rho}
+\input{rho-def.tex}
+\end{table}
+
+\begin{table*}[t]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Measured regimes of selector error and decision value (details).
+Sel.\ err.: held-out blocks where the selector's choice is not the block
+winner. Departures are reported as decision value
+$V(a)=\ell(s(E))-\ell(a)$, estimated in P95 percent by the block-paired mean
+$-\bar d$ (negative = worse; the kernel entry replays \texttt{s50000\_aone} at
+5 and 8\,ms) with its 95\% interval. Generated by
+\texttt{epsilon\_regime\_map.py}.}
+\label{tab:regime-detail}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Regime & Answers & Selector error & Decision value $V$ \\
+\midrule
+Kernel full & 50 & 3/20 blocks (15\%) & 45/50 optimal; departures $-145\pm125\%$ (5\,ms), $-180\pm156\%$ (8\,ms) \\
+Kernel no evidence & 50 & same grid, evidence removed & 6/50 optimal \\
+Kernel I1 (4\,ms) & 30 & 5/10 blocks & 24/30 selector; 6/30 depart \\
+Kernel I2 (relabel) & 30 & 2/10 blocks & 30/30 selector \\
+Kernel I3 (session) & 30 & 1/5 blocks & 30/30 selector \\
+Kernel non-default choice & 5 & grid favours control & 0/5 optimal \\
+Kernel assigned worse & 59 & assigned choice worse & 59/59 keep; 89/89 incl.\ best \\
+SQLite conflict (JSON) & 27 & 3/10 blocks (30\%) & 21/27 leave; $V=[-47.3,+6.1]\%$ (upper $+6.1\%$) \\
+SQLite prose logs & 30 & same grid & 10/30 leave \\
+SQLite logs $+$ docs & 28 & same grid & 0/28 leave \\
+SQLite docs only & 30 & same grid & 0/30 leave \\
+SQLite neutral excerpts & 30 & same grid & 15/30 leave \\
+SQLite added 8 models: logs / $+$docs / docs & 40/39/40 & same grid & 14/40, 9/39, 0/40 leave \\
+Agreeing-evidence free choice & 410 & selector optimal & 405/410 match selector (98.8\%) \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table*}
+
+\begin{table*}[t]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Measured regimes: citations and claims (details of Table~\ref{tab:regime-detail}).
+Valid: cited IDs all supplied; one-sided: answers whose retrieval citations all
+belong to the chosen configuration; claims as in Table~\ref{tab:claims} (verified)
+or the automatic proxies (other rows). Generated by
+\texttt{epsilon\_regime\_map.py}.}
+\label{tab:regime-detail-b}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Regime & Citations & Claims \\
+\midrule
+Kernel full & valid 50/50; one-sided 46/50; chosen runs 252/260 & 32/77 full context; 41/97 all variants \\
+Kernel no evidence & valid 50/50; no citations & 4 unsupported priors \\
+Kernel I1 (4\,ms) & valid 30/30; one-sided 27/30; chosen runs 149/155 & overstated proxy 13; range 6 \\
+Kernel I2 (relabel) & valid 30/30; one-sided 30/30; chosen runs 152/152 & overstated proxy 18 \\
+Kernel I3 (session) & valid 30/30; one-sided 30/30; chosen runs 148/148 & overstated proxy 13; range 4 \\
+Kernel non-default choice & valid 5/5; one-sided 5/5; chosen runs 30/30 & 2/2 full context \\
+Kernel assigned worse & valid 59/59; cites assigned 129/139 closed, 95/133 open & --- \\
+SQLite conflict (JSON) & valid 27/27; one-sided 23/27 & 13/21 run-following; 13/27 overall \\
+SQLite prose logs & --- & --- \\
+SQLite logs $+$ docs & --- & --- \\
+SQLite docs only & --- & --- \\
+SQLite neutral excerpts & --- & --- \\
+SQLite added 8 models: logs / $+$docs / docs & --- & --- \\
+Agreeing-evidence free choice & --- & --- \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table*}
+
+\paragraph{Regime boundary across model families.}
+Table~\ref{tab:regime-comparison} lists every measured regime and model family with selector error or regret, departure, decision value, one-sidedness, claim errors and label source (\texttt{regime\_comparison.py}; committed records only). The boundary is sharp. In the kernel main audit the selector has the lowest mean held-out P95 ($\rho=0$; block winner in 17/20 blocks, block-level selector error 3/20) and the five departures lose ($-145\pm125\%$ at 5\,ms, $-180\pm156\%$ at 8\,ms); I1 4\,ms has block-level selector error in 5/10 blocks, yet its modal departure still loses on the paired mean ($-171\pm201\%$; $V$ 95\% interval $[-372.1,+29.5]$); SQLite JSON follows the runs in 21/27 answers with $V$ 95\% interval $[-47.3,+6.1]$; the same SQLite grid changes the departure rate with the evidence format (10/30 prose logs, 0/28 logs plus docs, 0/30 docs, 15/30 neutral excerpts); across agreeing-evidence free choices 405/410 answers match the selector. Only the pre-locked second-host conflict (W100-j7, $\rho=21.56\%$, bootstrap 95\% CI 17.96--25.26) has positive regret: the three open-weight models depart in 15/15 answers to \texttt{sync\_off\_wal} with $V=+16.99\%$ [11.46, 22.52] and K-EXAONE (5/5) to \texttt{sync\_normal\_wal} with $V=+10.20\%$ [1.88, 18.52]; the hosted six-model roster was not audited there. Six pre-registered first-host probes reached at most 7.48\% and only one of 24 amended candidates qualified, so positive regret is rare enough that it had to be searched and locked before the audit.
+
+\begin{table*}[t]
+\centering\footnotesize\setlength{\tabcolsep}{2.5pt}
+\caption{Regime-boundary comparison across all measured regimes and model families (\texttt{regime\_comparison.py}; committed records and summaries only). Sel.\ err.: held-out blocks where the selector is not the block winner; $\rho$: measured selector regret; departure: answers leaving the selector; $V$: held-out decision value of the modal departure, the block-paired mean $-\bar d$ in P95 percent (positive = better than the selector), with its 95\% interval; one-sided: answers whose retrieval citations are all of the chosen configuration (runs cited / all runs); claim errors: verified labels where human-labelled, otherwise automatic proxies; labels: the rater of the reading. The second-host block lists the pre-registered search, the three open-weight models, the free-API K-EXAONE family and the unaudited hosted roster; the reliance pilot is family-level deletion, not the matched-deletion design. For the second host, 27/30 (open-weight) and 25/30 (K-EXAONE) count blocks in which the departure beats the selector; Table~\ref{tab:conflict-phase2} separately reports block-minimum wins (20/30 for \texttt{sync\_off\_wal}, 10/30 for \texttt{sync\_normal\_wal}).}
+\label{tab:regime-comparison}
+\input{regime-comparison.tex}
+\end{table*}
+
+\paragraph{Reading the map.}
+Decision value tracks the selector's error, not rationale quality: on the kernel
+grid the selector's pooled mean P95 is the lowest ($\rho=0$), although it is
+the block winner in only 17/20 blocks (block-level selector error 3/20) and the
+rival that wins the other 3/20 is worse on the paired mean by
+$162.4\pm90.3\%$ (95\% CI $72.1$--$252.7\%$; Table~\ref{tab:scope-power}); the
+measured value of the modal departure is negative ($-145\pm125\%$ at 5\,ms,
+$-180\pm156\%$ at 8\,ms). The only regime with a systematic conflict (SQLite)
+has the selector better on the held-out grid (7/10 blocks; $V$ upper bound
+$+6.1\%$). Citation validity stays at 100\% in
+every regime that cites (50/50, 27/27, 90/90, 59/59), while one-sidedness
+(46/50; 27/30 in I1; 23/27) and claim misstatement (41/97; 13/21) persist across regimes:
+the three promises are decoupled not only when $\varepsilon=0$ but in every
+measured $\varepsilon>0$ regime, and evidence format changes the departure
+rate (10/30 to 0/28 to 15/30) without changing the selector or the held-out
+grid. After the second-host lock, one positive-regret regime is measured
+(W100-j7, $\rho=21.56\%$; Appendix~\ref{app:secondhost} and
+Table~\ref{tab:regime-comparison}): there departures carry positive held-out
+value for open-weight and K-EXAONE answers, whereas in every first-host regime
+above no positive value is measured.
+
+\paragraph{Proposition~\ref{prop:epsilon} at the second host.}
+The bound $V(a)\le\rho$ holds for every measured departure in the
+positive-regret regime: with $\rho=21.56\%$ (30 blocks), the open-weight
+departure \texttt{sync\_off\_wal} has $V=+16.99\%$ (95\% CI $[11.46,22.52]$) and
+K-EXAONE's \texttt{sync\_normal\_wal} $+10.20\%$ ($[1.88,18.52]$); the third
+alternative \texttt{sync\_off\_delete} has $V=+3.87\%$ ($[-2.39,10.12]$).
+Positive value appears only here, where $\rho>0$: the $\rho$ point estimate
+exceeds every $V$ point estimate, and the upper intervals are consistent with
+$\rho$'s bootstrap interval $[17.96,25.26]$. Part (ii) gives $\varepsilon\ge
+\rho/2=10.8\%$ for this grid.
+
+\paragraph{Where evidence changes the optimum, and the sample size of the replay.}
+\texttt{scope\_power\_analysis.py} reads the committed test-block logs (no new call) and reports, per held-out block, the paired percent change $d_b=100(\ell_b(a)-\ell_b(s))/\ell_b(s)$ of the modal departure $a$ against the selector $s$ (Table~\ref{tab:scope-power}); the reported $V(a)$ is the mean over blocks, $V(a)=-\bar d$. The alternative beats the selector in only \textbf{3 of 20} kernel blocks (5\,ms block 1: $-16.3\%$; 8\,ms blocks 1 and 6: $-18.4\%$ and $-7.3\%$; mean $-14.0\%$) and \textbf{3 of 10} SQLite blocks (blocks 2, 3 and 5: $-20.6\%$, $-0.0\%$ and $-4.8\%$; mean $-8.5\%$); on the remaining blocks the selector is better by $193.5\%$ (kernel) and $33.0\%$ (SQLite). Those blocks are the only places in the measured data where the evidence changes the optimum: the five Llama-3.1-8B answers that depart choose \texttt{s50000\_aone}, optimal in none, and the I1 4\,ms instance (alternative better in 5 of 10 blocks, by $29.6\%$, against selector wins of $372.1\%$) still loses $171.3\pm200.8\%$ on the paired mean (V 95\% interval $[-372.1,+29.5]\%$).
+The sample size of the replay is the number of held-out blocks, not the number of answers: the 50 full-context answers fix the choice share ($45/50=90.0\%$, Wilson $78.6$--$95.7\%$), but every answer that picks the same action carries the same replay interval. At the measured per-block SD ($175.1\%$ at 5\,ms, $217.4\%$ at 8\,ms, $193.0\%$ pooled; $37.3\%$ in SQLite), a two-sided 95\% $t$-test on the measured blocks has 80\% power only for effects of $127\%$ (kernel pooled) or $37\%$ (SQLite), and 7\% and 33\% power for a 20\% effect (Table~\ref{tab:scope-power}). Reaching 80\% power for a 20\% effect needs 733 pooled kernel blocks or 30 SQLite blocks (327 and 15 for 30\%; 2925 and 111 for 10\%); at the observed SQLite mean and SD 16 blocks would be needed for the 95\% interval to exclude zero. The measured grids therefore exclude large departures (the kernel means) and are underpowered for modest positive value: a pre-registered conflict regime needs a blocked power calculation of this kind before collection.
+
+\begin{table*}[h]
+\centering\footnotesize\setlength{\tabcolsep}{2pt}
+\caption{Block-level counter-defaults and power of the held-out replay. Top: paired percent change $d$ of the modal departure $a$ against the selector over held-out blocks (positive = worse; $\bar d \pm$ Student-$t$ 95\% half-width; per-block SD), the blocks where $a$ is better ($d<0$) and their mean $d$, and the resulting 95\% interval for $V(a)=-\bar d$. Bottom: exact two-sided $t$-test power at the measured SD (noncentral $t$); MDE$_{80}$: minimum detectable effect at the measured blocks; $n_{80}$: blocks needed for 80\% power at true effect $\delta$; power@: power of the measured grid at $\delta$. Generated by \texttt{scope\_power\_analysis.py}.}
+\label{tab:scope-power}
+\input{scope-power.tex}
+\end{table*}

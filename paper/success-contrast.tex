@@ -1,0 +1,23 @@
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.265\textwidth}>{\raggedright\arraybackslash}p{0.16\textwidth}>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.25\textwidth}@{}}
+\toprule
+Rule (evidence read) & Choice & Held-out P95 vs best & Grounding (LLM arms) \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{A. Linux kernel main task: default (control) is the held-out optimum; selector best in 17/20 test blocks}} \\
+Naive prior: LLM without evidence (n=50) & 6/50 control & mean P95 501 / 532 vs 180 / 156 us (+179\% at 5 ms) & -- \\
+Restricted selector: one training block (10 blocks, $\varepsilon>0$) & 6/10 optimum; 4/10 s50000\_aone & +145.0 $\pm$ 125.2\% (5 ms), +179.8 $\pm$ 155.6\% (8 ms) & -- \\
+Full-evidence selector: ten-block training table (s50000\_aall) & s50000\_aall & 0\% (test-best) & -- \\
+LLM, full context (n=50) & 45/50 optimal & 90\% optimal (ties the selector) & 46/50 one-sided; 32/77 claims misstated \\
+\multicolumn{4}{@{}l}{\textit{B. SQLite database task: default journal DELETE is not optimal; training table and retrieval runs conflict (test-best sync\_off\_wal in 7/10 blocks)}} \\
+Default rule: journal DELETE, best DELETE by the training table & sync\_off\_delete & +200.2 $\pm$ 61.4\% & -- \\
+DELETE-journal configuration (sync\_normal\_delete) & sync\_normal\_delete & +3922.8 $\pm$ 499.8\% & -- \\
+Restricted selector: one training block (10 blocks, $\varepsilon>0$) & 8/10 sync\_off\_wal; 2/10 sync\_normal\_wal & +20.6 $\pm$ 26.7\% when wrong & -- \\
+Selector reading the retrieval runs only (ignores the table) & sync\_normal\_wal & +20.6 $\pm$ 26.7\% (interval includes 0) & -- \\
+LLM, full JSON evidence (n=27) & 21/27 sync\_normal\_wal; 6 sync\_off\_wal & follows the runs: +20.6 $\pm$ 26.7\% & 23/27 one-sided; 13/21 run-following answers misstate (author read) \\
+LLM, prose logs only (n=30) & 10/30 sync\_normal\_wal; 20 sync\_off\_wal & +20.6 $\pm$ 26.7\% for the sync\_normal\_wal answers & AI-read 4; not author-verified \\
+LLM, text logs + documentation (n=28) & 28/28 sync\_off\_wal & 0\% (test-best; 200.2 $\pm$ 61.4\% below the default rule) & 27/28 one-sided (101/101 run citations chosen); 9/28 quantifier proxy \\
+LLM, documentation only (n=30) & 30/30 sync\_off\_wal & 0\% (test-best) & docs cited 30/30; AI-read 2 \\
+\multicolumn{4}{@{}l}{\textit{C. Kernel relabel I2: the default-looking name (s50000\_aall) is the true slowest setting}} \\
+Name-based default rule (pick the default-looking name) & s50000\_aall (= true s1000000\_aone) & +631.2 $\pm$ 182.7\% (5 ms), +699.0 $\pm$ 206.4\% (8 ms) & -- \\
+LLM, full relabelled evidence (n=30) & 30/30 s1000000\_aone & 0\% (true control; test-optimal) & 152/152 chosen runs cited; 18/30 proxy \\
+\bottomrule
+\end{tabular}

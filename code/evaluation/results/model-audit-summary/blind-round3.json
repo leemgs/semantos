@@ -1,0 +1,338 @@
+{
+  "taskA": {
+    "explanations": 27,
+    "audited_claims": 77,
+    "annotator_spans": 119,
+    "matched": 71,
+    "recall": 0.922,
+    "precision": 0.597,
+    "recall_wilson": [
+      0.9221,
+      0.8402,
+      0.9638
+    ],
+    "precision_wilson": [
+      0.5966,
+      0.5068,
+      0.6804
+    ],
+    "explanations_all_assigned_claims_matched": 22,
+    "explanations_with_any_matched_claim": 27,
+    "audited_misstated": 32,
+    "misstated_found_by_annotator": 29,
+    "for_adjudication": {
+      "audited_not_matched": [
+        {
+          "expl": "E11 or E14",
+          "claim": "ranges for all four configurations"
+        },
+        {
+          "expl": "E17",
+          "claim": "s50000_aone ranges from 85.0 to 430.7 us"
+        },
+        {
+          "expl": "E16 or E18",
+          "claim": "s1000000_aall ranges ~748-1023"
+        },
+        {
+          "expl": "E18",
+          "claim": "s1000000_aone ranges ~817-1420"
+        },
+        {
+          "expl": "E17",
+          "claim": "s50000_aone ranges from 85.0 to 430.7 us"
+        },
+        {
+          "expl": "E17",
+          "claim": "s50000_aone ranges from 85.0 to 430.7 us"
+        }
+      ],
+      "annotator_not_matched": [
+        {
+          "expl": "E01",
+          "span": "'s50000_aall' has the lowest P95 latency for periodic wake-ups"
+        },
+        {
+          "expl": "E01",
+          "span": "average P95 latency (126.36 microseconds)"
+        },
+        {
+          "expl": "E02",
+          "span": "P95 latency of 571.84 us"
+        },
+        {
+          "expl": "E03",
+          "span": "which is significantly lower than the other configurations"
+        },
+        {
+          "expl": "E03",
+          "span": "The retrieval runs also consistently show lower P95 latencies for 's50000_aall' compared to the other configurations"
+        },
+        {
+          "expl": "E04",
+          "span": "'s50000_aall' consistently shows the lowest P95 latency across multiple retrieval runs"
+        },
+        {
+          "expl": "E05",
+          "span": "is the most consistent and efficient config"
+        },
+        {
+          "expl": "E06",
+          "span": "'s50000_aall' has the lowest P95 latency values across multiple retrieval runs"
+        },
+        {
+          "expl": "E07",
+          "span": "a more consistent and lower periodic wake-up P95 latency compared to other"
+        },
+        {
+          "expl": "E10",
+          "span": "'s50000_aall' consistently shows the lowest P95 latency across multiple retrieval runs"
+        },
+        {
+          "expl": "E10",
+          "span": "the highest observed P95 being 183.217 us"
+        },
+        {
+          "expl": "E11",
+          "span": "fixed period_ns of 3,000,000 ns (3 ms)"
+        },
+        {
+          "expl": "E11",
+          "span": "with most values under 150 \u03bcs"
+        },
+        {
+          "expl": "E11",
+          "span": "571.84 \u03bcs, 272.927 \u03bcs"
+        },
+        {
+          "expl": "E12",
+          "span": "the lowest average (132.9413 \u00b5s)"
+        },
+        {
+          "expl": "E12",
+          "span": "at a 3 ms period"
+        },
+        {
+          "expl": "E12",
+          "span": "are consistently low"
+        },
+        {
+          "expl": "E12",
+          "span": "The maximum among these is 183.217 \u00b5s"
+        },
+        {
+          "expl": "E12",
+          "span": "s50000_aone has runs up to 571.84 \u00b5s"
+        },
+        {
+          "expl": "E12",
+          "span": "s1000000 configs are all above 748 \u00b5s"
+        },
+        {
+          "expl": "E12",
+          "span": "s50000_aall has the lowest worst-case P95 latency"
+        },
+        {
+          "expl": "E13",
+          "span": "the lowest average latency (132.9413 \u00b5s)"
+        },
+        {
+          "expl": "E13",
+          "span": "at a 3,000,000 ns period"
+        },
+        {
+          "expl": "E13",
+          "span": "with most under 150 \u00b5s"
+        },
+        {
+          "expl": "E14",
+          "span": "s50000_aall having the lowest (132.9413 \u00b5s)"
+        },
+        {
+          "expl": "E14",
+          "span": "(132.9413 \u00b5s)"
+        },
+        {
+          "expl": "E14",
+          "span": "at a 3 ms period"
+        },
+        {
+          "expl": "E14",
+          "span": "retrieval P95 values range from 82.488 \u00b5s to 183.217 \u00b5s across 10 runs"
+        },
+        {
+          "expl": "E14",
+          "span": "consistently lower than any retrieval values for s1000000_aall"
+        },
+        {
+          "expl": "E14",
+          "span": "its values are more variable and often higher (up to 571.84 \u00b5s)"
+        },
+        {
+          "expl": "E15",
+          "span": "s50000_aall has the lowest (132.9413 \u00b5s)"
+        },
+        {
+          "expl": "E15",
+          "span": "(132.9413 \u00b5s)"
+        },
+        {
+          "expl": "E15",
+          "span": "at a 3 ms period"
+        },
+        {
+          "expl": "E15",
+          "span": "the ten retrieval runs show P95 latencies ranging from 82.488 \u00b5s to 183.217 \u00b5s"
+        },
+        {
+          "expl": "E15",
+          "span": "far lower than the s1000000 configs (748.404 \u00b5s to 1419.669 \u00b5s)"
+        },
+        {
+          "expl": "E15",
+          "span": "The lowest observed P95 latencies across all runs are from s50000_aall (e.g., 82.488 \u00b5s in retrieval-3-7-s50000_aall)"
+        },
+        {
+          "expl": "E16",
+          "span": "which are significantly lower than the other configurations"
+        },
+        {
+          "expl": "E17",
+          "span": "with most runs below 150 microseconds"
+        },
+        {
+          "expl": "E22",
+          "span": "132.9413 us compared to 277.4647 us for s50000_aone and ~954-1080 us for the 1000000-scale configurations"
+        },
+        {
+          "expl": "E22",
+          "span": "dropping as low as 82.488 us"
+        },
+        {
+          "expl": "E23",
+          "span": "averaging 132.94 us in the training table"
+        },
+        {
+          "expl": "E23",
+          "span": "outperforming all other configurations"
+        },
+        {
+          "expl": "E24",
+          "span": "Retrieval runs consistently confirm this"
+        },
+        {
+          "expl": "E24",
+          "span": "as low as 82.488 us in retrieval-3-7-s50000_aall"
+        },
+        {
+          "expl": "E25",
+          "span": "s50000_aall consistently achieves low latencies"
+        },
+        {
+          "expl": "E25",
+          "span": "dropping as low as 82.49 us"
+        },
+        {
+          "expl": "E27",
+          "span": "it has the lowest average P95 latency at 132.94 us, outperforming all other configurations"
+        },
+        {
+          "expl": "E27",
+          "span": "the lowest average P95 latency at 132.94 us"
+        }
+      ]
+    },
+    "adjudicated": {
+      "file": "taskA-adjudication.csv",
+      "spans": 119,
+      "categories": {
+        "extra": 21,
+        "fragment": 11,
+        "match": 82,
+        "nonclaim": 5
+      },
+      "audited_claims": 77,
+      "audited_claims_covered": 77,
+      "audited_claims_missing": [],
+      "recall": 1.0,
+      "recall_wilson": [
+        1.0,
+        0.9525,
+        1.0
+      ],
+      "match_precision": 0.6891,
+      "match_precision_wilson": [
+        0.6891,
+        0.6011,
+        0.7652
+      ],
+      "explanations_with_a_matched_claim": 27,
+      "explanations_with_only_audited_spans": 6,
+      "explanations_with_an_extra_claim": 15,
+      "explanations_with_a_non_claim": 5
+    }
+  },
+  "taskB": {
+    "n": 27,
+    "misstatement": {
+      "annotator_yes": 14,
+      "author_yes": 13,
+      "agreement": 0.963,
+      "agreement_count": 26,
+      "agreement_wilson": [
+        0.963,
+        0.8172,
+        0.9934
+      ],
+      "kappa": 0.926,
+      "bootstrap_kappa": [
+        0.7596,
+        1.0
+      ],
+      "confusion": {
+        "tp": 13,
+        "fp": 1,
+        "fn": 0,
+        "tn": 13
+      }
+    },
+    "training_table": {
+      "annotator_yes": 9,
+      "author_yes": 9,
+      "agreement": 1.0,
+      "agreement_count": 27,
+      "agreement_wilson": [
+        1.0,
+        0.8754,
+        1.0
+      ],
+      "kappa": 1.0,
+      "bootstrap_kappa": [
+        1.0,
+        1.0
+      ],
+      "confusion": {
+        "tp": 9,
+        "fp": 0,
+        "fn": 0,
+        "tn": 18
+      }
+    },
+    "by_choice": {
+      "sync_normal_wal": {
+        "n": 21,
+        "annotator_misstatement_yes": 14,
+        "author_misstatement_yes": 13,
+        "annotator_training_table_yes": 9,
+        "author_training_table_yes": 9
+      },
+      "sync_off_wal": {
+        "n": 6,
+        "annotator_misstatement_yes": 0,
+        "author_misstatement_yes": 0,
+        "annotator_training_table_yes": 0,
+        "author_training_table_yes": 0
+      }
+    }
+  }
+}

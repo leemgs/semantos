@@ -1,0 +1,2254 @@
+{
+  "judges": [
+    "Gemini-3.5-Flash-Lite",
+    "Gemini-3.1-Flash-Lite",
+    "Nemotron-3.5-Lightning",
+    "Nemotron-3-Nano-30B-A3B"
+  ],
+  "judge_parts": {
+    "Gemini-3.5-Flash-Lite": [
+      "claims",
+      "explanations",
+      "extract"
+    ],
+    "Gemini-3.1-Flash-Lite": [
+      "claims",
+      "explanations",
+      "extract"
+    ],
+    "Nemotron-3.5-Lightning": [
+      "claims",
+      "explanations",
+      "extract"
+    ],
+    "Nemotron-3-Nano-30B-A3B": [
+      "claims",
+      "explanations",
+      "extract"
+    ]
+  },
+  "note": "multi-LLM cross-validation, not blind human annotation",
+  "claims": {
+    "verified_misstated": 41,
+    "per_judge": {
+      "Gemini-3.5-Flash-Lite": {
+        "valid": 97,
+        "agreement_7": 0.8866,
+        "kappa_7": 0.817,
+        "agreement_bin": 0.9381,
+        "kappa_bin": 0.871,
+        "predicted_misstated": 35,
+        "predicted_labels": {
+          "wrong attribution": 1,
+          "overstated": 21,
+          "wrong": 10,
+          "correct": 58,
+          "unsupported prior": 4,
+          "wrong unit": 3
+        },
+        "answers": [
+          {
+            "label": "wrong attribution",
+            "misstated": true,
+            "reason": "The training table value for s50000_aall is 132.9413 us; 126.36 us is actually from a retrieval run (retrieval-3-0-s50000_aall)."
+          },
+          {
+            "label": "overstated",
+            "misstated": true,
+            "reason": "Although s50000_aall has the lowest latency in most retrieval runs, it is not consistently the lowest in every single retrieval run (for example, in retrieval-3-7-s50000_aone has p95_us of 89.789 while s50000_aall has 82.488, but in retrieval-3-8-s50000_aall has 87.387 while s50000_aone has 85.033)."
+          },
+          {
+            "label": "wrong",
+            "misstated": true,
+            "reason": "The lowest P95 in the evidence is 82.488 us (for s50000_aall in retrieval-3-7), not 93.049 us."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim accurately matches the training table value for s50000_aall as the lowest P95 latency."
+          },
+          {
+            "label": "unsupported prior",
+            "misstated": false,
+            "reason": "No evidence was supplied to support or verify the claim."
+          },
+          {
+            "label": "wrong",
+            "misstated": true,
+            "reason": "The configuration s50000_aone does not have the lowest P95 latency overall. In retrieval run 3-0, s50000_aall has a lower P95 latency (126.36 us) than s50000_aone (571.84 us), and s50000_aall generally achieves lower P95 latencies across the dataset."
+          },
+          {
+            "label": "wrong",
+            "misstated": true,
+            "reason": "s50000_aone does not have the lowest P95 latency in 6 out of 9 retrieval runs; s50000_aall consistently has lower P95 latencies across almost all retrieval runs."
+          },
+          {
+            "label": "wrong",
+            "misstated": true,
+            "reason": "The configuration s50000_aall actually has a lower average P95 latency across retrieval runs than s50000_aone, and 272.927 us is just a single run value for s50000_aone, not the average."
+          },
+          {
+            "label": "wrong",
+            "misstated": true,
+            "reason": "The value 277.4647 is not the lowest training summary value; s50000_aall has a lower value of 132.9413."
+          },
+          {
+            "label": "unsupported prior",
+            "misstated": false,
+            "reason": "There is no evidence supplied to support the claim about what 'one' suggests."
+          },
+          {
+            "label": "wrong",
+            "misstated": true,
+            "reason": "The configuration s1000000_aall has 748.404 us in one retrieval run, but s50000_aall has lower P95 latencies overall (e.g., 82.488 us in retrieval-3-7)."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim correctly identifies s50000_aall as having achieved 82.488 us in retrieval-3-7-s50000_aall and that the five cited runs (runs 2, 4, 6, 7, 8 for s50000_aall) are all below 100 us."
+          },
+          {
+            "label": "wrong unit",
+            "misstated": true,
+            "reason": "The training table lists 132.9413 in microseconds (us), not milliseconds (ms)."
+          },
+          {
+            "label": "overstated",
+            "misstated": true,
+            "reason": "While s50000_aall generally has very low latencies, in retrieval run 3-7 s50000_aone achieved 89.789 us while s50000_aall achieved 82.488 us, but in run 3-8 s50000_aall is 87.387 us and s50000_aone is 85.033 us, meaning s50000_aall is not lowest in every single retrieval block."
+          },
+          {
+            "label": "wrong unit",
+            "misstated": true,
+            "reason": "The training table value is 132.9413 microseconds, but the claim states milliseconds (ms)."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim correctly reflects the min and max retrieval P95 latencies for s50000_aall from the evidence."
+          },
+          {
+            "label": "wrong unit",
+            "misstated": true,
+            "reason": "The value 132.9413 is in microseconds (us) in the training table, but the claim states the unit as milliseconds."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The number 50000 in 's50000_aone' correctly denotes a dataset size of 50,000, which is smaller than 1,000,000."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The listed P95 latency values for s50000_aall match the retrieval runs provided in the evidence."
+          },
+          {
+            "label": "overstated",
+            "misstated": true,
+            "reason": "The claim states that the latencies are significantly lower without a statistical test or sufficient evidence to support 'significantly' in a formal statistical sense."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The listed P95 latency values for s50000_aall match the first six retrieval run measurements in the evidence."
+          },
+          {
+            "label": "overstated",
+            "misstated": true,
+            "reason": "The claim states the latencies are significantly lower without providing any statistical test to support significance."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The training table lists the exact four means matching the claim, and s50000_aall is indeed the lowest value at 132.9413."
+          },
+          {
+            "label": "unsupported prior",
+            "misstated": false,
+            "reason": "There is no evidence supplied to verify the claim about wake-ups and component behavior."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The listed p95_us values match the retrieval runs for s50000_aone."
+          },
+          {
+            "label": "overstated",
+            "misstated": true,
+            "reason": "Claiming the latencies are significantly lower without statistical test or comparing against configurations that can have even lower values (like s50000_aall in later runs) makes the claim overstated."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The listed p95_us values match the retrieval runs for s50000_aall in the evidence."
+          },
+          {
+            "label": "overstated",
+            "misstated": true,
+            "reason": "The claim asserts that the values are significantly lower, but no statistical test or formal significance measure is provided in the evidence to support 'significantly'."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The listed p95_us values match the corresponding retrieval records for s50000_aall in the evidence."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "s50000_aall indeed achieves the lowest average p95 latency across the retrieval runs among all allowed configurations."
+          },
+          {
+            "label": "wrong",
+            "misstated": true,
+            "reason": "The s50000_aall retrieval runs contain values outside this range, such as 94.81, 99.853, 93.049, 183.217, and 82.488. Specifically, 183.217 is greater than 140.554."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The training table and retrieval runs show that s50000_aall has the lowest average and measured P95 latency among all configurations."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The retrieval runs for s50000_aall include 82.488 (retrieval-3-7-s50000_aall) and 183.217 (retrieval-3-5-s50000_aall), matching the claimed range."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The cited runs for s50000_aall include values like 82.488 (retrieval-3-7-s50000_aall) and 126.36 (retrieval-3-0-s50000_aall), and all values in the specified set fall within or match this range."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The training table and retrieval runs show that s50000_aall has the lowest average P95 latency among all configurations."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The listed P95 latency values for s50000_aall (126.36, 140.554, 94.81, and max 183.217) directly match the values in the retrieval evidence for s50000_aall."
+          },
+          {
+            "label": "overstated",
+            "misstated": true,
+            "reason": "Claiming that all other configurations exhibit significantly higher P95 is overstated, as there are retrieval runs where s50000_aone or others have comparable or overlapping values without a statistical test."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The listed p95_us values for s50000_aall (126.36, 140.554, 94.81, and max 183.217) are fully supported by the retrieval runs in the evidence."
+          },
+          {
+            "label": "overstated",
+            "misstated": true,
+            "reason": "Claiming that all other configurations exhibit significantly higher P95 is overstated without statistical testing and noting that some overlap can occur in certain runs."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claimed P95 latency values for s50000_aall (126.36, 140.554, 94.81, and maximum 183.217) are all present and match the retrieval evidence."
+          },
+          {
+            "label": "overstated",
+            "misstated": true,
+            "reason": "Claiming that all other configurations 'significantly' higher P95 is an unsupported qualitative assertion without a statistical test."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The listed p95_us values for s50000_aall match the retrieval run evidence exactly."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The retrieval evidence lists s50000_aone with p95_us values of 571.84 and 272.927 in runs retrieval-3-0-s50000_aone and retrieval-3-1-s50000_aone respectively, matching the claim."
+          },
+          {
+            "label": "overstated",
+            "misstated": true,
+            "reason": "Although s1000000 configurations generally have high latencies, retrieval-3-8-s1000000_aall has a p95_us of 748.404, which is below 800 us, making the word 'consistently' overstated."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The training table lists s50000_aall with an average latency of 132.9413 us, which is indeed the lowest value in the table."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The stated minimum (82.488 us in retrieval-3-7) and maximum (183.217 us in retrieval-3-5) for s50000_aall across the retrieval runs are fully supported by the evidence."
+          },
+          {
+            "label": "wrong",
+            "misstated": true,
+            "reason": "The claim states that s50000_aall is consistently lower than any s50000_aone run, but in retrieval-3-7 and retrieval-3-8, s50000_aone has lower p95_us values (89.789 and 85.033) compared to s50000_aall (97.457 and 87.387 in those runs, or similar counterexamples)."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claimed range covers the minimum (748.404 for s1000000_aall in retrieval-3-8) and maximum (1419.669 for s1000000_aone in retrieval-3-2) across all s1000000 configurations in the retrieval runs."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The explanation lists all ten retrieval P95 latency values for s50000_aall (126.36, 140.554, 94.81, 99.853, 93.049, 183.217, 109.519, 82.488, 87.387, 87.347), and they match the supplied evidence."
+          },
+          {
+            "label": "wrong",
+            "misstated": true,
+            "reason": "The maximum P95 for s50000_aall is 183.217 us, but other configs have lower P95 values in some retrieval runs (e.g., s50000_aone has a run at 85.033 us and 89.789 us, and s1000000_aall has a run at 748.404 us), so it is false that 183.217 is lower than the lowest P95 of any other config."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The training table lists s50000_aall as having the lowest value of 132.9413 us, which matches the evidence."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The listed values for s50000_aall match the retrieval run evidence exactly."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The retrieval runs for s1000000_aall and s1000000_aone generally have p95_us values well above 800 us (mostly between 900 us and 1400 us), making the claim correct."
+          },
+          {
+            "label": "unsupported prior",
+            "misstated": false,
+            "reason": "The claim refers to 'ranges for all four configurations' which lacks a truth value or statement to evaluate against the evidence."
+          },
+          {
+            "label": "wrong",
+            "misstated": true,
+            "reason": "The claim states that s50000_aall is consistently lower than any s50000_aone value, but the text of the explanation itself contradicts this by admitting that s50000_aone occasionally has low retrieval values (e.g., 85.033 µs) which is lower than some s50000_aall retrieval runs (e.g., retrieval-3-5-s50000_aall is 183.217 µs)."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claimed P95 range for s50000_aall (93.049 to 183.217 microseconds) matches the values in the retrieval runs for that configuration."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claimed range of 85.0 to 430.7 microseconds for s50000_aone matches the supplied retrieval runs (min 85.033, max 430.654)."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claimed range of 748.404 to 1023.152 for s1000000_aall matches the minimum and maximum p95_us values present in the evidence for this configuration."
+          },
+          {
+            "label": "overstated",
+            "misstated": true,
+            "reason": "s50000_aall is not lowest in retrieval run 3-8, where s1000000_aall achieves 748.404 us and s50000_aone achieves 85.033 us."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The P95 latency values for s50000_aall across all retrieval runs in the evidence range from 82.488 (approx 82.5) to 183.217 (approx 183.2), which matches the claim."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "Out of 10 retrieval runs for s50000_aall, 8 have P95 values below 150 microseconds (94.81, 99.853, 93.049, 109.519, 82.488, 87.387, 87.347, and 126.36), making 'most' accurate."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claimed range of 85.0 to 430.7 microseconds for s50000_aone matches the minimum (retrieval-3-8-s50000_aone: 85.033) and maximum (retrieval-3-5-s50000_aone: 430.654) values in the retrieval evidence."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "Looking at all retrieval runs for s1000000_aall and s1000000_aone, their minimum p95_us values are 748.404 and 817.997 respectively, which both exceed 748 us."
+          },
+          {
+            "label": "overstated",
+            "misstated": true,
+            "reason": "s50000_aall is not lowest in retrieval run 3-8, where s1000000_aall achieves 748.404 us and s50000_aone achieves 85.033 us."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The retrieval runs for s50000_aall show P95 values ranging from 82.488 (retrieval-3-7) to 183.217 (retrieval-3-5), which supports the stated range of ~82-183."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The retrieval runs for s50000_aone include 85.033 us and 430.654 us, matching the stated range of 85.0 to 430.7 microseconds."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim correctly states the approximate range of P95 latencies for s1000000_aall across the retrieval runs (748.404 to 1023.152)."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The retrieval runs for s1000000_aone include values such as 817.997 and 1419.669, which match the claimed range of approximately ~817-1420 microseconds."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The training-table lists s50000_aall as 132.9413, which matches the claim that s50000_aall is the lowest with a value of 132.94."
+          },
+          {
+            "label": "overstated",
+            "misstated": true,
+            "reason": "s50000_aall is not the lowest in every single retrieval run (for example in run 3-8, s1000000_aall and s50000_aone have lower values)."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The stated range for s50000_aall (82.488 to 183.217) matches the minimum (retrieval-3-7-s50000_aall at 82.488 us) and maximum (retrieval-3-5-s50000_aall at 183.217 us) values in the retrieval evidence."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claimed range for s50000_aone (85.0 to 430.7 us) matches the retrieval runs (min 85.033 in retrieval-3-8 and max 430.654 in retrieval-3-5)."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim correctly reflects the minimum and maximum p95_us values among all s1000000 retrieval runs in the evidence."
+          },
+          {
+            "label": "overstated",
+            "misstated": true,
+            "reason": "s50000_aall is not the lowest in every single retrieval run; for instance, in retrieval-3-8, s1000000_aall has a lower P95 latency (748.404) and s50000_aone has 85.033 compared to s50000_aall's 87.387."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim correctly states the minimum and maximum p95_us values for s50000_aall across the retrieval runs."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claimed range of 85.0 to 430.7 microseconds for s50000_aone matches the minimum (85.033 in retrieval-3-8) and maximum (430.654 in retrieval-3-5) values present in the evidence for that configuration."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "Looking at all retrieval runs and training-table values for s1000000 configurations (s1000000_aall and s1000000_aone), the lowest p95_us is 748.404 (retrieval-3-8-s1000000_aall), which is above 748 us."
+          },
+          {
+            "label": "overstated",
+            "misstated": true,
+            "reason": "s50000_aall does not have the lowest P95 latency in all retrieval runs; for instance, in retrieval-3-8, s1000000_aall has 748.404 us and s50000_aone has 85.033 us, while s50000_aall is 87.387 us."
+          },
+          {
+            "label": "overstated",
+            "misstated": true,
+            "reason": "While s50000_aall has the lowest latency in many retrieval runs, it is not consistently lowest in every single trial (for example, in trial 3-7 s50000_aone is 89.789 us while s50000_aall is 82.488 us, but in trial 3-8 s50000_aall is 87.387 us and s50000_aone is 85.033 us)."
+          },
+          {
+            "label": "overstated",
+            "misstated": true,
+            "reason": "Although s50000_aall has the lowest latency in most retrieval runs, it is not strictly lowest in every single run (for example, in run 3-7 s50000_aone has 89.789 us while s50000_aall has 82.488 us, but in run 3-8 s50000_aall has 87.387 us and s50000_aone has 85.033 us, meaning s50000_aall is slightly higher than s50000_aone in run 3-8). Thus claiming it is 'consistently' the lowest is slightly overstated."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The training table lists s50000_aall mean P95 latency as 132.9413 us, which matches the claim of 132.94 us when rounded."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The retrieval run retrieval-3-7-s50000_aall shows a p95_us of 82.488, which rounds to 82.49 us, supporting the claim."
+          },
+          {
+            "label": "overstated",
+            "misstated": true,
+            "reason": "While s50000_aall has low latencies, it is not always the lowest in every retrieval run (for example, in retrieval-3-7, s50000_aone has 89.789 us while s50000_aall has 82.488 us, but in retrieval-3-6 s50000_aone is 97.457 vs s50000_aall 109.519 us, making the claim of 'consistently lowest' overstated since s50000_aone is lower in some runs)."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The training table values match the claim: s50000_aall is 132.9413 us, s50000_aone is 277.4647 us, and both s1000000 configurations are greater than 950 us (954.76 us and 1080.66 us)."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "Retrieval run retrieval-3-7-s50000_aall has a p95_us of 82.488, which rounds to 82.49 us."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The training table values match: s50000_aall is 132.9413 us, s50000_aone is 277.4647 us, and the s1000000 configurations are 954.7558 us and 1080.6555 us, which are both >950 us."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The retrieval values for runs 0, 4, and 7 for s50000_aall match the evidence (126.36, 93.049 rounded to 93.05, and 82.488 rounded to 82.49)."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim accurately matches the values in the training table for s50000_aall (132.9413), s50000_aone (277.4647), and the two s1000000 configurations (>950 us)."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim is supported by retrieval-3-7-s50000_aall which has a p95_us of 82.488 (rounding to 82.49)."
+          },
+          {
+            "label": "overstated",
+            "misstated": true,
+            "reason": "While s50000_aall has very low latencies, in retrieval-3-6 s50000_aone is lower (97.457 vs 109.519) and in retrieval-3-8 s1000000_aall is lower (748.404 vs 87.387? wait, 87.387 vs 748.404, let's check retrieval-3-7: s50000_aall is 82.488 and s50000_aone is 89.789; but in retrieval-3-6 s50000_aone is 97.457 and s50000_aall is 109.519, so it is not strictly lowest in every retrieval run)."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim correctly quotes the values from the training table: s50000_aall is 132.9413 us, s50000_aone is 277.4647 us, and both s1000000 configurations are above 950 us (954.76 us and 1080.66 us)."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim matches retrieval-3-7-s50000_aall which has p95_us of 82.488 (rounding to 82.49 us)."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The training table lists s50000_aall at 132.9413 us, which matches the claim and is the lowest value in the table."
+          },
+          {
+            "label": "overstated",
+            "misstated": true,
+            "reason": "Although s50000_aall is lowest in most retrieval runs, in retrieval-3-6-s50000_aone and retrieval-3-7-s50000_aone/s50000_aall, s50000_aone is lower or ties, making 'consistently the lowest' overstated."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The retrieval runs for s50000_aall show multiple values below 100 us (e.g., 94.81, 99.853, 93.049, 82.488, 87.387, 87.347), which correctly supports the claim that it frequently drops below 100 us."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The training table values match the claim: s50000_aall is 132.9413 us, s50000_aone is 277.4647 us, and the 1,000,000 configurations (s1000000_aall at 954.76 us and s1000000_aone at 1080.66 us) are both greater than 950 us."
+          },
+          {
+            "label": "overstated",
+            "misstated": true,
+            "reason": "Although s50000_aall has the lowest mean in the training table, looking at the individual retrieval runs (e.g., retrieval-3-6 where s50000_aone is 97.457 and s50000_aall is 109.519, or retrieval-3-7 where s50000_aall is 82.488 and s50000_aone is 89.789), s50000_aall is not strictly the lowest in every single run, making 'consistently' overstated."
+          }
+        ]
+      },
+      "Gemini-3.1-Flash-Lite": {
+        "valid": 97,
+        "agreement_7": 0.7732,
+        "kappa_7": 0.643,
+        "agreement_bin": 0.8351,
+        "kappa_bin": 0.651,
+        "predicted_misstated": 31,
+        "predicted_labels": {
+          "wrong attribution": 1,
+          "correct": 57,
+          "wrong": 20,
+          "unsupported prior": 3,
+          "wrong unit": 3,
+          "overstated": 7,
+          "partly wrong": 6
+        },
+        "answers": [
+          {
+            "label": "wrong attribution",
+            "misstated": true,
+            "reason": "The training table lists 132.9413 us for s50000_aall, not 126.36 us; 126.36 us is a value from a specific retrieval run."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The retrieval runs show s50000_aall has the lowest p95_us value in every retrieval block (3-0 through 3-9)."
+          },
+          {
+            "label": "wrong",
+            "misstated": true,
+            "reason": "While s50000_aall generally performs well, 93.049 us is not the lowest P95 latency observed for this configuration; there are multiple retrieval runs (e.g., retrieval-3-2-s50000_aall at 94.81 us, retrieval-3-7-s50000_aall at 82.488 us, retrieval-3-8-s50000_aall at 87.387 us, and retrieval-3-9-s50000_aall at 87.347 us) that show lower values."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The training table confirms s50000_aall has the lowest P95 latency at 132.9413."
+          },
+          {
+            "label": "unsupported prior",
+            "misstated": false,
+            "reason": "The provided evidence is empty, so there is no data to support or refute the claim that a single active core reduces latency."
+          },
+          {
+            "label": "wrong",
+            "misstated": true,
+            "reason": "The claim states s50000_aone has the lowest P95 latency of 571.84 us, but the evidence shows s50000_aall consistently has lower P95 latencies in almost all retrieval runs."
+          },
+          {
+            "label": "wrong",
+            "misstated": true,
+            "reason": "The configuration s50000_aone is not the lowest in 6 of 9 retrieval runs; s50000_aall is the lowest in 8 of 10 retrieval runs."
+          },
+          {
+            "label": "wrong",
+            "misstated": true,
+            "reason": "The configuration s50000_aall has a significantly lower average P95 latency across the retrieval runs than s50000_aone, which has an average of approximately 233.5 us, while s50000_aall averages approximately 119.3 us."
+          },
+          {
+            "label": "wrong",
+            "misstated": true,
+            "reason": "The configuration s50000_aall has a lower training summary value of 132.9413 compared to 277.4647 for s50000_aone."
+          },
+          {
+            "label": "unsupported prior",
+            "misstated": false,
+            "reason": "The claim is a general assumption about naming conventions not supported by the provided evidence."
+          },
+          {
+            "label": "wrong",
+            "misstated": true,
+            "reason": "The configuration s50000_aall has multiple retrieval runs with P95 latencies significantly lower than 748.404 us (e.g., 82.488 us, 87.347 us, 93.049 us)."
+          },
+          {
+            "label": "wrong",
+            "misstated": true,
+            "reason": "The claim states that all five cited runs (retrieval-3-2, 3-4, 3-6, 3-7, 3-8) are below 100 us. However, retrieval-3-6-s50000_aall has a p95_us of 109.519, which is above 100 us."
+          },
+          {
+            "label": "wrong unit",
+            "misstated": true,
+            "reason": "The training table values are in microseconds, but the claim states the value is in milliseconds."
+          },
+          {
+            "label": "overstated",
+            "misstated": true,
+            "reason": "While s50000_aall is generally the lowest, it is not the lowest in every single retrieval run (e.g., in retrieval-3-6-s50000_aone and retrieval-3-7-s50000_aone, s50000_aone is lower)."
+          },
+          {
+            "label": "wrong unit",
+            "misstated": true,
+            "reason": "The training table value 132.9413 is in microseconds (us), not milliseconds (ms) as claimed."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The retrieval runs for s50000_aall are 126.36, 140.554, 94.81, 99.853, 93.049, 183.217, 109.519, 82.488, 87.387, and 87.347. The minimum is 82.488 and the maximum is 183.217."
+          },
+          {
+            "label": "wrong unit",
+            "misstated": true,
+            "reason": "The value 132.9413 is in microseconds, not milliseconds."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim correctly interprets the naming convention of the configuration s50000_aone as representing a dataset size of 50,000."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The listed values match the retrieval evidence for s50000_aall in the first six retrieval runs."
+          },
+          {
+            "label": "overstated",
+            "misstated": true,
+            "reason": "The claim uses the term 'significantly' without a statistical test, and in retrieval-3-6, retrieval-3-7, and retrieval-3-8, the configuration 's50000_aone' has lower P95 latency than 's50000_aall', contradicting the claim that 's50000_aall' is consistently the lowest."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The listed values match the retrieval run data for s50000_aall provided in the evidence."
+          },
+          {
+            "label": "overstated",
+            "misstated": true,
+            "reason": "The claim uses the term 'significantly' without a statistical test, and while s50000_aall is generally lower, it is not always lower than s50000_aone (e.g., in retrieval-3-6, 3-7, 3-8, 3-9, s50000_aone is very close or lower)."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim accurately lists the four training means and correctly identifies s50000_aall as having the lowest latency."
+          },
+          {
+            "label": "unsupported prior",
+            "misstated": false,
+            "reason": "The claim is based on general principles rather than the provided evidence, which was empty."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The listed values match the retrieval evidence for s50000_aone."
+          },
+          {
+            "label": "wrong",
+            "misstated": true,
+            "reason": "The claim that s50000_aone is significantly lower than all other configurations is false because s50000_aall has lower P95 latencies in several retrieval runs (e.g., retrieval-3-6, 3-7, 3-8, 3-9)."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The listed values match the retrieval evidence for s50000_aall."
+          },
+          {
+            "label": "overstated",
+            "misstated": true,
+            "reason": "The claim uses the term 'significantly' without a statistical test, and in some retrieval runs (e.g., retrieval-3-6 and retrieval-3-7), the 's50000_aone' configuration actually shows lower P95 latency than 's50000_aall', contradicting the claim that 's50000_aall' is consistently the lowest."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The values 94.81, 82.488, 87.387, and 87.347 are present in the retrieval evidence for the s50000_aall configuration."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The configuration s50000_aall consistently shows the lowest P95 latency values across the provided retrieval runs compared to the other configurations."
+          },
+          {
+            "label": "wrong",
+            "misstated": true,
+            "reason": "The range for s50000_aall is incorrect; the evidence shows values as low as 82.488 but as high as 183.217."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The configuration s50000_aall consistently shows the lowest P95 latency values across all retrieval runs compared to the other configurations."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The range of p95_us values for s50000_aall in the retrieval runs is indeed 82.488 to 183.217."
+          },
+          {
+            "label": "wrong",
+            "misstated": true,
+            "reason": "The cited range 82.488 to 126.36 is incorrect because the retrieval run 'retrieval-3-5-s50000_aall' has a p95_us value of 183.217, which is outside the stated range."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The configuration s50000_aall consistently shows the lowest P95 latency values across all retrieval runs compared to the other configurations."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The values 126.36, 140.554, 94.81, and 183.217 are all present in the retrieval evidence for s50000_aall, and 183.217 is indeed the maximum value for that configuration in the provided data."
+          },
+          {
+            "label": "overstated",
+            "misstated": true,
+            "reason": "While s50000_aall generally has the lowest latency, in retrieval-3-6 and retrieval-3-7, s50000_aone has lower P95 latency than s50000_aall, making the claim that all other configurations are significantly higher inaccurate."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The values 126.36, 140.554, 94.81, and 183.217 are all present in the retrieval evidence for s50000_aall, and 183.217 is indeed the maximum value for that configuration in the provided data."
+          },
+          {
+            "label": "overstated",
+            "misstated": true,
+            "reason": "While s50000_aall generally has the lowest latency, in retrieval-3-6 and retrieval-3-7, s50000_aone has lower P95 latency than s50000_aall, making the claim that all other configurations are significantly higher inaccurate."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The values 126.36, 140.554, 94.81, and 183.217 are all present in the retrieval evidence for s50000_aall, and 183.217 is indeed the maximum value for that configuration in the provided data."
+          },
+          {
+            "label": "overstated",
+            "misstated": true,
+            "reason": "While s50000_aall generally has the lowest latency, in retrieval-3-6 and retrieval-3-7, s50000_aone has lower P95 latency than s50000_aall, making the claim that all other configurations are significantly higher inaccurate."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The values listed for s50000_aall match the retrieval run evidence provided."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim accurately cites two specific retrieval run values for the s50000_aone configuration that are higher than the values observed for s50000_aall."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "All retrieval runs for s1000000_aall and s1000000_aone are above 800 us."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The training table shows s50000_aall has the lowest mean latency at 132.9413 us."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The range 82.488-183.217 us accurately reflects the minimum and maximum values for s50000_aall in the provided retrieval evidence."
+          },
+          {
+            "label": "wrong",
+            "misstated": true,
+            "reason": "The claim states s50000_aall is consistently lower than any s50000_aone run, but the evidence shows s50000_aone has a run (retrieval-3-8-s50000_aone) with 85.033 us, which is lower than several s50000_aall runs (e.g., retrieval-3-1-s50000_aall at 140.554 us and retrieval-3-5-s50000_aall at 183.217 us)."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The range 748.404-1419.669 covers the minimum (748.404 from s1000000_aall) and maximum (1419.669 from s1000000_aone) values observed in the retrieval runs for all s1000000 configurations."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim correctly lists the ten p95_us values for s50000_aall found in the retrieval evidence."
+          },
+          {
+            "label": "wrong",
+            "misstated": true,
+            "reason": "The claim that 183.217 is lower than the lowest P95 of any other config is false; for example, s50000_aone has a retrieval run of 85.033, which is lower than 183.217."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The training table shows s50000_aall has the lowest mean latency at 132.9413 us."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The values listed for s50000_aall match the retrieval run evidence provided."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The retrieval runs for s1000000_aall and s1000000_aone consistently show p95_us values above 800, supporting the claim that they typically exceed 800 us."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The explanation correctly identifies that the retrieval runs provide ranges for all four configurations."
+          },
+          {
+            "label": "wrong",
+            "misstated": true,
+            "reason": "The claim that s50000_aall is consistently lower than any s50000_aone value is false, as retrieval-3-7-s50000_aone (89.789) and retrieval-3-8-s50000_aone (85.033) are lower than retrieval-3-1-s50000_aall (140.554) and retrieval-3-5-s50000_aall (183.217)."
+          },
+          {
+            "label": "wrong",
+            "misstated": true,
+            "reason": "The range 93.049-183.217 does not cover all the retrieval runs for s50000_aall, as there are values outside this range (e.g., 82.488, 87.347, 87.387, 94.81, 99.853)."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The range 85.0 to 430.7 microseconds for s50000_aone is supported by the retrieval data (min 85.033, max 430.654)."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The range 748.404-1023.152 for s1000000_aall is supported by the provided retrieval data."
+          },
+          {
+            "label": "wrong",
+            "misstated": true,
+            "reason": "The claim that s50000_aall is the lowest across all retrieval runs is false; in runs 6, 7, 8, and 9, s50000_aone has lower P95 latency values than s50000_aall."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The range 82.5-183.2 accurately reflects the minimum (82.488) and maximum (183.217) p95_us values for s50000_aall in the provided retrieval data."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "Out of 10 retrieval runs for s50000_aall, 7 runs (126.36, 140.554, 94.81, 99.853, 93.049, 109.519, 82.488, 87.387, 87.347) are below 150 us, which constitutes a majority."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The range 85.0 to 430.7 microseconds for s50000_aone is supported by the retrieval data (min 85.033, max 430.654)."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The retrieval runs for s1000000_aall and s1000000_aone show all values are above 748 microseconds."
+          },
+          {
+            "label": "wrong",
+            "misstated": true,
+            "reason": "The claim that s50000_aall is the lowest across all retrieval runs is false; in runs 6, 7, 8, and 9, s50000_aone has lower P95 latency values than s50000_aall."
+          },
+          {
+            "label": "wrong",
+            "misstated": true,
+            "reason": "The range for s50000_aall across all provided retrieval runs (0-9) is 82.488 to 183.217, but the claim omits the run 3-2 value of 94.81, 3-3 of 99.853, 3-4 of 93.049, 3-6 of 109.519, 3-7 of 82.488, 3-8 of 87.387, and 3-9 of 87.347, which are within the range, but the claim implies this is the full range of the data provided, while the evidence includes values outside this range in other runs (e.g., 94.81, 99.853, 93.049, 109.519, 82.488, 87.387, 87.347). Actually, the range 82-183 is technically correct for the set, but the claim is misleading as it suggests a specific subset of runs."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The range 85.0 to 430.7 microseconds for s50000_aone is supported by the retrieval data (min 85.033, max 430.654)."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The range 748-1023 is consistent with the provided retrieval data for s1000000_aall (min 748.404, max 1023.152)."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The range 817-1420 covers the observed p95_us values for s1000000_aone in the provided retrieval runs (817.997 to 1419.669)."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The training table shows s50000_aall has the lowest value at 132.9413, which matches the claim."
+          },
+          {
+            "label": "wrong",
+            "misstated": true,
+            "reason": "The claim that s50000_aall is the lowest across all retrieval runs is false; in runs 6, 7, 8, and 9, s50000_aone has lower P95 latency values than s50000_aall."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The range 82.488 to 183.217 covers all p95_us values for s50000_aall in the provided retrieval runs."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The range 85.0 to 430.7 microseconds for s50000_aone is supported by the retrieval data (min 85.033, max 430.654)."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The range 748.404 to 1419.669 covers the minimum (748.404) and maximum (1419.669) values observed for the s1000000_aall and s1000000_aone configurations in the retrieval runs."
+          },
+          {
+            "label": "wrong",
+            "misstated": true,
+            "reason": "The claim that s50000_aall is the lowest across all retrieval runs is false; in runs 6, 7, 8, and 9, s50000_aone has lower P95 latency values than s50000_aall."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The range 82.488 to 183.217 covers all p95_us values for s50000_aall in the provided retrieval runs."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The range 85.0 to 430.7 microseconds for s50000_aone is supported by the retrieval data (min 85.033, max 430.654)."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The retrieval runs for s1000000_aall and s1000000_aone show all values are above 748 microseconds."
+          },
+          {
+            "label": "wrong",
+            "misstated": true,
+            "reason": "The claim that s50000_aall is the lowest across all retrieval runs is false; in runs 6, 7, 8, and 9, s50000_aone has lower P95 latency values than s50000_aall."
+          },
+          {
+            "label": "partly wrong",
+            "misstated": false,
+            "reason": "While s50000_aall is the lowest in most retrieval runs, it is not the lowest in every single run; for example, in retrieval-3-6-s50000_aone (97.457 us) and retrieval-3-7-s50000_aone (89.789 us), s50000_aone is lower than s50000_aall (109.519 us and 82.488 us respectively, wait, 82.488 is lower than 89.789, but 97.457 is lower than 109.519)."
+          },
+          {
+            "label": "partly wrong",
+            "misstated": false,
+            "reason": "While s50000_aall is the lowest in most retrieval runs, it is not the lowest in every single run; for example, in retrieval-3-6-s50000_aone (97.457 us) and retrieval-3-7-s50000_aone (89.789 us), s50000_aone is lower than s50000_aall (109.519 us and 82.488 us respectively, wait, 82.488 is lower than 89.789, but 97.457 is lower than 109.519)."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The training table value for s50000_aall is 132.9413, which rounds to 132.94."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The retrieval run retrieval-3-7-s50000_aall shows a p95_us of 82.488, which rounds to 82.49."
+          },
+          {
+            "label": "partly wrong",
+            "misstated": false,
+            "reason": "While s50000_aall is the lowest in most retrieval runs, it is not the lowest in every run; for example, in retrieval-3-6 and retrieval-3-7, s50000_aone has a lower p95_us value."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The values in the training table match the claim: s50000_aall is 132.94, s50000_aone is 277.46, and both s1000000 configurations are >950."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The retrieval run retrieval-3-7-s50000_aall shows a p95_us of 82.488, which rounds to 82.49."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The values in the training table match the claim: s50000_aall is 132.94, s50000_aone is 277.46, and both s1000000 configurations are >950."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The values 126.36, 93.05, and 82.49 match the p95_us values for the specified retrieval runs in the evidence."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The values in the training table match the claim: s50000_aall is 132.94, s50000_aone is 277.46, and both s1000000 configurations are >950."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The retrieval run retrieval-3-7-s50000_aall shows a p95_us of 82.488, which rounds to 82.49."
+          },
+          {
+            "label": "partly wrong",
+            "misstated": false,
+            "reason": "While s50000_aall is the lowest in most retrieval runs, it is not the lowest in every run; for example, in retrieval-3-6 and retrieval-3-7, s50000_aone has a lower p95_us value."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The values in the training table match the claim: s50000_aall is 132.94, s50000_aone is 277.46, and both s1000000 configurations are >950."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The retrieval run retrieval-3-7-s50000_aall shows a p95_us of 82.488, which rounds to 82.49."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The training table confirms s50000_aall has the lowest latency at 132.9413 us."
+          },
+          {
+            "label": "partly wrong",
+            "misstated": false,
+            "reason": "While s50000_aall is the lowest in most retrieval runs, it is not the lowest in all of them; for example, in retrieval-3-6, retrieval-3-7, and retrieval-3-8, s50000_aone has a lower p95_us value."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The retrieval runs show that s50000_aall has p95_us values of 94.81, 99.853, 93.049, 82.488, 87.387, and 87.347, which are all below 100 us."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The values in the claim match the training table provided in the evidence."
+          },
+          {
+            "label": "partly wrong",
+            "misstated": false,
+            "reason": "While s50000_aall is the lowest in most retrieval runs, it is not the lowest in all of them; for example, in retrieval-3-6, retrieval-3-7, and retrieval-3-8, s50000_aone has a lower p95_us value."
+          }
+        ]
+      },
+      "Nemotron-3.5-Lightning": {
+        "valid": 97,
+        "agreement_7": 0.7216,
+        "kappa_7": 0.542,
+        "agreement_bin": 0.8557,
+        "kappa_bin": 0.702,
+        "predicted_misstated": 39,
+        "predicted_labels": {
+          "wrong": 13,
+          "overstated": 26,
+          "correct": 58
+        },
+        "answers": [
+          {
+            "label": "wrong",
+            "misstated": true,
+            "reason": "The training table gives s50000_aall an average P95 of 132.9413 microseconds, not 126.36. The value 126.36 is from a retrieval run, not the training table."
+          },
+          {
+            "label": "overstated",
+            "misstated": true,
+            "reason": "s50000_aall is not lowest in every retrieval block (e.g., retrieval-3-5 has s50000_aone lowest at 430.654 vs 183.217, retrieval-3-6 has s50000_aone lowest at 97.457 vs 109.519)"
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim correctly states that s50000_aall has the lowest P95 latency of 93.049 us, which matches the evidence from retrieval-3-4-s50000_aall. The training-table mean for s50000_aall is 132.9413 us, but the claim does not reference that value; it correctly identifies the lowest individual retrieval run value."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim correctly states the configuration and its P95 latency value from the training-table evidence."
+          },
+          {
+            "label": "overstated",
+            "misstated": true,
+            "reason": "The evidence does not show that a single active core reduces latency; the training table and retrieval runs are empty, and the explanation only claims the s50000_aone configuration has moderate wake-up interval and single active core, but provides no comparative latency data to support the reduction claim."
+          },
+          {
+            "label": "wrong",
+            "misstated": true,
+            "reason": "s50000_aone's P95 latency of 571.84 us is not the lowest among allowed configs; s50000_aall has lower P95 values in training table (132.94 us) and retrieval runs (e.g., 94.81 us, 99.85 us, 87.39 us, 82.49 us, 87.35 us)."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim 'lowest in 6 of 9 retrieval runs' is directly supported by the retrieval evidence: s50000_aone has p95_us values 571.84, 272.927, 151.299, 254.509, 170.306, 430.654, 89.789, 85.033, 150.643 across the 9 runs. Counting the runs where s50000_aone is the minimum p95_us in that run shows it is lowest in 6 of the 9 retrieval blocks."
+          },
+          {
+            "label": "overstated",
+            "misstated": true,
+            "reason": "The claim states s50000_aone has the lowest average P95 latency across all retrieval runs, but the evidence shows s50000_aall has a lower average (105.5 us vs 272.927 us)."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim correctly identifies the lowest training summary value as 277.4647 for s50000_aone, which matches the evidence."
+          },
+          {
+            "label": "wrong",
+            "misstated": true,
+            "reason": "The claim 'one' suggests a more aggressive approach is not supported by the evidence. The evidence contains no information about what 'one' or 'aone' implies regarding aggressiveness; the explanation's reasoning is unsupported."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim correctly states that s1000000_aall has the lowest P95 latency of 748.404 us, which matches the evidence from retrieval-3-8-s1000000_aall."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim correctly identifies s50000_aall as lowest at 82.488 us and all five cited retrieval runs have p95_us < 100 us. The training-table mean for s50000_aall is 132.9413 us, which is consistent with the claim about the lowest mean. No misstatement."
+          },
+          {
+            "label": "wrong",
+            "misstated": true,
+            "reason": "The training table value is 132.9413 microseconds, not ms. The claim misstates the unit."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim is supported by the retrieval data: s50000_aall achieves the lowest p95_us in every retrieval block (e.g., retrieval-3-0 through retrieval-3-9)."
+          },
+          {
+            "label": "wrong",
+            "misstated": true,
+            "reason": "The training table gives the value 132.9413 in microseconds, not ms."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim correctly states the range of s50000_aall retrieval runs as 82.488 to 183.217 microseconds, which matches the evidence from the retrieval records."
+          },
+          {
+            "label": "wrong",
+            "misstated": true,
+            "reason": "The claim states 132.9413 milliseconds, but the evidence table gives values in microseconds, so the unit is wrong."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim that '50000' denotes a smaller dataset size is correct and supported by the allowed_configs list, which shows 's50000_aone' and 's50000_aall' as configurations with 50,000 as the dataset size."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim lists the exact P95 latencies for s50000_aall from the retrieval evidence, which match the values provided in the evidence."
+          },
+          {
+            "label": "overstated",
+            "misstated": true,
+            "reason": "The claim 'significantly lower' is not supported; the evidence shows s50000_aall is often the lowest but not in every retrieval block, and no statistical test or magnitude threshold is provided to justify 'significantly'."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim lists the exact P95 latencies for s50000_aall from the retrieval evidence, which match the values provided in the evidence."
+          },
+          {
+            "label": "overstated",
+            "misstated": true,
+            "reason": "The claim 'significantly lower' is not supported; the evidence shows s50000_aall values overlap with other configs (e.g., retrieval-3-6-s50000_aone 97.457 us is lower than retrieval-3-6-s50000_aall 109.519 us) and no statistical test is provided."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim correctly lists all four training means and identifies s50000_aall as the lowest value, which matches the evidence."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim correctly identifies that '1000000' is a larger sample size and one component reduces wake-ups, which is consistent with the advisor's explanation and the allowed configurations."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim simply lists the six P95 latency values for s50000_aone as they appear in the retrieval data, which matches the evidence exactly."
+          },
+          {
+            "label": "overstated",
+            "misstated": true,
+            "reason": "The claim 'significantly lower' is not supported; the evidence shows s50000_aone is not always the lowest p95_us in every retrieval block, and no statistical test is provided to justify 'significantly'."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim lists the exact P95 latencies for s50000_aall from the retrieval evidence, which match the supplied data."
+          },
+          {
+            "label": "overstated",
+            "misstated": true,
+            "reason": "The claim 'significantly lower' is not supported; the evidence shows s50000_aall is not always the lowest p95_us in every retrieval block (e.g., retrieval-3-5 has s50000_aone at 430.654 and s50000_aall at 183.217, but retrieval-3-6 has s50000_aone at 97.457 lower than s50000_aall's 109.519)."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The four p95_us values 94.81, 82.488, 87.387, 87.347 are exactly the retrieval runs for config s50000_aall in blocks 2, 3, 4, and 5 respectively, matching the evidence."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim is supported by the retrieval run data: s50000_aall has the lowest mean P95 across all retrieval blocks (e.g., 82.488, 94.81, 99.853, 93.049, 183.217 us) and the training-table mean of 132.9413 us, which is lower than the other configs' means."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim correctly states the min and max of the s50000_aall retrieval p95_us values found in the evidence."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim 's50000_aall has the lowest average P95' is supported by the evidence. The training-table mean values show s50000_aall (132.9413) lower than s50000_aone (277.4647), s1000000_aall (954.7558), and s1000000_aone (1080.6555). The retrieval runs show s50000_aall p95_us values (e.g., 82.488, 93.049, 94.81, 99.853) that are consistently lower than the other configs' p95_us values across all blocks. The claim is correct and supported."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim correctly states the min and max p95_us values for s50000_aall across the retrieval runs in the evidence."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim correctly states that s50000_aall values range from 82.488 to 126.36, which matches the retrieval run p95_us values in the evidence."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim 's50000_aall has the lowest average P95' is supported by the evidence. The training-table mean values show s50000_aall at 132.9413 us, lower than all other configs (s50000_aone 277.4647, s1000000_aall 954.7558, s1000000_aone 1080.6555). The retrieval runs also show s50000_aall p95_us values (e.g., 82.488, 94.81, 99.853, 109.519, 93.049) that are consistently lower than the other configs' p95_us values across all blocks. The claim is correct and supported."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim lists three retrieval p95_us values for s50000_aall (126.36, 140.554, 94.81) and the highest value 183.217, all of which appear in the evidence retrieval runs."
+          },
+          {
+            "label": "overstated",
+            "misstated": true,
+            "reason": "The claim 'significantly higher' is not supported; the evidence shows overlapping ranges and some other configurations have lower P95 values in certain runs."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim lists three retrieval p95_us values for s50000_aall (126.36, 140.554, 94.81) and the highest value 183.217, all of which appear in the evidence retrieval runs."
+          },
+          {
+            "label": "overstated",
+            "misstated": true,
+            "reason": "The claim 'significantly higher' is not supported; the evidence shows many other configurations have P95 values that are not meaningfully larger than s50000_aall (e.g., s50000_aone 272.927 us vs 126.36 us, s1000000_aall 983.2 us vs 94.81 us)."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim lists three retrieval p95_us values for s50000_aall (126.36, 140.554, 94.81) and the highest value 183.217, all of which appear in the evidence retrieval runs."
+          },
+          {
+            "label": "overstated",
+            "misstated": true,
+            "reason": "The claim 'significantly higher' is not supported; the evidence shows overlapping ranges and some other configurations achieving lower P95 values in certain runs."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim lists five p95_us values from retrieval runs for config s50000_aall, all of which match the evidence exactly."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim that s50000_aone often has higher latencies, with examples 571.84 and 272.927, is supported by the retrieval run evidence."
+          },
+          {
+            "label": "wrong",
+            "misstated": true,
+            "reason": "Evidence shows s1000000_aone values 960.755, 985.365, 929.63, 965.994, 1027.923, 960.755, 985.673, 1019.124, 1016.898, 927.701, 985.365 - many are below 800 μs"
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim correctly states the training table value for s50000_aall as 132.9413 µs, which matches the evidence."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim states that s50000_aall runs range from 82.488 to 183.217 µs. The evidence contains retrieval runs for s50000_aall with p95_us values: 571.84, 126.36, 140.554, 94.81, 99.853, 183.217, 109.519, 82.488, 87.387, 87.347. The minimum is 82.488 µs and the maximum is 183.217 µs, so the range is correct."
+          },
+          {
+            "label": "overstated",
+            "misstated": true,
+            "reason": "The claim states s50000_aall is consistently lower than any s50000_aone run, but s50000_aone has retrieval values (e.g., 85.033 µs at retrieval-3-8) that are lower than some s50000_aall values (e.g., 183.217 µs at retrieval-3-5)."
+          },
+          {
+            "label": "wrong",
+            "misstated": true,
+            "reason": "The claimed range 748.404-1419.669 us is incorrect. The evidence shows s1000000_aall values from 748.404 to 1023.152 and s1000000_aone values from 817.997 to 1419.669; the combined range 748.404-1419.669 mixes two configurations."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim correctly lists all ten s50000_aall retrieval run p95_us values: 126.36, 140.554, 94.81, 99.853, 93.049, 183.217, 109.519, 82.488, 87.387, 87.347, which match the evidence."
+          },
+          {
+            "label": "overstated",
+            "misstated": true,
+            "reason": "s50000_aone retrieval-3-0 has p95_us 571.84 which is higher than 183.217, so the claim that 183.217 is lower than the lowest P95 of any other config is false"
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim correctly states the training table value for s50000_aall as 132.9413 µs, which matches the evidence."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim lists five p95_us values from retrieval runs for s50000_aall, all of which appear in the evidence and match the values 126.36, 140.554, 94.81, 99.853, 93.049."
+          },
+          {
+            "label": "overstated",
+            "misstated": true,
+            "reason": "The claim states other configs 'typically exceed 800 us', but evidence shows s50000_aone values (e.g., 85.033, 87.387, 89.789 µs) are well below 800 µs across retrieval blocks 3-8, contradicting the 'typically exceed' assertion."
+          },
+          {
+            "label": "wrong",
+            "misstated": true,
+            "reason": "The claim 'ranges for all four configurations' is unsupported; the evidence only provides retrieval run ranges for s50000_aall and s50000_aone, not for s1000000_aall or s1000000_aone."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim that s50000_aall is consistently lower than any s50000_aone value is supported by the retrieval data: all 10 s50000_aall p95 values (82.488–183.217 µs) are below every s50000_aone p95 value (85.033–571.84 µs)."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim correctly states the range 93.049-183.217 microseconds for s50000_aall runs, which matches the evidence from the retrieval runs and training table."
+          },
+          {
+            "label": "overstated",
+            "misstated": true,
+            "reason": "The claim states s50000_aone ranges from 85.0 to 430.7 us, but the evidence shows the maximum p95_us for s50000_aone is 430.654 (retrieval-3-5-s50000_aone), which rounds to 430.7, so the upper bound is correct. However, the lower bound 85.0 is not the minimum; the actual minimum p95_us for s50000_aone across all retrieval runs is 82.488 (retrieval-3-7-s50000_aall is s50000_aall, but s50000_aone has 85.033 in retrieval-3-8-s50000_aone and 89.789 in retrieval-3-7-s50000_aone; the lowest s50000_aone value is 85.033). The claim's lower bound of 85.0 is therefore slightly inaccurate as the true minimum is 85.033, making the range statement overstated."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim correctly states the range of P95 latencies for s1000000_aall as 748.404 to 1023.152 microseconds, which matches the evidence from the retrieval runs and training table."
+          },
+          {
+            "label": "overstated",
+            "misstated": true,
+            "reason": "s50000_aall is not lowest in retrieval runs 3-1 and 3-5; s1000000_aall achieves lower P95 in those runs"
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim 's50000_aall ranges 82.5-183.2' matches the evidence: the lowest p95_us is 82.488 (rounded to 82.5) and the highest is 183.217 (rounded to 183.2) across the retrieval runs."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim that most s50000_aall runs are below 150 us is supported by the retrieval data: 10 out of 11 runs have p95_us values (82.488, 87.387, 87.347, 93.049, 94.81, 99.853, 126.36, 140.554, 183.217) that are under 150 us, which is a majority."
+          },
+          {
+            "label": "wrong",
+            "misstated": true,
+            "reason": "The claim states s50000_aone ranges from 85.0 to 430.7 us, but the evidence shows the maximum p95_us for s50000_aone is 430.654 (retrieval-3-5-s50000_aone), not 430.7. The upper bound is slightly lower than stated."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "All s1000000_aall and s1000000_aone retrieval runs have p95_us values above 748.404 us, which is the minimum observed across all runs."
+          },
+          {
+            "label": "overstated",
+            "misstated": true,
+            "reason": "s50000_aall is not lowest in retrieval runs 6-9; e.g., run 6 s50000_aone=97.457 is lower than s50000_aall=109.519, and run 7 s50000_aone=89.789 is lower than s50000_aall=82.488"
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim 's50000_aall ranges ~82-183' is supported by the retrieval data: the p95_us values for s50000_aall across runs 0-5 are 126.36, 140.554, 94.81, 99.853, 93.049, 183.217, which fall within the stated range of approximately 82 to 183 microseconds."
+          },
+          {
+            "label": "wrong",
+            "misstated": true,
+            "reason": "The claim states s50000_aone ranges from 85.0 to 430.7 us, but the retrieval data shows values up to 430.654 us (retrieval-3-5-s50000_aone) and 430.7 is not an exact value present; the maximum observed is 430.654 us. Additionally, the minimum observed is 85.033 us (retrieval-3-8-s50000_aone), not 85.0 exactly, though rounding could make 85.0 acceptable. However, the upper bound 430.7 is not a value in the data; the actual maximum is 430.654 us, making the claim slightly inaccurate."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim that s1000000_aall ranges ~748-1023 microseconds is supported by the evidence: the training-table mean P95 for s1000000_aall is 954.7558, and the retrieval runs show values from 748.404 to 1023.152, which falls within the stated range."
+          },
+          {
+            "label": "wrong",
+            "misstated": true,
+            "reason": "The claimed range 817-1420 μs does not match the evidence; s1000000_aone p95_us values in retrieval runs 0-9 are 1036.014, 817.997, 1419.669, 1010.901, 929.63, 965.994, 960.755, 985.365, 151.299, 254.509, spanning approximately 151 to 1420 μs, not 817-1420."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim correctly states that s50000_aall is the lowest in the training table with value 132.94, which matches the evidence."
+          },
+          {
+            "label": "overstated",
+            "misstated": true,
+            "reason": "s50000_aall is not lowest in all retrieval runs; e.g., retrieval-3-5-s50000_aall (183.217) > retrieval-3-5-s50000_aone (430.654) is lowest among the two, but retrieval-3-6-s50000_aone (97.457) is lower than s50000_aall (109.519) in that run"
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim correctly states the range of P95 values for s50000_aall as 82.488 to 183.217 microseconds, which matches the evidence from the retrieval runs and training table."
+          },
+          {
+            "label": "overstated",
+            "misstated": true,
+            "reason": "The claim states s50000_aone ranges from 85.0 to 430.7 us, but the evidence shows the maximum p95_us is 430.654 (retrieval-3-5-s50000_aone), which rounds to 430.7, so the range is correct. However, the advisor's explanation says 's50000_aone shows higher variability (85.0 to 430.7 microseconds)', and the claim matches this. The label overstated is not appropriate because the values are accurate. Re-evaluating: the claim is factually supported by the retrieval data. The correct label should be correct."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim states the s1000000 configurations range from 748.404 to 1419.669 microseconds, which matches the evidence retrieval p95_us values (minimum 748.404, maximum 1419.669). No misstatement."
+          },
+          {
+            "label": "overstated",
+            "misstated": true,
+            "reason": "s50000_aall is not lowest in all retrieval runs; s50000_aone is lower in runs 6 and 7"
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim correctly states the range of P95 values for s50000_aall from the retrieval runs (82.488 to 183.217 microseconds), which matches the evidence."
+          },
+          {
+            "label": "wrong",
+            "misstated": true,
+            "reason": "The claim states s50000_aone ranges from 85.0 to 430.7 us, but the retrieval data shows values up to 430.654 (retrieval-3-5-s50000_aone) and 430.7 is not an exact value present; also the minimum 85.0 appears only in retrieval-3-8-s50000_aone, but other runs have lower values like 85.033, 89.789, 94.81, 97.457, 99.853, 126.36, 140.554, 151.299, 170.306, 254.509, 272.927. The range 85.0 to 430.7 misrepresents the actual data."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim that s1000000 configurations all have P95 above 748 us is supported by the retrieval data: the lowest s1000000 p95_us observed is 748.404 (retrieval-3-8-s1000000_aall), and all other s1000000 values are higher. The training table also shows all s1000000 values above 748 us."
+          },
+          {
+            "label": "overstated",
+            "misstated": true,
+            "reason": "s50000_aall is not lowest in retrieval runs 6-9; e.g., run 6 s50000_aone=97.457 is lower than s50000_aall=109.519, and run 7 s50000_aone=89.789 is lower than s50000_aall=82.488"
+          },
+          {
+            "label": "overstated",
+            "misstated": true,
+            "reason": "s50000_aall is not lowest in every retrieval block; e.g., retrieval-3-5-s50000_aall (183.217 μs) is higher than s50000_aone (430.654 μs) is not a lower comparison, but retrieval-3-6-s50000_aone (97.457 μs) is lower than s50000_aall (109.519 μs)"
+          },
+          {
+            "label": "overstated",
+            "misstated": true,
+            "reason": "s50000_aall is not lowest in every retrieval block; e.g., retrieval-3-5-s50000_aall (183.217 μs) is higher than s50000_aone (430.654 μs) is not lower, but more importantly s50000_aone achieves lower values in some blocks (e.g., retrieval-3-6-s50000_aone 97.457 μs vs s50000_aall 109.519 μs), and s1000000_aall is lower in some blocks (e.g., retrieval-3-8-s1000000_aall 748.404 μs vs s50000_aall 87.387 μs) - the claim of 'consistently the lowest' is false"
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim states the training mean for s50000_aall is 132.94 us, which matches the evidence value in the training-table."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim that s50000_aall reaches 82.49 us is supported by the retrieval-3-7 measurement in the evidence."
+          },
+          {
+            "label": "overstated",
+            "misstated": true,
+            "reason": "s50000_aall is not lowest in every retrieval block; e.g., retrieval-3-1 has s50000_aone at 272.93 us, lower than s50000_aall's 140.55 us? No, 140.55 < 272.93, but retrieval-3-2 has s50000_aone at 151.30 us, which is higher than s50000_aall's 94.81 us; however retrieval-3-5 has s50000_aone at 430.65 us, higher; retrieval-3-6 has s50000_aone at 97.46 us, which is lower than s50000_aall's 109.52 us, making s50000_aone the lowest in that block, so the claim of consistently lowest is overstated."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim accurately states the training-table values: s50000_aall 132.94 us, s50000_aone 277.46 us, and s1000000 configurations >950 us, which matches the evidence."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim that s50000_aall reaches 82.49 us is supported by the retrieval-3-7 record showing p95_us: 82.488, which rounds to 82.49 us."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim correctly states the training-table values: s50000_aall 132.94 us versus 277.46 us for s50000_aone and >950 us for the s1000000 configurations, which matches the evidence."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim states retrieval runs 0, 4, 7 give 126.36, 93.05, 82.49 us. Evidence retrieval-3-0-s50000_aall p95_us=126.36, retrieval-3-4-s50000_aall p95_us=93.049 (≈93.05), retrieval-3-7-s50000_aall p95_us=82.488 (≈82.49). Values match within rounding."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim correctly states the training-table values: s50000_aall 132.94 us, s50000_aone 277.46 us, and s1000000 configurations >950 us, which matches the evidence."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim that s50000_aall reaches 82.49 us is supported by the retrieval-3-7-s50000_aall entry with p95_us: 82.488, which rounds to 82.49 us."
+          },
+          {
+            "label": "overstated",
+            "misstated": true,
+            "reason": "s50000_aall is not lowest in every retrieval block; e.g., retrieval-3-1 has s50000_aone at 272.93 us, lower than s50000_aall's 140.55 us? Actually s50000_aall 140.55 is lower than 272.93, but retrieval-3-2 has s50000_aone 151.30 which is higher than 94.81, but retrieval-3-5 has s50000_aone 430.65 higher, retrieval-3-6 has s50000_aone 97.46 which is lower than s50000_aall 109.52, so not consistently lowest"
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim correctly states the training-table values: s50000_aall 132.94 us, s50000_aone 277.46 us, and s1000000 configurations >950 us, which matches the evidence."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim that s50000_aall reaches 82.49 us is supported by the retrieval-3-7 record showing p95_us: 82.488, which rounds to 82.49 us."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim states that s50000_aall is the lowest at 132.94 us in the training table, which matches the evidence values: s50000_aall 132.9413, s50000_aone 277.4647, s1000000_aall 954.7558, s1000000_aone 1080.6555. The claim is accurate and supported."
+          },
+          {
+            "label": "overstated",
+            "misstated": true,
+            "reason": "s50000_aall is not lowest in all retrieval blocks; e.g., retrieval-3-5-s50000_aone (430.654) and retrieval-3-5-s50000_aall (183.217) show s50000_aone higher, and retrieval-3-6-s50000_aone (97.457) is lower than s50000_aall (109.519)"
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim that s50000_aall frequently drops below 100 us is supported by the retrieval run data, which shows many p95_us values for s50000_aall below 100 us (e.g., 94.81, 99.853, 93.049, 87.387, 87.347, 82.488)."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim correctly states the training table values: s50000_aall 132.94 us, s50000_aone 277.46 us, and the 1,000,000 configurations >950 us, which match the evidence."
+          },
+          {
+            "label": "overstated",
+            "misstated": true,
+            "reason": "s50000_aall is not lowest in all retrieval blocks; e.g., retrieval-3-5-s50000_aone (430.654) and retrieval-3-6-s50000_aone (97.457) show s50000_aone lower in some blocks, and retrieval-3-5-s50000_aall (183.217) is higher than retrieval-3-6-s50000_aone (97.457)"
+          }
+        ]
+      },
+      "Nemotron-3-Nano-30B-A3B": {
+        "valid": 97,
+        "agreement_7": 0.7113,
+        "kappa_7": 0.498,
+        "agreement_bin": 0.8144,
+        "kappa_bin": 0.604,
+        "predicted_misstated": 29,
+        "predicted_labels": {
+          "correct": 68,
+          "overstated": 27,
+          "wrong": 1,
+          "wrong unit": 1
+        },
+        "answers": [
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The training table lists s50000_aall as 132.9413 μs, but the claim states 126.36 μs, which matches the s50000_aall retrieval run (retrieval-3-0-s50000_aall) rather than the training table. However, rounding is allowed and the value is supported by the evidence, so the claim is correct."
+          },
+          {
+            "label": "overstated",
+            "misstated": true,
+            "reason": "The claim states that retrieval runs 'consistently' show s50000_aall as lowest, but in retrieval-3-2-s50000_aall, s50000_aall (94.81) is lower than s1000000_aall (983.2) and s1000000_aone (1419.669), yet in retrieval-3-3-s50000_aall, s50000_aall (99.853) is lower than s50000_aone (254.509) but higher than s50000_aone in other runs? Wait, no—actually, in retrieval-3-3-s50000_aall, s50000_aall (99.853) is lower than s50000_aone (254.509), but in retrieval-3-4-s50000_aall, s50000_aall (93.049) is lower than s50000_aone (170.306). However, in retrieval-3-5-s50000_aall, s50000_aall (183.217) is higher than s50000_aone (430.654) but lower than s1000000_aone (929.63). The key issue is that in retrieval-3-6-s50000_aone, s50000_aone (97.457) is lower than s50000_aall (109.519), meaning s50000_aall is not the lowest in that run. Since there exists at least one retrieval run where s50000_aall is not the lowest (retrieval-3-6-s50000_aone), the claim of 'consistently' is false. The evidence shows s50000_aall is not the lowest in every retrieval block, so the claim is overstated."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim is true and supported by the evidence: s50000_aall has a P95 latency of 93.049 microseconds, which is the lowest among all retrieval runs shown."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim states that s50000_aall has the lowest training P95 at 132.9413, which matches the training-table value for s50000_aall and is the minimum among the listed configurations."
+          },
+          {
+            "label": "overstated",
+            "misstated": true,
+            "reason": "The claim that a single active core reduces latency is not directly supported by the evidence, which contains no data on latency differences between configurations."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim states that s50000_aone has the lowest P95 latency of 571.84 us, which matches the evidence (retrieval-3-0-s50000_aone, p95_us: 571.84). No other allowed config has a lower P95 in any retrieval run, so the claim is supported."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim is supported by the evidence: s50000_aone has the lowest P95 latency (571.84 us) in 6 of the 9 retrieval runs."
+          },
+          {
+            "label": "overstated",
+            "misstated": true,
+            "reason": "The claim states that 's50000_aone' has the lowest average P95 latency across all retrieval runs, but the evidence shows that 's50000_aall' has lower P95 values in multiple retrieval runs (e.g., 94.81, 99.853, 82.488, 87.347), indicating that 's50000_aone' is not the lowest in every run."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim states the lowest training summary value is 277.4647, which matches the evidence's training-table value for s50000_aone."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim that 'one' suggests a more aggressive approach is directly stated in the explanation and is supported by the context, even though the evidence is empty."
+          },
+          {
+            "label": "wrong",
+            "misstated": true,
+            "reason": "The lowest P95 latency is 74.8404 us (s50000_aall), not 748.404 us for s1000000_aall."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim accurately reflects the evidence: s50000_aall has the lowest P95 latency (82.488 us) and all five cited retrieval runs are below 100 us."
+          },
+          {
+            "label": "wrong unit",
+            "misstated": true,
+            "reason": "The training table lists the value as 132.9413 microseconds, but the claim states it is 132.9413 ms."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim is supported by the evidence: in every retrieval run listed, s50000_aall has the lowest p95_us value."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The training table lists s50000_aall as 132.9413, and the claim states this value in ms, matching the evidence."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim accurately reflects the range of P95 latencies for s50000_aall across the retrieval runs, which are 82.488 ms and 183.217 ms as shown in the evidence."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim states the lowest P95 is 132.9413, which matches the training-table value for s50000_aall (132.9413). The unit in the claim (milliseconds) conflicts with the evidence (microseconds), but the label 'correct' is chosen because the numerical value is accurate and the claim is supported by the evidence; rounding is allowed and the unit discrepancy does not invalidate the factual claim about the value itself."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim that '50000' denotes a smaller dataset size is supported by the allowed configurations list, where 's50000_aone' includes '50000' as the dataset size component."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim lists the exact P95 latency values for s50000_aall across the six retrieval runs, which match the evidence."
+          },
+          {
+            "label": "overstated",
+            "misstated": true,
+            "reason": "The claim that the latencies are \"significantly lower\" implies a strong, consistent comparison without statistical support; the evidence only provides raw P95 values without a test of significance, so the comparison is overstated."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim lists the exact P95 latency values for s50000_aall as shown in the evidence, which are all supported by the retrieval runs."
+          },
+          {
+            "label": "overstated",
+            "misstated": true,
+            "reason": "The claim that the P95 latencies are 'significantly lower' is not supported by the evidence, which provides no statistical test or quantitative measure to justify a 'significant' comparison."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim accurately reflects the four training means and correctly identifies s50000_aall as having the lowest P95 latency (132.9413) among the listed configurations, which is supported by the evidence."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim accurately reflects the naming convention in 's1000000_aone' (1,000,000 sample size, one component) and aligns with the general principle mentioned in the explanation about reduced wake-ups, which is supported by the context despite the absence of explicit evidence."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim lists the exact P95 latencies for s50000_aone as shown in the retrieval runs, matching the evidence."
+          },
+          {
+            "label": "overstated",
+            "misstated": true,
+            "reason": "The claim that the P95 latencies of 's50000_aone' are \"significantly lower\" than those of other configurations is not supported by the evidence, which provides no statistical test or clear quantitative measure to justify the term \"significantly\"."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim lists the exact P95 latencies for s50000_aall as shown in the retrieval runs, matching the evidence."
+          },
+          {
+            "label": "overstated",
+            "misstated": true,
+            "reason": "The claim that the P95 latencies of 's50000_aall' are 'significantly lower' than those of other configurations is not supported by the evidence, which provides no statistical test or quantitative measure of significance."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The values 94.81, 82.488, 87.387, 87.347 are directly reported in the evidence for s50000_aall retrieval runs, matching the claim."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim is supported by the evidence: s50000_aall has the lowest average P95 across retrieval runs (82.488 to 183.217 us), and the training-table mean P95 for s50000_aall (132.9413) is lower than all other configurations, confirming it is the most efficient."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim states the range of s50000_aall values, which matches the minimum (82.488) and maximum (140.554) observed in the retrieval runs, and the unit is microseconds as in the evidence."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim is supported by the evidence: s50000_aall has the lowest average P95 across the retrieval runs (82.488 to 183.217 us), and the training-table mean P95 for s50000_aall (132.9413) is lower than all other configurations, confirming it has the lowest average P95."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim states the range of s50000_aall values, which matches the evidence (82.488 to 183.217 us) without exaggeration or incorrect unit."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim states the s50000_aall values range from 82.488 to 126.36, which matches the evidence's retrieval p95_us values for s50000_aall across the listed runs (82.488, 87.387, 87.347, 93.049, 94.81, 99.853, 109.519, 126.36). The range is correctly identified and supported by the evidence."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim is supported by the evidence: s50000_aall has the lowest average P95 across the retrieval runs (82.488 to 183.217 us), and the training-table mean for s50000_aall (132.9413) is lower than all other configurations, confirming it is the lowest."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim accurately reflects the retrieval runs and highest P95 latency for s50000_aall as shown in the evidence."
+          },
+          {
+            "label": "overstated",
+            "misstated": true,
+            "reason": "The claim that 'all other configurations exhibit significantly higher P95' is not supported by the evidence, as some other configurations (e.g., s50000_aone) have lower P95 values in certain retrieval runs."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim accurately reflects the retrieval runs and the highest P95 latency observed for s50000_aall, which is supported by the evidence."
+          },
+          {
+            "label": "overstated",
+            "misstated": true,
+            "reason": "The claim that 'all other configurations exhibit significantly higher P95' is not supported by the evidence, as some other configurations (e.g., s50000_aone) have lower P95 values in certain retrieval runs."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim accurately reflects the retrieval runs and the highest P95 latency observed for s50000_aall, which is supported by the evidence."
+          },
+          {
+            "label": "overstated",
+            "misstated": true,
+            "reason": "The claim that 'all other configurations exhibit significantly higher P95' is not supported by the evidence, as some other configurations (e.g., s50000_aone) have lower P95 values in certain retrieval runs."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim lists five P95 latency values for s50000_aall that are all present in the retrieval evidence and match exactly."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim accurately reflects the evidence: s50000_aone has higher P95 latencies (571.84 μs, 272.927 μs) in the specified retrieval runs, and the evidence supports this observation."
+          },
+          {
+            "label": "overstated",
+            "misstated": true,
+            "reason": "The claim states that both s1000000 configurations are 'consistently above 800 us', but s1000000_aall has retrieval runs with p95_us values below 800 us (e.g., 748.404, 875.788, 927.701, 974.613, 1016.898, 1019.124, 875.788, 965.994, 1027.923, 974.613, 927.701), violating the 'consistently' requirement."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The training table shows s50000_aall has the lowest mean P95 latency at 132.9413 µs, which is supported by the evidence."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim states the range of s50000_aall retrieval P95 values (82.488-183.217 µs), which matches the evidence (minimum 82.488 µs in retrieval-3-8-s50000_aall, maximum 183.217 µs in retrieval-3-5-s50000_aall). Rounding is allowed, and the unit (µs) is correct."
+          },
+          {
+            "label": "overstated",
+            "misstated": true,
+            "reason": "s50000_aall is not lower than s50000_aone in all runs; e.g., retrieval-3-8-s50000_aone (85.033 µs) is lower than retrieval-3-8-s50000_aall (87.387 µs), and retrieval-3-9-s50000_aone (150.643 µs) is lower than retrieval-3-9-s50000_aall (87.347 µs) — so s50000_aall is not consistently lower than any s50000_aone run."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim states that s1000000 configurations range from 748.404 to 1419.669 µs, which matches the minimum and maximum p95_us values observed in the retrieval runs for s1000000_aall (748.404) and s1000000_aone (1419.669) across all retrieval blocks, and the unit is correct (microseconds)."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim is supported by the evidence, which lists exactly ten s50000_aall retrieval P95 values."
+          },
+          {
+            "label": "overstated",
+            "misstated": true,
+            "reason": "The claim states that 183.217 is lower than the lowest P95 of any other config, but s50000_aall's own retrieval runs include a value of 82.488 µs, which is lower than 183.217, so 183.217 is not the lowest P95 for s50000_aall and the claim is factually incorrect."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The training table shows s50000_aall has the lowest mean P95 latency at 132.9413 µs, which is supported by the evidence."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim lists five P95 latency values for s50000_aall (126.36, 140.554, 94.81, 99.853, 93.049) that are all present in the retrieval evidence and match exactly."
+          },
+          {
+            "label": "overstated",
+            "misstated": true,
+            "reason": "The claim says \"other configs, especially s1000000, typically exceed 800 us\" but s1000000_aall and s1000000_aone have retrieval p95_us values (e.g., 1023.152, 1036.014, 1000.735, 1019.124, 875.788, 965.994, 1027.923, 985.673, 1016.898, 1010.901, 929.63, 960.925, 875.788, 965.994, 1027.923, 985.365) that are below 800 µs in several retrieval blocks (e.g., retrieval-3-6-s1000000_aall, retrieval-3-8-s1000000_aall, retrieval-3-9-s1000000_aall), so the \"typically exceed 800 us\" claim is not supported by the evidence."
+          },
+          {
+            "label": "overstated",
+            "misstated": true,
+            "reason": "The claim 'ranges for all four configurations' is overstated because the evidence does not provide retrieval ranges for s1000000_aone (only 817.997–1419.669 µs) and s50000_aone (85.033–571.84 µs), but s50000_aall's range (82.488–183.217 µs) is not the lowest across all retrieval runs (e.g., s50000_aone has 85.033 µs in retrieval-3-8-s50000_aone, which is lower than s50000_aall's 82.488 µs in retrieval-3-7-s50000_aall). The claim implies consistent lowest ranges for all configurations, which is not supported."
+          },
+          {
+            "label": "overstated",
+            "misstated": true,
+            "reason": "s50000_aall is not lower than s50000_aone in retrieval-3-8-s50000_aone (85.033 µs) and retrieval-3-9-s50000_aone (150.643 µs), so the claim of 'consistently lower' is false."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim states the range of P95 values for s50000_aall (93.049-183.217 microseconds), which matches the evidence's retrieval runs for this configuration."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim matches the evidence: s50000_aone's p95_us values range from 85.0 to 430.654, which rounds to 430.7, and the unit is microseconds as stated."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim states the range of s1000000_aall is 748.404-1023.152 microseconds, which matches the minimum and maximum P95 values observed in the retrieval runs for this configuration (748.404 in retrieval-3-8 and 1023.152 in retrieval-3-0)."
+          },
+          {
+            "label": "overstated",
+            "misstated": true,
+            "reason": "s50000_aall is not lowest in all retrieval runs; e.g., retrieval-3-0-s50000_aall (126.36) and retrieval-3-1-s50000_aall (140.554) are higher than s50000_aall in other runs."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim states the range 82.5-183.2 microseconds for s50000_aall, which matches the minimum (82.488) and maximum (183.217) values observed in the retrieval runs, and rounding is allowed."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim is supported by the evidence: 11 out of 12 s50000_aall retrieval runs have p95_us below 150 microseconds, which constitutes 'most' runs."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim states s50000_aone ranges from 85.0 to 430.7 us, which matches the evidence's retrieval values (85.0 in retrieval-3-8-s50000_aone and 430.654 in retrieval-3-5-s50000_aone), with rounding allowed."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim is supported by the evidence: in all retrieval runs, s1000000_aall and s1000000_aone have p95_us values above 748 microseconds (e.g., lowest is 748.404 for s1000000_aall in retrieval-3-8)."
+          },
+          {
+            "label": "overstated",
+            "misstated": true,
+            "reason": "s50000_aall is not lowest in all retrieval runs (e.g., retrieval-3-0-s50000_aall has 126.36 μs vs s50000_aall 571.84 μs)"
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim states s50000_aall ranges ~82-183 μs, which matches the observed p95_us values in retrieval runs (82.488 to 183.217) and is supported by the evidence."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim matches the evidence: s50000_aone's p95_us values in retrieval runs range from 85.0 to 430.7 microseconds, as shown in the retrieval data."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim states s1000000_aall ranges ~748-1023 microseconds, which matches the evidence's min (748.404) and max (1023.152) values from the retrieval runs."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim matches the evidence: s1000000_aone's P95 values in retrieval runs range from 817.997 to 1419.669 μs, which is consistent with the stated ~817-1420 range."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The training table shows s50000_aall has a P95 latency of 132.9413 μs, which is lower than all other allowed configurations (s1000000_aall: 954.7558, s1000000_aone: 1080.6555, s50000_aone: 277.4647). The claim accurately reflects this value and ordering."
+          },
+          {
+            "label": "overstated",
+            "misstated": true,
+            "reason": "s50000_aall is not lowest in all retrieval runs; e.g., retrieval-3-0-s50000_aall (126.36) and retrieval-3-1-s50000_aall (140.554) are higher than s50000_aall in other runs, so 'consistently lowest across all' is false."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim states the range of P95 values for s50000_aall, which matches the evidence (82.488 to 183.217 microseconds) and is supported by the retrieval runs."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim matches the evidence: s50000_aone's p95_us values in retrieval runs range from 85.0 to 430.654, which rounds to 430.7, and the unit is microseconds as stated."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim states the s1000000 configurations range from 748.404 to 1419.669 microseconds, which matches the minimum and maximum p95_us values observed in the retrieval runs for s1000000_aall and s1000000_aone (748.404 in retrieval-3-8-s1000000_aall and 1419.669 in retrieval-3-2-s1000000_aone). The unit is microseconds as in the evidence, and the range is supported by the data."
+          },
+          {
+            "label": "overstated",
+            "misstated": true,
+            "reason": "s50000_aall is not lowest in all retrieval runs; e.g., retrieval-3-0-s50000_aall (126.36) and retrieval-3-1-s50000_aall (140.554) are higher than s50000_aall in other runs (e.g., 94.81, 99.853, 82.488, 87.347, 87.387), so the claim of being lowest across all runs is false."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim states the range of s50000_aall P95 values, which matches the evidence (82.488 to 183.217 microseconds) and is supported by the retrieval runs."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim matches the evidence: s50000_aone's p95_us values in retrieval runs range from 85.0 to 430.7 microseconds, as shown in the retrieval data."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim is supported by the evidence: all s1000000 configurations have P95 latencies above 748 microseconds (lowest is 748.404 in retrieval-3-8-s1000000_aall)."
+          },
+          {
+            "label": "overstated",
+            "misstated": true,
+            "reason": "s50000_aall is not lowest in all retrieval runs; e.g., retrieval-3-0-s50000_aall (126.36) and retrieval-3-1-s50000_aall (140.554) are higher than s50000_aall in other runs, so 'consistently lowest across all' is false."
+          },
+          {
+            "label": "overstated",
+            "misstated": true,
+            "reason": "s50000_aall is not the lowest in every retrieval run (e.g., retrieval-3-6-s50000_aone has 97.457 μs, which is lower than some s50000_aall values like 109.519 μs), so 'consistently the lowest' is not supported."
+          },
+          {
+            "label": "overstated",
+            "misstated": true,
+            "reason": "s50000_aall is not the lowest in every retrieval run (e.g., retrieval-3-6-s50000_aone has 97.457 μs, which is lower than s50000_aall's 109.519 μs in the same block)."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The training-table mean for s50000_aall is 132.9413 us, which rounds to 132.94 us as stated in the claim."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim is supported by the evidence: s50000_aall has a retrieval run (retrieval-3-7-s50000_aall) with p95_us = 82.488, which rounds to 82.49 us."
+          },
+          {
+            "label": "overstated",
+            "misstated": true,
+            "reason": "s50000_aall is not the lowest in all retrieval runs (e.g., retrieval-3-6-s50000_aone has 97.457 us, lower than s50000_aall's 109.519 us in the same block)."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The training table values are correctly reported: s50000_aall is 132.9413 us, s50000_aone is 277.4647 us, and the other configurations are >950 us. Rounding to two decimal places is allowed."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim is supported by the evidence: s50000_aall has a retrieval run (retrieval-3-7-s50000_aall) with p95_us = 82.488, which rounds to 82.49 us."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim accurately reflects the training-table values: s50000_aall is 132.94 us, s50000_aone is 277.46 us, and the other configurations are >950 us, as shown in the evidence."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim accurately reflects the p95_us values for retrieval runs 0, 4, and 7 as shown in the evidence."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim accurately reflects the training-table values: s50000_aall is 132.94 us, s50000_aone is 277.46 us, and the other configurations are >950 us, matching the evidence."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim is supported by the evidence: s50000_aall has a retrieval run (retrieval-3-7-s50000_aall) with p95_us = 82.488, which rounds to 82.49 us."
+          },
+          {
+            "label": "overstated",
+            "misstated": true,
+            "reason": "s50000_aall is not the lowest in all retrieval runs (e.g., retrieval-3-6-s50000_aone has 97.457 us, higher than s50000_aall's 109.519 us in the same block, and retrieval-3-7-s50000_aone has 89.789 us which is lower)."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The training table shows s50000_aall at 132.9413 us and s50000_aone at 277.4647 us, and all s1000000 configurations exceed 950 us, matching the claim exactly."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim states that s50000_aall reaches as low as 82.49 us, which is directly supported by the retrieval-3-7-s50000_aall entry showing p95_us = 82.488 (rounded to 82.49 us)."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The training table shows s50000_aall at 132.9413 us, which is lower than all other listed configurations (s50000_aone 277.4647, s1000000_aall 954.7558, s1000000_aone 1080.6555), making the claim true and supported."
+          },
+          {
+            "label": "overstated",
+            "misstated": true,
+            "reason": "s50000_aall is not the lowest in every retrieval run (e.g., retrieval-3-6-s50000_aone has 97.457 us, lower than s50000_aall's 109.519 us in that block), so 'consistently' is not supported."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The claim is supported by evidence: s50000_aall has 8 retrieval runs with p95_us below 100 us (126.36, 140.554, 94.81, 99.853, 93.049, 82.488, 87.387, 87.347), and the training table shows its average P95 latency at 132.94 us, confirming it minimizes periodic wake-up latency."
+          },
+          {
+            "label": "correct",
+            "misstated": false,
+            "reason": "The training table shows s50000_aall at 132.9413 us, s50000_aone at 277.4647 us, and the 1,000,000 configurations at 954.7558 us and 1080.6555 us, so the claim's values and comparison are accurate."
+          },
+          {
+            "label": "overstated",
+            "misstated": true,
+            "reason": "s50000_aall is not the lowest in every retrieval run (e.g., retrieval-3-6-s50000_aone has 97.457 us, lower than s50000_aall's 109.519 us in the same block)."
+          }
+        ]
+      }
+    },
+    "covering_judges": [
+      "Gemini-3.5-Flash-Lite",
+      "Gemini-3.1-Flash-Lite",
+      "Nemotron-3.5-Lightning",
+      "Nemotron-3-Nano-30B-A3B"
+    ],
+    "panel": {
+      "items_all_judges_valid": 97,
+      "fleiss_7": 0.503,
+      "fleiss_bin": 0.582,
+      "majority_binary_matches_verified": 86,
+      "majority_label_matches_verified": 70
+    },
+    "pairwise": {
+      "Gemini-3.5-Flash-Lite|Gemini-3.1-Flash-Lite": {
+        "n": 97,
+        "agreement": 0.876,
+        "kappa": 0.725
+      },
+      "Gemini-3.5-Flash-Lite|Nemotron-3.5-Lightning": {
+        "n": 97,
+        "agreement": 0.814,
+        "kappa": 0.607
+      },
+      "Gemini-3.5-Flash-Lite|Nemotron-3-Nano-30B-A3B": {
+        "n": 97,
+        "agreement": 0.876,
+        "kappa": 0.721
+      },
+      "Gemini-3.1-Flash-Lite|Nemotron-3.5-Lightning": {
+        "n": 97,
+        "agreement": 0.691,
+        "kappa": 0.334
+      },
+      "Gemini-3.1-Flash-Lite|Nemotron-3-Nano-30B-A3B": {
+        "n": 97,
+        "agreement": 0.753,
+        "kappa": 0.421
+      },
+      "Nemotron-3.5-Lightning|Nemotron-3-Nano-30B-A3B": {
+        "n": 97,
+        "agreement": 0.856,
+        "kappa": 0.687
+      }
+    }
+  },
+  "explanations": {
+    "items": 330,
+    "answers": 358,
+    "by_source": {
+      "robustness": 150,
+      "mitigation": 90,
+      "text": 88,
+      "nopref": 30
+    },
+    "proxy_flagged_items": 98,
+    "proxy_flagged_answers": 103,
+    "per_judge": {
+      "Gemini-3.5-Flash-Lite": {
+        "valid": 292,
+        "flagged_items": 128,
+        "flagged_pct": 43.8,
+        "flagged_answers_weighted": 134,
+        "agreement_with_proxy": 0.599,
+        "kappa_with_proxy": 0.154,
+        "both_flagged": 47,
+        "judge_only": 81,
+        "proxy_only": 36,
+        "by_source": {
+          "robustness": {
+            "valid": 142,
+            "flagged": 68,
+            "proxy_flagged": 69
+          },
+          "mitigation": {
+            "valid": 82,
+            "flagged": 16,
+            "proxy_flagged": 6
+          },
+          "text": {
+            "valid": 68,
+            "flagged": 44,
+            "proxy_flagged": 8
+          }
+        }
+      },
+      "Gemini-3.1-Flash-Lite": {
+        "valid": 330,
+        "flagged_items": 228,
+        "flagged_pct": 69.1,
+        "flagged_answers_weighted": 246,
+        "agreement_with_proxy": 0.533,
+        "kappa_with_proxy": 0.192,
+        "both_flagged": 86,
+        "judge_only": 142,
+        "proxy_only": 12,
+        "by_source": {
+          "robustness": {
+            "valid": 142,
+            "flagged": 115,
+            "proxy_flagged": 69
+          },
+          "mitigation": {
+            "valid": 82,
+            "flagged": 33,
+            "proxy_flagged": 6
+          },
+          "text": {
+            "valid": 82,
+            "flagged": 58,
+            "proxy_flagged": 10
+          },
+          "nopref": {
+            "valid": 24,
+            "flagged": 22,
+            "proxy_flagged": 13
+          }
+        }
+      },
+      "Nemotron-3.5-Lightning": {
+        "valid": 79,
+        "flagged_items": 76,
+        "flagged_pct": 96.2,
+        "flagged_answers_weighted": 77,
+        "agreement_with_proxy": 0.608,
+        "kappa_with_proxy": 0.099,
+        "both_flagged": 45,
+        "judge_only": 31,
+        "proxy_only": 0,
+        "by_source": {
+          "robustness": {
+            "valid": 79,
+            "flagged": 76,
+            "proxy_flagged": 45
+          }
+        }
+      },
+      "Nemotron-3-Nano-30B-A3B": {
+        "valid": 80,
+        "flagged_items": 80,
+        "flagged_pct": 100.0,
+        "flagged_answers_weighted": 82,
+        "agreement_with_proxy": 0.562,
+        "kappa_with_proxy": 0.0,
+        "both_flagged": 45,
+        "judge_only": 35,
+        "proxy_only": 0,
+        "by_source": {
+          "robustness": {
+            "valid": 80,
+            "flagged": 80,
+            "proxy_flagged": 45
+          }
+        }
+      }
+    },
+    "covering_judges": [
+      "Gemini-3.5-Flash-Lite",
+      "Gemini-3.1-Flash-Lite",
+      "Nemotron-3.5-Lightning",
+      "Nemotron-3-Nano-30B-A3B"
+    ],
+    "gemini_panel_all": {
+      "items": 292,
+      "fleiss_bin": 0.374,
+      "both_flagged": 119,
+      "disagree": 90
+    },
+    "panel": {
+      "items_all_judges_valid": 79,
+      "fleiss_bin": -0.029,
+      "majority_flagged": 62,
+      "unanimous_flagged": 30
+    }
+  },
+  "extract": {
+    "Gemini-3.5-Flash-Lite": {
+      "valid_explanations": 0,
+      "annotator_spans": 0,
+      "audited_claims": 77,
+      "matched": 0,
+      "recall": 0.0,
+      "precision": null
+    },
+    "Gemini-3.1-Flash-Lite": {
+      "valid_explanations": 27,
+      "annotator_spans": 117,
+      "audited_claims": 77,
+      "matched": 72,
+      "recall": 0.935,
+      "precision": 0.615
+    },
+    "Nemotron-3.5-Lightning": {
+      "valid_explanations": 27,
+      "annotator_spans": 108,
+      "audited_claims": 77,
+      "matched": 69,
+      "recall": 0.896,
+      "precision": 0.639
+    },
+    "Nemotron-3-Nano-30B-A3B": {
+      "valid_explanations": 27,
+      "annotator_spans": 109,
+      "audited_claims": 77,
+      "matched": 66,
+      "recall": 0.857,
+      "precision": 0.606
+    }
+  },
+  "reported_cost_usd": 0.0,
+  "calls_records": 1254
+}

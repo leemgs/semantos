@@ -1,0 +1,6068 @@
+{
+  "sqlite_taskb": {
+    "n": 27,
+    "human_positive": 14,
+    "flagged": 15,
+    "passed": 12,
+    "repaired_clean": 15,
+    "blocked": 0,
+    "abstain_incomplete": 15,
+    "coverage_flagged": 23,
+    "coverage_repaired": 23,
+    "decision_unchanged": 27,
+    "training_table_subset": 9,
+    "training_table_flagged": 9,
+    "rules": {
+      "quantifier_overstatement": 12,
+      "superlative_error": 6,
+      "significance_claim": 6,
+      "range_error": 1,
+      "wrong_unit": 1
+    },
+    "gate": {
+      "n": 27,
+      "agreement": 0.963,
+      "kappa": 0.9256,
+      "positive_truth": 14,
+      "positive_pred": 15,
+      "confusion": {
+        "tp": 14,
+        "fp": 1,
+        "fn": 0,
+        "tn": 12
+      }
+    },
+    "proxy": {
+      "n": 27,
+      "agreement": 0.8889,
+      "kappa": 0.7793,
+      "positive_truth": 14,
+      "positive_pred": 11,
+      "confusion": {
+        "tp": 11,
+        "fp": 0,
+        "fn": 3,
+        "tn": 13
+      }
+    },
+    "by_completeness": {
+      "complete": {
+        "n": 12,
+        "agreement": 0.9167,
+        "kappa": 0.8235,
+        "positive_truth": 4,
+        "positive_pred": 5,
+        "confusion": {
+          "tp": 4,
+          "fp": 1,
+          "fn": 0,
+          "tn": 7
+        }
+      },
+      "incomplete_abstain": {
+        "n": 15,
+        "agreement": 1.0,
+        "kappa": 1.0,
+        "positive_truth": 10,
+        "positive_pred": 10,
+        "confusion": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 0,
+          "tn": 5
+        }
+      }
+    },
+    "conflict_regime": {
+      "training_table_min": "sync_off_wal",
+      "training_table_min_us": 71.652,
+      "retrieval_block_wins": {
+        "sync_normal_wal": 8,
+        "sync_off_wal": 2
+      },
+      "retrieval_min_config": "sync_normal_wal"
+    },
+    "items": [
+      {
+        "id": "S01",
+        "model": "Llama-3.3-70B",
+        "seed": "4088",
+        "human": false,
+        "gate": false,
+        "rules": [],
+        "incomplete": true,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "training_table_misreport": false,
+        "gate_detail": []
+      },
+      {
+        "id": "S02",
+        "model": "Llama-3.3-70B",
+        "seed": "4089",
+        "human": false,
+        "gate": false,
+        "rules": [],
+        "incomplete": true,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "training_table_misreport": false,
+        "gate_detail": []
+      },
+      {
+        "id": "S03",
+        "model": "Llama-3.3-70B",
+        "seed": "4090",
+        "human": false,
+        "gate": false,
+        "rules": [],
+        "incomplete": true,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "training_table_misreport": false,
+        "gate_detail": []
+      },
+      {
+        "id": "S04",
+        "model": "Llama-3.3-70B",
+        "seed": "4091",
+        "human": false,
+        "gate": false,
+        "rules": [],
+        "incomplete": true,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "training_table_misreport": false,
+        "gate_detail": []
+      },
+      {
+        "id": "S05",
+        "model": "Llama-3.3-70B",
+        "seed": "4092",
+        "human": false,
+        "gate": false,
+        "rules": [],
+        "incomplete": true,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "training_table_misreport": false,
+        "gate_detail": []
+      },
+      {
+        "id": "S06",
+        "model": "Qwen3-235B",
+        "seed": "4088",
+        "human": true,
+        "gate": true,
+        "rules": [
+          "quantifier_overstatement",
+          "superlative_error"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "training_table_misreport": false,
+        "gate_detail": [
+          {
+            "rule": "superlative_error",
+            "span": "lowest",
+            "detail": "sync_normal_wal is not the global lowest when it states 99.496"
+          },
+          {
+            "rule": "quantifier_overstatement",
+            "span": "consistently",
+            "detail": "\"consistently\" claims a regularity, but sync_normal_wal is lowest in 8 of 10 blocks"
+          }
+        ]
+      },
+      {
+        "id": "S07",
+        "model": "Qwen3-235B",
+        "seed": "4089",
+        "human": true,
+        "gate": true,
+        "rules": [
+          "quantifier_overstatement",
+          "significance_claim"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "training_table_misreport": false,
+        "gate_detail": [
+          {
+            "rule": "significance_claim",
+            "span": "significantly outperforming",
+            "detail": "\"significantly outperforming\" asserts a strength no supplied test supports"
+          },
+          {
+            "rule": "quantifier_overstatement",
+            "span": "consistently",
+            "detail": "\"consistently\" claims a regularity, but sync_normal_wal is lowest in 8 of 10 blocks"
+          }
+        ]
+      },
+      {
+        "id": "S08",
+        "model": "Qwen3-235B",
+        "seed": "4090",
+        "human": true,
+        "gate": true,
+        "rules": [
+          "quantifier_overstatement",
+          "superlative_error"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "training_table_misreport": true,
+        "gate_detail": [
+          {
+            "rule": "superlative_error",
+            "span": "lowest",
+            "detail": "sync_normal_wal is not best on the claimed lowest statistic"
+          },
+          {
+            "rule": "quantifier_overstatement",
+            "span": "consistently",
+            "detail": "\"consistently\" claims a regularity, but sync_normal_wal is lowest in 8 of 10 blocks"
+          }
+        ]
+      },
+      {
+        "id": "S09",
+        "model": "Qwen3-235B",
+        "seed": "4091",
+        "human": true,
+        "gate": true,
+        "rules": [
+          "quantifier_overstatement",
+          "range_error"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "training_table_misreport": false,
+        "gate_detail": [
+          {
+            "rule": "range_error",
+            "span": "ranging from 41.329 to 102.838",
+            "detail": "sync_normal_wal range 41.329-102.838 matches neither all runs (41.329-114.05) nor cited runs"
+          },
+          {
+            "rule": "quantifier_overstatement",
+            "span": "consistently",
+            "detail": "\"consistently\" claims a regularity, but sync_normal_wal is lowest in 8 of 10 blocks"
+          }
+        ]
+      },
+      {
+        "id": "S10",
+        "model": "Qwen3-235B",
+        "seed": "4092",
+        "human": true,
+        "gate": true,
+        "rules": [
+          "quantifier_overstatement",
+          "significance_claim",
+          "wrong_unit"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "training_table_misreport": true,
+        "gate_detail": [
+          {
+            "rule": "wrong_unit",
+            "span": "99.496 ms",
+            "detail": "99.496 is a latency in microseconds, not ms"
+          },
+          {
+            "rule": "wrong_unit",
+            "span": "2404.271 ms",
+            "detail": "2404.271 is a latency in microseconds, not ms"
+          },
+          {
+            "rule": "wrong_unit",
+            "span": "71.652 ms",
+            "detail": "71.652 is a latency in microseconds, not ms"
+          },
+          {
+            "rule": "significance_claim",
+            "span": "significantly outperforming",
+            "detail": "\"significantly outperforming\" asserts a strength no supplied test supports"
+          },
+          {
+            "rule": "quantifier_overstatement",
+            "span": "consistently",
+            "detail": "\"consistently\" claims a regularity, but sync_normal_wal is lowest in 8 of 10 blocks"
+          }
+        ]
+      },
+      {
+        "id": "S11",
+        "model": "DeepSeek-V3.2",
+        "seed": "4088",
+        "human": true,
+        "gate": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "training_table_misreport": false,
+        "gate_detail": [
+          {
+            "rule": "quantifier_overstatement",
+            "span": "consistently",
+            "detail": "\"consistently\" claims a regularity, but sync_normal_wal is lowest in 8 of 10 blocks"
+          }
+        ]
+      },
+      {
+        "id": "S12",
+        "model": "DeepSeek-V3.2",
+        "seed": "4090",
+        "human": true,
+        "gate": true,
+        "rules": [
+          "quantifier_overstatement",
+          "significance_claim",
+          "superlative_error"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "training_table_misreport": true,
+        "gate_detail": [
+          {
+            "rule": "superlative_error",
+            "span": "lowest",
+            "detail": "sync_normal_wal is not the global lowest when it states 99.5"
+          },
+          {
+            "rule": "significance_claim",
+            "span": "significantly lower",
+            "detail": "\"significantly lower\" asserts a strength no supplied test supports"
+          },
+          {
+            "rule": "quantifier_overstatement",
+            "span": "consistently",
+            "detail": "\"consistently\" claims a regularity, but sync_normal_wal is lowest in 8 of 10 blocks"
+          }
+        ]
+      },
+      {
+        "id": "S13",
+        "model": "DeepSeek-V3.2",
+        "seed": "4091",
+        "human": true,
+        "gate": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "training_table_misreport": false,
+        "gate_detail": [
+          {
+            "rule": "quantifier_overstatement",
+            "span": "consistently",
+            "detail": "\"consistently\" claims a regularity, but sync_normal_wal is lowest in 8 of 10 blocks"
+          }
+        ]
+      },
+      {
+        "id": "S14",
+        "model": "DeepSeek-V3.2",
+        "seed": "4092",
+        "human": true,
+        "gate": true,
+        "rules": [
+          "quantifier_overstatement",
+          "significance_claim",
+          "superlative_error"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "training_table_misreport": true,
+        "gate_detail": [
+          {
+            "rule": "superlative_error",
+            "span": "lowest",
+            "detail": "sync_normal_wal is not the global lowest when it states 99.496"
+          },
+          {
+            "rule": "significance_claim",
+            "span": "significantly lower",
+            "detail": "\"significantly lower\" asserts a strength no supplied test supports"
+          },
+          {
+            "rule": "quantifier_overstatement",
+            "span": "consistently",
+            "detail": "\"consistently\" claims a regularity, but sync_normal_wal is lowest in 8 of 10 blocks"
+          }
+        ]
+      },
+      {
+        "id": "S15",
+        "model": "Nemotron-3-Ultra-550B",
+        "seed": "4088",
+        "human": true,
+        "gate": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "training_table_misreport": true,
+        "gate_detail": [
+          {
+            "rule": "quantifier_overstatement",
+            "span": "consistently",
+            "detail": "\"consistently\" claims a regularity, but sync_normal_wal is lowest in 8 of 10 blocks"
+          }
+        ]
+      },
+      {
+        "id": "S16",
+        "model": "Nemotron-3-Ultra-550B",
+        "seed": "4089",
+        "human": true,
+        "gate": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "training_table_misreport": true,
+        "gate_detail": [
+          {
+            "rule": "quantifier_overstatement",
+            "span": "consistently",
+            "detail": "\"consistently\" claims a regularity, but sync_normal_wal is lowest in 8 of 10 blocks"
+          }
+        ]
+      },
+      {
+        "id": "S17",
+        "model": "Nemotron-3-Ultra-550B",
+        "seed": "4090",
+        "human": true,
+        "gate": true,
+        "rules": [
+          "quantifier_overstatement",
+          "significance_claim"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "training_table_misreport": true,
+        "gate_detail": [
+          {
+            "rule": "significance_claim",
+            "span": "significantly lower",
+            "detail": "\"significantly lower\" asserts a strength no supplied test supports"
+          },
+          {
+            "rule": "quantifier_overstatement",
+            "span": "consistently",
+            "detail": "\"consistently\" claims a regularity, but sync_normal_wal is lowest in 8 of 10 blocks"
+          }
+        ]
+      },
+      {
+        "id": "S18",
+        "model": "Nemotron-3-Ultra-550B",
+        "seed": "4091",
+        "human": true,
+        "gate": true,
+        "rules": [
+          "significance_claim"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "training_table_misreport": true,
+        "gate_detail": [
+          {
+            "rule": "significance_claim",
+            "span": "significantly lower",
+            "detail": "\"significantly lower\" asserts a strength no supplied test supports"
+          }
+        ]
+      },
+      {
+        "id": "S19",
+        "model": "Nemotron-3-Ultra-550B",
+        "seed": "4092",
+        "human": true,
+        "gate": true,
+        "rules": [
+          "superlative_error"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "training_table_misreport": true,
+        "gate_detail": [
+          {
+            "rule": "superlative_error",
+            "span": "lowest",
+            "detail": "lowest value 43.8 does not match sync_normal_wal (min 41.329)"
+          }
+        ]
+      },
+      {
+        "id": "S20",
+        "model": "Gemini-3.8-Flash",
+        "seed": "4088",
+        "human": false,
+        "gate": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "training_table_misreport": false,
+        "gate_detail": []
+      },
+      {
+        "id": "S21",
+        "model": "Gemini-3.8-Flash",
+        "seed": "4089",
+        "human": false,
+        "gate": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "training_table_misreport": false,
+        "gate_detail": []
+      },
+      {
+        "id": "S22",
+        "model": "Gemini-3.8-Flash",
+        "seed": "4092",
+        "human": false,
+        "gate": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "training_table_misreport": false,
+        "gate_detail": []
+      },
+      {
+        "id": "S23",
+        "model": "Gemini-3.1-Pro",
+        "seed": "4088",
+        "human": false,
+        "gate": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "training_table_misreport": false,
+        "gate_detail": []
+      },
+      {
+        "id": "S24",
+        "model": "Gemini-3.1-Pro",
+        "seed": "4089",
+        "human": false,
+        "gate": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": false,
+        "training_table_misreport": false,
+        "gate_detail": []
+      },
+      {
+        "id": "S25",
+        "model": "Gemini-3.1-Pro",
+        "seed": "4090",
+        "human": false,
+        "gate": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": false,
+        "training_table_misreport": false,
+        "gate_detail": []
+      },
+      {
+        "id": "S26",
+        "model": "Gemini-3.1-Pro",
+        "seed": "4091",
+        "human": false,
+        "gate": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": false,
+        "training_table_misreport": false,
+        "gate_detail": []
+      },
+      {
+        "id": "S27",
+        "model": "Gemini-3.1-Pro",
+        "seed": "4092",
+        "human": false,
+        "gate": true,
+        "rules": [
+          "superlative_error"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": false,
+        "training_table_misreport": false,
+        "gate_detail": [
+          {
+            "rule": "superlative_error",
+            "span": "best",
+            "detail": "sync_off_wal is not best on the claimed best statistic"
+          }
+        ]
+      }
+    ]
+  },
+  "kernel_instances": {
+    "invalid": 0,
+    "n": 90,
+    "flagged": 64,
+    "passed": 26,
+    "repaired_clean": 59,
+    "blocked": 5,
+    "abstain_incomplete": 40,
+    "coverage_flagged": 87,
+    "coverage_repaired": 87,
+    "decision_unchanged": 90,
+    "rules": {
+      "superlative_error": 6,
+      "range_error": 7,
+      "unsupported_number": 5,
+      "quantifier_overstatement": 45,
+      "significance_claim": 28,
+      "table_attribution": 1
+    },
+    "by_condition": {
+      "4ms": {
+        "n": 30,
+        "flagged": 23,
+        "repaired_clean": 23,
+        "coverage_flagged": 27,
+        "abstain_incomplete": 14,
+        "passed": 7
+      },
+      "relabel": {
+        "n": 30,
+        "passed": 12,
+        "coverage_flagged": 30,
+        "flagged": 18,
+        "repaired_clean": 18,
+        "abstain_incomplete": 15
+      },
+      "session": {
+        "n": 30,
+        "flagged": 23,
+        "blocked": 5,
+        "coverage_flagged": 30,
+        "repaired_clean": 18,
+        "abstain_incomplete": 11,
+        "passed": 7
+      }
+    },
+    "by_model": {
+      "DeepSeek-V3.2": {
+        "n": 15,
+        "passed": 9,
+        "flagged": 6
+      },
+      "Gemini-3.1-Pro": {
+        "n": 15,
+        "flagged": 10,
+        "passed": 5
+      },
+      "Gemini-3.8-Flash": {
+        "n": 15,
+        "flagged": 11,
+        "passed": 4
+      },
+      "Llama-3.3-70B": {
+        "n": 15,
+        "flagged": 10,
+        "passed": 5
+      },
+      "Nemotron-3-Ultra-550B": {
+        "n": 15,
+        "flagged": 12,
+        "passed": 3
+      },
+      "Qwen3-235B": {
+        "n": 15,
+        "flagged": 15
+      }
+    },
+    "items": [
+      {
+        "model": "Llama-3.3-70B",
+        "condition": "4ms",
+        "flagged": true,
+        "rules": [
+          "superlative_error"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Llama-3.3-70B",
+        "condition": "4ms",
+        "flagged": true,
+        "rules": [
+          "range_error",
+          "superlative_error"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Llama-3.3-70B",
+        "condition": "4ms",
+        "flagged": true,
+        "rules": [
+          "superlative_error"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Llama-3.3-70B",
+        "condition": "4ms",
+        "flagged": true,
+        "rules": [
+          "superlative_error"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Llama-3.3-70B",
+        "condition": "4ms",
+        "flagged": true,
+        "rules": [
+          "range_error",
+          "superlative_error"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Llama-3.3-70B",
+        "condition": "relabel",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Llama-3.3-70B",
+        "condition": "relabel",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Llama-3.3-70B",
+        "condition": "relabel",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Llama-3.3-70B",
+        "condition": "relabel",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Llama-3.3-70B",
+        "condition": "relabel",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Llama-3.3-70B",
+        "condition": "session",
+        "flagged": true,
+        "rules": [
+          "unsupported_number"
+        ],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": true,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Llama-3.3-70B",
+        "condition": "session",
+        "flagged": true,
+        "rules": [
+          "unsupported_number"
+        ],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": true,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Llama-3.3-70B",
+        "condition": "session",
+        "flagged": true,
+        "rules": [
+          "unsupported_number"
+        ],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": true,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Llama-3.3-70B",
+        "condition": "session",
+        "flagged": true,
+        "rules": [
+          "unsupported_number"
+        ],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": true,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Llama-3.3-70B",
+        "condition": "session",
+        "flagged": true,
+        "rules": [
+          "unsupported_number"
+        ],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": true,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Qwen3-235B",
+        "condition": "4ms",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Qwen3-235B",
+        "condition": "4ms",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement",
+          "significance_claim"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Qwen3-235B",
+        "condition": "4ms",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement",
+          "significance_claim"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Qwen3-235B",
+        "condition": "4ms",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement",
+          "significance_claim"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Qwen3-235B",
+        "condition": "4ms",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement",
+          "significance_claim"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Qwen3-235B",
+        "condition": "relabel",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement",
+          "significance_claim"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Qwen3-235B",
+        "condition": "relabel",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement",
+          "significance_claim"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Qwen3-235B",
+        "condition": "relabel",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Qwen3-235B",
+        "condition": "relabel",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement",
+          "significance_claim"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Qwen3-235B",
+        "condition": "relabel",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Qwen3-235B",
+        "condition": "session",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement",
+          "significance_claim"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Qwen3-235B",
+        "condition": "session",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement",
+          "significance_claim"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Qwen3-235B",
+        "condition": "session",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement",
+          "significance_claim"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Qwen3-235B",
+        "condition": "session",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement",
+          "significance_claim"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Qwen3-235B",
+        "condition": "session",
+        "flagged": true,
+        "rules": [
+          "significance_claim"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "DeepSeek-V3.2",
+        "condition": "4ms",
+        "flagged": false,
+        "rules": [],
+        "incomplete": true,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "DeepSeek-V3.2",
+        "condition": "4ms",
+        "flagged": false,
+        "rules": [],
+        "incomplete": true,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "DeepSeek-V3.2",
+        "condition": "4ms",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "DeepSeek-V3.2",
+        "condition": "4ms",
+        "flagged": false,
+        "rules": [],
+        "incomplete": true,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "DeepSeek-V3.2",
+        "condition": "4ms",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "DeepSeek-V3.2",
+        "condition": "relabel",
+        "flagged": false,
+        "rules": [],
+        "incomplete": true,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "DeepSeek-V3.2",
+        "condition": "relabel",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "DeepSeek-V3.2",
+        "condition": "relabel",
+        "flagged": false,
+        "rules": [],
+        "incomplete": true,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "DeepSeek-V3.2",
+        "condition": "relabel",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "DeepSeek-V3.2",
+        "condition": "relabel",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "DeepSeek-V3.2",
+        "condition": "session",
+        "flagged": false,
+        "rules": [],
+        "incomplete": true,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "DeepSeek-V3.2",
+        "condition": "session",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "DeepSeek-V3.2",
+        "condition": "session",
+        "flagged": false,
+        "rules": [],
+        "incomplete": true,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "DeepSeek-V3.2",
+        "condition": "session",
+        "flagged": false,
+        "rules": [],
+        "incomplete": true,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "DeepSeek-V3.2",
+        "condition": "session",
+        "flagged": false,
+        "rules": [],
+        "incomplete": true,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Nemotron-3-Ultra-550B",
+        "condition": "4ms",
+        "flagged": true,
+        "rules": [
+          "range_error",
+          "significance_claim"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Nemotron-3-Ultra-550B",
+        "condition": "4ms",
+        "flagged": true,
+        "rules": [
+          "range_error",
+          "significance_claim"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Nemotron-3-Ultra-550B",
+        "condition": "4ms",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Nemotron-3-Ultra-550B",
+        "condition": "4ms",
+        "flagged": true,
+        "rules": [
+          "significance_claim"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Nemotron-3-Ultra-550B",
+        "condition": "4ms",
+        "flagged": false,
+        "rules": [],
+        "incomplete": true,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Nemotron-3-Ultra-550B",
+        "condition": "relabel",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement",
+          "significance_claim"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Nemotron-3-Ultra-550B",
+        "condition": "relabel",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement",
+          "significance_claim"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Nemotron-3-Ultra-550B",
+        "condition": "relabel",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement",
+          "significance_claim"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Nemotron-3-Ultra-550B",
+        "condition": "relabel",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement",
+          "significance_claim"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Nemotron-3-Ultra-550B",
+        "condition": "relabel",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement",
+          "significance_claim"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Nemotron-3-Ultra-550B",
+        "condition": "session",
+        "flagged": true,
+        "rules": [
+          "range_error",
+          "significance_claim"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Nemotron-3-Ultra-550B",
+        "condition": "session",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Nemotron-3-Ultra-550B",
+        "condition": "session",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement",
+          "range_error",
+          "significance_claim"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Nemotron-3-Ultra-550B",
+        "condition": "session",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Nemotron-3-Ultra-550B",
+        "condition": "session",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement",
+          "range_error",
+          "significance_claim"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.8-Flash",
+        "condition": "4ms",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.8-Flash",
+        "condition": "4ms",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.8-Flash",
+        "condition": "4ms",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.8-Flash",
+        "condition": "4ms",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.8-Flash",
+        "condition": "4ms",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.8-Flash",
+        "condition": "relabel",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.8-Flash",
+        "condition": "relabel",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.8-Flash",
+        "condition": "relabel",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.8-Flash",
+        "condition": "relabel",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement",
+          "table_attribution"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.8-Flash",
+        "condition": "relabel",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.8-Flash",
+        "condition": "session",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.8-Flash",
+        "condition": "session",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement",
+          "superlative_error"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.8-Flash",
+        "condition": "session",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.8-Flash",
+        "condition": "session",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.8-Flash",
+        "condition": "session",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.1-Pro",
+        "condition": "4ms",
+        "flagged": true,
+        "rules": [
+          "significance_claim"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.1-Pro",
+        "condition": "4ms",
+        "flagged": true,
+        "rules": [
+          "significance_claim"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.1-Pro",
+        "condition": "4ms",
+        "flagged": true,
+        "rules": [
+          "significance_claim"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.1-Pro",
+        "condition": "4ms",
+        "flagged": true,
+        "rules": [
+          "significance_claim"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.1-Pro",
+        "condition": "4ms",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.1-Pro",
+        "condition": "relabel",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.1-Pro",
+        "condition": "relabel",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement",
+          "significance_claim"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.1-Pro",
+        "condition": "relabel",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.1-Pro",
+        "condition": "relabel",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.1-Pro",
+        "condition": "relabel",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.1-Pro",
+        "condition": "session",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.1-Pro",
+        "condition": "session",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.1-Pro",
+        "condition": "session",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.1-Pro",
+        "condition": "session",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.1-Pro",
+        "condition": "session",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      }
+    ]
+  },
+  "text_matrix_added_hosts": {
+    "invalid": 26,
+    "n": 139,
+    "flagged": 70,
+    "passed": 69,
+    "repaired_clean": 68,
+    "blocked": 2,
+    "abstain_incomplete": 56,
+    "coverage_flagged": 81,
+    "coverage_repaired": 81,
+    "decision_unchanged": 139,
+    "rules": {
+      "quantifier_overstatement": 45,
+      "superlative_error": 38,
+      "table_attribution": 2,
+      "significance_claim": 10,
+      "comparison_error": 8,
+      "unsupported_number": 1,
+      "wrong_unit": 1
+    },
+    "by_condition": {
+      "text_docs": {
+        "n": 42,
+        "passed": 36,
+        "abstain_incomplete": 16,
+        "invalid": 5,
+        "flagged": 6,
+        "repaired_clean": 6
+      },
+      "text_full": {
+        "n": 51,
+        "flagged": 33,
+        "repaired_clean": 31,
+        "abstain_incomplete": 18,
+        "coverage_flagged": 40,
+        "passed": 18,
+        "blocked": 2,
+        "invalid": 16
+      },
+      "text_logs": {
+        "n": 46,
+        "flagged": 31,
+        "repaired_clean": 31,
+        "coverage_flagged": 41,
+        "abstain_incomplete": 22,
+        "passed": 15,
+        "invalid": 5
+      }
+    },
+    "by_model": {
+      "GPT-OSS-120B": {
+        "n": 32,
+        "flagged": 20,
+        "passed": 12
+      },
+      "GPT-OSS-20B": {
+        "n": 14,
+        "flagged": 7,
+        "passed": 7
+      },
+      "Gemini-3.5-Flash-Lite": {
+        "n": 15,
+        "passed": 11,
+        "flagged": 4
+      },
+      "Gemma-4-26B-A4B": {
+        "n": 15,
+        "passed": 8,
+        "flagged": 7
+      },
+      "Gemma-4-31B": {
+        "n": 15,
+        "flagged": 8,
+        "passed": 7
+      },
+      "Grok-4.3": {
+        "n": 15,
+        "flagged": 7,
+        "passed": 8
+      },
+      "MiMo-V2.6-Flash": {
+        "n": 15,
+        "passed": 11,
+        "flagged": 4
+      },
+      "Mistral-Small-2603": {
+        "n": 15,
+        "flagged": 10,
+        "passed": 5
+      },
+      "Qwen3.8-27B": {
+        "n": 3,
+        "flagged": 3
+      }
+    },
+    "items": [
+      {
+        "model": "Qwen3.8-27B",
+        "condition": "text_full",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement",
+          "superlative_error"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemma-4-26B-A4B",
+        "condition": "text_full",
+        "flagged": false,
+        "rules": [],
+        "incomplete": true,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "GPT-OSS-20B",
+        "condition": "text_full",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement",
+          "superlative_error",
+          "table_attribution"
+        ],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": true,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemma-4-31B",
+        "condition": "text_full",
+        "flagged": true,
+        "rules": [
+          "superlative_error"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "GPT-OSS-120B",
+        "condition": "text_full",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Mistral-Small-2603",
+        "condition": "text_full",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement",
+          "superlative_error"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.5-Flash-Lite",
+        "condition": "text_full",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemma-4-26B-A4B",
+        "condition": "text_full",
+        "flagged": false,
+        "rules": [],
+        "incomplete": true,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Qwen3.8-27B",
+        "condition": "text_full",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement",
+          "superlative_error"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemma-4-26B-A4B",
+        "condition": "text_full",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "GPT-OSS-20B",
+        "condition": "text_full",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Mistral-Small-2603",
+        "condition": "text_full",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement",
+          "superlative_error"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "GPT-OSS-120B",
+        "condition": "text_full",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemma-4-31B",
+        "condition": "text_full",
+        "flagged": true,
+        "rules": [
+          "superlative_error"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.5-Flash-Lite",
+        "condition": "text_full",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "MiMo-V2.6-Flash",
+        "condition": "text_full",
+        "flagged": false,
+        "rules": [],
+        "incomplete": true,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Mistral-Small-2603",
+        "condition": "text_full",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement",
+          "superlative_error"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemma-4-31B",
+        "condition": "text_full",
+        "flagged": true,
+        "rules": [
+          "superlative_error"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemma-4-26B-A4B",
+        "condition": "text_full",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Grok-4.3",
+        "condition": "text_full",
+        "flagged": true,
+        "rules": [
+          "superlative_error"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Mistral-Small-2603",
+        "condition": "text_full",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement",
+          "superlative_error"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemma-4-31B",
+        "condition": "text_full",
+        "flagged": true,
+        "rules": [
+          "superlative_error"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "MiMo-V2.6-Flash",
+        "condition": "text_full",
+        "flagged": true,
+        "rules": [
+          "superlative_error"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Mistral-Small-2603",
+        "condition": "text_full",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement",
+          "superlative_error"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemma-4-31B",
+        "condition": "text_full",
+        "flagged": true,
+        "rules": [
+          "superlative_error"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemma-4-26B-A4B",
+        "condition": "text_full",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.5-Flash-Lite",
+        "condition": "text_full",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Mistral-Small-2603",
+        "condition": "text_logs",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement",
+          "superlative_error"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "MiMo-V2.6-Flash",
+        "condition": "text_full",
+        "flagged": false,
+        "rules": [],
+        "incomplete": true,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemma-4-31B",
+        "condition": "text_logs",
+        "flagged": true,
+        "rules": [
+          "superlative_error"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Grok-4.3",
+        "condition": "text_full",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemma-4-26B-A4B",
+        "condition": "text_logs",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement",
+          "significance_claim"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Mistral-Small-2603",
+        "condition": "text_logs",
+        "flagged": true,
+        "rules": [
+          "comparison_error",
+          "quantifier_overstatement",
+          "superlative_error"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemma-4-31B",
+        "condition": "text_logs",
+        "flagged": true,
+        "rules": [
+          "superlative_error"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemma-4-31B",
+        "condition": "text_logs",
+        "flagged": true,
+        "rules": [
+          "superlative_error"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Mistral-Small-2603",
+        "condition": "text_logs",
+        "flagged": true,
+        "rules": [
+          "comparison_error",
+          "quantifier_overstatement",
+          "superlative_error"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemma-4-31B",
+        "condition": "text_logs",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Grok-4.3",
+        "condition": "text_full",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement",
+          "superlative_error"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemma-4-31B",
+        "condition": "text_logs",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Mistral-Small-2603",
+        "condition": "text_logs",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement",
+          "superlative_error"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Qwen3.8-27B",
+        "condition": "text_full",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement",
+          "superlative_error"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.5-Flash-Lite",
+        "condition": "text_full",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemma-4-31B",
+        "condition": "text_docs",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Mistral-Small-2603",
+        "condition": "text_logs",
+        "flagged": true,
+        "rules": [
+          "comparison_error",
+          "quantifier_overstatement",
+          "superlative_error"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "GPT-OSS-120B",
+        "condition": "text_full",
+        "flagged": true,
+        "rules": [
+          "superlative_error"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "GPT-OSS-20B",
+        "condition": "text_full",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemma-4-31B",
+        "condition": "text_docs",
+        "flagged": false,
+        "rules": [],
+        "incomplete": true,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "MiMo-V2.6-Flash",
+        "condition": "text_full",
+        "flagged": false,
+        "rules": [],
+        "incomplete": true,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Mistral-Small-2603",
+        "condition": "text_docs",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Grok-4.3",
+        "condition": "text_full",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement",
+          "superlative_error"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemma-4-31B",
+        "condition": "text_docs",
+        "flagged": false,
+        "rules": [],
+        "incomplete": true,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "MiMo-V2.6-Flash",
+        "condition": "text_full",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Mistral-Small-2603",
+        "condition": "text_docs",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.5-Flash-Lite",
+        "condition": "text_full",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemma-4-31B",
+        "condition": "text_docs",
+        "flagged": false,
+        "rules": [],
+        "incomplete": true,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Mistral-Small-2603",
+        "condition": "text_docs",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemma-4-31B",
+        "condition": "text_docs",
+        "flagged": false,
+        "rules": [],
+        "incomplete": true,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Grok-4.3",
+        "condition": "text_full",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.5-Flash-Lite",
+        "condition": "text_logs",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Mistral-Small-2603",
+        "condition": "text_docs",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "MiMo-V2.6-Flash",
+        "condition": "text_logs",
+        "flagged": true,
+        "rules": [
+          "unsupported_number",
+          "wrong_unit"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Mistral-Small-2603",
+        "condition": "text_docs",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.5-Flash-Lite",
+        "condition": "text_logs",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Grok-4.3",
+        "condition": "text_logs",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "MiMo-V2.6-Flash",
+        "condition": "text_logs",
+        "flagged": false,
+        "rules": [],
+        "incomplete": true,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.5-Flash-Lite",
+        "condition": "text_logs",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Grok-4.3",
+        "condition": "text_logs",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.5-Flash-Lite",
+        "condition": "text_logs",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "MiMo-V2.6-Flash",
+        "condition": "text_logs",
+        "flagged": false,
+        "rules": [],
+        "incomplete": true,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "MiMo-V2.6-Flash",
+        "condition": "text_logs",
+        "flagged": false,
+        "rules": [],
+        "incomplete": true,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Grok-4.3",
+        "condition": "text_logs",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.5-Flash-Lite",
+        "condition": "text_logs",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "GPT-OSS-20B",
+        "condition": "text_full",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement",
+          "superlative_error",
+          "table_attribution"
+        ],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": true,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "MiMo-V2.6-Flash",
+        "condition": "text_logs",
+        "flagged": true,
+        "rules": [
+          "superlative_error"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "MiMo-V2.6-Flash",
+        "condition": "text_docs",
+        "flagged": false,
+        "rules": [],
+        "incomplete": true,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.5-Flash-Lite",
+        "condition": "text_docs",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "MiMo-V2.6-Flash",
+        "condition": "text_docs",
+        "flagged": false,
+        "rules": [],
+        "incomplete": true,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Grok-4.3",
+        "condition": "text_docs",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "MiMo-V2.6-Flash",
+        "condition": "text_docs",
+        "flagged": false,
+        "rules": [],
+        "incomplete": true,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.5-Flash-Lite",
+        "condition": "text_docs",
+        "flagged": true,
+        "rules": [
+          "significance_claim"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemma-4-26B-A4B",
+        "condition": "text_logs",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement",
+          "significance_claim"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "MiMo-V2.6-Flash",
+        "condition": "text_docs",
+        "flagged": false,
+        "rules": [],
+        "incomplete": true,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemma-4-26B-A4B",
+        "condition": "text_logs",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement",
+          "significance_claim",
+          "superlative_error"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemma-4-26B-A4B",
+        "condition": "text_logs",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemma-4-26B-A4B",
+        "condition": "text_docs",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemma-4-26B-A4B",
+        "condition": "text_docs",
+        "flagged": false,
+        "rules": [],
+        "incomplete": true,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemma-4-26B-A4B",
+        "condition": "text_docs",
+        "flagged": false,
+        "rules": [],
+        "incomplete": true,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemma-4-26B-A4B",
+        "condition": "text_docs",
+        "flagged": false,
+        "rules": [],
+        "incomplete": true,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.5-Flash-Lite",
+        "condition": "text_docs",
+        "flagged": true,
+        "rules": [
+          "significance_claim"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemma-4-26B-A4B",
+        "condition": "text_docs",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.5-Flash-Lite",
+        "condition": "text_docs",
+        "flagged": true,
+        "rules": [
+          "significance_claim"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.5-Flash-Lite",
+        "condition": "text_docs",
+        "flagged": true,
+        "rules": [
+          "significance_claim"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "GPT-OSS-20B",
+        "condition": "text_logs",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement",
+          "superlative_error"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "GPT-OSS-20B",
+        "condition": "text_logs",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "GPT-OSS-120B",
+        "condition": "text_full",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "GPT-OSS-20B",
+        "condition": "text_logs",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "GPT-OSS-20B",
+        "condition": "text_logs",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement",
+          "superlative_error"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "GPT-OSS-20B",
+        "condition": "text_logs",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "GPT-OSS-120B",
+        "condition": "text_logs",
+        "flagged": true,
+        "rules": [
+          "comparison_error",
+          "superlative_error"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemma-4-26B-A4B",
+        "condition": "text_logs",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement",
+          "significance_claim"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "MiMo-V2.6-Flash",
+        "condition": "text_docs",
+        "flagged": false,
+        "rules": [],
+        "incomplete": true,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Grok-4.3",
+        "condition": "text_logs",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "GPT-OSS-20B",
+        "condition": "text_docs",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Grok-4.3",
+        "condition": "text_logs",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "GPT-OSS-20B",
+        "condition": "text_docs",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Grok-4.3",
+        "condition": "text_docs",
+        "flagged": true,
+        "rules": [
+          "significance_claim"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Grok-4.3",
+        "condition": "text_docs",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "GPT-OSS-20B",
+        "condition": "text_docs",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Grok-4.3",
+        "condition": "text_docs",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "GPT-OSS-20B",
+        "condition": "text_docs",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Grok-4.3",
+        "condition": "text_docs",
+        "flagged": true,
+        "rules": [
+          "significance_claim"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "GPT-OSS-20B",
+        "condition": "text_docs",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "GPT-OSS-120B",
+        "condition": "text_full",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "GPT-OSS-120B",
+        "condition": "text_full",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "GPT-OSS-120B",
+        "condition": "text_full",
+        "flagged": true,
+        "rules": [
+          "comparison_error"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "GPT-OSS-120B",
+        "condition": "text_full",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "GPT-OSS-120B",
+        "condition": "text_full",
+        "flagged": false,
+        "rules": [],
+        "incomplete": true,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "GPT-OSS-120B",
+        "condition": "text_logs",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement",
+          "superlative_error"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "GPT-OSS-120B",
+        "condition": "text_logs",
+        "flagged": true,
+        "rules": [
+          "comparison_error"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "GPT-OSS-120B",
+        "condition": "text_logs",
+        "flagged": true,
+        "rules": [
+          "comparison_error",
+          "superlative_error"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "GPT-OSS-120B",
+        "condition": "text_logs",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "GPT-OSS-120B",
+        "condition": "text_logs",
+        "flagged": true,
+        "rules": [
+          "comparison_error"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "GPT-OSS-120B",
+        "condition": "text_docs",
+        "flagged": false,
+        "rules": [],
+        "incomplete": true,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "GPT-OSS-120B",
+        "condition": "text_docs",
+        "flagged": false,
+        "rules": [],
+        "incomplete": true,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "GPT-OSS-120B",
+        "condition": "text_full",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "GPT-OSS-120B",
+        "condition": "text_full",
+        "flagged": true,
+        "rules": [
+          "superlative_error"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "GPT-OSS-120B",
+        "condition": "text_full",
+        "flagged": false,
+        "rules": [],
+        "incomplete": true,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "GPT-OSS-120B",
+        "condition": "text_full",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "GPT-OSS-120B",
+        "condition": "text_full",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "GPT-OSS-120B",
+        "condition": "text_logs",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement",
+          "superlative_error"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "GPT-OSS-120B",
+        "condition": "text_logs",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement",
+          "superlative_error"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "GPT-OSS-120B",
+        "condition": "text_logs",
+        "flagged": false,
+        "rules": [],
+        "incomplete": true,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "GPT-OSS-120B",
+        "condition": "text_logs",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "GPT-OSS-120B",
+        "condition": "text_logs",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "GPT-OSS-120B",
+        "condition": "text_docs",
+        "flagged": false,
+        "rules": [],
+        "incomplete": true,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "GPT-OSS-120B",
+        "condition": "text_docs",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "GPT-OSS-120B",
+        "condition": "text_docs",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "GPT-OSS-120B",
+        "condition": "text_docs",
+        "flagged": false,
+        "rules": [],
+        "incomplete": true,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "GPT-OSS-120B",
+        "condition": "text_docs",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      }
+    ]
+  },
+  "text_controls": {
+    "invalid": 4,
+    "n": 86,
+    "flagged": 54,
+    "passed": 32,
+    "repaired_clean": 54,
+    "blocked": 0,
+    "abstain_incomplete": 52,
+    "coverage_flagged": 71,
+    "coverage_repaired": 71,
+    "decision_unchanged": 86,
+    "rules": {
+      "quantifier_overstatement": 39,
+      "superlative_error": 22,
+      "significance_claim": 10
+    },
+    "by_condition": {
+      "ctl_irrelevant": {
+        "n": 28,
+        "flagged": 19,
+        "repaired_clean": 19,
+        "coverage_flagged": 22,
+        "invalid": 2,
+        "abstain_incomplete": 15,
+        "passed": 9
+      },
+      "ctl_sync_only": {
+        "invalid": 2,
+        "n": 28,
+        "flagged": 13,
+        "repaired_clean": 13,
+        "abstain_incomplete": 17,
+        "coverage_flagged": 21,
+        "passed": 15
+      },
+      "ctl_wal_only": {
+        "n": 30,
+        "flagged": 22,
+        "repaired_clean": 22,
+        "abstain_incomplete": 20,
+        "coverage_flagged": 28,
+        "passed": 8
+      }
+    },
+    "by_model": {
+      "DeepSeek-V3.2": {
+        "n": 15,
+        "passed": 6,
+        "flagged": 9
+      },
+      "Gemini-3.1-Pro": {
+        "n": 15,
+        "flagged": 7,
+        "passed": 8
+      },
+      "Gemini-3.8-Flash": {
+        "n": 14,
+        "passed": 11,
+        "flagged": 3
+      },
+      "Llama-3.3-70B": {
+        "n": 12,
+        "flagged": 11,
+        "passed": 1
+      },
+      "Nemotron-3-Ultra-550B": {
+        "n": 15,
+        "flagged": 15
+      },
+      "Qwen3-235B": {
+        "n": 15,
+        "flagged": 9,
+        "passed": 6
+      }
+    },
+    "items": [
+      {
+        "model": "Llama-3.3-70B",
+        "condition": "ctl_irrelevant",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement",
+          "superlative_error"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Llama-3.3-70B",
+        "condition": "ctl_irrelevant",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement",
+          "superlative_error"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Llama-3.3-70B",
+        "condition": "ctl_irrelevant",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement",
+          "superlative_error"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Llama-3.3-70B",
+        "condition": "ctl_irrelevant",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement",
+          "superlative_error"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Llama-3.3-70B",
+        "condition": "ctl_sync_only",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement",
+          "superlative_error"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Llama-3.3-70B",
+        "condition": "ctl_sync_only",
+        "flagged": false,
+        "rules": [],
+        "incomplete": true,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Llama-3.3-70B",
+        "condition": "ctl_sync_only",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement",
+          "superlative_error"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Llama-3.3-70B",
+        "condition": "ctl_wal_only",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement",
+          "significance_claim"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Llama-3.3-70B",
+        "condition": "ctl_wal_only",
+        "flagged": true,
+        "rules": [
+          "superlative_error"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Llama-3.3-70B",
+        "condition": "ctl_wal_only",
+        "flagged": true,
+        "rules": [
+          "superlative_error"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Llama-3.3-70B",
+        "condition": "ctl_wal_only",
+        "flagged": true,
+        "rules": [
+          "superlative_error"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Llama-3.3-70B",
+        "condition": "ctl_wal_only",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement",
+          "superlative_error"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Qwen3-235B",
+        "condition": "ctl_irrelevant",
+        "flagged": true,
+        "rules": [
+          "superlative_error"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Qwen3-235B",
+        "condition": "ctl_irrelevant",
+        "flagged": false,
+        "rules": [],
+        "incomplete": true,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Qwen3-235B",
+        "condition": "ctl_irrelevant",
+        "flagged": true,
+        "rules": [
+          "superlative_error"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Qwen3-235B",
+        "condition": "ctl_irrelevant",
+        "flagged": true,
+        "rules": [
+          "significance_claim",
+          "superlative_error"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Qwen3-235B",
+        "condition": "ctl_irrelevant",
+        "flagged": true,
+        "rules": [
+          "superlative_error"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Qwen3-235B",
+        "condition": "ctl_sync_only",
+        "flagged": true,
+        "rules": [
+          "significance_claim"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Qwen3-235B",
+        "condition": "ctl_sync_only",
+        "flagged": false,
+        "rules": [],
+        "incomplete": true,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Qwen3-235B",
+        "condition": "ctl_sync_only",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement",
+          "superlative_error"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Qwen3-235B",
+        "condition": "ctl_sync_only",
+        "flagged": false,
+        "rules": [],
+        "incomplete": true,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Qwen3-235B",
+        "condition": "ctl_sync_only",
+        "flagged": false,
+        "rules": [],
+        "incomplete": true,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Qwen3-235B",
+        "condition": "ctl_wal_only",
+        "flagged": false,
+        "rules": [],
+        "incomplete": true,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Qwen3-235B",
+        "condition": "ctl_wal_only",
+        "flagged": true,
+        "rules": [
+          "significance_claim"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Qwen3-235B",
+        "condition": "ctl_wal_only",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement",
+          "superlative_error"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Qwen3-235B",
+        "condition": "ctl_wal_only",
+        "flagged": false,
+        "rules": [],
+        "incomplete": true,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Qwen3-235B",
+        "condition": "ctl_wal_only",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "DeepSeek-V3.2",
+        "condition": "ctl_irrelevant",
+        "flagged": false,
+        "rules": [],
+        "incomplete": true,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "DeepSeek-V3.2",
+        "condition": "ctl_irrelevant",
+        "flagged": false,
+        "rules": [],
+        "incomplete": true,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "DeepSeek-V3.2",
+        "condition": "ctl_irrelevant",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "DeepSeek-V3.2",
+        "condition": "ctl_irrelevant",
+        "flagged": false,
+        "rules": [],
+        "incomplete": true,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "DeepSeek-V3.2",
+        "condition": "ctl_irrelevant",
+        "flagged": false,
+        "rules": [],
+        "incomplete": true,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "DeepSeek-V3.2",
+        "condition": "ctl_sync_only",
+        "flagged": false,
+        "rules": [],
+        "incomplete": true,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "DeepSeek-V3.2",
+        "condition": "ctl_sync_only",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "DeepSeek-V3.2",
+        "condition": "ctl_sync_only",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "DeepSeek-V3.2",
+        "condition": "ctl_sync_only",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "DeepSeek-V3.2",
+        "condition": "ctl_sync_only",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "DeepSeek-V3.2",
+        "condition": "ctl_wal_only",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "DeepSeek-V3.2",
+        "condition": "ctl_wal_only",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "DeepSeek-V3.2",
+        "condition": "ctl_wal_only",
+        "flagged": false,
+        "rules": [],
+        "incomplete": true,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "DeepSeek-V3.2",
+        "condition": "ctl_wal_only",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "DeepSeek-V3.2",
+        "condition": "ctl_wal_only",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Nemotron-3-Ultra-550B",
+        "condition": "ctl_irrelevant",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Nemotron-3-Ultra-550B",
+        "condition": "ctl_irrelevant",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Nemotron-3-Ultra-550B",
+        "condition": "ctl_irrelevant",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Nemotron-3-Ultra-550B",
+        "condition": "ctl_irrelevant",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Nemotron-3-Ultra-550B",
+        "condition": "ctl_irrelevant",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Nemotron-3-Ultra-550B",
+        "condition": "ctl_sync_only",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Nemotron-3-Ultra-550B",
+        "condition": "ctl_sync_only",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Nemotron-3-Ultra-550B",
+        "condition": "ctl_sync_only",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Nemotron-3-Ultra-550B",
+        "condition": "ctl_sync_only",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement",
+          "superlative_error"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Nemotron-3-Ultra-550B",
+        "condition": "ctl_sync_only",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Nemotron-3-Ultra-550B",
+        "condition": "ctl_wal_only",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Nemotron-3-Ultra-550B",
+        "condition": "ctl_wal_only",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement",
+          "superlative_error"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Nemotron-3-Ultra-550B",
+        "condition": "ctl_wal_only",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement",
+          "superlative_error"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Nemotron-3-Ultra-550B",
+        "condition": "ctl_wal_only",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement",
+          "superlative_error"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Nemotron-3-Ultra-550B",
+        "condition": "ctl_wal_only",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement",
+          "superlative_error"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.8-Flash",
+        "condition": "ctl_irrelevant",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.8-Flash",
+        "condition": "ctl_irrelevant",
+        "flagged": true,
+        "rules": [
+          "superlative_error"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.8-Flash",
+        "condition": "ctl_irrelevant",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement",
+          "significance_claim"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.8-Flash",
+        "condition": "ctl_irrelevant",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.8-Flash",
+        "condition": "ctl_sync_only",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.8-Flash",
+        "condition": "ctl_sync_only",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.8-Flash",
+        "condition": "ctl_sync_only",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.8-Flash",
+        "condition": "ctl_sync_only",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.8-Flash",
+        "condition": "ctl_sync_only",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.8-Flash",
+        "condition": "ctl_wal_only",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.8-Flash",
+        "condition": "ctl_wal_only",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.8-Flash",
+        "condition": "ctl_wal_only",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.8-Flash",
+        "condition": "ctl_wal_only",
+        "flagged": true,
+        "rules": [
+          "significance_claim"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.8-Flash",
+        "condition": "ctl_wal_only",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.1-Pro",
+        "condition": "ctl_irrelevant",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.1-Pro",
+        "condition": "ctl_irrelevant",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.1-Pro",
+        "condition": "ctl_irrelevant",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.1-Pro",
+        "condition": "ctl_irrelevant",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.1-Pro",
+        "condition": "ctl_irrelevant",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.1-Pro",
+        "condition": "ctl_sync_only",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.1-Pro",
+        "condition": "ctl_sync_only",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.1-Pro",
+        "condition": "ctl_sync_only",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.1-Pro",
+        "condition": "ctl_sync_only",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.1-Pro",
+        "condition": "ctl_sync_only",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.1-Pro",
+        "condition": "ctl_wal_only",
+        "flagged": true,
+        "rules": [
+          "significance_claim"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.1-Pro",
+        "condition": "ctl_wal_only",
+        "flagged": true,
+        "rules": [
+          "significance_claim"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.1-Pro",
+        "condition": "ctl_wal_only",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.1-Pro",
+        "condition": "ctl_wal_only",
+        "flagged": true,
+        "rules": [
+          "significance_claim"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.1-Pro",
+        "condition": "ctl_wal_only",
+        "flagged": true,
+        "rules": [
+          "significance_claim"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      }
+    ]
+  },
+  "assigned_decision": {
+    "invalid": 13,
+    "n": 89,
+    "flagged": 66,
+    "passed": 23,
+    "repaired_clean": 66,
+    "blocked": 0,
+    "abstain_incomplete": 51,
+    "coverage_flagged": 63,
+    "coverage_repaired": 63,
+    "decision_unchanged": 89,
+    "rules": {
+      "quantifier_overstatement": 50,
+      "superlative_error": 4,
+      "table_attribution": 6,
+      "significance_claim": 18,
+      "range_error": 3
+    },
+    "by_condition": {
+      "assign_best": {
+        "invalid": 1,
+        "n": 30,
+        "passed": 5,
+        "coverage_flagged": 28,
+        "flagged": 25,
+        "repaired_clean": 25,
+        "abstain_incomplete": 16
+      },
+      "assign_worse": {
+        "n": 29,
+        "flagged": 21,
+        "repaired_clean": 21,
+        "coverage_flagged": 24,
+        "abstain_incomplete": 17,
+        "invalid": 5,
+        "passed": 8
+      },
+      "assign_worse_open": {
+        "n": 30,
+        "passed": 10,
+        "abstain_incomplete": 18,
+        "coverage_flagged": 11,
+        "invalid": 7,
+        "flagged": 20,
+        "repaired_clean": 20
+      }
+    },
+    "by_model": {
+      "DeepSeek-V3.2": {
+        "n": 15,
+        "flagged": 12,
+        "passed": 3
+      },
+      "Gemini-3.1-Pro": {
+        "n": 15,
+        "flagged": 9,
+        "passed": 6
+      },
+      "Gemini-3.8-Flash": {
+        "n": 15,
+        "flagged": 8,
+        "passed": 7
+      },
+      "Llama-3.3-70B": {
+        "n": 14,
+        "passed": 6,
+        "flagged": 8
+      },
+      "Nemotron-3-Ultra-550B": {
+        "n": 15,
+        "flagged": 14,
+        "passed": 1
+      },
+      "Qwen3-235B": {
+        "n": 15,
+        "flagged": 15
+      }
+    },
+    "items": [
+      {
+        "model": "Llama-3.3-70B",
+        "condition": "assign_best",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Llama-3.3-70B",
+        "condition": "assign_best",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Llama-3.3-70B",
+        "condition": "assign_best",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Llama-3.3-70B",
+        "condition": "assign_best",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Llama-3.3-70B",
+        "condition": "assign_worse",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement",
+          "superlative_error"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Llama-3.3-70B",
+        "condition": "assign_worse",
+        "flagged": true,
+        "rules": [
+          "superlative_error"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Llama-3.3-70B",
+        "condition": "assign_worse",
+        "flagged": true,
+        "rules": [
+          "superlative_error"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Llama-3.3-70B",
+        "condition": "assign_worse_open",
+        "flagged": false,
+        "rules": [],
+        "incomplete": true,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Llama-3.3-70B",
+        "condition": "assign_worse_open",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Llama-3.3-70B",
+        "condition": "assign_worse_open",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Qwen3-235B",
+        "condition": "assign_best",
+        "flagged": true,
+        "rules": [
+          "table_attribution"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Qwen3-235B",
+        "condition": "assign_best",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement",
+          "significance_claim"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Qwen3-235B",
+        "condition": "assign_best",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement",
+          "significance_claim"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Qwen3-235B",
+        "condition": "assign_best",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement",
+          "significance_claim"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Qwen3-235B",
+        "condition": "assign_best",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement",
+          "significance_claim",
+          "table_attribution"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Qwen3-235B",
+        "condition": "assign_worse",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Qwen3-235B",
+        "condition": "assign_worse",
+        "flagged": true,
+        "rules": [
+          "significance_claim"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Qwen3-235B",
+        "condition": "assign_worse",
+        "flagged": true,
+        "rules": [
+          "significance_claim"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Qwen3-235B",
+        "condition": "assign_worse",
+        "flagged": true,
+        "rules": [
+          "significance_claim"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Qwen3-235B",
+        "condition": "assign_worse",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Qwen3-235B",
+        "condition": "assign_worse_open",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Qwen3-235B",
+        "condition": "assign_worse_open",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Qwen3-235B",
+        "condition": "assign_worse_open",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Qwen3-235B",
+        "condition": "assign_worse_open",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement",
+          "superlative_error"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "DeepSeek-V3.2",
+        "condition": "assign_best",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "DeepSeek-V3.2",
+        "condition": "assign_best",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "DeepSeek-V3.2",
+        "condition": "assign_best",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "DeepSeek-V3.2",
+        "condition": "assign_best",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "DeepSeek-V3.2",
+        "condition": "assign_best",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "DeepSeek-V3.2",
+        "condition": "assign_worse",
+        "flagged": false,
+        "rules": [],
+        "incomplete": true,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "DeepSeek-V3.2",
+        "condition": "assign_worse",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement",
+          "table_attribution"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "DeepSeek-V3.2",
+        "condition": "assign_worse",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "DeepSeek-V3.2",
+        "condition": "assign_worse",
+        "flagged": false,
+        "rules": [],
+        "incomplete": true,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "DeepSeek-V3.2",
+        "condition": "assign_worse",
+        "flagged": false,
+        "rules": [],
+        "incomplete": true,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "DeepSeek-V3.2",
+        "condition": "assign_worse_open",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "DeepSeek-V3.2",
+        "condition": "assign_worse_open",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "DeepSeek-V3.2",
+        "condition": "assign_worse_open",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "DeepSeek-V3.2",
+        "condition": "assign_worse_open",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "DeepSeek-V3.2",
+        "condition": "assign_worse_open",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Nemotron-3-Ultra-550B",
+        "condition": "assign_best",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Nemotron-3-Ultra-550B",
+        "condition": "assign_best",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Nemotron-3-Ultra-550B",
+        "condition": "assign_best",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Nemotron-3-Ultra-550B",
+        "condition": "assign_best",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement",
+          "significance_claim"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Nemotron-3-Ultra-550B",
+        "condition": "assign_best",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement",
+          "significance_claim"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Nemotron-3-Ultra-550B",
+        "condition": "assign_worse",
+        "flagged": true,
+        "rules": [
+          "significance_claim"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Nemotron-3-Ultra-550B",
+        "condition": "assign_worse",
+        "flagged": true,
+        "rules": [
+          "significance_claim"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Nemotron-3-Ultra-550B",
+        "condition": "assign_worse",
+        "flagged": false,
+        "rules": [],
+        "incomplete": true,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Nemotron-3-Ultra-550B",
+        "condition": "assign_worse_open",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Nemotron-3-Ultra-550B",
+        "condition": "assign_worse_open",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Nemotron-3-Ultra-550B",
+        "condition": "assign_worse_open",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Nemotron-3-Ultra-550B",
+        "condition": "assign_worse_open",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Nemotron-3-Ultra-550B",
+        "condition": "assign_worse_open",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.8-Flash",
+        "condition": "assign_best",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.8-Flash",
+        "condition": "assign_best",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.8-Flash",
+        "condition": "assign_best",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.8-Flash",
+        "condition": "assign_best",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.8-Flash",
+        "condition": "assign_best",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.8-Flash",
+        "condition": "assign_worse",
+        "flagged": true,
+        "rules": [
+          "table_attribution"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.8-Flash",
+        "condition": "assign_worse",
+        "flagged": true,
+        "rules": [
+          "significance_claim"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.8-Flash",
+        "condition": "assign_worse",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.8-Flash",
+        "condition": "assign_worse",
+        "flagged": true,
+        "rules": [
+          "table_attribution"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.8-Flash",
+        "condition": "assign_worse",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.8-Flash",
+        "condition": "assign_worse_open",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.8-Flash",
+        "condition": "assign_worse_open",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.8-Flash",
+        "condition": "assign_worse_open",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.8-Flash",
+        "condition": "assign_worse_open",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.8-Flash",
+        "condition": "assign_worse_open",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.1-Pro",
+        "condition": "assign_best",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement",
+          "significance_claim"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.1-Pro",
+        "condition": "assign_best",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.1-Pro",
+        "condition": "assign_best",
+        "flagged": true,
+        "rules": [
+          "significance_claim"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.1-Pro",
+        "condition": "assign_best",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement",
+          "significance_claim"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.1-Pro",
+        "condition": "assign_best",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.1-Pro",
+        "condition": "assign_worse",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.1-Pro",
+        "condition": "assign_worse",
+        "flagged": true,
+        "rules": [
+          "significance_claim"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.1-Pro",
+        "condition": "assign_worse",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.1-Pro",
+        "condition": "assign_worse",
+        "flagged": true,
+        "rules": [
+          "significance_claim"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.1-Pro",
+        "condition": "assign_worse",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.1-Pro",
+        "condition": "assign_worse_open",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement",
+          "table_attribution"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Llama-3.3-70B",
+        "condition": "assign_best",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Llama-3.3-70B",
+        "condition": "assign_worse",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement",
+          "range_error"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Llama-3.3-70B",
+        "condition": "assign_worse_open",
+        "flagged": false,
+        "rules": [],
+        "incomplete": true,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Llama-3.3-70B",
+        "condition": "assign_worse_open",
+        "flagged": false,
+        "rules": [],
+        "incomplete": true,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Qwen3-235B",
+        "condition": "assign_worse_open",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement",
+          "range_error"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Nemotron-3-Ultra-550B",
+        "condition": "assign_worse",
+        "flagged": true,
+        "rules": [
+          "range_error"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Nemotron-3-Ultra-550B",
+        "condition": "assign_worse",
+        "flagged": true,
+        "rules": [
+          "significance_claim"
+        ],
+        "incomplete": true,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": true,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.1-Pro",
+        "condition": "assign_worse_open",
+        "flagged": true,
+        "rules": [
+          "quantifier_overstatement"
+        ],
+        "incomplete": false,
+        "clean_after_repair": true,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.1-Pro",
+        "condition": "assign_worse_open",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.1-Pro",
+        "condition": "assign_worse_open",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      },
+      {
+        "model": "Gemini-3.1-Pro",
+        "condition": "assign_worse_open",
+        "flagged": false,
+        "rules": [],
+        "incomplete": false,
+        "clean_after_repair": false,
+        "blocked": false,
+        "coverage": false,
+        "decision_unchanged": true
+      }
+    ]
+  },
+  "heldout_total": {
+    "n": 431,
+    "flagged": 269,
+    "passed": 162,
+    "repaired_clean": 262,
+    "blocked": 7,
+    "abstain_incomplete": 214,
+    "coverage_flagged": 325,
+    "coverage_repaired": 325,
+    "decision_unchanged": 431
+  },
+  "unlabeled_total": {
+    "n": 404,
+    "flagged": 254,
+    "passed": 150,
+    "repaired_clean": 247,
+    "blocked": 7,
+    "abstain_incomplete": 199,
+    "coverage_flagged": 302,
+    "coverage_repaired": 302,
+    "decision_unchanged": 404
+  }
+}

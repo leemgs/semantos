@@ -1,0 +1,25 @@
+% generated from results/reliance-power, reliance-cluster and the reliance-family records by reliance_mde_audit.py
+\begin{adjustbox}{max width=\textwidth}
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.23\textwidth}rrrrr@{}}
+\toprule
+Design & Pairs & Eff.\ $n$ & MDE$_{80}$ (0\% / 10\% uncited) & Power at 20.8\% (0\% / 10\%) & Note \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{(A) Realized kernel reliance design and the 84-template family}} \\
+Per model, five seeds (as run) & 5 & 5 & unattainable / unattainable & 0\% / 0\% & sealed prompt; greedy seeds \\
+Pooled estimable seeds & 24 & 5 & 31\% / 47\% & 38\% / 25\% & ICC 1.0, design effect 4.8 \\
+Explanation units & 13 & 13 & 54\% / 72\% & 4\% / 8\% & distinct explanations; 1/13 cited-only \\
+84-template reliance family & 84 & 84 & 9\% / 20\% & 100\% / 83\% & 4 table + 4 graph + 40 retrieval items per template \\
+  if 49/84 are table-estimable & 49 & 49 & 16\% / 29\% & 96\% / 57\% & 5/12 pilot answers cite all four table items \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{(B) Observed effect and required sample (exact McNemar, two-sided $\alpha=0.05$)}} \\
+Observed $5/24=20.8\%$ seeds; $1/13$ units & \multicolumn{5}{@{}l}{80\% power at the observed effect needs 37 pairs per model (0\% uncited; 79 at 10\%); 5--30-point grid: 157/78/52/39/31/25 (0\%), 817/249/129/84/60/46 (10\%; Table~\ref{tab:reliance-power})} \\
+At the run design $n=5$ & \multicolumn{5}{@{}l}{the smallest attainable two-sided exact $p$ is $0.0625$; power is 0\% for every $\delta$; MDE$_{80}$ is unattainable} \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{(C) Structural estimability}} \\
+Frozen kernel evidence (1 table, 1 graph item) & \multicolumn{5}{@{}l}{non-estimable: 5/10 models, 25/49 seeds (all cite the sole table item; Fisher $p=0.008$)} \\
+84-template family (4 table, 4 graph; cap 6) & \multicolumn{5}{@{}l}{5/12 pilot answers cite all four table items (no same-kind table control); if that rate held, 49/84 templates would be table-estimable} \\
+\bottomrule
+\end{tabular}
+}
+\end{adjustbox}

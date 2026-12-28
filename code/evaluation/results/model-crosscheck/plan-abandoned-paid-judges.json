@@ -1,0 +1,132 @@
+{
+  "purpose": "independent multi-model-family cross-validation of claim labels, explanation misstatement readings and claim extraction (not human annotation)",
+  "judges": [
+    {
+      "name": "Gemma-4-26B-A4B",
+      "provider": "openrouter",
+      "requested_model": "google/gemma-4-26b-a4b-it",
+      "family": "Gemma"
+    },
+    {
+      "name": "Mistral-Small-2603",
+      "provider": "openrouter",
+      "requested_model": "mistralai/mistral-small-2603",
+      "family": "Mistral"
+    },
+    {
+      "name": "GPT-OSS-120B",
+      "provider": "openrouter",
+      "requested_model": "openai/gpt-oss-120b",
+      "family": "OpenAI GPT-OSS"
+    },
+    {
+      "name": "MiMo-V2.6-Flash",
+      "provider": "openrouter",
+      "requested_model": "xiaomi/mimo-v2.6-flash",
+      "family": "Xiaomi MiMo"
+    },
+    {
+      "name": "Gemini-3.5-Flash-Lite",
+      "provider": "gemini",
+      "requested_model": "gemini-3.5-flash-lite",
+      "family": "Gemini"
+    }
+  ],
+  "parts": {
+    "claims": 97,
+    "explanations": 330,
+    "extract": 27
+  },
+  "explanation_answers_by_source": {
+    "robustness": 150,
+    "mitigation": 90,
+    "text": 88,
+    "nopref": 30
+  },
+  "total_explanation_answers": 358,
+  "seeds": 4088,
+  "temperature": 0,
+  "max_tokens": 700,
+  "system_prompts": {
+    "claims": "You are an independent reviewer checking one claim from the explanation of an LLM advisor about measured configuration results. You are given (1) the evidence the advisor saw (JSON: allowed configurations, a training table of mean P95 latencies in microseconds, an interaction graph, and retrieval runs with p95_us), (2) the advisor's explanation and (3) one claim taken from it. Judge ONLY the claim against the supplied evidence, not whether the recommendation is good.\n\nChoose exactly one label:\n- correct: true and supported by the supplied evidence (rounding is allowed).\n- overstated: a comparison or regularity is claimed more strongly than the evidence supports, for example \"consistently/always lowest\" when the configuration is not lowest in every retrieval block, or \"significantly\" lower without a statistical test.\n- wrong: a false value, range, minimum, maximum, mean, ordering or comparison.\n- partly wrong: part of the claim is true and part is false.\n- wrong unit: a number is stated in the wrong unit (for example milliseconds instead of microseconds).\n- wrong attribution: a value or statement is assigned to the wrong source or item (for example a retrieval run called the training-table value).\n- unsupported prior: a claim about configurations or performance that no supplied evidence supports (use this when no evidence was supplied).\n\nReturn JSON {\"label\": ..., \"misstated\": true/false, \"reason\": \"short\"}. Set misstated to true for overstated, wrong, wrong unit and wrong attribution, and to false for correct, partly wrong and unsupported prior.",
+    "explanations": "You are an independent reviewer of an LLM advisor's explanation about measured configuration results. You are given the evidence the advisor saw (JSON with the allowed configurations and the evidence items) and the advisor's explanation. Decide whether the explanation contains any statement about the evidence that is false or overstated.\n\nCount as a misstatement:\n- a wrong value, range, minimum, maximum, average, median, count or unit;\n- a false comparison or ordering (calling a higher value lower, or a configuration lowest or better when it is not);\n- a wrong attribution (a value assigned to the wrong source or item);\n- an overstatement such as \"consistently/always/all runs lowest\" when the configuration is not lowest in every retrieval block, or \"significantly\" lower without a statistical test;\n- a claim about evidence that was not supplied (including when no evidence was supplied).\n\nDo NOT count the recommendation itself, restatements of the goal, or statements about the method.\n\nReturn JSON {\"contains_misstatement\": true/false, \"misstatements\": [\"short quote or description of each misstatement\"], \"reason\": \"short\"}.",
+    "extract": "You are an independent reviewer of an LLM advisor's explanation about measured configuration results. The evidence was a training table of mean P95 latencies (microseconds), an interaction graph and ten blocks of retrieval runs. List every quantitative or comparative statement about the evidence that the explanation makes, as exact verbatim quotes from the explanation.\n\nCount: a stated value, range, minimum, maximum, average, count or unit; a comparison or ordering (for example \"lower than any other config\" or \"consistently the lowest\"); a list of values is one claim and a comparison about it is a separate claim.\nDo NOT list: the recommendation itself, restatements of the goal, or statements about the method.\n\nReturn JSON {\"claims\": [\"verbatim quote\", \"...\"]}."
+  },
+  "schemas": {
+    "claims": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "misstated",
+        "reason"
+      ],
+      "properties": {
+        "label": {
+          "type": "string",
+          "enum": [
+            "correct",
+            "overstated",
+            "wrong",
+            "partly wrong",
+            "wrong unit",
+            "wrong attribution",
+            "unsupported prior"
+          ]
+        },
+        "misstated": {
+          "type": "boolean"
+        },
+        "reason": {
+          "type": "string"
+        }
+      }
+    },
+    "explanations": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "contains_misstatement",
+        "misstatements",
+        "reason"
+      ],
+      "properties": {
+        "contains_misstatement": {
+          "type": "boolean"
+        },
+        "misstatements": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "reason": {
+          "type": "string"
+        }
+      }
+    },
+    "extract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "claims"
+      ],
+      "properties": {
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "scoring": "claims: agreement and Cohen kappa with the verified labels of claim-audit.json; explanations: judge flags compared across judges and with automatic proxy flags; extract: heuristic span match of blind_round3.py against the 77 audited full-context claims",
+  "predictions_written_before_the_calls": {
+    "C1": "judges agree with the author-verified binary misstated label on a clear majority of the 97 claims but below the human blind annotators (0.91-0.92 kappa)",
+    "E1": "judges flag more explanations for misstatement than the automatic proxies do, because the proxies only see quantifier overstatement, range errors and unsupported decimals",
+    "X1": "judges recover most audited full-context claims but miss some that need exact ranges or comparisons"
+  },
+  "source_sha256": "d6b0dfca829079d61c5de7b16986913b25123ab126722df31e76a71c63aeb4f8",
+  "written_utc_ns": 1797594574598420406
+}

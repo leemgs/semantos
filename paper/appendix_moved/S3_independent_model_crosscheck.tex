@@ -1,0 +1,59 @@
+\section{Independent-Model Cross-Check (Multi-LLM, Not Human Annotation)}
+\label{app:crosscheck}
+The claim labels were drafted with an AI assistant and verified by one author, with three blind non-author annotators on the same sheet (Appendix~\ref{app:prompt}); the claim-extraction step and the 27 SQLite readings were checked blind (Appendix~\ref{app:prompt}), while a stratified 60-item sample of the 330 distinct explanations behind the 358 proxy-scored answers was labeled blind (Appendix~\ref{app:variantblind}) and the remaining 270 explanations have no independent check. \texttt{model\_crosscheck.py} adds a \emph{machine} cross-check with four judges from two other model families, run at temperature~0 with a strict JSON answer schema: Gemini-3.5-Flash-Lite (97 claims, 292 explanations, no extraction because its free quota ran out) and Gemini-3.1-Flash-Lite (97 claims, 330 explanations, 27 extractions) through the Gemini API, and Nemotron-3.5-Lightning (97 claims, 79 explanations, 27 extractions) and Nemotron-3-Nano-30B-A3B (97 claims, 80 explanations, 27 extractions) through OpenRouter's free routes with reasoning disabled. Paid OpenRouter judges planned first could not be completed once the credit balance was exhausted during the model expansion; those abandoned attempts are kept in the records. This is cross-validation by other language models, not blind human annotation, and its labels are not added to the verified counts of Table~\ref{tab:claims}.
+
+\emph{Claims.} Each of the 97 audited claims was shown with the evidence the advisor saw and its source explanation, without the verified label or the check. Table~\ref{tab:crosscheck-claims} gives the agreement with the author-verified labels. Binary misstated agreement is 81--94\% (Cohen's $\kappa$ 0.60--0.87); the best judge reaches $\kappa=0.87$, not above the three blind human annotators (0.91, 0.87 and 0.81). The four judges agree with one another at Fleiss' $\kappa=0.58$ (misstated) and 0.50 (seven labels); their majority matches the verified binary label on 86 of 97 claims and the exact label on 70. Independent models thus reproduce most claim labels but not all, and they do not replace blind human annotation.
+
+\emph{Explanations.} Each judge was asked whether an explanation contains any false or overstated statement about the evidence, on the distinct explanations behind the 358 proxy-scored answers (330 distinct items: 142 prompt-robustness, 82 mitigation, 82 text-evidence and 24 no-preference). The automatic proxies flag 98 of the 330 items (103 of 358 answers). Gemini-3.1-Flash-Lite flags 228 of 330 (69\%), Gemini-3.5-Flash-Lite 128 of 292 (44\%), and the two Nemotron judges 76 of 79 and 80 of 80 on a common robustness sample (Table~\ref{tab:crosscheck-expl}). Agreement with the automatic proxies is low ($\kappa$ 0.00--0.19): judges flag many false comparisons that the proxy checks miss, and the Nemotron judges flag almost every explanation. The two Gemini judges reach Fleiss' $\kappa=0.37$ over 292 items (both flag 119, disagree on 90), and across all four judges on the common 79 items Fleiss' $\kappa$ is $-0.03$. The explanation-level question is therefore not reliably answered by a single judge verdict; a stratified blind human sample covers 60 of the 330 items (Appendix~\ref{app:variantblind}), and the flags do, however, bound the proxy count from above, as the next paragraph shows.
+
+\emph{Claim extraction.} On the 27 distinct full-context explanations, each of three judges listed the quantitative or comparative claims; matching its spans to the 77 audited full-context claims with the heuristic of \texttt{blind\_round3.py} gives recall 72/77 (94\%), 69/77 (90\%) and 66/77 (86\%) at precision 62\%, 64\% and 61\% (Table~\ref{tab:crosscheck-extract}). Independent models recover most audited claims; the extra spans, which may be claims the audit did not list, need adjudication.
+
+\emph{Same judges, two tasks.} On a given atomic claim the four judges recover the verified label on 81--94\% of the 97 claims ($\kappa$ 0.60--0.87; panel Fleiss 0.58) and agree with one another at $\kappa$ 0.33--0.73 (Table~\ref{tab:judge-failure}). On an unsegmented explanation asked whether it contains a misstatement, they flag between 44\% and 100\% of items, agree with the automatic proxies at $\kappa$ 0.00--0.19, and agree with one another at $\kappa$ 0.41 for the two Gemini versions (292 items) but $-0.03$ to $0.04$ across families. On the 79 items all four scored, the flag sets follow one severity ordering---32, 62, 76 and 79 items flagged, 77 of the 79 items consistent with a single cut---and their union flags all 79 items, against 45 by the proxies. Claim extraction is part of the gap: the three judges that ran it list 108--117 spans for 77 audited claims, recovering 86--94\% at 61--64\% precision. Verifying a supplied claim is bounded; auditing an explanation also requires finding the claims and fixing what counts as ``overstated'', which the judges set at different thresholds. Appendix~\ref{app:strata} stratifies the proxy--judge divergence by perturbation family, model tier, citation count and length, and groups the 142 judge-only items by the surface form of the judge's quoted misstatement.
+
+
+\emph{A severity envelope.} Read as a bound rather than as agreement, the four judges' flags on the common 79 items are orderly (Table~\ref{tab:envelope}). Ordered from strictest to loosest they flag 32, 62, 76 and 79 items; 77 of the 79 follow a single severity cut (30 items are flagged by all four and 62 by at least three; two items break the order, flagged by both Gemini judges and by Nemotron-3-Nano but not by Nemotron-3.5-Lightning). The automatic proxy flags 45 of the 79: every one of them is also flagged by at least one judge, while 34 items (43\%) that at least one judge flags carry no proxy flag, including 12 of the 30 unanimous items. On the 292 items both Gemini judges scored, they flag 128 and 200 (both 119) with a union of 209 (72\%) against 83 (28\%) by the proxies, and Gemini-3.1-Flash-Lite flags 228 of all 330 against 98 by the proxies. The judges thus place the explanation-level misstatement rate well above the proxy count and differ mainly in threshold: the union bounds it conservatively from above (the loosest judge flags 79 of 79), the strictest judge flags 41\% of the common items, in the same range as the audited claim-level rate (41 of 97, 42\%), and the 97 audited claims are the part with blind human labels ($\kappa$ 0.92, 0.86 and 0.89; verified label in the majority or tied for it on 97 of 97). The blind 60-item sample locates the explanation-level rate within this bracket (30 of 60, 50.0\%; Appendix~\ref{app:variantblind}); the judge flags on the remaining items still bound it from above, and they do not reverse the direction that the automatic proxies undercount.
+
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Multi-LLM cross-validation of the 97 claim labels (not human annotation). Agree and $\kappa$: binary misstated versus not; Agree (7) and $\kappa_7$: all seven labels; Misstated: claims the judge labels misstated (author-verified: 41 of 97).}
+\label{tab:crosscheck-claims}
+\begin{adjustbox}{max width=\columnwidth}
+\input{model-crosscheck-claims.tex}
+\end{adjustbox}
+\end{table}
+
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Multi-LLM reading of the distinct explanations behind the 358 proxy-scored answers (330 items). Flagged: the judge finds a false or overstated statement about the evidence. Agree w/ proxy and $\kappa$: agreement with the automatic proxy flags (98 of 330 items). The two NVIDIA judges cover the first 79--80 items (prompt-robustness); Gemini-3.5-Flash-Lite stopped at 292 items when its free quota ran out.}
+\label{tab:crosscheck-expl}
+\begin{adjustbox}{max width=\columnwidth}
+\input{model-crosscheck-expl.tex}
+\end{adjustbox}
+\end{table}
+
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Multi-LLM re-extraction of claims from the 27 distinct full-context explanations. Spans: claims the judge listed; Matched: spans matched one-to-one to the 77 audited full-context claims (heuristic of \texttt{blind\_round3.py}); Recall / Precision against those 77 claims.}
+\label{tab:crosscheck-extract}
+\begin{adjustbox}{max width=\columnwidth}
+\input{model-crosscheck-extract.tex}
+\end{adjustbox}
+\end{table}
+
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Cohen's $\kappa$ between the four judges on two tasks: the 97 audited claims above the diagonal (binary misstated versus not), and the explanations both judges scored below (292 items for the Gemini pair, 79--80 for pairs with a Nemotron judge). The same judges agree on atomic claims but not on whether an explanation contains a misstatement. Generated by \texttt{judge\_failure.py}.}
+\label{tab:judge-failure}
+\begin{adjustbox}{max width=\columnwidth}
+\input{judge-failure.tex}
+\end{adjustbox}
+\end{table}
+
+\begin{table}[h]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Judge flags against the automatic proxies on the distinct explanations behind the 358 proxy-scored answers (not human labels). Flags per judge: judges ordered from strictest to loosest. Union: items flagged by any listed judge; Proxy: items flagged by the automatic checks. On the 79 common items 30 are flagged by all four and 62 by at least three, and 77 of the 79 follow a single severity cut. Generated by \texttt{judge\_failure.py}.}
+\label{tab:envelope}
+\begin{adjustbox}{max width=\columnwidth}
+\input{judge-envelope.tex}
+\end{adjustbox}
+\end{table}

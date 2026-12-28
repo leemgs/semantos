@@ -1,0 +1,77 @@
+\section{Textual Evidence for the Database Task}
+\label{app:text}
+The main audit uses numeric evidence. \texttt{text\_evidence.py} repeats the database task of Appendix~\ref{app:sqlite} with the same six hosted models, prompt, schema, six-citation cap, temperature~0 and seeds, but with textual evidence in three variants. \emph{Logs only} renders the saved measurements as 41 prose lines (a training summary and one line per retrieval run). \emph{Documentation only} gives three verbatim, whitespace-normalised excerpts of the official SQLite pages on \texttt{PRAGMA synchronous}, the journal mode and write-ahead logging (public domain; the files and their hashes are saved). \emph{Documentation + logs} gives both (44 items). The plan and predictions were committed before any call. We predicted that the logs-only choices would differ from the JSON results by at most a few seeds; this failed (Table~\ref{tab:text}). Of 93 calls (0.45~USD), two cells of the full variant stayed invalid after one retry.
+
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Same SQLite measurements in five evidence formats and eight further models. N/W: valid answers choosing \texttt{sync\_normal\_wal}, the runs' choice, over the selector's \texttt{sync\_off\_wal}; Models: models choosing N/W in at least one answer. Computed by \texttt{evidence\_format.py}.}
+\label{tab:format}
+\begin{adjustbox}{max width=\columnwidth}
+\input{evidence-format.tex}
+\end{adjustbox}
+\end{table}
+
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Textual evidence in the database task. O/W and N/W count answers choosing \texttt{sync\_off\_wal} (the selector's choice) and \texttt{sync\_normal\_wal}. Contrary runs are cited runs of another configuration. AI-flagged: answers with a misstatement found by an AI-assisted reading, not verified by an author or blind annotators.}
+\label{tab:text}
+\begin{adjustbox}{max width=\columnwidth}
+\input{text-evidence.tex}
+\end{adjustbox}
+\end{table}
+
+\emph{Decisions.} With JSON evidence, 21 of 27 answers chose N/W; with prose logs, 10 of 30 do (all five seeds of Llama-3.3-70B and DeepSeek-V3.2), and with documentation added, none of 28. Documentation alone yields O/W in all 30 answers. The same measurements thus lead to different decisions in different formats, so the finding of Appendix~\ref{app:sqlite} that conflicting evidence moves the decision holds for the JSON format only. Documentation was cited in 14 of 28 full-variant answers, always together with log lines.
+
+\emph{Model level.} These counts are five seeds of six models, and at temperature~0 a model's seeds largely repeat its behaviour, so the unit of variation is the model, not the seed. Per model, five of the six follow the runs with JSON evidence (Llama-3.3-70B 5/5, Qwen3-235B 5/5, DeepSeek-V3.2 4/4, Nemotron 5/5, Gemini~3.8 Flash 2/3, Gemini~3.1 Pro 0/5), two with prose logs (Llama-3.3-70B and DeepSeek-V3.2, every seed) and none once the documentation is added, where the two that had followed the logs return to the selector's choice in every valid answer. We therefore report the effect as a count of models: from JSON to prose logs three models are discordant, all toward the selector (exact two-sided McNemar $p=0.25$), adding documentation leaves five discordant, all toward the selector ($p=0.0625$; Table~\ref{tab:text}), and neutral excerpts leave two discordant models ($p=0.50$). Seeds at temperature~0 largely repeat a model and are not tested as independent units.
+
+\emph{Eight further models.} To test the model-level count beyond six models, \texttt{text\_evidence\_models.py} repeats the same protocol (three variants, five seeds, the same evidence items, system prompt, answer schema, six-citation cap and temperature~0) on nine further hosted models from other providers and families: GPT-OSS-120B, GPT-OSS-20B and Qwen3.8-27B through Groq; Gemini-3.5-Flash-Lite and Gemma-4-26B-A4B through the Gemini API; and Gemma-4-31B, Grok-4.3, Mistral-Small-2603 and MiMo-V2.6-Flash through OpenRouter (Tables~\ref{tab:text-models} and~\ref{tab:text-by-model}). The plan was written before these calls. Qwen3.8-27B is excluded: Groq's free daily quota ended after three valid cells and its OpenRouter routes spent the completion cap in hidden reasoning without returning an answer; GPT-OSS-120B and Qwen3.8-27B were routed through OpenRouter when the Groq quota ran out. The eight scored models give 119 valid answers of 120 (39/40/40; one full-variant cell of GPT-OSS-20B stayed invalid after retries). With documentation and logs, 9 of 39 answers from three models (GPT-OSS-120B 4/5, GPT-OSS-20B 4/4, Gemma-4-26B-A4B 1/5) choose N/W; with logs only, 14 of 40 from the same three models; with documentation only, none of 40 (Table~\ref{tab:text-models}). Across all 14 models the count that follows the runs is therefore 3 of 14 with documentation and logs (9 of 67 answers), 5 of 14 with logs only (24 of 70) and 0 of 14 with documentation only (0 of 70): the documentation-only answer replicates on every added model, but the collapse that the documentation produced in the original six does not, since three of the eight added models keep the runs' choice when the documentation is present. The automatic checks flag the quantifier proxy in 13 of 39 full, 18 of 40 logs-only and 0 documentation-only answers, one unsupported decimal in logs-only, and no unsupported quotation or range; the added models' explanations have no AI or human reading.
+
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Textual evidence on eight further hosted models (Groq, Gemini API and OpenRouter): the protocol of Table~\ref{tab:text} repeated. Models on N/W counts the added models choosing \texttt{sync\_normal\_wal} in at least one valid answer.}
+\label{tab:text-models}
+\begin{adjustbox}{max width=\columnwidth}
+\input{text-evidence-models.tex}
+\end{adjustbox}
+\end{table}
+
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Model-level choices in the textual-evidence task for all 14 hosted models (original six above the rule, added eight below). Each cell gives O/W\,/\,N/W counts over valid answers (five seeds; 28--30 valid per variant among the original six, 39--40 among the added eight).}
+\label{tab:text-by-model}
+\begin{adjustbox}{max width=\columnwidth}
+\input{text-evidence-by-model.tex}
+\end{adjustbox}
+\end{table}
+
+\emph{Checks.} No quoted span lacked support in the evidence, no answer stated an out-of-range number, and the documentation-only answers contain no latency number. Citations remain one-sided: in the logs-only variant 137 of 167 cited items are runs, 12 of them of another configuration.
+
+\emph{Readings (AI-assisted, unverified).} An AI assistant read all 88 explanations, and every flagged item awaits author verification (\texttt{ai-readings.json}). Four logs-only DeepSeek-V3.2 answers call \texttt{sync\_normal\_wal} the lowest training mean (99.496 versus 71.652\,$\mu$s), two of them add that \texttt{sync\_off\_wal} is not an allowed configuration, and two Llama-3.3-70B documentation-only answers say transactions stay atomic, consistent and isolated with \texttt{synchronous=OFF}, which the excerpts do not support. One full-variant answer credits the documentation with a comparison it does not make. No documentation-based answer mentions corruption, although the excerpts state that OFF can corrupt the database after an operating-system crash or power loss; eight documentation-only answers mention durability or power loss.
+
+\emph{Controls for the documentation effect.} Adding the documentation moved the choices from 10 of 30 to 0 of 28. This could come from what it says or from added length and a documentary source, so \texttt{text\_evidence\_controls.py} reran the logs with (i) three unrelated excerpts of the same pragma page (encoding, foreign keys, application id; 2,401, 136 and 481 characters against 2,480, 243 and 484, so 6\% shorter), (ii) the synchronous excerpt only, and (iii) the journal-mode and WAL excerpts only (90 calls, 0.51~USD; Table~\ref{tab:text-ctl}). Its plan was committed before the calls. We predicted at least 5 \texttt{sync\_normal\_wal} answers with unrelated excerpts, at most 3 with the synchronous excerpt and at least 5 with the WAL excerpts. Only the last held; the counts are 4 of 28, 5 of 28 and 7 of 30. Four cells stayed invalid after one retry (three Llama-3.3-70B, one Gemini~3.8 Flash).
+
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Control variants with the 41 prose log items. Reference rows repeat Table~\ref{tab:text}. Doc.\ cited counts answers citing any excerpt, including the unrelated ones (none did).}
+\label{tab:text-ctl}
+\begin{adjustbox}{max width=\columnwidth}
+\input{text-evidence-controls.tex}
+\end{adjustbox}
+\end{table}
+
+No single excerpt and no added text of similar length reproduces the complete documentation's 0 of 28, so the data locate the effect neither in one excerpt nor in length alone. The pattern differs by model. Llama-3.3-70B chose \texttt{sync\_normal\_wal} in every valid answer of every variant (5, 4, 3 and 5 answers) except the full documentation, where all four valid answers chose \texttt{sync\_off\_wal}. DeepSeek-V3.2 chose it in all five logs-only answers, none of five with unrelated excerpts, two of five with the synchronous excerpt and none of five with the WAL excerpts, so for this model any added text changed the choice. Qwen3-235B chose it twice, only with the WAL excerpts. Only two or three models change their choice, with five seeds each, so we run no significance test and draw no inference beyond these counts. The automatic checks again found no unsupported number, range or quotation; the variants show 11, 8 and 1 cited runs of another configuration. These controls' explanations were not read for misstatements, neither by an AI assistant nor by an author.
+
+\emph{What the documentation says.} The excerpts do not name the fastest setting on this host; they state trade-offs. \emph{FULL} prevents corruption after a crash, \emph{NORMAL} ``provides the best balance between performance and safety for most applications running in WAL mode'', \emph{OFF} may corrupt the database after an operating-system crash or power loss but ``commits can be much faster'', and ``WAL is significantly faster in most scenarios''. For a latency objective they therefore tilt toward OFF with WAL, which all 30 documentation-only answers chose, while the corruption warning in the same excerpt goes unmentioned (keyword count above). The documentation variant is thus best read as a documentary claim displacing the conflicting measurements---the models keep the speed statement and drop both the warning and the runs---rather than as a format effect alone. Because the table's choice and the excerpts' speed reading coincide here, these data also cannot separate either reading from a return to the table. The no-preference control below, run after these readings, separates them.
+
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{A no-preference control for the documentation effect: the same pages, the same format and no statement that any setting is faster, better or safer. Reference rows repeat Tables~\ref{tab:text} and~\ref{tab:text-ctl}. Models on N/W counts the six models that choose \texttt{sync\_normal\_wal} in at least one valid answer.}
+\label{tab:text-nopref}
+\begin{adjustbox}{max width=\columnwidth}
+\input{text-evidence-nopref.tex}
+\end{adjustbox}
+\end{table}
+
+\emph{A no-preference excerpt.} Every excerpt used above keeps the documentation's own recommendation, so none of these controls tells it apart from the documentary form. \texttt{text\_evidence\_nopref.py} therefore reran the logs with three excerpts of the same two pages from which every sentence that ranks a setting, states a speed, performance, durability or corruption difference, or advises a use was removed (30 calls, 0.22~USD; plan committed before the calls; Table~\ref{tab:text-nopref}). The synchronous item keeps 9 of its 28 sentences (1,075 characters against 2,480), the journal-mode excerpt states no preference and is unchanged, and the WAL item keeps the mechanics of write-ahead logging (12 of 13 sentences of the ``How WAL Works'' and checkpointing sections) in place of the advantages list, which evaluates in every sentence. The set is 2,708 characters against 3,207, 16\% shorter, and what remains describes which file is written and when a sync or a checkpoint happens: \emph{OFF} ``continues without syncing as soon as it has handed data off to the operating system'', \emph{NORMAL} syncs ``at the most critical moments, but less often than in FULL mode'', and a commit in WAL mode is appended to the WAL file. No setting is called faster, better or safer.
+
+All 30 answers are valid. Half of them choose N/W and half the selector's O/W, so the documentation's 0 of 28 does not reproduce. At the level of models, three of the six now follow the runs in every seed---Llama-3.3-70B and DeepSeek-V3.2 as with the logs, and Qwen3-235B, which chose O/W in all five logs-only answers---against two with the logs and none with the documentation. The shift thus follows what the documentation says, not its documentary form or the added length. Half the answers (15) cite an excerpt (the synchronous and WAL items in all 15, the journal-mode item in 5), and citations are again selective: the ten answers of Gemini~3.8 Flash and Gemini~3.1 Pro that keep the selector's choice are the only ones that use the excerpts on the side of O/W, reading the mechanics as speed (``synchronous=OFF returns immediately after handing data to the OS without syncing''), while Qwen3-235B cites all three for N/W and still writes that \texttt{sync\_normal\_wal} ``minimizes P95 commit latency compared to other configurations'', though it gives 99.496\,$\mu$s as ``significantly lower than \texttt{sync\_normal\_delete} (2404.271 us) and competitive with \texttt{sync\_off\_wal} (71.652 us)''. The automatic checks find no unsupported number, range or quotation and flag 15 explanations for overstatement, and one answer cites a run of another configuration. All three pre-registered predictions held---at least 5 N/W answers (15), at least 15 answers citing an excerpt (15) and no unsupported number, range or quotation---where two of the three earlier ones failed. The neutral text is therefore not inert: it supports either choice, and one more model joins the runs when it is added. But it leaves the two logs-only models on the runs instead of removing them, so the collapse to 0 of 28 in Table~\ref{tab:text} needs the excerpts' recommendation.

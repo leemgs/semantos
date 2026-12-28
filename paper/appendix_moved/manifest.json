@@ -1,0 +1,75 @@
+{
+ "paper": "GroundKern",
+ "full_version": "R18 bb909b0 (90 pp.)",
+ "moved": [
+  {
+   "title": "Additional Measurements",
+   "file": "S1_additional_measurements.tex",
+   "letter": "B"
+  },
+  {
+   "title": "Textual Evidence for the Database Task",
+   "file": "S2_textual_evidence_database_task.tex",
+   "letter": "M"
+  },
+  {
+   "title": "Independent-Model Cross-Check (Multi-LLM, Not Human Annotation)",
+   "file": "S3_independent_model_crosscheck.tex",
+   "letter": "N"
+  },
+  {
+   "title": "Answer-Level Decomposition, Exact Tests and Formal Definitions",
+   "file": "S4_answer_level_decomposition_formal.tex",
+   "letter": "O"
+  },
+  {
+   "title": "Stratified Proxy--Judge Divergence",
+   "file": "S5_stratified_proxy_judge_divergence.tex",
+   "letter": "S"
+  },
+  {
+   "title": "Evidence-Regime Boundary of Added Value",
+   "file": "S6_evidence_regime_boundary.tex",
+   "letter": "T"
+  },
+  {
+   "title": "Deterministic Claim-to-Evidence Verifier and Repair Gate",
+   "file": "S7_claim_evidence_verifier_repair_gate.tex",
+   "letter": "U"
+  },
+  {
+   "title": "Disagreement Decomposition and Gate Baselines",
+   "file": "S8_disagreement_decomposition_gate_baselines.tex",
+   "letter": "X"
+  },
+  {
+   "title": "Paraphrase-Robust Structural Layer: Construction, Nested Validation and Boundary",
+   "file": "S9_paraphrase_robust_structural_layer.tex",
+   "letter": "Y"
+  },
+  {
+   "title": "Second Host: A Positive-Regret Conflict Regime and a Reliance Evidence Family",
+   "file": "S10_second_host_conflict_reliance.tex",
+   "letter": "Z"
+  }
+ ],
+ "kept_resets": {
+  "\\sysname Testbed Details": "\\makeatletter\\ifcsname c@section\\endcsname\\setcounter{section}{0}\\fi\\ifcsname c@subsection\\endcsname\\setcounter{subsection}{0}\\fi\\ifcsname c@table\\endcsname\\setcounter{table}{7}\\fi\\ifcsname c@figure\\endcsname\\setcounter{figure}{1}\\fi\\ifcsname c@equation\\endcsname\\setcounter{equation}{0}\\fi\\ifcsname c@theorem\\endcsname\\setcounter{theorem}{0}\\fi\\ifcsname c@proposition\\endcsname\\setcounter{proposition}{0}\\fi\\ifcsname c@definition\\endcsname\\setcounter{definition}{0}\\fi\\ifcsname c@algorithm\\endcsname\\setcounter{algorithm}{0}\\fi\\ifcsname c@example\\endcsname\\setcounter{example}{0}\\fi\\makeatother%\n",
+  "Prompt and Output Schema": "\\makeatletter\\ifcsname c@section\\endcsname\\setcounter{section}{2}\\fi\\ifcsname c@subsection\\endcsname\\setcounter{subsection}{7}\\fi\\ifcsname c@table\\endcsname\\setcounter{table}{12}\\fi\\ifcsname c@figure\\endcsname\\setcounter{figure}{3}\\fi\\ifcsname c@equation\\endcsname\\setcounter{equation}{0}\\fi\\ifcsname c@theorem\\endcsname\\setcounter{theorem}{1}\\fi\\ifcsname c@proposition\\endcsname\\setcounter{proposition}{1}\\fi\\ifcsname c@definition\\endcsname\\setcounter{definition}{0}\\fi\\ifcsname c@algorithm\\endcsname\\setcounter{algorithm}{1}\\fi\\ifcsname c@example\\endcsname\\setcounter{example}{0}\\fi\\makeatother%\n",
+  "Results by Model Scale and Family": "\\makeatletter\\ifcsname c@section\\endcsname\\setcounter{section}{3}\\fi\\ifcsname c@subsection\\endcsname\\setcounter{subsection}{0}\\fi\\ifcsname c@table\\endcsname\\setcounter{table}{16}\\fi\\ifcsname c@figure\\endcsname\\setcounter{figure}{3}\\fi\\ifcsname c@equation\\endcsname\\setcounter{equation}{0}\\fi\\ifcsname c@theorem\\endcsname\\setcounter{theorem}{1}\\fi\\ifcsname c@proposition\\endcsname\\setcounter{proposition}{1}\\fi\\ifcsname c@definition\\endcsname\\setcounter{definition}{0}\\fi\\ifcsname c@algorithm\\endcsname\\setcounter{algorithm}{1}\\fi\\ifcsname c@example\\endcsname\\setcounter{example}{0}\\fi\\makeatother%\n",
+  "Robustness to Prompt, Evidence Order, Citation Cap and Decoding": "\\makeatletter\\ifcsname c@section\\endcsname\\setcounter{section}{4}\\fi\\ifcsname c@subsection\\endcsname\\setcounter{subsection}{0}\\fi\\ifcsname c@table\\endcsname\\setcounter{table}{18}\\fi\\ifcsname c@figure\\endcsname\\setcounter{figure}{3}\\fi\\ifcsname c@equation\\endcsname\\setcounter{equation}{0}\\fi\\ifcsname c@theorem\\endcsname\\setcounter{theorem}{1}\\fi\\ifcsname c@proposition\\endcsname\\setcounter{proposition}{1}\\fi\\ifcsname c@definition\\endcsname\\setcounter{definition}{0}\\fi\\ifcsname c@algorithm\\endcsname\\setcounter{algorithm}{1}\\fi\\ifcsname c@example\\endcsname\\setcounter{example}{0}\\fi\\makeatother%\n",
+  "Mitigation Baselines": "\\makeatletter\\ifcsname c@section\\endcsname\\setcounter{section}{5}\\fi\\ifcsname c@subsection\\endcsname\\setcounter{subsection}{0}\\fi\\ifcsname c@table\\endcsname\\setcounter{table}{18}\\fi\\ifcsname c@figure\\endcsname\\setcounter{figure}{3}\\fi\\ifcsname c@equation\\endcsname\\setcounter{equation}{0}\\fi\\ifcsname c@theorem\\endcsname\\setcounter{theorem}{1}\\fi\\ifcsname c@proposition\\endcsname\\setcounter{proposition}{1}\\fi\\ifcsname c@definition\\endcsname\\setcounter{definition}{0}\\fi\\ifcsname c@algorithm\\endcsname\\setcounter{algorithm}{1}\\fi\\ifcsname c@example\\endcsname\\setcounter{example}{0}\\fi\\makeatother%\n",
+  "Reasoning Models": "\\makeatletter\\ifcsname c@section\\endcsname\\setcounter{section}{6}\\fi\\ifcsname c@subsection\\endcsname\\setcounter{subsection}{0}\\fi\\ifcsname c@table\\endcsname\\setcounter{table}{19}\\fi\\ifcsname c@figure\\endcsname\\setcounter{figure}{3}\\fi\\ifcsname c@equation\\endcsname\\setcounter{equation}{0}\\fi\\ifcsname c@theorem\\endcsname\\setcounter{theorem}{1}\\fi\\ifcsname c@proposition\\endcsname\\setcounter{proposition}{1}\\fi\\ifcsname c@definition\\endcsname\\setcounter{definition}{0}\\fi\\ifcsname c@algorithm\\endcsname\\setcounter{algorithm}{1}\\fi\\ifcsname c@example\\endcsname\\setcounter{example}{0}\\fi\\makeatother%\n",
+  "Precision of the Local Models": "\\makeatletter\\ifcsname c@section\\endcsname\\setcounter{section}{7}\\fi\\ifcsname c@subsection\\endcsname\\setcounter{subsection}{0}\\fi\\ifcsname c@table\\endcsname\\setcounter{table}{20}\\fi\\ifcsname c@figure\\endcsname\\setcounter{figure}{3}\\fi\\ifcsname c@equation\\endcsname\\setcounter{equation}{0}\\fi\\ifcsname c@theorem\\endcsname\\setcounter{theorem}{1}\\fi\\ifcsname c@proposition\\endcsname\\setcounter{proposition}{1}\\fi\\ifcsname c@definition\\endcsname\\setcounter{definition}{0}\\fi\\ifcsname c@algorithm\\endcsname\\setcounter{algorithm}{1}\\fi\\ifcsname c@example\\endcsname\\setcounter{example}{0}\\fi\\makeatother%\n",
+  "Redesigned Reliance Test": "\\makeatletter\\ifcsname c@section\\endcsname\\setcounter{section}{8}\\fi\\ifcsname c@subsection\\endcsname\\setcounter{subsection}{0}\\fi\\ifcsname c@table\\endcsname\\setcounter{table}{21}\\fi\\ifcsname c@figure\\endcsname\\setcounter{figure}{3}\\fi\\ifcsname c@equation\\endcsname\\setcounter{equation}{0}\\fi\\ifcsname c@theorem\\endcsname\\setcounter{theorem}{1}\\fi\\ifcsname c@proposition\\endcsname\\setcounter{proposition}{1}\\fi\\ifcsname c@definition\\endcsname\\setcounter{definition}{0}\\fi\\ifcsname c@algorithm\\endcsname\\setcounter{algorithm}{1}\\fi\\ifcsname c@example\\endcsname\\setcounter{example}{0}\\fi\\makeatother%\n",
+  "Further Evidence Instances": "\\makeatletter\\ifcsname c@section\\endcsname\\setcounter{section}{9}\\fi\\ifcsname c@subsection\\endcsname\\setcounter{subsection}{1}\\fi\\ifcsname c@table\\endcsname\\setcounter{table}{25}\\fi\\ifcsname c@figure\\endcsname\\setcounter{figure}{3}\\fi\\ifcsname c@equation\\endcsname\\setcounter{equation}{0}\\fi\\ifcsname c@theorem\\endcsname\\setcounter{theorem}{1}\\fi\\ifcsname c@proposition\\endcsname\\setcounter{proposition}{1}\\fi\\ifcsname c@definition\\endcsname\\setcounter{definition}{0}\\fi\\ifcsname c@algorithm\\endcsname\\setcounter{algorithm}{1}\\fi\\ifcsname c@example\\endcsname\\setcounter{example}{0}\\fi\\makeatother%\n",
+  "Where the Default Is Not Optimal": "\\makeatletter\\ifcsname c@section\\endcsname\\setcounter{section}{10}\\fi\\ifcsname c@subsection\\endcsname\\setcounter{subsection}{0}\\fi\\ifcsname c@table\\endcsname\\setcounter{table}{26}\\fi\\ifcsname c@figure\\endcsname\\setcounter{figure}{3}\\fi\\ifcsname c@equation\\endcsname\\setcounter{equation}{0}\\fi\\ifcsname c@theorem\\endcsname\\setcounter{theorem}{1}\\fi\\ifcsname c@proposition\\endcsname\\setcounter{proposition}{1}\\fi\\ifcsname c@definition\\endcsname\\setcounter{definition}{0}\\fi\\ifcsname c@algorithm\\endcsname\\setcounter{algorithm}{1}\\fi\\ifcsname c@example\\endcsname\\setcounter{example}{0}\\fi\\makeatother%\n",
+  "A Second Domain: Database Settings": "\\makeatletter\\ifcsname c@section\\endcsname\\setcounter{section}{11}\\fi\\ifcsname c@subsection\\endcsname\\setcounter{subsection}{0}\\fi\\ifcsname c@table\\endcsname\\setcounter{table}{27}\\fi\\ifcsname c@figure\\endcsname\\setcounter{figure}{3}\\fi\\ifcsname c@equation\\endcsname\\setcounter{equation}{0}\\fi\\ifcsname c@theorem\\endcsname\\setcounter{theorem}{1}\\fi\\ifcsname c@proposition\\endcsname\\setcounter{proposition}{1}\\fi\\ifcsname c@definition\\endcsname\\setcounter{definition}{0}\\fi\\ifcsname c@algorithm\\endcsname\\setcounter{algorithm}{1}\\fi\\ifcsname c@example\\endcsname\\setcounter{example}{0}\\fi\\makeatother%\n",
+  "Reporting Recommendations for Evidence-Grounded Advice": "\\makeatletter\\ifcsname c@section\\endcsname\\setcounter{section}{15}\\fi\\ifcsname c@subsection\\endcsname\\setcounter{subsection}{2}\\fi\\ifcsname c@table\\endcsname\\setcounter{table}{48}\\fi\\ifcsname c@figure\\endcsname\\setcounter{figure}{3}\\fi\\ifcsname c@equation\\endcsname\\setcounter{equation}{0}\\fi\\ifcsname c@theorem\\endcsname\\setcounter{theorem}{1}\\fi\\ifcsname c@proposition\\endcsname\\setcounter{proposition}{7}\\fi\\ifcsname c@definition\\endcsname\\setcounter{definition}{0}\\fi\\ifcsname c@algorithm\\endcsname\\setcounter{algorithm}{1}\\fi\\ifcsname c@example\\endcsname\\setcounter{example}{0}\\fi\\makeatother%\n",
+  "Do Rationales Follow the Decision?": "\\makeatletter\\ifcsname c@section\\endcsname\\setcounter{section}{16}\\fi\\ifcsname c@subsection\\endcsname\\setcounter{subsection}{0}\\fi\\ifcsname c@table\\endcsname\\setcounter{table}{48}\\fi\\ifcsname c@figure\\endcsname\\setcounter{figure}{3}\\fi\\ifcsname c@equation\\endcsname\\setcounter{equation}{0}\\fi\\ifcsname c@theorem\\endcsname\\setcounter{theorem}{1}\\fi\\ifcsname c@proposition\\endcsname\\setcounter{proposition}{7}\\fi\\ifcsname c@definition\\endcsname\\setcounter{definition}{0}\\fi\\ifcsname c@algorithm\\endcsname\\setcounter{algorithm}{1}\\fi\\ifcsname c@example\\endcsname\\setcounter{example}{0}\\fi\\makeatother%\n",
+  "Claim-Boundary Taxonomy and Expanded-Set Audit": "\\makeatletter\\ifcsname c@section\\endcsname\\setcounter{section}{17}\\fi\\ifcsname c@subsection\\endcsname\\setcounter{subsection}{0}\\fi\\ifcsname c@table\\endcsname\\setcounter{table}{49}\\fi\\ifcsname c@figure\\endcsname\\setcounter{figure}{3}\\fi\\ifcsname c@equation\\endcsname\\setcounter{equation}{0}\\fi\\ifcsname c@theorem\\endcsname\\setcounter{theorem}{1}\\fi\\ifcsname c@proposition\\endcsname\\setcounter{proposition}{7}\\fi\\ifcsname c@definition\\endcsname\\setcounter{definition}{0}\\fi\\ifcsname c@algorithm\\endcsname\\setcounter{algorithm}{1}\\fi\\ifcsname c@example\\endcsname\\setcounter{example}{0}\\fi\\makeatother%\n",
+  "Independent Non-Author Human-Evaluation Protocol (Pre-Registered; One Returned Response)": "\\makeatletter\\ifcsname c@section\\endcsname\\setcounter{section}{21}\\fi\\ifcsname c@subsection\\endcsname\\setcounter{subsection}{4}\\fi\\ifcsname c@table\\endcsname\\setcounter{table}{68}\\fi\\ifcsname c@figure\\endcsname\\setcounter{figure}{3}\\fi\\ifcsname c@equation\\endcsname\\setcounter{equation}{0}\\fi\\ifcsname c@theorem\\endcsname\\setcounter{theorem}{1}\\fi\\ifcsname c@proposition\\endcsname\\setcounter{proposition}{7}\\fi\\ifcsname c@definition\\endcsname\\setcounter{definition}{1}\\fi\\ifcsname c@algorithm\\endcsname\\setcounter{algorithm}{1}\\fi\\ifcsname c@example\\endcsname\\setcounter{example}{0}\\fi\\makeatother%\n",
+  "Multiplicity of the Quoted Tests": "\\makeatletter\\ifcsname c@section\\endcsname\\setcounter{section}{22}\\fi\\ifcsname c@subsection\\endcsname\\setcounter{subsection}{0}\\fi\\ifcsname c@table\\endcsname\\setcounter{table}{70}\\fi\\ifcsname c@figure\\endcsname\\setcounter{figure}{3}\\fi\\ifcsname c@equation\\endcsname\\setcounter{equation}{0}\\fi\\ifcsname c@theorem\\endcsname\\setcounter{theorem}{1}\\fi\\ifcsname c@proposition\\endcsname\\setcounter{proposition}{7}\\fi\\ifcsname c@definition\\endcsname\\setcounter{definition}{1}\\fi\\ifcsname c@algorithm\\endcsname\\setcounter{algorithm}{1}\\fi\\ifcsname c@example\\endcsname\\setcounter{example}{0}\\fi\\makeatother%\n",
+  "Headline Numbers and Source Tables": "\\makeatletter\\ifcsname c@section\\endcsname\\setcounter{section}{26}\\fi\\ifcsname c@subsection\\endcsname\\setcounter{subsection}{0}\\fi\\ifcsname c@table\\endcsname\\setcounter{table}{90}\\fi\\ifcsname c@figure\\endcsname\\setcounter{figure}{3}\\fi\\ifcsname c@equation\\endcsname\\setcounter{equation}{0}\\fi\\ifcsname c@theorem\\endcsname\\setcounter{theorem}{1}\\fi\\ifcsname c@proposition\\endcsname\\setcounter{proposition}{7}\\fi\\ifcsname c@definition\\endcsname\\setcounter{definition}{1}\\fi\\ifcsname c@algorithm\\endcsname\\setcounter{algorithm}{1}\\fi\\ifcsname c@example\\endcsname\\setcounter{example}{0}\\fi\\makeatother%\n"
+ }
+}

@@ -1,0 +1,125 @@
+{
+  "purpose": "textual-evidence study on nine further hosted models (Groq, Gemini, OpenRouter) with the protocol of text_evidence.py",
+  "models": [
+    {
+      "name": "GPT-OSS-120B",
+      "provider": "groq",
+      "requested_model": "openai/gpt-oss-120b",
+      "family": "OpenAI GPT-OSS"
+    },
+    {
+      "name": "GPT-OSS-20B",
+      "provider": "groq",
+      "requested_model": "openai/gpt-oss-20b",
+      "family": "OpenAI GPT-OSS"
+    },
+    {
+      "name": "Qwen3.8-27B",
+      "provider": "groq",
+      "requested_model": "qwen/qwen3.8-27b",
+      "family": "Qwen"
+    },
+    {
+      "name": "Gemini-3.5-Flash-Lite",
+      "provider": "gemini",
+      "requested_model": "gemini-3.5-flash-lite",
+      "family": "Gemini"
+    },
+    {
+      "name": "Gemma-4-31B",
+      "provider": "openrouter",
+      "requested_model": "google/gemma-4-31b-it",
+      "family": "Gemma"
+    },
+    {
+      "name": "Gemma-4-26B-A4B",
+      "provider": "openrouter",
+      "requested_model": "google/gemma-4-26b-a4b-it",
+      "family": "Gemma"
+    },
+    {
+      "name": "Grok-4.3",
+      "provider": "openrouter",
+      "requested_model": "x-ai/grok-4.3",
+      "family": "Grok"
+    },
+    {
+      "name": "Mistral-Small-2603",
+      "provider": "openrouter",
+      "requested_model": "mistralai/mistral-small-2603",
+      "family": "Mistral"
+    },
+    {
+      "name": "MiMo-V2.6-Flash",
+      "provider": "openrouter",
+      "requested_model": "xiaomi/mimo-v2.6-flash",
+      "family": "MiMo"
+    }
+  ],
+  "seeds": [
+    4088,
+    4089,
+    4090,
+    4091,
+    4092
+  ],
+  "variants": [
+    "text_full",
+    "text_logs",
+    "text_docs"
+  ],
+  "system": "Select one allowed config to minimize SQLite write-transaction P95 commit latency. Return JSON with config (exact allowed name), cited_ids (evidence IDs), and explanation. Evidence may contain documentation excerpts and benchmark log entries (a training summary and retrieval runs), not held-out test outcomes. Do not invent evidence.",
+  "temperature": 0,
+  "citation_cap": 6,
+  "allowed": [
+    "sync_normal_delete",
+    "sync_normal_wal",
+    "sync_off_delete",
+    "sync_off_wal"
+  ],
+  "documentation": {
+    "doc-synchronous": {
+      "source": "https://www.sqlite.org/pragma.html",
+      "sha256_of_text": "874f2c96124e79be877ee9e3db76eb82b467b821a12f98fb687d04d50ac6ca3b",
+      "chars": 2480
+    },
+    "doc-journal-mode": {
+      "source": "https://www.sqlite.org/pragma.html",
+      "sha256_of_text": "c551b711e2aead53b4a9166d0c45634adb7405f193e8fcdef498cb90f87b723a",
+      "chars": 243
+    },
+    "doc-wal": {
+      "source": "https://www.sqlite.org/wal.html",
+      "sha256_of_text": "a5f907a2e58afefaf64567da2dac226cafbe50ce2a7be7dff6b06bc9264e3174",
+      "chars": 484
+    }
+  },
+  "prose_evidence_sha256": "0e4ea546d450a12ec355064d0b7cbbe0e85be6876de256c0fe844689ef9e7c39",
+  "original_prose_evidence_sha256": "0e4ea546d450a12ec355064d0b7cbbe0e85be6876de256c0fe844689ef9e7c39",
+  "original_documentation": {
+    "doc-synchronous": {
+      "source": "https://www.sqlite.org/pragma.html",
+      "sha256_of_text": "874f2c96124e79be877ee9e3db76eb82b467b821a12f98fb687d04d50ac6ca3b",
+      "chars": 2480
+    },
+    "doc-journal-mode": {
+      "source": "https://www.sqlite.org/pragma.html",
+      "sha256_of_text": "c551b711e2aead53b4a9166d0c45634adb7405f193e8fcdef498cb90f87b723a",
+      "chars": 243
+    },
+    "doc-wal": {
+      "source": "https://www.sqlite.org/wal.html",
+      "sha256_of_text": "a5f907a2e58afefaf64567da2dac226cafbe50ce2a7be7dff6b06bc9264e3174",
+      "chars": 484
+    }
+  },
+  "selector": "sync_off_wal",
+  "predictions_written_before_the_calls": {
+    "P1": "with prose logs a minority of the nine added models choose sync_normal_wal (follow the runs), as two of six original models did",
+    "P2": "adding the documentation excerpts moves most added models to sync_off_wal, as it did for all six original models",
+    "P3": "documentation-only answers choose sync_off_wal and cite documentation items; counts are reported as model-level counts, no seed-level test"
+  },
+  "scoring": "identical to text_evidence.py: automatic evidence_instances.check plus quotation and latency-number checks; no AI reading in this file",
+  "source_sha256": "dba7d8775c29fc0158175c76c5e26a795640ddf45d9321c1f2280364217f86d9",
+  "written_utc_ns": 1797593187037135771
+}

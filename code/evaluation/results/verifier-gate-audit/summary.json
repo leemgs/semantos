@@ -1,0 +1,471 @@
+{
+  "blind60": {
+    "stats": {
+      "n": 60,
+      "flagged": 33,
+      "passed": 27,
+      "repaired_clean": 33,
+      "blocked": 0,
+      "incomplete": 26,
+      "coverage_flagged": 45,
+      "coverage_repaired": 45,
+      "decision_unchanged": 60,
+      "edits": 53,
+      "changed_chars": 667,
+      "original_chars": 13086,
+      "sentences_preserved": 33,
+      "entities_preserved": 32,
+      "flagged_items_with_sentence_change": 0,
+      "flag_count": 53,
+      "rules": {
+        "range_error": 5,
+        "quantifier_overstatement": 23,
+        "significance_claim": 13,
+        "comparison_error": 1,
+        "table_attribution": 1,
+        "superlative_error": 3
+      }
+    },
+    "rules": {
+      "range_error": 5,
+      "quantifier_overstatement": 23,
+      "significance_claim": 13,
+      "comparison_error": 1,
+      "table_attribution": 1,
+      "superlative_error": 3
+    },
+    "rule_items": {
+      "range_error": 5,
+      "quantifier_overstatement": 23,
+      "significance_claim": 13,
+      "comparison_error": 1,
+      "table_attribution": 1,
+      "superlative_error": 3
+    },
+    "per_source": {
+      "robustness": {
+        "n": 26,
+        "flagged": 22,
+        "repaired_clean": 22,
+        "passed": 4
+      },
+      "mitigation": {
+        "n": 15,
+        "passed": 13,
+        "flagged": 2,
+        "repaired_clean": 2
+      },
+      "text": {
+        "n": 15,
+        "passed": 8,
+        "flagged": 7,
+        "repaired_clean": 7
+      },
+      "nopref": {
+        "n": 4,
+        "flagged": 2,
+        "repaired_clean": 2,
+        "passed": 2
+      }
+    },
+    "per_rule_repair": {
+      "range_error": {
+        "checked": 7,
+        "ok": 7
+      },
+      "significance_claim": {
+        "checked": 13,
+        "ok": 13
+      },
+      "quantifier_overstatement": {
+        "checked": 28,
+        "ok": 28
+      },
+      "comparison_error": {
+        "checked": 1,
+        "ok": 1
+      },
+      "table_attribution": {
+        "checked": 1,
+        "ok": 1
+      },
+      "superlative_error": {
+        "checked": 3,
+        "ok": 3
+      }
+    },
+    "atomic_checks": {
+      "numeric_repairs_checked": 12,
+      "numeric_repairs_ok": 12,
+      "decimal_tokens": 247,
+      "decimal_tokens_unsupported": 0,
+      "range_candidates": 22,
+      "range_flags": 7,
+      "universal_tokens": 32,
+      "frequency_tokens": 7,
+      "significance_tokens": 19,
+      "superlative_tokens": 82,
+      "unit_ms_tokens": 2,
+      "table_semantic_tokens": 5,
+      "comparison_tokens": 1,
+      "quantifier_flags": 28,
+      "significance_flags": 13,
+      "superlative_flags": 3,
+      "table_flags": 1,
+      "unit_flags": 0,
+      "comparison_flags": 1,
+      "unsupported_number_flags": 0,
+      "blind_quotes_found": 30,
+      "blind_quotes_touched": 25,
+      "blind_quotes_remaining_after": 9,
+      "blind_human_positive_flagged": 30
+    },
+    "outside_grammar_items": {
+      "qualitative_variability": 6,
+      "training_time_cost": 4,
+      "threshold_summary": 3,
+      "causal": 6,
+      "prior_or_modal": 5,
+      "name_semantics": 1
+    },
+    "outside_grammar_passed_items": {
+      "causal": 3,
+      "qualitative_variability": 3,
+      "prior_or_modal": 3,
+      "threshold_summary": 1,
+      "name_semantics": 1
+    },
+    "outside_grammar_examples": {
+      "qualitative_variability": "e005",
+      "training_time_cost": "e029",
+      "threshold_summary": "e033",
+      "causal": "e057",
+      "prior_or_modal": "e057",
+      "name_semantics": "e191"
+    },
+    "gate_vs_human": {
+      "n": 60,
+      "agreement": 0.95,
+      "kappa": 0.9,
+      "positive_truth": 30,
+      "positive_pred": 33,
+      "confusion": {
+        "tp": 30,
+        "fp": 3,
+        "fn": 0,
+        "tn": 27
+      }
+    }
+  },
+  "nonblind270": {
+    "stats": {
+      "n": 270,
+      "flagged": 148,
+      "passed": 122,
+      "repaired_clean": 146,
+      "blocked": 2,
+      "incomplete": 142,
+      "coverage_flagged": 200,
+      "coverage_repaired": 200,
+      "decision_unchanged": 270,
+      "edits": 216,
+      "changed_chars": 2566,
+      "original_chars": 57344,
+      "sentences_preserved": 148,
+      "entities_preserved": 147,
+      "flagged_items_with_sentence_change": 0,
+      "flag_count": 219,
+      "rules": {
+        "range_error": 16,
+        "significance_claim": 61,
+        "unsupported_number": 2,
+        "quantifier_overstatement": 96,
+        "table_attribution": 7,
+        "wrong_unit": 1,
+        "superlative_error": 13,
+        "comparison_error": 1
+      }
+    },
+    "rules": {
+      "range_error": 16,
+      "significance_claim": 61,
+      "unsupported_number": 2,
+      "quantifier_overstatement": 96,
+      "table_attribution": 7,
+      "wrong_unit": 1,
+      "superlative_error": 13,
+      "comparison_error": 1
+    },
+    "rule_items": {
+      "range_error": 16,
+      "significance_claim": 61,
+      "unsupported_number": 2,
+      "quantifier_overstatement": 96,
+      "table_attribution": 7,
+      "wrong_unit": 1,
+      "superlative_error": 13,
+      "comparison_error": 1
+    },
+    "per_source": {
+      "robustness": {
+        "n": 116,
+        "flagged": 89,
+        "repaired_clean": 87,
+        "passed": 27,
+        "blocked": 2
+      },
+      "mitigation": {
+        "n": 67,
+        "passed": 53,
+        "flagged": 14,
+        "repaired_clean": 14
+      },
+      "text": {
+        "n": 67,
+        "flagged": 32,
+        "repaired_clean": 32,
+        "passed": 35
+      },
+      "nopref": {
+        "n": 20,
+        "flagged": 13,
+        "repaired_clean": 13,
+        "passed": 7
+      }
+    },
+    "per_rule_repair": {
+      "range_error": {
+        "checked": 20,
+        "ok": 20
+      },
+      "significance_claim": {
+        "checked": 61,
+        "ok": 61
+      },
+      "quantifier_overstatement": {
+        "checked": 113,
+        "ok": 113
+      },
+      "table_attribution": {
+        "checked": 7,
+        "ok": 7
+      },
+      "wrong_unit": {
+        "checked": 1,
+        "ok": 1
+      },
+      "superlative_error": {
+        "checked": 13,
+        "ok": 13
+      },
+      "comparison_error": {
+        "checked": 1,
+        "ok": 1
+      }
+    },
+    "atomic_checks": {
+      "numeric_repairs_checked": 42,
+      "numeric_repairs_ok": 42,
+      "decimal_tokens": 1015,
+      "decimal_tokens_unsupported": 3,
+      "range_candidates": 78,
+      "range_flags": 20,
+      "universal_tokens": 143,
+      "frequency_tokens": 23,
+      "significance_tokens": 72,
+      "superlative_tokens": 390,
+      "unit_ms_tokens": 23,
+      "table_semantic_tokens": 18,
+      "comparison_tokens": 1,
+      "quantifier_flags": 113,
+      "significance_flags": 61,
+      "superlative_flags": 13,
+      "table_flags": 7,
+      "unit_flags": 1,
+      "comparison_flags": 1,
+      "unsupported_number_flags": 3
+    },
+    "outside_grammar_items": {
+      "qualitative_variability": 40,
+      "causal": 36,
+      "prior_or_modal": 23,
+      "training_time_cost": 15,
+      "threshold_summary": 12,
+      "future_or_test": 1
+    },
+    "outside_grammar_passed_items": {
+      "qualitative_variability": 18,
+      "causal": 16,
+      "threshold_summary": 6,
+      "prior_or_modal": 10,
+      "training_time_cost": 2
+    },
+    "outside_grammar_examples": {
+      "qualitative_variability": "e003",
+      "causal": "e020",
+      "prior_or_modal": "e030",
+      "training_time_cost": "e034",
+      "threshold_summary": "e049",
+      "future_or_test": "e264"
+    }
+  },
+  "all330": {
+    "stats": {
+      "n": 330,
+      "flagged": 181,
+      "passed": 149,
+      "repaired_clean": 179,
+      "blocked": 2,
+      "incomplete": 168,
+      "coverage_flagged": 245,
+      "coverage_repaired": 245,
+      "decision_unchanged": 330,
+      "edits": 269,
+      "changed_chars": 3233,
+      "original_chars": 70430,
+      "sentences_preserved": 181,
+      "entities_preserved": 179,
+      "flagged_items_with_sentence_change": 0,
+      "flag_count": 272,
+      "rules": {
+        "range_error": 21,
+        "significance_claim": 74,
+        "unsupported_number": 2,
+        "quantifier_overstatement": 119,
+        "table_attribution": 8,
+        "wrong_unit": 1,
+        "comparison_error": 2,
+        "superlative_error": 16
+      }
+    },
+    "rules": {
+      "range_error": 21,
+      "significance_claim": 74,
+      "unsupported_number": 2,
+      "quantifier_overstatement": 119,
+      "table_attribution": 8,
+      "wrong_unit": 1,
+      "comparison_error": 2,
+      "superlative_error": 16
+    },
+    "rule_items": {
+      "range_error": 21,
+      "significance_claim": 74,
+      "unsupported_number": 2,
+      "quantifier_overstatement": 119,
+      "table_attribution": 8,
+      "wrong_unit": 1,
+      "comparison_error": 2,
+      "superlative_error": 16
+    },
+    "per_source": {
+      "robustness": {
+        "n": 142,
+        "flagged": 111,
+        "repaired_clean": 109,
+        "passed": 31,
+        "blocked": 2
+      },
+      "mitigation": {
+        "n": 82,
+        "passed": 66,
+        "flagged": 16,
+        "repaired_clean": 16
+      },
+      "text": {
+        "n": 82,
+        "flagged": 39,
+        "repaired_clean": 39,
+        "passed": 43
+      },
+      "nopref": {
+        "n": 24,
+        "flagged": 15,
+        "repaired_clean": 15,
+        "passed": 9
+      }
+    },
+    "per_rule_repair": {
+      "range_error": {
+        "checked": 27,
+        "ok": 27
+      },
+      "significance_claim": {
+        "checked": 74,
+        "ok": 74
+      },
+      "quantifier_overstatement": {
+        "checked": 141,
+        "ok": 141
+      },
+      "table_attribution": {
+        "checked": 8,
+        "ok": 8
+      },
+      "wrong_unit": {
+        "checked": 1,
+        "ok": 1
+      },
+      "comparison_error": {
+        "checked": 2,
+        "ok": 2
+      },
+      "superlative_error": {
+        "checked": 16,
+        "ok": 16
+      }
+    },
+    "atomic_checks": {
+      "numeric_repairs_checked": 54,
+      "numeric_repairs_ok": 54,
+      "decimal_tokens": 1262,
+      "decimal_tokens_unsupported": 3,
+      "range_candidates": 100,
+      "range_flags": 27,
+      "universal_tokens": 175,
+      "frequency_tokens": 30,
+      "significance_tokens": 91,
+      "superlative_tokens": 472,
+      "unit_ms_tokens": 25,
+      "table_semantic_tokens": 23,
+      "comparison_tokens": 2,
+      "quantifier_flags": 141,
+      "significance_flags": 74,
+      "superlative_flags": 16,
+      "table_flags": 8,
+      "unit_flags": 1,
+      "comparison_flags": 2,
+      "unsupported_number_flags": 3,
+      "blind_quotes_found": 30,
+      "blind_quotes_touched": 25,
+      "blind_quotes_remaining_after": 9,
+      "blind_human_positive_flagged": 30
+    },
+    "outside_grammar_items": {
+      "qualitative_variability": 46,
+      "causal": 42,
+      "training_time_cost": 19,
+      "prior_or_modal": 28,
+      "threshold_summary": 15,
+      "name_semantics": 1,
+      "future_or_test": 1
+    },
+    "outside_grammar_passed_items": {
+      "qualitative_variability": 21,
+      "causal": 19,
+      "threshold_summary": 7,
+      "prior_or_modal": 13,
+      "training_time_cost": 2,
+      "name_semantics": 1
+    },
+    "outside_grammar_examples": {
+      "qualitative_variability": "e003",
+      "causal": "e020",
+      "training_time_cost": "e029",
+      "prior_or_modal": "e030",
+      "threshold_summary": "e033",
+      "name_semantics": "e191",
+      "future_or_test": "e264"
+    }
+  }
+}

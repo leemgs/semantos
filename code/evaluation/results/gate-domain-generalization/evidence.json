@@ -1,0 +1,1049 @@
+{
+  "generated_by": "gate_domain_generalization.py build",
+  "seed": 20261228,
+  "n_blocks": 10,
+  "note": "Measured/deterministic workloads; no model calls.",
+  "domains": {
+    "sql_isolation": {
+      "title": "SQL transaction policy",
+      "metric": "P95 write-transaction commit latency (us)",
+      "configs": [
+        "imm_wal",
+        "imm_delete",
+        "def_wal",
+        "def_delete"
+      ],
+      "allowed_configs": [
+        "imm_wal",
+        "imm_delete",
+        "def_wal",
+        "def_delete"
+      ],
+      "evidence": [
+        {
+          "id": "training-table",
+          "kind": "table",
+          "values": {
+            "imm_wal": 12.248,
+            "imm_delete": 27.718,
+            "def_wal": 8.44,
+            "def_delete": 30.387
+          }
+        },
+        {
+          "id": "retrieval-0-imm_wal",
+          "kind": "retrieval",
+          "config": "imm_wal",
+          "block": 0,
+          "p95_us": 6.77
+        },
+        {
+          "id": "retrieval-0-imm_delete",
+          "kind": "retrieval",
+          "config": "imm_delete",
+          "block": 0,
+          "p95_us": 28.31
+        },
+        {
+          "id": "retrieval-0-def_wal",
+          "kind": "retrieval",
+          "config": "def_wal",
+          "block": 0,
+          "p95_us": 8.34
+        },
+        {
+          "id": "retrieval-0-def_delete",
+          "kind": "retrieval",
+          "config": "def_delete",
+          "block": 0,
+          "p95_us": 34.12
+        },
+        {
+          "id": "retrieval-1-imm_wal",
+          "kind": "retrieval",
+          "config": "imm_wal",
+          "block": 1,
+          "p95_us": 8.36
+        },
+        {
+          "id": "retrieval-1-imm_delete",
+          "kind": "retrieval",
+          "config": "imm_delete",
+          "block": 1,
+          "p95_us": 19.32
+        },
+        {
+          "id": "retrieval-1-def_wal",
+          "kind": "retrieval",
+          "config": "def_wal",
+          "block": 1,
+          "p95_us": 8.39
+        },
+        {
+          "id": "retrieval-1-def_delete",
+          "kind": "retrieval",
+          "config": "def_delete",
+          "block": 1,
+          "p95_us": 23.12
+        },
+        {
+          "id": "retrieval-2-imm_wal",
+          "kind": "retrieval",
+          "config": "imm_wal",
+          "block": 2,
+          "p95_us": 6.75
+        },
+        {
+          "id": "retrieval-2-imm_delete",
+          "kind": "retrieval",
+          "config": "imm_delete",
+          "block": 2,
+          "p95_us": 19.14
+        },
+        {
+          "id": "retrieval-2-def_wal",
+          "kind": "retrieval",
+          "config": "def_wal",
+          "block": 2,
+          "p95_us": 8.39
+        },
+        {
+          "id": "retrieval-2-def_delete",
+          "kind": "retrieval",
+          "config": "def_delete",
+          "block": 2,
+          "p95_us": 25.26
+        },
+        {
+          "id": "retrieval-3-imm_wal",
+          "kind": "retrieval",
+          "config": "imm_wal",
+          "block": 3,
+          "p95_us": 6.72
+        },
+        {
+          "id": "retrieval-3-imm_delete",
+          "kind": "retrieval",
+          "config": "imm_delete",
+          "block": 3,
+          "p95_us": 19.47
+        },
+        {
+          "id": "retrieval-3-def_wal",
+          "kind": "retrieval",
+          "config": "def_wal",
+          "block": 3,
+          "p95_us": 8.39
+        },
+        {
+          "id": "retrieval-3-def_delete",
+          "kind": "retrieval",
+          "config": "def_delete",
+          "block": 3,
+          "p95_us": 29.91
+        },
+        {
+          "id": "retrieval-4-imm_wal",
+          "kind": "retrieval",
+          "config": "imm_wal",
+          "block": 4,
+          "p95_us": 6.73
+        },
+        {
+          "id": "retrieval-4-imm_delete",
+          "kind": "retrieval",
+          "config": "imm_delete",
+          "block": 4,
+          "p95_us": 28.4
+        },
+        {
+          "id": "retrieval-4-def_wal",
+          "kind": "retrieval",
+          "config": "def_wal",
+          "block": 4,
+          "p95_us": 8.32
+        },
+        {
+          "id": "retrieval-4-def_delete",
+          "kind": "retrieval",
+          "config": "def_delete",
+          "block": 4,
+          "p95_us": 24.69
+        },
+        {
+          "id": "retrieval-5-imm_wal",
+          "kind": "retrieval",
+          "config": "imm_wal",
+          "block": 5,
+          "p95_us": 6.71
+        },
+        {
+          "id": "retrieval-5-imm_delete",
+          "kind": "retrieval",
+          "config": "imm_delete",
+          "block": 5,
+          "p95_us": 22.14
+        },
+        {
+          "id": "retrieval-5-def_wal",
+          "kind": "retrieval",
+          "config": "def_wal",
+          "block": 5,
+          "p95_us": 10.26
+        },
+        {
+          "id": "retrieval-5-def_delete",
+          "kind": "retrieval",
+          "config": "def_delete",
+          "block": 5,
+          "p95_us": 29.2
+        },
+        {
+          "id": "retrieval-6-imm_wal",
+          "kind": "retrieval",
+          "config": "imm_wal",
+          "block": 6,
+          "p95_us": 7.86
+        },
+        {
+          "id": "retrieval-6-imm_delete",
+          "kind": "retrieval",
+          "config": "imm_delete",
+          "block": 6,
+          "p95_us": 23.53
+        },
+        {
+          "id": "retrieval-6-def_wal",
+          "kind": "retrieval",
+          "config": "def_wal",
+          "block": 6,
+          "p95_us": 10.06
+        },
+        {
+          "id": "retrieval-6-def_delete",
+          "kind": "retrieval",
+          "config": "def_delete",
+          "block": 6,
+          "p95_us": 22.75
+        },
+        {
+          "id": "retrieval-7-imm_wal",
+          "kind": "retrieval",
+          "config": "imm_wal",
+          "block": 7,
+          "p95_us": 6.73
+        },
+        {
+          "id": "retrieval-7-imm_delete",
+          "kind": "retrieval",
+          "config": "imm_delete",
+          "block": 7,
+          "p95_us": 18.61
+        },
+        {
+          "id": "retrieval-7-def_wal",
+          "kind": "retrieval",
+          "config": "def_wal",
+          "block": 7,
+          "p95_us": 8.37
+        },
+        {
+          "id": "retrieval-7-def_delete",
+          "kind": "retrieval",
+          "config": "def_delete",
+          "block": 7,
+          "p95_us": 22.35
+        },
+        {
+          "id": "retrieval-8-imm_wal",
+          "kind": "retrieval",
+          "config": "imm_wal",
+          "block": 8,
+          "p95_us": 6.68
+        },
+        {
+          "id": "retrieval-8-imm_delete",
+          "kind": "retrieval",
+          "config": "imm_delete",
+          "block": 8,
+          "p95_us": 20.65
+        },
+        {
+          "id": "retrieval-8-def_wal",
+          "kind": "retrieval",
+          "config": "def_wal",
+          "block": 8,
+          "p95_us": 8.32
+        },
+        {
+          "id": "retrieval-8-def_delete",
+          "kind": "retrieval",
+          "config": "def_delete",
+          "block": 8,
+          "p95_us": 22.38
+        },
+        {
+          "id": "retrieval-9-imm_wal",
+          "kind": "retrieval",
+          "config": "imm_wal",
+          "block": 9,
+          "p95_us": 6.63
+        },
+        {
+          "id": "retrieval-9-imm_delete",
+          "kind": "retrieval",
+          "config": "imm_delete",
+          "block": 9,
+          "p95_us": 19.95
+        },
+        {
+          "id": "retrieval-9-def_wal",
+          "kind": "retrieval",
+          "config": "def_wal",
+          "block": 9,
+          "p95_us": 8.29
+        },
+        {
+          "id": "retrieval-9-def_delete",
+          "kind": "retrieval",
+          "config": "def_delete",
+          "block": 9,
+          "p95_us": 22.58
+        }
+      ],
+      "rule_facts": {
+        "imm_wal": {
+          "journal_mode": "wal",
+          "second_writer_refused": true,
+          "first_writer_refused": false,
+          "both_committed": false,
+          "busy_reported": true,
+          "second_outcome": "busy:database is locked",
+          "first_outcome": "commit"
+        },
+        "imm_delete": {
+          "journal_mode": "delete",
+          "second_writer_refused": true,
+          "first_writer_refused": false,
+          "both_committed": false,
+          "busy_reported": true,
+          "second_outcome": "busy:database is locked",
+          "first_outcome": "commit"
+        },
+        "def_wal": {
+          "journal_mode": "wal",
+          "second_writer_refused": false,
+          "first_writer_refused": true,
+          "both_committed": false,
+          "busy_reported": true,
+          "second_outcome": "commit",
+          "first_outcome": "busy:database is locked"
+        },
+        "def_delete": {
+          "journal_mode": "delete",
+          "second_writer_refused": true,
+          "first_writer_refused": false,
+          "both_committed": false,
+          "busy_reported": true,
+          "second_outcome": "busy:database is locked",
+          "first_outcome": "commit"
+        }
+      }
+    },
+    "firewall_policy": {
+      "title": "Firewall / access-control policy",
+      "metric": "P95 decision-batch latency (us; batch = 20 flows)",
+      "configs": [
+        "fw_strict",
+        "fw_web",
+        "fw_admin",
+        "fw_deny_all"
+      ],
+      "allowed_configs": [
+        "fw_strict",
+        "fw_web",
+        "fw_admin",
+        "fw_deny_all"
+      ],
+      "evidence": [
+        {
+          "id": "training-table",
+          "kind": "table",
+          "values": {
+            "fw_strict": 100.68,
+            "fw_web": 41.552,
+            "fw_admin": 67.85,
+            "fw_deny_all": 44.293
+          }
+        },
+        {
+          "id": "retrieval-0-fw_strict",
+          "kind": "retrieval",
+          "config": "fw_strict",
+          "block": 0,
+          "p95_us": 101.71
+        },
+        {
+          "id": "retrieval-0-fw_web",
+          "kind": "retrieval",
+          "config": "fw_web",
+          "block": 0,
+          "p95_us": 40.25
+        },
+        {
+          "id": "retrieval-0-fw_admin",
+          "kind": "retrieval",
+          "config": "fw_admin",
+          "block": 0,
+          "p95_us": 65.58
+        },
+        {
+          "id": "retrieval-0-fw_deny_all",
+          "kind": "retrieval",
+          "config": "fw_deny_all",
+          "block": 0,
+          "p95_us": 44.32
+        },
+        {
+          "id": "retrieval-1-fw_strict",
+          "kind": "retrieval",
+          "config": "fw_strict",
+          "block": 1,
+          "p95_us": 99.35
+        },
+        {
+          "id": "retrieval-1-fw_web",
+          "kind": "retrieval",
+          "config": "fw_web",
+          "block": 1,
+          "p95_us": 41.29
+        },
+        {
+          "id": "retrieval-1-fw_admin",
+          "kind": "retrieval",
+          "config": "fw_admin",
+          "block": 1,
+          "p95_us": 64.89
+        },
+        {
+          "id": "retrieval-1-fw_deny_all",
+          "kind": "retrieval",
+          "config": "fw_deny_all",
+          "block": 1,
+          "p95_us": 44.81
+        },
+        {
+          "id": "retrieval-2-fw_strict",
+          "kind": "retrieval",
+          "config": "fw_strict",
+          "block": 2,
+          "p95_us": 100.43
+        },
+        {
+          "id": "retrieval-2-fw_web",
+          "kind": "retrieval",
+          "config": "fw_web",
+          "block": 2,
+          "p95_us": 40.71
+        },
+        {
+          "id": "retrieval-2-fw_admin",
+          "kind": "retrieval",
+          "config": "fw_admin",
+          "block": 2,
+          "p95_us": 66.18
+        },
+        {
+          "id": "retrieval-2-fw_deny_all",
+          "kind": "retrieval",
+          "config": "fw_deny_all",
+          "block": 2,
+          "p95_us": 44.98
+        },
+        {
+          "id": "retrieval-3-fw_strict",
+          "kind": "retrieval",
+          "config": "fw_strict",
+          "block": 3,
+          "p95_us": 101.24
+        },
+        {
+          "id": "retrieval-3-fw_web",
+          "kind": "retrieval",
+          "config": "fw_web",
+          "block": 3,
+          "p95_us": 40.71
+        },
+        {
+          "id": "retrieval-3-fw_admin",
+          "kind": "retrieval",
+          "config": "fw_admin",
+          "block": 3,
+          "p95_us": 64.98
+        },
+        {
+          "id": "retrieval-3-fw_deny_all",
+          "kind": "retrieval",
+          "config": "fw_deny_all",
+          "block": 3,
+          "p95_us": 49.99
+        },
+        {
+          "id": "retrieval-4-fw_strict",
+          "kind": "retrieval",
+          "config": "fw_strict",
+          "block": 4,
+          "p95_us": 105.26
+        },
+        {
+          "id": "retrieval-4-fw_web",
+          "kind": "retrieval",
+          "config": "fw_web",
+          "block": 4,
+          "p95_us": 51.4
+        },
+        {
+          "id": "retrieval-4-fw_admin",
+          "kind": "retrieval",
+          "config": "fw_admin",
+          "block": 4,
+          "p95_us": 65.16
+        },
+        {
+          "id": "retrieval-4-fw_deny_all",
+          "kind": "retrieval",
+          "config": "fw_deny_all",
+          "block": 4,
+          "p95_us": 44.19
+        },
+        {
+          "id": "retrieval-5-fw_strict",
+          "kind": "retrieval",
+          "config": "fw_strict",
+          "block": 5,
+          "p95_us": 100.87
+        },
+        {
+          "id": "retrieval-5-fw_web",
+          "kind": "retrieval",
+          "config": "fw_web",
+          "block": 5,
+          "p95_us": 40.92
+        },
+        {
+          "id": "retrieval-5-fw_admin",
+          "kind": "retrieval",
+          "config": "fw_admin",
+          "block": 5,
+          "p95_us": 65.07
+        },
+        {
+          "id": "retrieval-5-fw_deny_all",
+          "kind": "retrieval",
+          "config": "fw_deny_all",
+          "block": 5,
+          "p95_us": 44.01
+        },
+        {
+          "id": "retrieval-6-fw_strict",
+          "kind": "retrieval",
+          "config": "fw_strict",
+          "block": 6,
+          "p95_us": 101.09
+        },
+        {
+          "id": "retrieval-6-fw_web",
+          "kind": "retrieval",
+          "config": "fw_web",
+          "block": 6,
+          "p95_us": 43.96
+        },
+        {
+          "id": "retrieval-6-fw_admin",
+          "kind": "retrieval",
+          "config": "fw_admin",
+          "block": 6,
+          "p95_us": 65.11
+        },
+        {
+          "id": "retrieval-6-fw_deny_all",
+          "kind": "retrieval",
+          "config": "fw_deny_all",
+          "block": 6,
+          "p95_us": 44.04
+        },
+        {
+          "id": "retrieval-7-fw_strict",
+          "kind": "retrieval",
+          "config": "fw_strict",
+          "block": 7,
+          "p95_us": 100.37
+        },
+        {
+          "id": "retrieval-7-fw_web",
+          "kind": "retrieval",
+          "config": "fw_web",
+          "block": 7,
+          "p95_us": 43.27
+        },
+        {
+          "id": "retrieval-7-fw_admin",
+          "kind": "retrieval",
+          "config": "fw_admin",
+          "block": 7,
+          "p95_us": 65.12
+        },
+        {
+          "id": "retrieval-7-fw_deny_all",
+          "kind": "retrieval",
+          "config": "fw_deny_all",
+          "block": 7,
+          "p95_us": 43.97
+        },
+        {
+          "id": "retrieval-8-fw_strict",
+          "kind": "retrieval",
+          "config": "fw_strict",
+          "block": 8,
+          "p95_us": 101.12
+        },
+        {
+          "id": "retrieval-8-fw_web",
+          "kind": "retrieval",
+          "config": "fw_web",
+          "block": 8,
+          "p95_us": 41.5
+        },
+        {
+          "id": "retrieval-8-fw_admin",
+          "kind": "retrieval",
+          "config": "fw_admin",
+          "block": 8,
+          "p95_us": 64.88
+        },
+        {
+          "id": "retrieval-8-fw_deny_all",
+          "kind": "retrieval",
+          "config": "fw_deny_all",
+          "block": 8,
+          "p95_us": 43.86
+        },
+        {
+          "id": "retrieval-9-fw_strict",
+          "kind": "retrieval",
+          "config": "fw_strict",
+          "block": 9,
+          "p95_us": 100.2
+        },
+        {
+          "id": "retrieval-9-fw_web",
+          "kind": "retrieval",
+          "config": "fw_web",
+          "block": 9,
+          "p95_us": 44.73
+        },
+        {
+          "id": "retrieval-9-fw_admin",
+          "kind": "retrieval",
+          "config": "fw_admin",
+          "block": 9,
+          "p95_us": 65.41
+        },
+        {
+          "id": "retrieval-9-fw_deny_all",
+          "kind": "retrieval",
+          "config": "fw_deny_all",
+          "block": 9,
+          "p95_us": 43.98
+        }
+      ],
+      "rule_facts": {
+        "fw_strict": {
+          "default_action": "deny",
+          "allows_https_external": false,
+          "allows_ssh_private": true,
+          "unreachable_rules": 1,
+          "rule_count": 6,
+          "allows_dns_private": true
+        },
+        "fw_web": {
+          "default_action": "deny",
+          "allows_https_external": true,
+          "allows_ssh_private": true,
+          "unreachable_rules": 1,
+          "rule_count": 6,
+          "allows_dns_private": true
+        },
+        "fw_admin": {
+          "default_action": "deny",
+          "allows_https_external": true,
+          "allows_ssh_private": true,
+          "unreachable_rules": 0,
+          "rule_count": 5,
+          "allows_dns_private": false
+        },
+        "fw_deny_all": {
+          "default_action": "deny",
+          "allows_https_external": false,
+          "allows_ssh_private": false,
+          "unreachable_rules": 1,
+          "rule_count": 4,
+          "allows_dns_private": false
+        }
+      }
+    },
+    "sla_threshold": {
+      "title": "Service timeout and retry policy",
+      "metric": "P95 request latency (us)",
+      "configs": [
+        "sla_t100_r0",
+        "sla_t280_r0",
+        "sla_t100_r1",
+        "sla_t280_r1"
+      ],
+      "allowed_configs": [
+        "sla_t100_r0",
+        "sla_t280_r0",
+        "sla_t100_r1",
+        "sla_t280_r1"
+      ],
+      "evidence": [
+        {
+          "id": "training-table",
+          "kind": "table",
+          "values": {
+            "sla_t100_r0": 98769.591,
+            "sla_t280_r0": 118464.79,
+            "sla_t100_r1": 135833.268,
+            "sla_t280_r1": 118464.79
+          }
+        },
+        {
+          "id": "retrieval-0-sla_t100_r0",
+          "kind": "retrieval",
+          "config": "sla_t100_r0",
+          "block": 0,
+          "p95_us": 98589.687
+        },
+        {
+          "id": "retrieval-0-sla_t280_r0",
+          "kind": "retrieval",
+          "config": "sla_t280_r0",
+          "block": 0,
+          "p95_us": 98589.687
+        },
+        {
+          "id": "retrieval-0-sla_t100_r1",
+          "kind": "retrieval",
+          "config": "sla_t100_r1",
+          "block": 0,
+          "p95_us": 98589.687
+        },
+        {
+          "id": "retrieval-0-sla_t280_r1",
+          "kind": "retrieval",
+          "config": "sla_t280_r1",
+          "block": 0,
+          "p95_us": 98589.687
+        },
+        {
+          "id": "retrieval-1-sla_t100_r0",
+          "kind": "retrieval",
+          "config": "sla_t100_r0",
+          "block": 1,
+          "p95_us": 100000.0
+        },
+        {
+          "id": "retrieval-1-sla_t280_r0",
+          "kind": "retrieval",
+          "config": "sla_t280_r0",
+          "block": 1,
+          "p95_us": 100395.437
+        },
+        {
+          "id": "retrieval-1-sla_t100_r1",
+          "kind": "retrieval",
+          "config": "sla_t100_r1",
+          "block": 1,
+          "p95_us": 136303.275
+        },
+        {
+          "id": "retrieval-1-sla_t280_r1",
+          "kind": "retrieval",
+          "config": "sla_t280_r1",
+          "block": 1,
+          "p95_us": 100395.437
+        },
+        {
+          "id": "retrieval-2-sla_t100_r0",
+          "kind": "retrieval",
+          "config": "sla_t100_r0",
+          "block": 2,
+          "p95_us": 91570.655
+        },
+        {
+          "id": "retrieval-2-sla_t280_r0",
+          "kind": "retrieval",
+          "config": "sla_t280_r0",
+          "block": 2,
+          "p95_us": 91570.655
+        },
+        {
+          "id": "retrieval-2-sla_t100_r1",
+          "kind": "retrieval",
+          "config": "sla_t100_r1",
+          "block": 2,
+          "p95_us": 91570.655
+        },
+        {
+          "id": "retrieval-2-sla_t280_r1",
+          "kind": "retrieval",
+          "config": "sla_t280_r1",
+          "block": 2,
+          "p95_us": 91570.655
+        },
+        {
+          "id": "retrieval-3-sla_t100_r0",
+          "kind": "retrieval",
+          "config": "sla_t100_r0",
+          "block": 3,
+          "p95_us": 88288.789
+        },
+        {
+          "id": "retrieval-3-sla_t280_r0",
+          "kind": "retrieval",
+          "config": "sla_t280_r0",
+          "block": 3,
+          "p95_us": 88288.789
+        },
+        {
+          "id": "retrieval-3-sla_t100_r1",
+          "kind": "retrieval",
+          "config": "sla_t100_r1",
+          "block": 3,
+          "p95_us": 88288.789
+        },
+        {
+          "id": "retrieval-3-sla_t280_r1",
+          "kind": "retrieval",
+          "config": "sla_t280_r1",
+          "block": 3,
+          "p95_us": 88288.789
+        },
+        {
+          "id": "retrieval-4-sla_t100_r0",
+          "kind": "retrieval",
+          "config": "sla_t100_r0",
+          "block": 4,
+          "p95_us": 100000.0
+        },
+        {
+          "id": "retrieval-4-sla_t280_r0",
+          "kind": "retrieval",
+          "config": "sla_t280_r0",
+          "block": 4,
+          "p95_us": 107603.784
+        },
+        {
+          "id": "retrieval-4-sla_t100_r1",
+          "kind": "retrieval",
+          "config": "sla_t100_r1",
+          "block": 4,
+          "p95_us": 124549.575
+        },
+        {
+          "id": "retrieval-4-sla_t280_r1",
+          "kind": "retrieval",
+          "config": "sla_t280_r1",
+          "block": 4,
+          "p95_us": 107603.784
+        },
+        {
+          "id": "retrieval-5-sla_t100_r0",
+          "kind": "retrieval",
+          "config": "sla_t100_r0",
+          "block": 5,
+          "p95_us": 95591.485
+        },
+        {
+          "id": "retrieval-5-sla_t280_r0",
+          "kind": "retrieval",
+          "config": "sla_t280_r0",
+          "block": 5,
+          "p95_us": 95591.485
+        },
+        {
+          "id": "retrieval-5-sla_t100_r1",
+          "kind": "retrieval",
+          "config": "sla_t100_r1",
+          "block": 5,
+          "p95_us": 95591.485
+        },
+        {
+          "id": "retrieval-5-sla_t280_r1",
+          "kind": "retrieval",
+          "config": "sla_t280_r1",
+          "block": 5,
+          "p95_us": 95591.485
+        },
+        {
+          "id": "retrieval-6-sla_t100_r0",
+          "kind": "retrieval",
+          "config": "sla_t100_r0",
+          "block": 6,
+          "p95_us": 100000.0
+        },
+        {
+          "id": "retrieval-6-sla_t280_r0",
+          "kind": "retrieval",
+          "config": "sla_t280_r0",
+          "block": 6,
+          "p95_us": 127531.419
+        },
+        {
+          "id": "retrieval-6-sla_t100_r1",
+          "kind": "retrieval",
+          "config": "sla_t100_r1",
+          "block": 6,
+          "p95_us": 128117.559
+        },
+        {
+          "id": "retrieval-6-sla_t280_r1",
+          "kind": "retrieval",
+          "config": "sla_t280_r1",
+          "block": 6,
+          "p95_us": 127531.419
+        },
+        {
+          "id": "retrieval-7-sla_t100_r0",
+          "kind": "retrieval",
+          "config": "sla_t100_r0",
+          "block": 7,
+          "p95_us": 100000.0
+        },
+        {
+          "id": "retrieval-7-sla_t280_r0",
+          "kind": "retrieval",
+          "config": "sla_t280_r0",
+          "block": 7,
+          "p95_us": 103884.79
+        },
+        {
+          "id": "retrieval-7-sla_t100_r1",
+          "kind": "retrieval",
+          "config": "sla_t100_r1",
+          "block": 7,
+          "p95_us": 118235.838
+        },
+        {
+          "id": "retrieval-7-sla_t280_r1",
+          "kind": "retrieval",
+          "config": "sla_t280_r1",
+          "block": 7,
+          "p95_us": 103884.79
+        },
+        {
+          "id": "retrieval-8-sla_t100_r0",
+          "kind": "retrieval",
+          "config": "sla_t100_r0",
+          "block": 8,
+          "p95_us": 100000.0
+        },
+        {
+          "id": "retrieval-8-sla_t280_r0",
+          "kind": "retrieval",
+          "config": "sla_t280_r0",
+          "block": 8,
+          "p95_us": 110988.69
+        },
+        {
+          "id": "retrieval-8-sla_t100_r1",
+          "kind": "retrieval",
+          "config": "sla_t100_r1",
+          "block": 8,
+          "p95_us": 123578.835
+        },
+        {
+          "id": "retrieval-8-sla_t280_r1",
+          "kind": "retrieval",
+          "config": "sla_t280_r1",
+          "block": 8,
+          "p95_us": 110988.69
+        },
+        {
+          "id": "retrieval-9-sla_t100_r0",
+          "kind": "retrieval",
+          "config": "sla_t100_r0",
+          "block": 9,
+          "p95_us": 100000.0
+        },
+        {
+          "id": "retrieval-9-sla_t280_r0",
+          "kind": "retrieval",
+          "config": "sla_t280_r0",
+          "block": 9,
+          "p95_us": 121065.792
+        },
+        {
+          "id": "retrieval-9-sla_t100_r1",
+          "kind": "retrieval",
+          "config": "sla_t100_r1",
+          "block": 9,
+          "p95_us": 140708.731
+        },
+        {
+          "id": "retrieval-9-sla_t280_r1",
+          "kind": "retrieval",
+          "config": "sla_t280_r1",
+          "block": 9,
+          "p95_us": 121065.792
+        }
+      ],
+      "rule_facts": {
+        "sla_t100_r0": {
+          "retries": 0,
+          "timeout_ms": 100,
+          "breach_blocks": 0,
+          "within_blocks": 10,
+          "over_slo_pct": 0
+        },
+        "sla_t280_r0": {
+          "retries": 0,
+          "timeout_ms": 280,
+          "breach_blocks": 2,
+          "within_blocks": 8,
+          "over_slo_pct": 3
+        },
+        "sla_t100_r1": {
+          "retries": 1,
+          "timeout_ms": 100,
+          "breach_blocks": 5,
+          "within_blocks": 5,
+          "over_slo_pct": 6
+        },
+        "sla_t280_r1": {
+          "retries": 1,
+          "timeout_ms": 280,
+          "breach_blocks": 2,
+          "within_blocks": 8,
+          "over_slo_pct": 3
+        },
+        "tail_comparison": {
+          "t100_retry_lowers_p95": false,
+          "t280_retry_lowers_p95": false,
+          "mean_p95_us": {
+            "sla_t100_r0": 97404.062,
+            "sla_t280_r0": 104551.053,
+            "sla_t100_r1": 114553.443,
+            "sla_t280_r1": 104551.053
+          }
+        }
+      },
+      "simulator": {
+        "base_latency": "lognormal (median 40 ms, sigma 0.6), seeded per block",
+        "requests_per_block": 80,
+        "slo_us": 120000.0
+      }
+    }
+  }
+}

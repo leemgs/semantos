@@ -1,0 +1,115 @@
+\noindent\emph{Appendix letters and table numbers.} Appendix letters and table numbers follow the full-length appendix (Tables~1--91), so every ``App.~$X$'' and ``Table~$k$'' citation in the paper keeps its number. The appendices kept in this PDF are listed in Table~G1; the appendices not printed here, with all of their tables, are stored verbatim in the folder \texttt{appendix\_moved/} of the anonymous supplementary ZIP and compiled there as \texttt{appendix\_moved/appendix\_moved.pdf} under the same letters and table numbers (Table~G2).
+
+\section*{Appendix Guide: this PDF and the supplementary archive}
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\parbox{\textwidth}{\textbf{Table G1.} Appendices kept in this PDF (summary evidence, protocol, statistics and the human-evaluation protocol). Letters follow the full-length appendix; a letter missing here is listed in Table~G2.}\\[2pt]
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}p{5.0cm}X@{}}
+\toprule
+App. & Title & Contents \\
+\midrule
+A & \sysname Testbed Details & GroundKern testbed details: runtime path figure, enforcement, validity checks and calibration. \\
+C & Prompt and Output Schema & Prompt and output schema; dependence-aware 95\% confidence intervals for the headline claim counts; misstatement examples; attribution judges; call accounting. \\
+D & Results by Model Scale and Family & Full-context results by model (scale, family); hosted models under prompt, order, cap and decoding variations. \\
+E & Robustness to Prompt, Evidence Order, Citation Cap and Decoding & Robustness of hosted models to prompt, evidence order, citation cap and decoding. \\
+F & Mitigation Baselines & Hosted models with mitigation baselines. \\
+G & Reasoning Models & Within-model reasoning toggles. \\
+H & Precision of the Local Models & Local models at 4 bits versus higher precision. \\
+I & Redesigned Reliance Test & Redesigned deletion test; minimum paired matched-deletion counts for 80\% power; minimum detectable effect and sample size; reliance boundary at three independent units. \\
+J & Further Evidence Instances & Hosted models on further evidence instances. \\
+K & Where the Default Is Not Optimal & Default-optimal and non-default subsets of the committed kernel results. \\
+L & A Second Domain: Database Settings & SQLite task: table-selector and hosted-model choices with and without evidence. \\
+P & Reporting Recommendations for Evidence-Grounded Advice & Reporting recommendations for evidence-grounded advice. \\
+Q & Do Rationales Follow the Decision? & Assigned decisions: answers that keep the assigned configuration versus departures. \\
+R & Claim-Boundary Taxonomy and Expanded-Set Audit & Claim-boundary taxonomy and expanded-set audit (21 unlisted quantitative or comparative statements). \\
+V & Independent Non-Author Human-Evaluation Protocol (Pre-Registered; One Returned Response) & Independent non-author human-evaluation protocol: one returned response and its agreement with prior labels and the gate; design precision and SHA-256 checksums. \\
+W & Multiplicity of the Quoted Tests & Multiplicity of the quoted tests (Holm--Bonferroni and Benjamini--Hochberg over the 15 primary and all 39 quoted tests). \\
+-- & Headline Numbers and Source Tables & Headline numbers and the table that derives each one (summary map). \\
+AA & Cross-Domain Generalization Probe of the Deterministic Gate & Cross-domain probe of the frozen literal gate and structural layer on three non-kernel rule domains (SQL transaction policy, firewall/ACL policy, service timeout/retry policy); constructed labels; abstention channels. \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\parbox{\textwidth}{\textbf{Table G2.} Appendix material moved to the supplementary archive (folder \texttt{appendix\_moved/} in the anonymous supplementary ZIP, compiled as \texttt{appendix\_moved/appendix\_moved.pdf}). Letters and table numbers are those of the full-length appendix.}\\[2pt]
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}p{4.4cm}Xc@{}}
+\toprule
+App. & File in \texttt{appendix\_moved/} & Contents & Tables \\
+\midrule
+B & \texttt{S1\_\allowbreak additional\_\allowbreak measurements.tex} & Selector replay on the follow-up; sensitivity to the objective; matched-budget optimizers; gate replay; staged actuation; local baseline measurements; temporal-holdout kernel interventions. & 8--12 \\
+M & \texttt{S2\_\allowbreak textual\_\allowbreak evidence\_\allowbreak database\_\allowbreak task.tex} & SQLite evidence-format and textual-evidence measurements: five evidence formats, eight further hosted models, model-level choices, control variants and the no-preference control. & 29--34 \\
+N & \texttt{S3\_\allowbreak independent\_\allowbreak model\_\allowbreak crosscheck.tex} & Multi-LLM cross-validation of claim labels, explanations and re-extraction (not human annotation); judge agreement (Cohen's kappa) and judge-flag envelope. & 35--39 \\
+O & \texttt{S4\_\allowbreak answer\_\allowbreak level\_\allowbreak decomposition\_\allowbreak formal.tex} & Notation table; answer-level decomposition of the three promises and the evidence ablation; call and distinct-answer denominators; failure taxonomy of the 41 verified misstatements; selector regret; measured regimes (decision value) and regime-boundary comparison; block-level counter-defaults and power. & 40--48 \\
+S & \texttt{S5\_\allowbreak stratified\_\allowbreak proxy\_\allowbreak judge\_\allowbreak divergence.tex} & Proxy--judge divergence by stratum (330 distinct explanations); surface forms of the quoted misstatements; blind human audit of the 60-item stratified sample; calibration of the automatic proxy. & 51--54 \\
+T & \texttt{S6\_\allowbreak evidence\_\allowbreak regime\_\allowbreak boundary.tex} & Evidence regimes and the boundary of added value; controlled contrast at the success boundary (saved results only). & 55--56 \\
+U & \texttt{S7\_\allowbreak claim\_\allowbreak evidence\_\allowbreak verifier\_\allowbreak repair\_\allowbreak gate.tex} & Held-out evaluation of the frozen verifier gate; atomic-claim audit, stress benchmark, repair-consistency audit, Wilson intervals by completeness; rule-ablation ladder; label-boundary sensitivity; repair versus abstain/flag-only deployment; second blind reading, unseen sample and reader evaluation. & 57--68 \\
+X & \texttt{S8\_\allowbreak disagreement\_\allowbreak decomposition\_\allowbreak gate\_\allowbreak baselines.tex} & Disagreement decomposition of the 97-claim blind panel; SQLite Task B two blind readings; agreement of the blind annotators with verified labels; trivial baselines versus the frozen gate. & 73--76 \\
+Y & \texttt{S9\_\allowbreak paraphrase\_\allowbreak robust\_\allowbreak structural\_\allowbreak layer.tex} & Constructed 432-statement benchmark: violations caught and over-flags; router threshold sweep; surface perturbations of the structural layer; literal-gate-versus-structural boundary. & 77--79 \\
+Z & \texttt{S10\_\allowbreak second\_\allowbreak host\_\allowbreak conflict\_\allowbreak reliance.tex} & Second host (SQLite): pre-registered conflict probes (phase 1 exploratory, phase 2 confirmatory), widened amendment, open-weight 3A audit and K-EXAONE 3A audit, reliance evidence family, open-weight 3B matched-deletion run (H3B; \$0 substitute), K-EXAONE reliance pilot, pre-registration lock hash history, model versions and run dates. & 80--90 \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+% Cross-reference bridge (prints nothing): labels of the appendices moved to
+% appendix_moved/, with their full-length values, so that every \ref in the kept
+% text resolves to the same number as in the full-length appendix.
+\makeatletter
+\begingroup
+\phantomsection\def\@currentlabel{U.1}\label{app:ablation}%
+\phantomsection\def\@currentlabel{U.4}\label{app:blindext}%
+\phantomsection\def\@currentlabel{N}\label{app:crosscheck}%
+\phantomsection\def\@currentlabel{O.1}\label{app:denominators}%
+\phantomsection\def\@currentlabel{X}\label{app:disagreement}%
+\phantomsection\def\@currentlabel{O.2}\label{app:epsilon}%
+\phantomsection\def\@currentlabel{U}\label{app:gate}%
+\phantomsection\def\@currentlabel{U.2}\label{app:labelboundary}%
+\phantomsection\def\@currentlabel{B}\label{app:measurements}%
+\phantomsection\def\@currentlabel{Y}\label{app:para}%
+\phantomsection\def\@currentlabel{O}\label{app:promises}%
+\phantomsection\def\@currentlabel{S.2}\label{app:proxycal}%
+\phantomsection\def\@currentlabel{O.2}\label{app:rho}%
+\phantomsection\def\@currentlabel{Z}\label{app:secondhost}%
+\phantomsection\def\@currentlabel{S}\label{app:strata}%
+\phantomsection\def\@currentlabel{T}\label{app:success}%
+\phantomsection\def\@currentlabel{M}\label{app:text}%
+\phantomsection\def\@currentlabel{S.1}\label{app:variantblind}%
+\phantomsection\def\@currentlabel{1}\label{def:pipeline}%
+\phantomsection\def\@currentlabel{3}\label{fig:gate-replay}%
+\phantomsection\def\@currentlabel{7}\label{prop:epsilon}%
+\phantomsection\def\@currentlabel{6}\label{prop:gate}%
+\phantomsection\def\@currentlabel{3}\label{prop:ident}%
+\phantomsection\def\@currentlabel{4}\label{prop:percitation}%
+\phantomsection\def\@currentlabel{5}\label{prop:selective}%
+\phantomsection\def\@currentlabel{2}\label{prop:sufficiency}%
+\phantomsection\def\@currentlabel{67}\label{tab:blind-extension}%
+\phantomsection\def\@currentlabel{83}\label{tab:conflict-3a}%
+\phantomsection\def\@currentlabel{84}\label{tab:conflict-3a-kexaone}%
+\phantomsection\def\@currentlabel{81}\label{tab:conflict-phase2}%
+\phantomsection\def\@currentlabel{73}\label{tab:disagreement-panel}%
+\phantomsection\def\@currentlabel{43}\label{tab:failure-taxonomy}%
+\phantomsection\def\@currentlabel{66}\label{tab:gate-abstention}%
+\phantomsection\def\@currentlabel{89}\label{tab:gate-boundary}%
+\phantomsection\def\@currentlabel{57}\label{tab:gate-heldout}%
+\phantomsection\def\@currentlabel{64}\label{tab:gate-modes}%
+\phantomsection\def\@currentlabel{65}\label{tab:gate-modes-corpus}%
+\phantomsection\def\@currentlabel{61}\label{tab:gate-stats}%
+\phantomsection\def\@currentlabel{59}\label{tab:gate-stress}%
+\phantomsection\def\@currentlabel{88}\label{tab:model-versions}%
+\phantomsection\def\@currentlabel{40}\label{tab:notation}%
+\phantomsection\def\@currentlabel{41}\label{tab:promises}%
+\phantomsection\def\@currentlabel{68}\label{tab:reader-eval}%
+\phantomsection\def\@currentlabel{47}\label{tab:regime-comparison}%
+\phantomsection\def\@currentlabel{45}\label{tab:regime-detail}%
+\phantomsection\def\@currentlabel{46}\label{tab:regime-detail-b}%
+\phantomsection\def\@currentlabel{86}\label{tab:reliance-3b-kexaone}%
+\phantomsection\def\@currentlabel{90}\label{tab:reliance-3b-local}%
+\phantomsection\def\@currentlabel{48}\label{tab:scope-power}%
+\endgroup
+\makeatother
+

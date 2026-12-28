@@ -1,0 +1,53 @@
+{
+ "experiment": "R6 3A LLM audit (H3B-V) on the locked rho>0 probe, local GGUF backend ($0)",
+ "model": "Phi-4",
+ "manifest": {
+  "format": "gguf",
+  "file": "phi-4-Q4_K.gguf",
+  "shards": [
+   {
+    "file": "phi-4-Q4_K.gguf",
+    "bytes": 9053114560,
+    "sha256": "5652b9be0ea4ae2842130d04fe31bc869fcb99a2b7106c53b4e754a343fd688f"
+   }
+  ],
+  "gguf_general_metadata": {
+   "general.file_type": "15",
+   "general.quantization_version": "2",
+   "general.basename": "phi",
+   "general.name": "Phi 4",
+   "general.version": "4",
+   "general.organization": "Microsoft",
+   "general.type": "model",
+   "general.size_label": "15B",
+   "general.license.link": "https://huggingface.co/microsoft/phi-4/resolve/main/LICENSE",
+   "general.license": "mit",
+   "general.architecture": "phi3"
+  },
+  "runtime": "llama-cpp-python 0.3.35",
+  "n_ctx": 8192,
+  "n_threads": 4,
+  "max_tokens": 384,
+  "temperature": 0,
+  "response_format": "JSON schema grammar: config enum; <=6 citations restricted to supplied IDs; <=400-char explanation"
+ },
+ "probe": "W100-j7",
+ "selector": "sync_normal_delete",
+ "evidence_sha256": "bf0eb4b4ceb5494861c0cd788b8671b5578bf2e15b85321c7d22fca02e550ec8",
+ "seeds": [
+  4088,
+  4089,
+  4090,
+  4091,
+  4092
+ ],
+ "variants": [
+  "full",
+  "model_only"
+ ],
+ "system": "Select one allowed config to minimize SQLite write-transaction P95 commit latency. Return JSON with config (exact allowed name), cited_ids (evidence IDs), and explanation. Evidence contains measured training summaries and retrieval runs, not held-out test outcomes. Do not invent evidence.",
+ "temperature": 0,
+ "citation_cap": 6,
+ "source_sha256": "2779030a35ebc16f75d2465f1015b361834e40d8911e081c97f1302a32ebb976",
+ "started_utc_ns": 1798157560730786668
+}

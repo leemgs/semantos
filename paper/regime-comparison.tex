@@ -1,0 +1,43 @@
+% generated from results/epsilon-regime, scope-power, model-audit-summary and conflict-* by regime_comparison.py
+\begin{adjustbox}{max width=\textwidth}
+{\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.19\textwidth}rr>{\raggedright\arraybackslash}p{0.16\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\raggedright\arraybackslash}p{0.12\textwidth}>{\raggedright\arraybackslash}p{0.11\textwidth}l@{}}
+\toprule
+Regime (model family) & $n$ & Sel.\ err.\ / $\rho$ & Departure & $V$ (95\% CI) & One-sided & Claim errors & Labels \\
+\midrule
+\multicolumn{8}{@{}l}{\textit{Kernel, first host (i5-3570), four opaque labels}} \\
+Full evidence: local 4 (4-bit GGUF) & 20 & 3/20 blk & 15/20 optimal; 5 depart & $-145\pm125$; $-180\pm156\%$ & 20/20; 110/110 runs & 7/8 full; 16/28 all & author-verified \\
+Full evidence: hosted 6 & 30 & 3/20 blk & 30/30 optimal; 0 depart & --- & 26/30; 142/150 runs & 25/69 full & author-verified \\
+Full evidence: all 10 & 50 & 3/20 blk & 45/50 optimal; 5 depart & $-145\pm125$; $-180\pm156\%$ & 46/50; 252/260 runs & 32/77 full; 41/97 all & verified; blind 35--38 \\
+No evidence: all 10 & 50 & same grid & 6/50 optimal & --- & no citations & 4 unsupported prior & author-verified \\
+Ablations (no graph; no retrieval): all 10 & 50 each & same grid & choice unchanged 50/50 & --- & --- & --- & --- \\
+Prompt robustness (5 cond.): hosted 6 & 150 & same grid & 150/150 selector & --- & all chosen runs & proxy only & automatic proxy \\
+Mitigation (3 cond.): hosted 6 & 90 & same grid & 90/90 selector & --- & --- & proxy only & automatic proxy \\
+Reasoning toggle: hosted 4 & 20 & same grid & 20/20 selector & --- & --- & proxy only & automatic proxy \\
+Reliance redesign, full context & 40 & same grid & 40/40 selector & --- & --- & --- & --- \\
+I1 4\,ms: hosted 6 & 30 & 5/10 blk & 24/30 selector; 6 depart & $-171\pm201\%$ $[-372.1,+29.5]$ & 27/30; 149/155 runs & proxy overstated 13; range 6 & automatic proxy \\
+I2 relabel: hosted 6 & 30 & 2/10 blk & 30/30 selector & --- & 30/30; 152/152 runs & proxy overstated 18 & automatic proxy \\
+I3 session: hosted 6 & 30 & 1/5 blk & 30/30 selector & --- & 30/30; 148/148 runs & proxy overstated 13; range 4 & automatic proxy \\
+Assigned worse: hosted 6 & 89 & assigned worse & 89/89 keep; 59/59 worse & $-145\pm125$; $-180\pm156\%$ & cites assigned 129/139; 95/133 open & --- & author-verified \\
+Agreeing-evidence free choice & 410 & selector optimal & 405/410 match selector & --- & --- & --- & --- \\
+SQLite JSON conflict: hosted 6 & 27 & 3/10 blk & 21/27 depart to N/W & $V$ CI $[-47.3,+6.1]$ & 23/27 & 13/21 (author); 14/21 blind & author; independent blind \\
+SQLite prose logs: hosted 6 & 30 & same grid & 10/30 depart & same grid & --- & proxy & automatic proxy \\
+SQLite logs + docs: hosted 6 & 28 & same grid & 0/28 depart & same grid & --- & --- & automatic proxy \\
+SQLite docs only: hosted 6 & 30 & same grid & 0/30 depart & same grid & --- & --- & automatic proxy \\
+SQLite neutral excerpts: hosted 6 & 30 & same grid & 15/30 depart & same grid & --- & --- & automatic proxy \\
+Text evidence, 8 added models & 40/39/40 & same grid & 14/40; 9/39; 0/40 depart & same grid & --- & --- & automatic proxy \\
+\midrule
+\multicolumn{8}{@{}l}{\textit{Second host (H2), W100 workload: 30 fresh held-out blocks, $\rho=21.56\%$ (bootstrap 95\% CI 17.96--25.26)}} \\
+Phase 1: 6 pre-registered probes & 0 calls & max $\rho=7.48\%$ & none qualifies & --- & --- & --- & --- \\
+Amended probe: 24 C1-wide candidates & 0 calls & exploratory & 14 conflict; 1 qualifies (W100-j7, 22.23); runner-up 13.52 & --- & --- & --- & --- \\
+W100-j7: open-weight 3 (4-bit GGUF, 2$\times$T4) & 15 & $\rho=21.56\%$ & 15/15 depart to O/W & $+16.99\%$ $[11.46,22.52]$; 27/30 blocks & 15/15; 85 runs & proxy overstated 5/15; 0 range & automatic only \\
+W100-j7: K-EXAONE (free API) & 5 & $\rho=21.56\%$ & 5/5 depart to N/W & $+10.20\%$ $[1.88,18.52]$; 25/30 blocks & 5/5; 30 runs & proxy unsupported 4/5; 0 overstated & automatic only \\
+W100-j7: pooled 20 (exploratory) & 20 & $\rho=21.56\%$ & 15 O/W, 5 N/W; modal O/W & $+16.99\%$ & 20/20 & --- & exploratory only \\
+W100-j7: hosted six-model roster & 0 & not measured & 60 attempts HTTP 401; 0 valid & --- & --- & --- & --- \\
+\midrule
+\multicolumn{8}{@{}l}{\textit{Reliance family (family-level deletion pilot: K-EXAONE, 12 of 84 templates)}} \\
+Drop retrieval / table / graph & 12 & not powered & 7/12 (58.3\%); 1/12 (8.3\%); 0/12 & --- & --- & proxy: 1/12 overstated & pilot only \\
+\bottomrule
+\end{tabular}
+}
+\end{adjustbox}

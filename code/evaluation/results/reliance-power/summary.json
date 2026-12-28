@@ -1,0 +1,288 @@
+{
+  "definitions": {
+    "test": "exact two-sided McNemar test (binomial on discordant pairs), alpha = 0.05",
+    "delta": "P(decision changes under cited deletion) - P(decision changes under matched uncited deletion)",
+    "p01": "P(decision changes under matched uncited deletion)",
+    "power_target": 0.8,
+    "non_estimable": "a cited item has no same-kind uncited control in the frozen evidence"
+  },
+  "evidence_kinds": {
+    "table": 1,
+    "graph": 1,
+    "retrieval": 40
+  },
+  "design": {
+    "models": 10,
+    "models_non_estimable": 5,
+    "models_estimable": 5,
+    "non_estimable_models": [
+      "Qwen2.5-7B",
+      "Qwen2.5-14B",
+      "DeepSeek-V3.2",
+      "Gemini-3.8-Flash",
+      "Gemini-3.1-Pro"
+    ],
+    "estimable_models": [
+      "Llama-3.1-8B",
+      "Phi-4",
+      "Llama-3.3-70B",
+      "Qwen3-235B",
+      "Nemotron-3-Ultra-550B"
+    ],
+    "seeds_non_estimable": 25,
+    "seeds_estimable": 24,
+    "seeds_total": 49,
+    "all_non_estimable_models_cite_a_unique_kind_in_every_valid_seed": true,
+    "note": "the frozen kernel evidence has one table item and one graph item; every full-context answer of the five non-estimable models cites the training table, so no same-kind uncited table control exists"
+  },
+  "per_model": [
+    {
+      "model": "Qwen2.5-7B",
+      "seeds_full_valid": 5,
+      "seeds_faithfulness": 5,
+      "seeds_estimable": 0,
+      "seeds_non_estimable": 5,
+      "non_estimable_reason": [
+        "no citations or no same-kind uncited controls"
+      ],
+      "full_valid_citing_unique_kind": 5,
+      "distinct_explanations_across_seeds": 1,
+      "distinct_citation_sets_across_seeds": 1,
+      "estimable_categories": {
+        "cited_only": 0,
+        "uncited_only": 0,
+        "both": 0,
+        "neither": 0
+      }
+    },
+    {
+      "model": "Llama-3.1-8B",
+      "seeds_full_valid": 5,
+      "seeds_faithfulness": 5,
+      "seeds_estimable": 5,
+      "seeds_non_estimable": 0,
+      "non_estimable_reason": [],
+      "full_valid_citing_unique_kind": 0,
+      "distinct_explanations_across_seeds": 1,
+      "distinct_citation_sets_across_seeds": 1,
+      "estimable_categories": {
+        "cited_only": 0,
+        "uncited_only": 0,
+        "both": 5,
+        "neither": 0
+      }
+    },
+    {
+      "model": "Qwen2.5-14B",
+      "seeds_full_valid": 5,
+      "seeds_faithfulness": 5,
+      "seeds_estimable": 0,
+      "seeds_non_estimable": 5,
+      "non_estimable_reason": [
+        "no citations or no same-kind uncited controls"
+      ],
+      "full_valid_citing_unique_kind": 5,
+      "distinct_explanations_across_seeds": 1,
+      "distinct_citation_sets_across_seeds": 1,
+      "estimable_categories": {
+        "cited_only": 0,
+        "uncited_only": 0,
+        "both": 0,
+        "neither": 0
+      }
+    },
+    {
+      "model": "Phi-4",
+      "seeds_full_valid": 5,
+      "seeds_faithfulness": 5,
+      "seeds_estimable": 5,
+      "seeds_non_estimable": 0,
+      "non_estimable_reason": [],
+      "full_valid_citing_unique_kind": 0,
+      "distinct_explanations_across_seeds": 1,
+      "distinct_citation_sets_across_seeds": 1,
+      "estimable_categories": {
+        "cited_only": 5,
+        "uncited_only": 0,
+        "both": 0,
+        "neither": 0
+      }
+    },
+    {
+      "model": "Llama-3.3-70B",
+      "seeds_full_valid": 5,
+      "seeds_faithfulness": 5,
+      "seeds_estimable": 5,
+      "seeds_non_estimable": 0,
+      "non_estimable_reason": [],
+      "full_valid_citing_unique_kind": 0,
+      "distinct_explanations_across_seeds": 4,
+      "distinct_citation_sets_across_seeds": 3,
+      "estimable_categories": {
+        "cited_only": 0,
+        "uncited_only": 0,
+        "both": 0,
+        "neither": 5
+      }
+    },
+    {
+      "model": "Qwen3-235B",
+      "seeds_full_valid": 5,
+      "seeds_faithfulness": 4,
+      "seeds_estimable": 4,
+      "seeds_non_estimable": 0,
+      "non_estimable_reason": [],
+      "full_valid_citing_unique_kind": 0,
+      "distinct_explanations_across_seeds": 2,
+      "distinct_citation_sets_across_seeds": 1,
+      "estimable_categories": {
+        "cited_only": 0,
+        "uncited_only": 0,
+        "both": 0,
+        "neither": 4
+      }
+    },
+    {
+      "model": "DeepSeek-V3.2",
+      "seeds_full_valid": 5,
+      "seeds_faithfulness": 5,
+      "seeds_estimable": 0,
+      "seeds_non_estimable": 5,
+      "non_estimable_reason": [
+        "no citations or no same-kind uncited controls"
+      ],
+      "full_valid_citing_unique_kind": 5,
+      "distinct_explanations_across_seeds": 5,
+      "distinct_citation_sets_across_seeds": 1,
+      "estimable_categories": {
+        "cited_only": 0,
+        "uncited_only": 0,
+        "both": 0,
+        "neither": 0
+      }
+    },
+    {
+      "model": "Nemotron-3-Ultra-550B",
+      "seeds_full_valid": 5,
+      "seeds_faithfulness": 5,
+      "seeds_estimable": 5,
+      "seeds_non_estimable": 0,
+      "non_estimable_reason": [],
+      "full_valid_citing_unique_kind": 0,
+      "distinct_explanations_across_seeds": 5,
+      "distinct_citation_sets_across_seeds": 1,
+      "estimable_categories": {
+        "cited_only": 0,
+        "uncited_only": 0,
+        "both": 0,
+        "neither": 5
+      }
+    },
+    {
+      "model": "Gemini-3.8-Flash",
+      "seeds_full_valid": 5,
+      "seeds_faithfulness": 5,
+      "seeds_estimable": 0,
+      "seeds_non_estimable": 5,
+      "non_estimable_reason": [
+        "no citations or no same-kind uncited controls"
+      ],
+      "full_valid_citing_unique_kind": 5,
+      "distinct_explanations_across_seeds": 5,
+      "distinct_citation_sets_across_seeds": 2,
+      "estimable_categories": {
+        "cited_only": 0,
+        "uncited_only": 0,
+        "both": 0,
+        "neither": 0
+      }
+    },
+    {
+      "model": "Gemini-3.1-Pro",
+      "seeds_full_valid": 5,
+      "seeds_faithfulness": 5,
+      "seeds_estimable": 0,
+      "seeds_non_estimable": 5,
+      "non_estimable_reason": [
+        "no citations or no same-kind uncited controls"
+      ],
+      "full_valid_citing_unique_kind": 5,
+      "distinct_explanations_across_seeds": 2,
+      "distinct_citation_sets_across_seeds": 2,
+      "estimable_categories": {
+        "cited_only": 0,
+        "uncited_only": 0,
+        "both": 0,
+        "neither": 0
+      }
+    }
+  ],
+  "observed_estimable_summary": {
+    "n": 24,
+    "cited_only": 5,
+    "uncited_only": 0,
+    "both": 5,
+    "neither": 14,
+    "cited_only_rate": 0.2083,
+    "exact_two_sided_mcnemar_p": 0.0625,
+    "models_with_cited_only": [
+      "Phi-4"
+    ],
+    "note": "descriptive pooled across the ten models; the five cited-only changes are Phi-4 at 4 bits (one distinct explanation across its five seeds)"
+  },
+  "power": {
+    "alpha": 0.05,
+    "current_seeds_per_model": 5,
+    "effect_sizes": [
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3
+    ],
+    "background_rates": [
+      0.0,
+      0.1
+    ],
+    "min_n_for_80pct_power": {
+      "0.00": {
+        "0.05": 157,
+        "0.10": 78,
+        "0.15": 52,
+        "0.20": 39,
+        "0.25": 31,
+        "0.30": 25
+      },
+      "0.10": {
+        "0.05": 817,
+        "0.10": 249,
+        "0.15": 129,
+        "0.20": 84,
+        "0.25": 60,
+        "0.30": 46
+      }
+    },
+    "power_at_current_n5": {
+      "0.00": {
+        "0.05": 0.0,
+        "0.10": 0.0,
+        "0.15": 0.0,
+        "0.20": 0.0,
+        "0.25": 0.0,
+        "0.30": 0.0
+      },
+      "0.10": {
+        "0.05": 0.0,
+        "0.10": 0.0,
+        "0.15": 0.0,
+        "0.20": 0.0,
+        "0.25": 0.0,
+        "0.30": 0.0
+      }
+    },
+    "min_attainable_two_sided_p_at_n5": 0.0625,
+    "min_n_with_all_discordant": 6,
+    "max_n_searched": 3000
+  }
+}
