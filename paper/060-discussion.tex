@@ -4,7 +4,7 @@
 Most misstatements accompany a correct choice: a table-minimum decision with a separately summarized rationale---plausible yet unfaithful~\cite{Jacovi2020Faithfulness,Turpin2023Unfaithful,Arcuschin2026CoTInTheWild}.
 
 \paragraph{Citations as selective presentation.}
-A citation list is an editorial choice: nine of ten models cited only their chosen configuration's runs; \emph{selective grounding} licenses overstatement (\S\ref{subsec:claims}). Given a worse decision, models cite its runs (93\%) and rarely name a better option uninvited (28/30; Appendix~\ref{app:assigned}).
+A citation list is an editorial choice: nine of ten models cited only their chosen configuration's runs; \emph{selective grounding} licenses overstatement (\S\ref{subsec:claims}). Given a worse decision, models cite its runs (93\%) and rarely name a better option uninvited (9/29; 20/29 never mention one), but 28/30 disclose it when invited (Appendix~\ref{app:assigned}).
 
 \paragraph{Scale and attribution metrics.}
 Misstatement falls with size among open-weight models (7/8 vs 21/52; Spearman $\rho=-0.78$, exploratory; Appendices~\ref{app:scale}, \ref{app:multiplicity}) yet stays at 17--50\% per hosted model. Higher-precision reruns of three local models (Appendix~\ref{app:precision}) keep every choice and the same errors: quantization and serving do not explain the local--hosted gap, nor does scale. Attribution benchmarks~\cite{Rashkin2023AIS,Gao2023ALCE,Xing2025EvidenceAttribution} score each cited passage, so one-sided lists are invisible to them (Proposition~\ref{prop:percitation}); reports should add omissions, exact claim accuracy and value vs.\ a selector (App.~\ref{app:checklist}).
