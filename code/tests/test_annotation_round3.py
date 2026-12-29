@@ -172,6 +172,10 @@ class AnnotationRound3Tests(unittest.TestCase):
             self.assertNotIn(phrase, lim.lower(), f'Limitations repeats a result as words: {phrase!r}')
         self.assertIsNone(re.search(r'\b(half|majority)\b', lim, re.I),
                           'word-form result quantity left in Limitations')
+        # R29: no appendix-only duration or table-range numbers in Limitations
+        self.assertNotIn('forty-two', lim)
+        self.assertNotIn('tab:gate-heldout', lim)
+        self.assertNotIn('tab:gate-modes-corpus', lim)
 
     def test_control_choice_reconstruction_footnote(self):
         """35 of 41 misstated claims accompany a control choice; the six exceptions are named."""
