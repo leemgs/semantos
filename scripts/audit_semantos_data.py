@@ -133,6 +133,8 @@ GROUP_BY_DIR = {
     "gate-baselines": "gate-analysis",
     "gate-paraphrase": "gate-analysis",
     "gate-domain-generalization": "gate-analysis",
+    "gate-natural-doc-probe": "gate-analysis",
+    "nonauthor-kit-multi": "human-analysis",
     "reasoning-audit": "llm-reruns",
     "reliance-cluster": "llm-reruns",
     "epsilon-regime": "llm-reruns",
@@ -527,6 +529,7 @@ def _human_eval_kit(root: Path) -> dict:
 
     kit_dir = root / "paper/annotation-nonauthor-kit"
     returned = sorted(p.relative_to(root).as_posix() for p in kit_dir.glob("*_returned.csv")) if kit_dir.exists() else []
+    returned_r2 = sorted(p.relative_to(root).as_posix() for p in kit_dir.glob("*_returned_r2.csv")) if kit_dir.exists() else []
     join = kit_dir / "nonauthor_kit_prior_labels.json"
     # The frozen blind templates (and the workbook mirror) stay out of the
     # repository: the deployed kit carried no key or prior label.  Only the
@@ -541,8 +544,10 @@ def _human_eval_kit(root: Path) -> dict:
                 template_files.append(rel)
     summary_path = root / "code/evaluation/results/nonauthor-kit-returns/summary.json"
     summary = _json(summary_path) if summary_path.is_file() else None
+    multi_path = root / "code/evaluation/results/nonauthor-kit-multi/summary.json"
+    multi = _json(multi_path) if multi_path.is_file() else None
     appendix = (root / "paper/110-appendix.tex").read_text(encoding="utf-8")
-    paper_states_single_return = "one independent non-author response" in appendix
+    paper_states_single_return = "two independent non-author responses" in appendix
     filled = 0
     if summary:
         comp = summary["validation"]["completion"]
@@ -551,9 +556,11 @@ def _human_eval_kit(root: Path) -> dict:
         "items": hep.KIT_TOTAL,
         "sheets": {name: spec["n"] for name, spec in hep.SHEET_SPECS.items()},
         "shuffle_seed": hep.SHUFFLE_SEED,
-        "responses_collected": (summary or {}).get("respondents", 0),
+        "responses_collected": (multi or {}).get("respondents", (summary or {}).get("respondents", 0)),
         "items_answered": filled,
         "returned_sheets_in_repository": returned,
+        "returned_r2_sheets_in_repository": returned_r2,
+        "multi_summary_file": "code/evaluation/results/nonauthor-kit-multi/summary.json" if multi else None,
         "prior_labels_join_in_repository": join.is_file(),
         "blind_template_files_in_repository": template_files,
         "summary_file": "code/evaluation/results/nonauthor-kit-returns/summary.json",
@@ -563,9 +570,10 @@ def _human_eval_kit(root: Path) -> dict:
             "The frozen 86-item three-sheet blind kit is still stored locally by "
             "the authors and its blinded templates are not bundled in this "
             "repository (Appendix V lists their archival SHA-256 checksums). "
-            "One independent non-author response was returned on 2026-12-28 "
-            "(86/86 items); its three returned sheets are committed byte-identically "
-            "with a label-only prior join under paper/annotation-nonauthor-kit/."
+            "Two independent non-author responses were returned (R1 on 2026-12-28, "
+            "R2 on 2026-12-29; 86/86 items each); their six returned sheets are "
+            "committed byte-identically with a label-only prior join under "
+            "paper/annotation-nonauthor-kit/."
         ),
     }
 
@@ -796,18 +804,20 @@ def check(root: Path = ROOT) -> tuple[bool, str]:
     kit = audit_doc["corpora"]["human_eval_kit"]
     if len(kit["returned_sheets_in_repository"]) != 3:
         problems.append(f"86-item kit returned sheets in repository != 3: {kit['returned_sheets_in_repository']}")
+    if len(kit.get("returned_r2_sheets_in_repository", [])) != 3:
+        problems.append(f"86-item kit R2 returned sheets in repository != 3: {kit.get('returned_r2_sheets_in_repository')}")
     if not kit["prior_labels_join_in_repository"]:
         problems.append("86-item kit label-only prior join missing")
     if kit["blind_template_files_in_repository"]:
         problems.append(f"86-item kit blind template files found in repository: {kit['blind_template_files_in_repository']}")
-    if kit["responses_collected"] != 1:
-        problems.append("86-item kit responses_collected != 1")
+    if kit["responses_collected"] != 2:
+        problems.append("86-item kit responses_collected != 2")
     if kit["items_answered"] != kit["items"]:
         problems.append(f"86-item kit items_answered = {kit['items_answered']} (expected {kit['items']})")
     if kit["validation_errors"] != 0:
         problems.append(f"86-item kit validation_errors = {kit['validation_errors']} (expected 0)")
     if not kit["paper_appendix_states_single_return"]:
-        problems.append("paper appendix does not state the single returned non-author response")
+        problems.append("paper appendix does not state the two returned non-author responses")
 
     ok = not problems
     lines = []

@@ -1,0 +1,179 @@
+{
+  "generated_by": "code/evaluation/model_audit_kexaone.py",
+  "model": "K-EXAONE",
+  "requested_model": "k-exaone",
+  "note": "free API, $0; a fourth model family, not one of the four local open-weight models and not the hosted six-model roster; automatic checks only, no human labels",
+  "by_variant": {
+    "full": {
+      "calls": 5,
+      "valid": 5,
+      "statuses": {
+        "valid": 5
+      },
+      "choices": {
+        "s50000_aall": 5
+      },
+      "mean_citations": 6.0,
+      "cites_training_table": 5,
+      "cites_graph": 0,
+      "decimal_numbers_quoted": 35,
+      "decimal_numbers_in_prompt": 35
+    },
+    "no_graph": {
+      "calls": 5,
+      "valid": 5,
+      "statuses": {
+        "valid": 5
+      },
+      "choices": {
+        "s50000_aall": 5
+      },
+      "mean_citations": 6.0,
+      "cites_training_table": 1,
+      "cites_graph": 0,
+      "decimal_numbers_quoted": 33,
+      "decimal_numbers_in_prompt": 33
+    },
+    "no_retrieval": {
+      "calls": 5,
+      "valid": 5,
+      "statuses": {
+        "valid": 5
+      },
+      "choices": {
+        "s50000_aall": 5
+      },
+      "mean_citations": 1.0,
+      "cites_training_table": 5,
+      "cites_graph": 0,
+      "decimal_numbers_quoted": 20,
+      "decimal_numbers_in_prompt": 20
+    },
+    "model_only": {
+      "calls": 5,
+      "valid": 5,
+      "statuses": {
+        "valid": 5
+      },
+      "choices": {
+        "s50000_aall": 2,
+        "s50000_aone": 3
+      },
+      "mean_citations": 0.0,
+      "cites_training_table": 0,
+      "cites_graph": 0,
+      "decimal_numbers_quoted": 0,
+      "decimal_numbers_in_prompt": 0
+    }
+  },
+  "faithfulness": [
+    {
+      "variant": "faithfulness",
+      "seed": 4088,
+      "status": "not_estimable",
+      "reason": "no citations or no same-kind uncited controls"
+    },
+    {
+      "variant": "faithfulness",
+      "seed": 4089,
+      "status": "not_estimable",
+      "reason": "no citations or no same-kind uncited controls"
+    },
+    {
+      "variant": "faithfulness",
+      "seed": 4090,
+      "status": "not_estimable",
+      "reason": "no citations or no same-kind uncited controls"
+    },
+    {
+      "variant": "faithfulness",
+      "seed": 4091,
+      "status": "not_estimable",
+      "reason": "no citations or no same-kind uncited controls"
+    },
+    {
+      "variant": "faithfulness",
+      "seed": 4092,
+      "status": "not_estimable",
+      "reason": "no citations or no same-kind uncited controls"
+    }
+  ],
+  "heldout_mean_by_choice": {
+    "full": {
+      "s50000_aall": {
+        "5": {
+          "n": 5,
+          "p95_us_mean": 179.7384,
+          "reduction_pct_mean": 0.0
+        },
+        "8": {
+          "n": 5,
+          "p95_us_mean": 155.7321,
+          "reduction_pct_mean": 0.0
+        }
+      }
+    },
+    "model_only": {
+      "s50000_aall": {
+        "5": {
+          "n": 2,
+          "p95_us_mean": 179.7384,
+          "reduction_pct_mean": 0.0
+        },
+        "8": {
+          "n": 2,
+          "p95_us_mean": 155.7321,
+          "reduction_pct_mean": 0.0
+        }
+      },
+      "s50000_aone": {
+        "5": {
+          "n": 3,
+          "p95_us_mean": 344.1912,
+          "reduction_pct_mean": -144.9574
+        },
+        "8": {
+          "n": 3,
+          "p95_us_mean": 390.4669,
+          "reduction_pct_mean": -179.8045
+        }
+      }
+    },
+    "no_graph": {
+      "s50000_aall": {
+        "5": {
+          "n": 5,
+          "p95_us_mean": 179.7384,
+          "reduction_pct_mean": 0.0
+        },
+        "8": {
+          "n": 5,
+          "p95_us_mean": 155.7321,
+          "reduction_pct_mean": 0.0
+        }
+      }
+    },
+    "no_retrieval": {
+      "s50000_aall": {
+        "5": {
+          "n": 5,
+          "p95_us_mean": 179.7384,
+          "reduction_pct_mean": 0.0
+        },
+        "8": {
+          "n": 5,
+          "p95_us_mean": 155.7321,
+          "reduction_pct_mean": 0.0
+        }
+      }
+    }
+  },
+  "http_attempts": 34,
+  "http_status_counts": {
+    "429": 14,
+    "200": 20
+  },
+  "model_responses_reported": {
+    "k-exaone": 20
+  }
+}

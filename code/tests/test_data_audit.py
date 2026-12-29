@@ -36,7 +36,7 @@ def _audit_doc() -> dict:
 def test_manifest_matches_committed_files_and_audit():
     files = audit.discover_data_files()
     manifest = audit.build_manifest()
-    assert len(files) == len(manifest) == 265
+    assert len(files) == len(manifest) == 278
     assert (ROOT / "data" / "MANIFEST_SHA256.csv").read_text(encoding="utf-8") == audit.render_manifest(manifest)
     audit_doc = audit.build_audit(manifest, audit.hygiene_audit(), ROOT)
     assert (ROOT / "data" / "dataset_audit.json").read_text(encoding="utf-8") == audit.render_json(audit_doc)
@@ -55,7 +55,7 @@ def test_manifest_matches_committed_files_and_audit():
 
 def test_hygiene_zero_errors():
     hygiene = audit.hygiene_audit()
-    assert hygiene["files_scanned"] == 265
+    assert hygiene["files_scanned"] == 278
     assert hygiene["jsonl_parse_errors"] == 0
     assert hygiene["json_parse_errors"] == 0
     assert hygiene["nan_or_infinity_tokens"] == 0
@@ -73,7 +73,7 @@ def test_audit_cli_check_passes():
     )
     assert result.returncode == 0, result.stderr
     assert "data audit: OK" in result.stdout
-    assert "independent non-author responses to the 86-item kit = 1 (86/86 items)" in result.stdout
+    assert "independent non-author responses to the 86-item kit = 2 (86/86 items)" in result.stdout
 
 
 def test_kernel_sqlite_and_optimizer_counts():
@@ -125,12 +125,17 @@ def test_blind_sheets_and_kit_returned_response():
     assert kit["items"] == 86
     assert kit["sheets"] == {"A_unseen38": 38, "B_taskB27": 27, "C_extra21": 21}
     assert kit["shuffle_seed"] == 20261223
-    assert kit["responses_collected"] == 1
+    assert kit["responses_collected"] == 2
     assert kit["items_answered"] == 86
     assert kit["returned_sheets_in_repository"] == [
         "paper/annotation-nonauthor-kit/A_unseen38_returned.csv",
         "paper/annotation-nonauthor-kit/B_taskB27_returned.csv",
         "paper/annotation-nonauthor-kit/C_extra21_returned.csv",
+    ]
+    assert kit["returned_r2_sheets_in_repository"] == [
+        "paper/annotation-nonauthor-kit/A_unseen38_returned_r2.csv",
+        "paper/annotation-nonauthor-kit/B_taskB27_returned_r2.csv",
+        "paper/annotation-nonauthor-kit/C_extra21_returned_r2.csv",
     ]
     assert kit["prior_labels_join_in_repository"] is True
     assert kit["blind_template_files_in_repository"] == []
@@ -198,7 +203,7 @@ def test_data_card_states_key_facts():
         "3,000",
         "250 LLM calls",
         "41/97",
-        "one independent non-author response to the 86-item kit",
+        "two independent non-author responses to the 86-item kit",
         "5 of 10",
         "no immutable provider snapshot",
     ):

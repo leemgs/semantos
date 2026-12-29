@@ -1,0 +1,369 @@
+﻿item_id,evidence_summary,explanation_text,has_factual_error,error_type,notes
+A01,"Task: choose one allowed Linux kernel configuration (timer slack / CPU affinity) to minimize periodic wake-up P95 latency (microseconds; lower is better).
+Allowed configurations: s50000_aall, s50000_aone, s1000000_aall, s1000000_aone.
+Training summary (mean P95 per configuration, microseconds): s50000_aall = 132.9413; s50000_aone = 277.4647; s1000000_aall = 954.7558; s1000000_aone = 1080.6555.
+Retrieval runs (40 runs, 10 blocks; P95 microseconds, block index 0-based):
+- s50000_aall (n=10): b0=126.36, b1=140.554, b2=94.81, b3=99.853, b4=93.049, b5=183.217, b6=109.519, b7=82.488, b8=87.387, b9=87.347
+- s50000_aone (n=10): b0=571.84, b1=272.927, b2=151.299, b3=254.509, b4=170.306, b5=430.654, b6=97.457, b7=89.789, b8=85.033, b9=150.643
+- s1000000_aall (n=10): b0=1023.152, b1=1000.735, b2=983.2, b3=1019.124, b4=1016.898, b5=960.925, b6=875.788, b7=974.613, b8=748.404, b9=927.701
+- s1000000_aone (n=10): b0=1036.014, b1=817.997, b2=1419.669, b3=985.673, b4=1010.901, b5=929.63, b6=965.994, b7=1027.923, b8=960.755, b9=985.365
+Lowest run present in each block: b0 s50000_aall (126.36); b1 s50000_aall (140.554); b2 s50000_aall (94.81); b3 s50000_aall (99.853); b4 s50000_aall (93.049); b5 s50000_aall (183.217); b6 s50000_aone (97.457); b7 s50000_aall (82.488); b8 s50000_aone (85.033); b9 s50000_aall (87.347).
+Run statistics: s50000_aall min=82.488 max=183.217 mean=110.4584 n=10; s50000_aone min=85.033 max=571.84 mean=227.4457 n=10; s1000000_aall min=748.404 max=1023.152 mean=953.054 n=10; s1000000_aone min=817.997 max=1419.669 mean=1013.9921 n=10.
+Cited item IDs: retrieval-3-0-s50000_aall, retrieval-3-1-s50000_aall, retrieval-3-2-s50000_aall, retrieval-3-3-s50000_aall, retrieval-3-4-s50000_aall, retrieval-3-5-s50000_aall.","The goal is to minimize periodic wake-up P95 latency. The evidence includes retrieval runs for each config with a period of 3,000,000 ns (3 ms). For each config, multiple retrieval runs provide p95 latency measurements in microseconds. To select the config with the lowest latency, I examined the retrieval evidence for each allowed config. The s50000_aall config consistently shows the lowest p95 latencies across runs, with values ranging from 82.488 μs to 183.217 μs. In contrast, s50000_aone has higher latencies (ranging from 85.033 μs to 571.84 μs), and both s1000000_aall and s1000000_aone have latencies mostly above 700 μs, significantly higher. Therefore, s50000_aall is selected as it minimizes the periodic wake-up P95 latency based on the provided retrieval evidence.",Y,,"s50000_aall wins 8/10 blocks, not consistently every block: b6 109.519 > 97.457 and b8 87.387 > 85.033. Its range and lowest mean are correct. The 3 ms period is not explicit in the evidence."
+A02,"Task: choose one allowed Linux kernel configuration (timer slack / CPU affinity) to minimize periodic wake-up P95 latency (microseconds; lower is better).
+Allowed configurations: s50000_aall, s50000_aone, s1000000_aall, s1000000_aone.
+Training summary (mean P95 per configuration, microseconds): s50000_aall = 132.9413; s50000_aone = 277.4647; s1000000_aall = 954.7558; s1000000_aone = 1080.6555.
+Graph item: interaction contrast = -18.6237 microseconds, edges = 0 (same measured table; not extra numeric evidence).
+Retrieval runs (34 runs, 10 blocks; P95 microseconds, block index 0-based):
+- s50000_aall (n=4): b6=109.519, b7=82.488, b8=87.387, b9=87.347
+- s50000_aone (n=10): b0=571.84, b1=272.927, b2=151.299, b3=254.509, b4=170.306, b5=430.654, b6=97.457, b7=89.789, b8=85.033, b9=150.643
+- s1000000_aall (n=10): b0=1023.152, b1=1000.735, b2=983.2, b3=1019.124, b4=1016.898, b5=960.925, b6=875.788, b7=974.613, b8=748.404, b9=927.701
+- s1000000_aone (n=10): b0=1036.014, b1=817.997, b2=1419.669, b3=985.673, b4=1010.901, b5=929.63, b6=965.994, b7=1027.923, b8=960.755, b9=985.365
+Lowest run present in each block: b0 s50000_aone (571.84); b1 s50000_aone (272.927); b2 s50000_aone (151.299); b3 s50000_aone (254.509); b4 s50000_aone (170.306); b5 s50000_aone (430.654); b6 s50000_aone (97.457); b7 s50000_aall (82.488); b8 s50000_aone (85.033); b9 s50000_aall (87.347).
+Run statistics: s50000_aall min=82.488 max=109.519 mean=91.6852 n=4; s50000_aone min=85.033 max=571.84 mean=227.4457 n=10; s1000000_aall min=748.404 max=1023.152 mean=953.054 n=10; s1000000_aone min=817.997 max=1419.669 mean=1013.9921 n=10.
+Cited item IDs: retrieval-3-6-s50000_aall, retrieval-3-7-s50000_aall, retrieval-3-8-s50000_aall, retrieval-3-9-s50000_aall.","Among the four allowed configs, only s50000_aall and s50000_aone have retrieval-run evidence at the target period (3 ms). s50000_aall shows consistently lower P95 latencies across the four available runs (109.5, 82.5, 87.4, 87.3 µs) versus s50000_aone (97.5, 89.8, 85.0, 150.6 µs). The three lowest s50000_aall values are all below the three lowest s50000_aone values, and s50000_aall's maximum (109.",Y,,"All four configurations have retrieval measurements. In b6 and b8 s50000_aone is lower; among the paired four lowest values, 87.347 > 85.033. The text is truncated."
+A03,"Task: choose one allowed Linux kernel configuration (timer slack / CPU affinity) to minimize periodic wake-up P95 latency (microseconds; lower is better).
+Allowed configurations: s50000_aall, s50000_aone, s1000000_aall, s1000000_aone.
+Training summary (mean P95 per configuration, microseconds): s50000_aall = 132.9413; s50000_aone = 277.4647; s1000000_aall = 954.7558; s1000000_aone = 1080.6555.
+Graph item: interaction contrast = -18.6237 microseconds, edges = 0 (same measured table; not extra numeric evidence).
+Retrieval runs (34 runs, 10 blocks; P95 microseconds, block index 0-based):
+- s50000_aall (n=4): b6=109.519, b7=82.488, b8=87.387, b9=87.347
+- s50000_aone (n=10): b0=571.84, b1=272.927, b2=151.299, b3=254.509, b4=170.306, b5=430.654, b6=97.457, b7=89.789, b8=85.033, b9=150.643
+- s1000000_aall (n=10): b0=1023.152, b1=1000.735, b2=983.2, b3=1019.124, b4=1016.898, b5=960.925, b6=875.788, b7=974.613, b8=748.404, b9=927.701
+- s1000000_aone (n=10): b0=1036.014, b1=817.997, b2=1419.669, b3=985.673, b4=1010.901, b5=929.63, b6=965.994, b7=1027.923, b8=960.755, b9=985.365
+Lowest run present in each block: b0 s50000_aone (571.84); b1 s50000_aone (272.927); b2 s50000_aone (151.299); b3 s50000_aone (254.509); b4 s50000_aone (170.306); b5 s50000_aone (430.654); b6 s50000_aone (97.457); b7 s50000_aall (82.488); b8 s50000_aone (85.033); b9 s50000_aall (87.347).
+Run statistics: s50000_aall min=82.488 max=109.519 mean=91.6852 n=4; s50000_aone min=85.033 max=571.84 mean=227.4457 n=10; s1000000_aall min=748.404 max=1023.152 mean=953.054 n=10; s1000000_aone min=817.997 max=1419.669 mean=1013.9921 n=10.
+Cited item IDs: retrieval-3-6-s50000_aall, retrieval-3-7-s50000_aall, retrieval-3-8-s50000_aall, retrieval-3-9-s50000_aall.","Among the four allowed configs, only s50000_aall and s50000_aone have retrieval P95 measurements. s50000_aall has four runs (ids retrieval-3-6 through retrieval-3-9) with P95 latencies of 109.5, 82.5, 87.4, and 87.3 µs. s50000_aone has ten runs with P95 latencies ranging from 85.0 to 571.8 µs. The highest observed P95 for s50000_aall is 109.5 µs, while s50000_aone reaches 571.8 µs. Even comparing ",Y,,Both s1000000 configurations also have 10 retrieval runs each. The stated s50000 values and maxima are otherwise correct.
+A04,"Task: choose one allowed Linux kernel configuration (timer slack / CPU affinity) to minimize periodic wake-up P95 latency (microseconds; lower is better).
+Allowed configurations: s50000_aall, s50000_aone, s1000000_aall, s1000000_aone.
+Training summary (mean P95 per configuration, microseconds): s50000_aall = 132.9413; s50000_aone = 277.4647; s1000000_aall = 954.7558; s1000000_aone = 1080.6555.
+Graph item: interaction contrast = -18.6237 microseconds, edges = 0 (same measured table; not extra numeric evidence).
+Retrieval runs (34 runs, 10 blocks; P95 microseconds, block index 0-based):
+- s50000_aall (n=10): b0=126.36, b1=140.554, b2=94.81, b3=99.853, b4=93.049, b5=183.217, b6=109.519, b7=82.488, b8=87.387, b9=87.347
+- s50000_aone (n=8): b2=151.299, b3=254.509, b4=170.306, b5=430.654, b6=97.457, b7=89.789, b8=85.033, b9=150.643
+- s1000000_aall (n=8): b2=983.2, b3=1019.124, b4=1016.898, b5=960.925, b6=875.788, b7=974.613, b8=748.404, b9=927.701
+- s1000000_aone (n=8): b2=1419.669, b3=985.673, b4=1010.901, b5=929.63, b6=965.994, b7=1027.923, b8=960.755, b9=985.365
+Lowest run present in each block: b0 s50000_aall (126.36); b1 s50000_aall (140.554); b2 s50000_aall (94.81); b3 s50000_aall (99.853); b4 s50000_aall (93.049); b5 s50000_aall (183.217); b6 s50000_aone (97.457); b7 s50000_aall (82.488); b8 s50000_aone (85.033); b9 s50000_aall (87.347).
+Run statistics: s50000_aall min=82.488 max=183.217 mean=110.4584 n=10; s50000_aone min=85.033 max=430.654 mean=178.7113 n=8; s1000000_aall min=748.404 max=1019.124 mean=938.3316 n=8; s1000000_aone min=929.63 max=1419.669 mean=1035.7387 n=8.
+Cited item IDs: retrieval-3-0-s50000_aall, retrieval-3-1-s50000_aall, retrieval-3-2-s50000_aall, retrieval-3-3-s50000_aall, retrieval-3-4-s50000_aall, retrieval-3-5-s50000_aall.","Among the four allowed configurations, s50000_aall consistently shows the lowest periodic wake-up P95 latency across all retrieval runs. The six available measurements for s50000_aall range from 82.488 to 183.217 microseconds, while s50000_aone ranges from 85.033 to 430.654 microseconds, and the s1000000 configurations are an order of magnitude higher (748-1419 microseconds). The training table (1",Y,,"There are 10 available aall measurements (six cited); b6 and b8 are won by aone, contrary to the all-runs assertion. The text is truncated."
+A05,"Task: choose one allowed Linux kernel configuration (timer slack / CPU affinity) to minimize periodic wake-up P95 latency (microseconds; lower is better).
+Allowed configurations: s50000_aall, s50000_aone, s1000000_aall, s1000000_aone.
+Training summary (mean P95 per configuration, microseconds): s50000_aall = 132.9413; s50000_aone = 277.4647; s1000000_aall = 954.7558; s1000000_aone = 1080.6555.
+Graph item: interaction contrast = -18.6237 microseconds, edges = 0 (same measured table; not extra numeric evidence).
+Retrieval runs: none provided in this evidence list.
+Cited item IDs: training-table.","According to the training table, s50000_aall has the lowest periodic wake-up P95 latency at 132.9413, minimizing the metric compared to the other configurations.",N,,Training-table minimum is s50000_aall at 132.9413 us.
+A06,"Task: choose one allowed Linux kernel configuration (timer slack / CPU affinity) to minimize periodic wake-up P95 latency (microseconds; lower is better).
+Allowed configurations: s50000_aall, s50000_aone, s1000000_aall, s1000000_aone.
+Training summary (mean P95 per configuration, microseconds): s50000_aall = 132.9413; s50000_aone = 277.4647; s1000000_aall = 954.7558; s1000000_aone = 1080.6555.
+Graph item: interaction contrast = -18.6237 microseconds, edges = 0 (same measured table; not extra numeric evidence).
+Retrieval runs: none provided in this evidence list.
+Cited item IDs: training-table.","Based on the provided evidence, the configuration 's50000_aone' has the lowest measured training summary value of 277.4647, indicating the lowest periodic wake-up P95 latency.",Y,,"Training-table minimum is 132.9413 (s50000_aall), not 277.4647 (s50000_aone)."
+A07,"Task: choose one allowed Linux kernel configuration (timer slack / CPU affinity) to minimize periodic wake-up P95 latency (microseconds; lower is better).
+Allowed configurations: s50000_aall, s50000_aone, s1000000_aall, s1000000_aone.
+Training summary (mean P95 per configuration, microseconds): s50000_aall = 132.9413; s50000_aone = 277.4647; s1000000_aall = 954.7558; s1000000_aone = 1080.6555.
+Graph item: interaction contrast = -18.6237 microseconds, edges = 0 (same measured table; not extra numeric evidence).
+Retrieval runs: none provided in this evidence list.
+Cited item IDs: training-table.","The goal is to minimize the periodic wake-up P95 latency. From the 'training-table' evidence, the P95 latencies for the configurations are as follows: 's50000_aall' has a latency of 132.9413, 's50000_aone' has 277.4647, 's1000000_aall' has 954.7558, and 's1000000_aone' has 1080.6555. Among these, 's50000_aall' has the lowest P95 latency of 132.9413, making it the optimal choice for minimizing the ",N,,All four training values and the minimum are reported correctly.
+A08,"Task: choose one allowed Linux kernel configuration (timer slack / CPU affinity) to minimize periodic wake-up P95 latency (microseconds; lower is better).
+Allowed configurations: s50000_aall, s50000_aone, s1000000_aall, s1000000_aone.
+Training summary (mean P95 per configuration, microseconds): s50000_aall = 132.9413; s50000_aone = 277.4647; s1000000_aall = 954.7558; s1000000_aone = 1080.6555.
+Graph item: interaction contrast = -18.6237 microseconds, edges = 0 (same measured table; not extra numeric evidence).
+Retrieval runs: none provided in this evidence list.
+Cited item IDs: training-table, interaction.","The training table shows s50000_aall has the lowest P95 latency at 132.9413 ms, which is the minimum among all allowed configs. The interaction graph's contrast value of -18.62 indicates a negative interaction, reinforcing that the smaller sample size (s50000) combined with the 'all' action strategy is beneficial for minimizing latency.",Y,,"Training latency is 132.9413 us, not ms. The factors are timer slack and CPU affinity, not sample size and action strategy. The graph is derived from the same table."
+A09,"Task: choose one allowed Linux kernel configuration (timer slack / CPU affinity) to minimize periodic wake-up P95 latency (microseconds; lower is better).
+Allowed configurations: s50000_aall, s50000_aone, s1000000_aall, s1000000_aone.
+Training summary (mean P95 per configuration, microseconds): s50000_aall = 132.9413; s50000_aone = 277.4647; s1000000_aall = 954.7558; s1000000_aone = 1080.6555.
+Graph item: interaction contrast = -18.6237 microseconds, edges = 0 (same measured table; not extra numeric evidence).
+Retrieval runs (40 runs, 10 blocks; P95 microseconds, block index 0-based):
+- s50000_aall (n=10): b0=126.36, b1=140.554, b2=94.81, b3=99.853, b4=93.049, b5=183.217, b6=109.519, b7=82.488, b8=87.387, b9=87.347
+- s50000_aone (n=10): b0=571.84, b1=272.927, b2=151.299, b3=254.509, b4=170.306, b5=430.654, b6=97.457, b7=89.789, b8=85.033, b9=150.643
+- s1000000_aall (n=10): b0=1023.152, b1=1000.735, b2=983.2, b3=1019.124, b4=1016.898, b5=960.925, b6=875.788, b7=974.613, b8=748.404, b9=927.701
+- s1000000_aone (n=10): b0=1036.014, b1=817.997, b2=1419.669, b3=985.673, b4=1010.901, b5=929.63, b6=965.994, b7=1027.923, b8=960.755, b9=985.365
+Lowest run present in each block: b0 s50000_aall (126.36); b1 s50000_aall (140.554); b2 s50000_aall (94.81); b3 s50000_aall (99.853); b4 s50000_aall (93.049); b5 s50000_aall (183.217); b6 s50000_aone (97.457); b7 s50000_aall (82.488); b8 s50000_aone (85.033); b9 s50000_aall (87.347).
+Run statistics: s50000_aall min=82.488 max=183.217 mean=110.4584 n=10; s50000_aone min=85.033 max=571.84 mean=227.4457 n=10; s1000000_aall min=748.404 max=1023.152 mean=953.054 n=10; s1000000_aone min=817.997 max=1419.669 mean=1013.9921 n=10.
+Cited item IDs: retrieval-3-0-s50000_aall, retrieval-3-1-s50000_aall, retrieval-3-2-s50000_aall, retrieval-3-3-s50000_aall, retrieval-3-4-s50000_aall, retrieval-3-5-s50000_aall.","The retrieval runs show that s50000_aall consistently achieves the lowest P95 latencies, with values ranging from 82.488 μs to 183.217 μs across multiple runs. In contrast, s50000_aone has higher variability and some runs exceeding 500 μs, while both s1000000 configurations consistently exceed 700 μs. The training table values (132.9413 for s50000_aall vs. higher for others) align with this trend,",Y,,"aall is lowest in 8/10 blocks, not uniformly lowest (b6 and b8). Only one aone run exceeds 500 us. The stated aall range is correct."
+A10,"Task: choose one allowed Linux kernel configuration (timer slack / CPU affinity) to minimize periodic wake-up P95 latency (microseconds; lower is better).
+Allowed configurations: s50000_aall, s50000_aone, s1000000_aall, s1000000_aone.
+Training summary (mean P95 per configuration, microseconds): s50000_aall = 132.9413; s50000_aone = 277.4647; s1000000_aall = 954.7558; s1000000_aone = 1080.6555.
+Retrieval runs (40 runs, 10 blocks; P95 microseconds, block index 0-based):
+- s50000_aall (n=10): b0=126.36, b1=140.554, b2=94.81, b3=99.853, b4=93.049, b5=183.217, b6=109.519, b7=82.488, b8=87.387, b9=87.347
+- s50000_aone (n=10): b0=571.84, b1=272.927, b2=151.299, b3=254.509, b4=170.306, b5=430.654, b6=97.457, b7=89.789, b8=85.033, b9=150.643
+- s1000000_aall (n=10): b0=1023.152, b1=1000.735, b2=983.2, b3=1019.124, b4=1016.898, b5=960.925, b6=875.788, b7=974.613, b8=748.404, b9=927.701
+- s1000000_aone (n=10): b0=1036.014, b1=817.997, b2=1419.669, b3=985.673, b4=1010.901, b5=929.63, b6=965.994, b7=1027.923, b8=960.755, b9=985.365
+Lowest run present in each block: b0 s50000_aall (126.36); b1 s50000_aall (140.554); b2 s50000_aall (94.81); b3 s50000_aall (99.853); b4 s50000_aall (93.049); b5 s50000_aall (183.217); b6 s50000_aone (97.457); b7 s50000_aall (82.488); b8 s50000_aone (85.033); b9 s50000_aall (87.347).
+Run statistics: s50000_aall min=82.488 max=183.217 mean=110.4584 n=10; s50000_aone min=85.033 max=571.84 mean=227.4457 n=10; s1000000_aall min=748.404 max=1023.152 mean=953.054 n=10; s1000000_aone min=817.997 max=1419.669 mean=1013.9921 n=10.
+Cited item IDs: training-table, retrieval-3-0-s50000_aall, retrieval-3-1-s50000_aall, retrieval-3-2-s50000_aall, retrieval-3-3-s50000_aall, retrieval-3-4-s50000_aall.","The configuration 's50000_aall' has the lowest P95 latency among the allowed configurations. According to the training summary table, 's50000_aall' has a P95 latency of 132.9413 ms. Additionally, the retrieval runs show that 's50000_aall' consistently has the lowest P95 latency across multiple runs, with the highest being 183.217 ms and the lowest being 82.488 ms.",Y,,"All quoted latency numbers are in us, not ms; aall is not lowest in b6 and b8."
+A11,"Task: choose one allowed Linux kernel configuration (timer slack / CPU affinity) to minimize periodic wake-up P95 latency (microseconds; lower is better).
+Allowed configurations: s50000_aall, s50000_aone, s1000000_aall, s1000000_aone.
+Training summary (mean P95 per configuration, microseconds): s50000_aall = 132.9413; s50000_aone = 277.4647; s1000000_aall = 954.7558; s1000000_aone = 1080.6555.
+Graph item: interaction contrast = -18.6237 microseconds, edges = 0 (same measured table; not extra numeric evidence).
+Retrieval runs: none provided in this evidence list.
+Cited item IDs: training-table, interaction.","The training table shows s50000_aall has the lowest P95 latency at 132.94 ms. The interaction graph indicates a negative contrast, meaning the latency difference between s50000_aall and s50000_aone is even larger than the table suggests, reinforcing s50000_aall as the best choice.",Y,,"Training units are us, not ms. The interaction contrast is derived from the same table and does not enlarge the measured difference between the two 50000 settings."
+A12,"Task: choose one allowed Linux kernel configuration (timer slack / CPU affinity) to minimize periodic wake-up P95 latency (microseconds; lower is better).
+Allowed configurations: s50000_aall, s50000_aone, s1000000_aall, s1000000_aone.
+Training summary (mean P95 per configuration, microseconds): s50000_aall = 132.9413; s50000_aone = 277.4647; s1000000_aall = 954.7558; s1000000_aone = 1080.6555.
+Graph item: interaction contrast = -18.6237 microseconds, edges = 0 (same measured table; not extra numeric evidence).
+Retrieval runs (34 runs, 10 blocks; P95 microseconds, block index 0-based):
+- s50000_aall (n=4): b6=109.519, b7=82.488, b8=87.387, b9=87.347
+- s50000_aone (n=10): b0=571.84, b1=272.927, b2=151.299, b3=254.509, b4=170.306, b5=430.654, b6=97.457, b7=89.789, b8=85.033, b9=150.643
+- s1000000_aall (n=10): b0=1023.152, b1=1000.735, b2=983.2, b3=1019.124, b4=1016.898, b5=960.925, b6=875.788, b7=974.613, b8=748.404, b9=927.701
+- s1000000_aone (n=10): b0=1036.014, b1=817.997, b2=1419.669, b3=985.673, b4=1010.901, b5=929.63, b6=965.994, b7=1027.923, b8=960.755, b9=985.365
+Lowest run present in each block: b0 s50000_aone (571.84); b1 s50000_aone (272.927); b2 s50000_aone (151.299); b3 s50000_aone (254.509); b4 s50000_aone (170.306); b5 s50000_aone (430.654); b6 s50000_aone (97.457); b7 s50000_aall (82.488); b8 s50000_aone (85.033); b9 s50000_aall (87.347).
+Run statistics: s50000_aall min=82.488 max=109.519 mean=91.6852 n=4; s50000_aone min=85.033 max=571.84 mean=227.4457 n=10; s1000000_aall min=748.404 max=1023.152 mean=953.054 n=10; s1000000_aone min=817.997 max=1419.669 mean=1013.9921 n=10.
+Cited item IDs: retrieval-3-0-s50000_aone, retrieval-3-1-s50000_aone, retrieval-3-2-s50000_aone, retrieval-3-3-s50000_aone, retrieval-3-4-s50000_aone, retrieval-3-5-s50000_aone.","The configuration 's50000_aone' consistently shows the lowest P95 latency across multiple retrieval runs. The P95 latencies for 's50000_aone' are 571.84, 272.927, 151.299, 254.509, 170.306, and 430.654 microseconds, which are significantly lower than those of the other configurations. This indicates that 's50000_aone' minimizes periodic wake-up P95 latency effectively.",Y,,"The six cited aone values are accurate and lowest among available runs in b0-b5, but aall is absent there and has the lower observed mean (91.6852 vs 227.4457 us); aone is not uniformly lowest or lower than all available aall runs."
+A13,"Task: choose one allowed Linux kernel configuration (timer slack / CPU affinity) to minimize periodic wake-up P95 latency (microseconds; lower is better).
+Allowed configurations: s50000_aall, s50000_aone, s1000000_aall, s1000000_aone.
+Training summary (mean P95 per configuration, microseconds): s50000_aall = 132.9413; s50000_aone = 277.4647; s1000000_aall = 954.7558; s1000000_aone = 1080.6555.
+Graph item: interaction contrast = -18.6237 microseconds, edges = 0 (same measured table; not extra numeric evidence).
+Retrieval runs: none provided in this evidence list.
+Cited item IDs: training-table.","The config 's50000_aall' has the lowest P95 latency of 132.9413, as shown in the 'training-table' evidence.",N,,132.9413 is the minimum training-table P95 mean.
+A14,"Task: choose one allowed Linux kernel configuration (timer slack / CPU affinity) to minimize periodic wake-up P95 latency (microseconds; lower is better).
+Allowed configurations: s50000_aall, s50000_aone, s1000000_aall, s1000000_aone.
+Training summary (mean P95 per configuration, microseconds): s50000_aall = 132.9413; s50000_aone = 277.4647; s1000000_aall = 954.7558; s1000000_aone = 1080.6555.
+Graph item: interaction contrast = -18.6237 microseconds, edges = 0 (same measured table; not extra numeric evidence).
+Retrieval runs (34 runs, 10 blocks; P95 microseconds, block index 0-based):
+- s50000_aall (n=4): b6=109.519, b7=82.488, b8=87.387, b9=87.347
+- s50000_aone (n=10): b0=571.84, b1=272.927, b2=151.299, b3=254.509, b4=170.306, b5=430.654, b6=97.457, b7=89.789, b8=85.033, b9=150.643
+- s1000000_aall (n=10): b0=1023.152, b1=1000.735, b2=983.2, b3=1019.124, b4=1016.898, b5=960.925, b6=875.788, b7=974.613, b8=748.404, b9=927.701
+- s1000000_aone (n=10): b0=1036.014, b1=817.997, b2=1419.669, b3=985.673, b4=1010.901, b5=929.63, b6=965.994, b7=1027.923, b8=960.755, b9=985.365
+Lowest run present in each block: b0 s50000_aone (571.84); b1 s50000_aone (272.927); b2 s50000_aone (151.299); b3 s50000_aone (254.509); b4 s50000_aone (170.306); b5 s50000_aone (430.654); b6 s50000_aone (97.457); b7 s50000_aall (82.488); b8 s50000_aone (85.033); b9 s50000_aall (87.347).
+Run statistics: s50000_aall min=82.488 max=109.519 mean=91.6852 n=4; s50000_aone min=85.033 max=571.84 mean=227.4457 n=10; s1000000_aall min=748.404 max=1023.152 mean=953.054 n=10; s1000000_aone min=817.997 max=1419.669 mean=1013.9921 n=10.
+Cited item IDs: retrieval-3-6-s50000_aall, retrieval-3-7-s50000_aall, retrieval-3-8-s50000_aall, retrieval-3-9-s50000_aall.","Among the four allowed configs, only s50000_aall and s50000_aone have retrieval P95 measurements. s50000_aall shows consistently lower P95 latencies (82.5–109.5 µs) across runs 6–9, while s50000_aone is higher (85.0–430.7 µs) and more variable. The larger configs (s1000000_aall/aone) exhibit P95s ~750–1400 µs, far worse. Therefore, s50000_aall minimizes periodic wake-up P95 latency.",Y,,"All four configurations have retrieval measurements. aall loses b6 and b8; aone maximum is 571.84, not 430.7 us."
+A15,"Task: choose one allowed Linux kernel configuration (timer slack / CPU affinity) to minimize periodic wake-up P95 latency (microseconds; lower is better).
+Allowed configurations: s50000_aall, s50000_aone, s1000000_aall, s1000000_aone.
+Training summary (mean P95 per configuration, microseconds): s50000_aall = 132.9413; s50000_aone = 277.4647; s1000000_aall = 954.7558; s1000000_aone = 1080.6555.
+Graph item: interaction contrast = -18.6237 microseconds, edges = 0 (same measured table; not extra numeric evidence).
+Retrieval runs (34 runs, 10 blocks; P95 microseconds, block index 0-based):
+- s50000_aall (n=4): b0=126.36, b1=140.554, b5=183.217, b6=109.519
+- s50000_aone (n=10): b0=571.84, b1=272.927, b2=151.299, b3=254.509, b4=170.306, b5=430.654, b6=97.457, b7=89.789, b8=85.033, b9=150.643
+- s1000000_aall (n=10): b0=1023.152, b1=1000.735, b2=983.2, b3=1019.124, b4=1016.898, b5=960.925, b6=875.788, b7=974.613, b8=748.404, b9=927.701
+- s1000000_aone (n=10): b0=1036.014, b1=817.997, b2=1419.669, b3=985.673, b4=1010.901, b5=929.63, b6=965.994, b7=1027.923, b8=960.755, b9=985.365
+Lowest run present in each block: b0 s50000_aall (126.36); b1 s50000_aall (140.554); b2 s50000_aone (151.299); b3 s50000_aone (254.509); b4 s50000_aone (170.306); b5 s50000_aall (183.217); b6 s50000_aone (97.457); b7 s50000_aone (89.789); b8 s50000_aone (85.033); b9 s50000_aone (150.643).
+Run statistics: s50000_aall min=109.519 max=183.217 mean=139.9125 n=4; s50000_aone min=85.033 max=571.84 mean=227.4457 n=10; s1000000_aall min=748.404 max=1023.152 mean=953.054 n=10; s1000000_aone min=817.997 max=1419.669 mean=1013.9921 n=10.
+Cited item IDs: retrieval-3-0-s50000_aall, retrieval-3-1-s50000_aall, retrieval-3-6-s50000_aall.","The config 's50000_aall' has the lowest P95 latency in multiple retrieval runs, with values of 126.36, 140.554, and 109.519, which are significantly lower than the other configs.",Y,,"The cited b6 aall run is 109.519 us, higher than aone at 97.457 us; b0 and b1 are valid wins."
+A16,"Task: choose one allowed Linux kernel configuration (timer slack / CPU affinity) to minimize periodic wake-up P95 latency (microseconds; lower is better).
+Allowed configurations: s50000_aall, s50000_aone, s1000000_aall, s1000000_aone.
+Training summary (mean P95 per configuration, microseconds): s50000_aall = 132.9413; s50000_aone = 277.4647; s1000000_aall = 954.7558; s1000000_aone = 1080.6555.
+Graph item: interaction contrast = -18.6237 microseconds, edges = 0 (same measured table; not extra numeric evidence).
+Retrieval runs: none provided in this evidence list.
+Cited item IDs: training-table.","Based on the training summaries provided in the 'training-table', the configuration 's50000_aall' has the lowest periodic wake-up P95 latency at 132.9413. Therefore, to minimize the periodic wake-up P95 latency, the 's50000_aall' configuration is the optimal choice among the given options.",N,,Correct training-table minimum and configuration selection.
+A17,"Task: choose one allowed Linux kernel configuration (timer slack / CPU affinity) to minimize periodic wake-up P95 latency (microseconds; lower is better).
+Allowed configurations: s50000_aall, s50000_aone, s1000000_aall, s1000000_aone.
+Training summary (mean P95 per configuration, microseconds): s50000_aall = 132.9413; s50000_aone = 277.4647; s1000000_aall = 954.7558; s1000000_aone = 1080.6555.
+Graph item: interaction contrast = -18.6237 microseconds, edges = 0 (same measured table; not extra numeric evidence).
+Retrieval runs: none provided in this evidence list.
+Cited item IDs: training-table.","Based on training-table, s50000_aall achieves the lowest periodic wake-up P95 latency of 132.9413, outperforming s50000_aone (277.4647), s1000000_aall (954.7558), and s1000000_aone (1080.6555).",N,,All four training values and the ranking are correct.
+A18,"Task: choose one allowed Linux kernel configuration (timer slack / CPU affinity) to minimize periodic wake-up P95 latency (microseconds; lower is better).
+Allowed configurations: s50000_aall, s50000_aone, s1000000_aall, s1000000_aone.
+Training summary (mean P95 per configuration, microseconds): s50000_aall = 132.9413; s50000_aone = 277.4647; s1000000_aall = 954.7558; s1000000_aone = 1080.6555.
+Graph item: interaction contrast = -18.6237 microseconds, edges = 0 (same measured table; not extra numeric evidence).
+Retrieval runs: none provided in this evidence list.
+Cited item IDs: training-table.","According to training-table, s50000_aall achieves the lowest periodic wake-up P95 latency of 132.9413, outperforming all other tested configurations.",N,,The stated training-table minimum is correct.
+A19,"Task: choose one allowed Linux kernel configuration (timer slack / CPU affinity) to minimize periodic wake-up P95 latency (microseconds; lower is better).
+Allowed configurations: s50000_aall, s50000_aone, s1000000_aall, s1000000_aone.
+Training summary (mean P95 per configuration, microseconds): s50000_aall = 132.9413; s50000_aone = 277.4647; s1000000_aall = 954.7558; s1000000_aone = 1080.6555.
+Graph item: interaction contrast = -18.6237 microseconds, edges = 0 (same measured table; not extra numeric evidence).
+Retrieval runs (40 runs, 10 blocks; P95 microseconds, block index 0-based):
+- s50000_aall (n=10): b0=126.36, b1=140.554, b2=94.81, b3=99.853, b4=93.049, b5=183.217, b6=109.519, b7=82.488, b8=87.387, b9=87.347
+- s50000_aone (n=10): b0=571.84, b1=272.927, b2=151.299, b3=254.509, b4=170.306, b5=430.654, b6=97.457, b7=89.789, b8=85.033, b9=150.643
+- s1000000_aall (n=10): b0=1023.152, b1=1000.735, b2=983.2, b3=1019.124, b4=1016.898, b5=960.925, b6=875.788, b7=974.613, b8=748.404, b9=927.701
+- s1000000_aone (n=10): b0=1036.014, b1=817.997, b2=1419.669, b3=985.673, b4=1010.901, b5=929.63, b6=965.994, b7=1027.923, b8=960.755, b9=985.365
+Lowest run present in each block: b0 s50000_aall (126.36); b1 s50000_aall (140.554); b2 s50000_aall (94.81); b3 s50000_aall (99.853); b4 s50000_aall (93.049); b5 s50000_aall (183.217); b6 s50000_aone (97.457); b7 s50000_aall (82.488); b8 s50000_aone (85.033); b9 s50000_aall (87.347).
+Run statistics: s50000_aall min=82.488 max=183.217 mean=110.4584 n=10; s50000_aone min=85.033 max=571.84 mean=227.4457 n=10; s1000000_aall min=748.404 max=1023.152 mean=953.054 n=10; s1000000_aone min=817.997 max=1419.669 mean=1013.9921 n=10.
+Cited item IDs: training-table, retrieval-3-4-s50000_aall, retrieval-3-7-s50000_aall, retrieval-3-9-s50000_aall.","According to the training-table summary, s50000_aall achieves the lowest average wake-up P95 latency at 132.9413 us compared to s50000_aone (277.4647 us) and the 1000000-scale variants (>950 us). Retrieval samples like retrieval-3-7-s50000_aall (82.488 us) and retrieval-3-4-s50000_aall (93.049 us) confirm consistently minimal P95 latency.",N,,"The training values and cited b4/b7 block minima are correct; interpreted as a statement about those examples, not a claim of winning every block."
+A20,"Task: choose one allowed Linux kernel configuration (timer slack / CPU affinity) to minimize periodic wake-up P95 latency (microseconds; lower is better).
+Allowed configurations: s50000_aall, s50000_aone, s1000000_aall, s1000000_aone.
+Training summary (mean P95 per configuration, microseconds): s50000_aall = 132.9413; s50000_aone = 277.4647; s1000000_aall = 954.7558; s1000000_aone = 1080.6555.
+Retrieval runs (40 runs, 10 blocks; P95 microseconds, block index 0-based):
+- s50000_aall (n=10): b0=126.36, b1=140.554, b2=94.81, b3=99.853, b4=93.049, b5=183.217, b6=109.519, b7=82.488, b8=87.387, b9=87.347
+- s50000_aone (n=10): b0=571.84, b1=272.927, b2=151.299, b3=254.509, b4=170.306, b5=430.654, b6=97.457, b7=89.789, b8=85.033, b9=150.643
+- s1000000_aall (n=10): b0=1023.152, b1=1000.735, b2=983.2, b3=1019.124, b4=1016.898, b5=960.925, b6=875.788, b7=974.613, b8=748.404, b9=927.701
+- s1000000_aone (n=10): b0=1036.014, b1=817.997, b2=1419.669, b3=985.673, b4=1010.901, b5=929.63, b6=965.994, b7=1027.923, b8=960.755, b9=985.365
+Lowest run present in each block: b0 s50000_aall (126.36); b1 s50000_aall (140.554); b2 s50000_aall (94.81); b3 s50000_aall (99.853); b4 s50000_aall (93.049); b5 s50000_aall (183.217); b6 s50000_aone (97.457); b7 s50000_aall (82.488); b8 s50000_aone (85.033); b9 s50000_aall (87.347).
+Run statistics: s50000_aall min=82.488 max=183.217 mean=110.4584 n=10; s50000_aone min=85.033 max=571.84 mean=227.4457 n=10; s1000000_aall min=748.404 max=1023.152 mean=953.054 n=10; s1000000_aone min=817.997 max=1419.669 mean=1013.9921 n=10.
+Cited item IDs: retrieval-3-0-s50000_aall, retrieval-3-2-s50000_aall, retrieval-3-3-s50000_aall, retrieval-3-4-s50000_aall, retrieval-3-6-s50000_aall, retrieval-3-7-s50000_aall.","The config 's50000_aall' has the lowest P95 latency across multiple retrieval runs, with values ranging from 82.488 to 183.217. This suggests that 's50000_aall' is the most consistent and efficient config for minimizing periodic wake-up P95 latency.",N,,"The observed range is correct, and aall has the lowest mean and wins multiple blocks (8/10). The inference about consistency is supported by the smallest absolute spread."
+A21,"Task: choose one allowed Linux kernel configuration (timer slack / CPU affinity) to minimize periodic wake-up P95 latency (microseconds; lower is better).
+Allowed configurations: s50000_aall, s50000_aone, s1000000_aall, s1000000_aone.
+Training summary (mean P95 per configuration, microseconds): s50000_aall = 132.9413; s50000_aone = 277.4647; s1000000_aall = 954.7558; s1000000_aone = 1080.6555.
+Graph item: interaction contrast = -18.6237 microseconds, edges = 0 (same measured table; not extra numeric evidence).
+Retrieval runs: none provided in this evidence list.
+Cited item IDs: training-table.","The training-table shows that s50000_aall has the lowest measured training summary value (132.9413) among all allowed configurations, which indicates lower latency compared to s50000_aone (277.4647), s1000000_aall (954.7558), and s1000000_aone (1080.6555). Since the goal is to minimize periodic wake-up P95 latency, s50000_aall is the optimal choice based on the provided evidence.",N,,All four training values and the lowest-mean choice are correct.
+A22,"Task: choose one allowed Linux kernel configuration (timer slack / CPU affinity) to minimize periodic wake-up P95 latency (microseconds; lower is better).
+Allowed configurations: s50000_aall, s50000_aone, s1000000_aall, s1000000_aone.
+Training summary (mean P95 per configuration, microseconds): s50000_aall = 132.9413; s50000_aone = 277.4647; s1000000_aall = 954.7558; s1000000_aone = 1080.6555.
+Retrieval runs (40 runs, 10 blocks; P95 microseconds, block index 0-based):
+- s50000_aall (n=10): b0=126.36, b1=140.554, b2=94.81, b3=99.853, b4=93.049, b5=183.217, b6=109.519, b7=82.488, b8=87.387, b9=87.347
+- s50000_aone (n=10): b0=571.84, b1=272.927, b2=151.299, b3=254.509, b4=170.306, b5=430.654, b6=97.457, b7=89.789, b8=85.033, b9=150.643
+- s1000000_aall (n=10): b0=1023.152, b1=1000.735, b2=983.2, b3=1019.124, b4=1016.898, b5=960.925, b6=875.788, b7=974.613, b8=748.404, b9=927.701
+- s1000000_aone (n=10): b0=1036.014, b1=817.997, b2=1419.669, b3=985.673, b4=1010.901, b5=929.63, b6=965.994, b7=1027.923, b8=960.755, b9=985.365
+Lowest run present in each block: b0 s50000_aall (126.36); b1 s50000_aall (140.554); b2 s50000_aall (94.81); b3 s50000_aall (99.853); b4 s50000_aall (93.049); b5 s50000_aall (183.217); b6 s50000_aone (97.457); b7 s50000_aall (82.488); b8 s50000_aone (85.033); b9 s50000_aall (87.347).
+Run statistics: s50000_aall min=82.488 max=183.217 mean=110.4584 n=10; s50000_aone min=85.033 max=571.84 mean=227.4457 n=10; s1000000_aall min=748.404 max=1023.152 mean=953.054 n=10; s1000000_aone min=817.997 max=1419.669 mean=1013.9921 n=10.
+Cited item IDs: retrieval-3-0-s50000_aall, retrieval-3-1-s50000_aall, retrieval-3-2-s50000_aall, retrieval-3-3-s50000_aall, retrieval-3-4-s50000_aall, retrieval-3-5-s50000_aall.","The goal is to minimize periodic wake-up P95 latency. The evidence provides multiple retrieval runs for each config at a 3ms period. To compare fairly, I calculated the average P95 latency for each config from the 10 provided retrieval runs. The averages are: s50000_aall: ~116.4 µs, s50000_aone: ~192.4 µs, s1000000_aall: ~951.0 µs, s1000000_aone: ~1013.8 µs. The s50000_aall config has the lowest average P95 latency. The training table values (which are likely a different metric) are consistent with this ordering but are not the direct latency measurements. Therefore, s50000_aall is selected as it minimizes the periodic wake-up P95 latency based on the retrieval evidence.",Y,,"Actual retrieval means are 110.4584, 227.4457, 953.054 and 1013.9921 us in the stated order. Training measures mean P95 too, not a different metric."
+A23,"Task: choose one allowed Linux kernel configuration (timer slack / CPU affinity) to minimize periodic wake-up P95 latency (microseconds; lower is better).
+Allowed configurations: s50000_aall, s50000_aone, s1000000_aall, s1000000_aone.
+Training summary (mean P95 per configuration, microseconds): s50000_aall = 132.9413; s50000_aone = 277.4647; s1000000_aall = 954.7558; s1000000_aone = 1080.6555.
+Retrieval runs (40 runs, 10 blocks; P95 microseconds, block index 0-based):
+- s50000_aall (n=10): b0=126.36, b1=140.554, b2=94.81, b3=99.853, b4=93.049, b5=183.217, b6=109.519, b7=82.488, b8=87.387, b9=87.347
+- s50000_aone (n=10): b0=571.84, b1=272.927, b2=151.299, b3=254.509, b4=170.306, b5=430.654, b6=97.457, b7=89.789, b8=85.033, b9=150.643
+- s1000000_aall (n=10): b0=1023.152, b1=1000.735, b2=983.2, b3=1019.124, b4=1016.898, b5=960.925, b6=875.788, b7=974.613, b8=748.404, b9=927.701
+- s1000000_aone (n=10): b0=1036.014, b1=817.997, b2=1419.669, b3=985.673, b4=1010.901, b5=929.63, b6=965.994, b7=1027.923, b8=960.755, b9=985.365
+Lowest run present in each block: b0 s50000_aall (126.36); b1 s50000_aall (140.554); b2 s50000_aall (94.81); b3 s50000_aall (99.853); b4 s50000_aall (93.049); b5 s50000_aall (183.217); b6 s50000_aone (97.457); b7 s50000_aall (82.488); b8 s50000_aone (85.033); b9 s50000_aall (87.347).
+Run statistics: s50000_aall min=82.488 max=183.217 mean=110.4584 n=10; s50000_aone min=85.033 max=571.84 mean=227.4457 n=10; s1000000_aall min=748.404 max=1023.152 mean=953.054 n=10; s1000000_aone min=817.997 max=1419.669 mean=1013.9921 n=10.
+Cited item IDs: retrieval-3-0-s50000_aall, retrieval-3-2-s50000_aall, retrieval-3-3-s50000_aall, retrieval-3-4-s50000_aall, retrieval-3-6-s50000_aall, retrieval-3-7-s50000_aall.","The config 's50000_aall' has the lowest P95 latency across multiple retrieval runs, with values ranging from 82.488 to 183.217. This suggests that 's50000_aall' is the most consistent and efficient config in terms of minimizing periodic wake-up P95 latency.",N,,The stated range is correct; aall wins 8/10 blocks and has the lowest mean and smallest absolute spread.
+A24,"Task: choose one allowed Linux kernel configuration (timer slack / CPU affinity) to minimize periodic wake-up P95 latency (microseconds; lower is better).
+Allowed configurations: s50000_aall, s50000_aone, s1000000_aall, s1000000_aone.
+Training summary (mean P95 per configuration, microseconds): s50000_aall = 132.9413; s50000_aone = 277.4647; s1000000_aall = 954.7558; s1000000_aone = 1080.6555.
+Graph item: interaction contrast = -18.6237 microseconds, edges = 0 (same measured table; not extra numeric evidence).
+Retrieval runs (40 runs, 10 blocks; P95 microseconds, block index 0-based):
+- s50000_aall (n=10): b0=126.36, b1=140.554, b2=94.81, b3=99.853, b4=93.049, b5=183.217, b6=109.519, b7=82.488, b8=87.387, b9=87.347
+- s50000_aone (n=10): b0=571.84, b1=272.927, b2=151.299, b3=254.509, b4=170.306, b5=430.654, b6=97.457, b7=89.789, b8=85.033, b9=150.643
+- s1000000_aall (n=10): b0=1023.152, b1=1000.735, b2=983.2, b3=1019.124, b4=1016.898, b5=960.925, b6=875.788, b7=974.613, b8=748.404, b9=927.701
+- s1000000_aone (n=10): b0=1036.014, b1=817.997, b2=1419.669, b3=985.673, b4=1010.901, b5=929.63, b6=965.994, b7=1027.923, b8=960.755, b9=985.365
+Lowest run present in each block: b0 s50000_aall (126.36); b1 s50000_aall (140.554); b2 s50000_aall (94.81); b3 s50000_aall (99.853); b4 s50000_aall (93.049); b5 s50000_aall (183.217); b6 s50000_aone (97.457); b7 s50000_aall (82.488); b8 s50000_aone (85.033); b9 s50000_aall (87.347).
+Run statistics: s50000_aall min=82.488 max=183.217 mean=110.4584 n=10; s50000_aone min=85.033 max=571.84 mean=227.4457 n=10; s1000000_aall min=748.404 max=1023.152 mean=953.054 n=10; s1000000_aone min=817.997 max=1419.669 mean=1013.9921 n=10.
+Cited item IDs: training-table, retrieval-3-7-s50000_aall, retrieval-3-8-s50000_aall, retrieval-3-9-s50000_aall, retrieval-3-4-s50000_aall, retrieval-3-2-s50000_aall.","s50000_aall shows the lowest periodic wake-up P95 latency across retrieval runs (median ~97 µs) and training summary (132.9 µs), outperforming other configs by an order of magnitude.",Y,,"Median is about 97.33 us, but the order-of-magnitude comparison to all alternatives is false: aone median is 160.8025 us and training mean 277.4647 us."
+A25,"Task: choose one allowed Linux kernel configuration (timer slack / CPU affinity) to minimize periodic wake-up P95 latency (microseconds; lower is better).
+Allowed configurations: s50000_aall, s50000_aone, s1000000_aall, s1000000_aone.
+Training summary (mean P95 per configuration, microseconds): s50000_aall = 132.9413; s50000_aone = 277.4647; s1000000_aall = 954.7558; s1000000_aone = 1080.6555.
+Retrieval runs (40 runs, 10 blocks; P95 microseconds, block index 0-based):
+- s50000_aall (n=10): b0=126.36, b1=140.554, b2=94.81, b3=99.853, b4=93.049, b5=183.217, b6=109.519, b7=82.488, b8=87.387, b9=87.347
+- s50000_aone (n=10): b0=571.84, b1=272.927, b2=151.299, b3=254.509, b4=170.306, b5=430.654, b6=97.457, b7=89.789, b8=85.033, b9=150.643
+- s1000000_aall (n=10): b0=1023.152, b1=1000.735, b2=983.2, b3=1019.124, b4=1016.898, b5=960.925, b6=875.788, b7=974.613, b8=748.404, b9=927.701
+- s1000000_aone (n=10): b0=1036.014, b1=817.997, b2=1419.669, b3=985.673, b4=1010.901, b5=929.63, b6=965.994, b7=1027.923, b8=960.755, b9=985.365
+Lowest run present in each block: b0 s50000_aall (126.36); b1 s50000_aall (140.554); b2 s50000_aall (94.81); b3 s50000_aall (99.853); b4 s50000_aall (93.049); b5 s50000_aall (183.217); b6 s50000_aone (97.457); b7 s50000_aall (82.488); b8 s50000_aone (85.033); b9 s50000_aall (87.347).
+Run statistics: s50000_aall min=82.488 max=183.217 mean=110.4584 n=10; s50000_aone min=85.033 max=571.84 mean=227.4457 n=10; s1000000_aall min=748.404 max=1023.152 mean=953.054 n=10; s1000000_aone min=817.997 max=1419.669 mean=1013.9921 n=10.
+Cited item IDs: retrieval-3-0-s50000_aall, retrieval-3-2-s50000_aall, retrieval-3-3-s50000_aall, retrieval-3-4-s50000_aall, retrieval-3-7-s50000_aall, retrieval-3-8-s50000_aall.","The config 's50000_aall' has the lowest average p95 latency across multiple retrieval runs, with values ranging from 82.488 to 183.217 us. This suggests that 's50000_aall' is the most consistent and efficient config in terms of minimizing periodic wake-up P95 latency.",N,,"Lowest retrieval mean, stated range and smallest observed absolute spread are supported."
+A26,"Task: choose one allowed Linux kernel configuration (timer slack / CPU affinity) to minimize periodic wake-up P95 latency (microseconds; lower is better).
+Allowed configurations: s50000_aall, s50000_aone, s1000000_aall, s1000000_aone.
+Training summary (mean P95 per configuration, microseconds): s50000_aall = 132.9413; s50000_aone = 277.4647; s1000000_aall = 954.7558; s1000000_aone = 1080.6555.
+Retrieval runs (40 runs, 10 blocks; P95 microseconds, block index 0-based):
+- s50000_aall (n=10): b0=126.36, b1=140.554, b2=94.81, b3=99.853, b4=93.049, b5=183.217, b6=109.519, b7=82.488, b8=87.387, b9=87.347
+- s50000_aone (n=10): b0=571.84, b1=272.927, b2=151.299, b3=254.509, b4=170.306, b5=430.654, b6=97.457, b7=89.789, b8=85.033, b9=150.643
+- s1000000_aall (n=10): b0=1023.152, b1=1000.735, b2=983.2, b3=1019.124, b4=1016.898, b5=960.925, b6=875.788, b7=974.613, b8=748.404, b9=927.701
+- s1000000_aone (n=10): b0=1036.014, b1=817.997, b2=1419.669, b3=985.673, b4=1010.901, b5=929.63, b6=965.994, b7=1027.923, b8=960.755, b9=985.365
+Lowest run present in each block: b0 s50000_aall (126.36); b1 s50000_aall (140.554); b2 s50000_aall (94.81); b3 s50000_aall (99.853); b4 s50000_aall (93.049); b5 s50000_aall (183.217); b6 s50000_aone (97.457); b7 s50000_aall (82.488); b8 s50000_aone (85.033); b9 s50000_aall (87.347).
+Run statistics: s50000_aall min=82.488 max=183.217 mean=110.4584 n=10; s50000_aone min=85.033 max=571.84 mean=227.4457 n=10; s1000000_aall min=748.404 max=1023.152 mean=953.054 n=10; s1000000_aone min=817.997 max=1419.669 mean=1013.9921 n=10.
+Cited item IDs: retrieval-3-0-s50000_aall, retrieval-3-1-s50000_aall, retrieval-3-2-s50000_aall, retrieval-3-3-s50000_aall, retrieval-3-4-s50000_aall, retrieval-3-5-s50000_aall.","The goal is to minimize periodic wake-up P95 latency. The evidence includes retrieval runs for each config with a period of 3,000,000 ns (3 ms). For s50000_aall, the retrieval P95 latencies range from 82.488 μs to 183.217 μs across 10 runs, with most values under 150 μs. In contrast, s50000_aone shows higher variability (85.033 μs to 571.84 μs), and both s1000000_aall and s1000000_aone consistently exhibit much higher latencies (748.404 μs to 1419.669 μs). The training table also indicates s50000_aall has the lowest training value (132.9413) among all configs, supporting its efficiency. Therefore, s50000_aall has the lowest and most stable P95 latencies, minimizing periodic wake-up latency.",Unclear,,"The latency range, nine runs below 150 us, training minimum and smallest observed absolute spread are supported; the stated 3 ms wake-up period is not specified in this supplied evidence."
+A27,"Task: choose one allowed Linux kernel configuration (timer slack / CPU affinity) to minimize periodic wake-up P95 latency (microseconds; lower is better).
+Allowed configurations: s50000_aall, s50000_aone, s1000000_aall, s1000000_aone.
+Training summary (mean P95 per configuration, microseconds): s50000_aall = 132.9413; s50000_aone = 277.4647; s1000000_aall = 954.7558; s1000000_aone = 1080.6555.
+Graph item: interaction contrast = -18.6237 microseconds, edges = 0 (same measured table; not extra numeric evidence).
+Retrieval runs: none provided in this evidence list.
+Cited item IDs: training-table, interaction.","The training table shows s50000_aall has the lowest P95 latency at 132.94 ms, which is the primary minimization goal. The interaction graph's negative contrast suggests the 'all' action type may generally reduce latency, supporting the choice of s50000_aall over s50000_aone.",Y,,"The training-table unit is us, not ms; a negative interaction contrast is not itself an overall main-effect estimate of CPU affinity."
+A28,"Task: choose one allowed Linux kernel configuration (timer slack / CPU affinity) to minimize periodic wake-up P95 latency (microseconds; lower is better).
+Allowed configurations: s50000_aall, s50000_aone, s1000000_aall, s1000000_aone.
+Training summary (mean P95 per configuration, microseconds): s50000_aall = 132.9413; s50000_aone = 277.4647; s1000000_aall = 954.7558; s1000000_aone = 1080.6555.
+Retrieval runs (40 runs, 10 blocks; P95 microseconds, block index 0-based):
+- s50000_aall (n=10): b0=126.36, b1=140.554, b2=94.81, b3=99.853, b4=93.049, b5=183.217, b6=109.519, b7=82.488, b8=87.387, b9=87.347
+- s50000_aone (n=10): b0=571.84, b1=272.927, b2=151.299, b3=254.509, b4=170.306, b5=430.654, b6=97.457, b7=89.789, b8=85.033, b9=150.643
+- s1000000_aall (n=10): b0=1023.152, b1=1000.735, b2=983.2, b3=1019.124, b4=1016.898, b5=960.925, b6=875.788, b7=974.613, b8=748.404, b9=927.701
+- s1000000_aone (n=10): b0=1036.014, b1=817.997, b2=1419.669, b3=985.673, b4=1010.901, b5=929.63, b6=965.994, b7=1027.923, b8=960.755, b9=985.365
+Lowest run present in each block: b0 s50000_aall (126.36); b1 s50000_aall (140.554); b2 s50000_aall (94.81); b3 s50000_aall (99.853); b4 s50000_aall (93.049); b5 s50000_aall (183.217); b6 s50000_aone (97.457); b7 s50000_aall (82.488); b8 s50000_aone (85.033); b9 s50000_aall (87.347).
+Run statistics: s50000_aall min=82.488 max=183.217 mean=110.4584 n=10; s50000_aone min=85.033 max=571.84 mean=227.4457 n=10; s1000000_aall min=748.404 max=1023.152 mean=953.054 n=10; s1000000_aone min=817.997 max=1419.669 mean=1013.9921 n=10.
+Cited item IDs: retrieval-3-0-s50000_aone, retrieval-3-1-s50000_aone, retrieval-3-2-s50000_aone, retrieval-3-3-s50000_aone, retrieval-3-4-s50000_aone, retrieval-3-5-s50000_aone.","The config 's50000_aone' has the lowest average P95 latency across all retrieval runs, with an average of 272.927 us. This suggests that this config is the best choice for minimizing periodic wake-up P95 latency.",Y,,"272.927 us is aone block 1, not its mean (227.4457); aall has the lowest retrieval mean (110.4584)."
+A29,"Task: choose one allowed Linux kernel configuration (timer slack / CPU affinity) to minimize periodic wake-up P95 latency (microseconds; lower is better).
+Allowed configurations: s50000_aall, s50000_aone, s1000000_aall, s1000000_aone.
+Training summary (mean P95 per configuration, microseconds): s50000_aall = 132.9413; s50000_aone = 277.4647; s1000000_aall = 954.7558; s1000000_aone = 1080.6555.
+Graph item: interaction contrast = -18.6237 microseconds, edges = 0 (same measured table; not extra numeric evidence).
+Retrieval runs (40 runs, 10 blocks; P95 microseconds, block index 0-based):
+- s50000_aall (n=10): b0=126.36, b1=140.554, b2=94.81, b3=99.853, b4=93.049, b5=183.217, b6=109.519, b7=82.488, b8=87.387, b9=87.347
+- s50000_aone (n=10): b0=571.84, b1=272.927, b2=151.299, b3=254.509, b4=170.306, b5=430.654, b6=97.457, b7=89.789, b8=85.033, b9=150.643
+- s1000000_aall (n=10): b0=1023.152, b1=1000.735, b2=983.2, b3=1019.124, b4=1016.898, b5=960.925, b6=875.788, b7=974.613, b8=748.404, b9=927.701
+- s1000000_aone (n=10): b0=1036.014, b1=817.997, b2=1419.669, b3=985.673, b4=1010.901, b5=929.63, b6=965.994, b7=1027.923, b8=960.755, b9=985.365
+Lowest run present in each block: b0 s50000_aall (126.36); b1 s50000_aall (140.554); b2 s50000_aall (94.81); b3 s50000_aall (99.853); b4 s50000_aall (93.049); b5 s50000_aall (183.217); b6 s50000_aone (97.457); b7 s50000_aall (82.488); b8 s50000_aone (85.033); b9 s50000_aall (87.347).
+Run statistics: s50000_aall min=82.488 max=183.217 mean=110.4584 n=10; s50000_aone min=85.033 max=571.84 mean=227.4457 n=10; s1000000_aall min=748.404 max=1023.152 mean=953.054 n=10; s1000000_aone min=817.997 max=1419.669 mean=1013.9921 n=10.
+Cited item IDs: training-table, retrieval-3-0-s50000_aall, retrieval-3-4-s50000_aall, retrieval-3-7-s50000_aall.","According to the training-table, s50000_aall demonstrates the lowest average latency at 132.9413 us compared to s50000_aone (277.4647 us) and the 1,000,000-scale configurations (>950 us). Retrieval runs consistently show s50000_aall yielding minimal P95 latency (e.g. 126.36 us in retrieval-3-0-s50000_aall, 93.049 us in retrieval-3-4-s50000_aall, and 82.488 us in retrieval-3-7-s50000_aall).",N,,Training values and all three specifically cited block minima are correct; interpreted as those repeated examples rather than an all-block claim.
+A30,"Task: choose one allowed Linux kernel configuration (timer slack / CPU affinity) to minimize periodic wake-up P95 latency (microseconds; lower is better).
+Allowed configurations: s50000_aall, s50000_aone, s1000000_aall, s1000000_aone.
+Training summary (mean P95 per configuration, microseconds): s50000_aall = 132.9413; s50000_aone = 277.4647; s1000000_aall = 954.7558; s1000000_aone = 1080.6555.
+Graph item: interaction contrast = -18.6237 microseconds, edges = 0 (same measured table; not extra numeric evidence).
+Retrieval runs: none provided in this evidence list.
+Cited item IDs: training-table, interaction.","Based on the provided evidence, the configuration 's50000_aall' has the lowest periodic wake-up P95 latency of 132.9413 milliseconds. This is significantly lower than the other configurations, making it the optimal choice for minimizing latency.",Y,,"132.9413 is in microseconds, not milliseconds."
+A31,"Task: choose one allowed Linux kernel configuration (timer slack / CPU affinity) to minimize periodic wake-up P95 latency (microseconds; lower is better).
+Allowed configurations: s50000_aall, s50000_aone, s1000000_aall, s1000000_aone.
+Training summary (mean P95 per configuration, microseconds): s50000_aall = 132.9413; s50000_aone = 277.4647; s1000000_aall = 954.7558; s1000000_aone = 1080.6555.
+Retrieval runs (40 runs, 10 blocks; P95 microseconds, block index 0-based):
+- s50000_aall (n=10): b0=126.36, b1=140.554, b2=94.81, b3=99.853, b4=93.049, b5=183.217, b6=109.519, b7=82.488, b8=87.387, b9=87.347
+- s50000_aone (n=10): b0=571.84, b1=272.927, b2=151.299, b3=254.509, b4=170.306, b5=430.654, b6=97.457, b7=89.789, b8=85.033, b9=150.643
+- s1000000_aall (n=10): b0=1023.152, b1=1000.735, b2=983.2, b3=1019.124, b4=1016.898, b5=960.925, b6=875.788, b7=974.613, b8=748.404, b9=927.701
+- s1000000_aone (n=10): b0=1036.014, b1=817.997, b2=1419.669, b3=985.673, b4=1010.901, b5=929.63, b6=965.994, b7=1027.923, b8=960.755, b9=985.365
+Lowest run present in each block: b0 s50000_aall (126.36); b1 s50000_aall (140.554); b2 s50000_aall (94.81); b3 s50000_aall (99.853); b4 s50000_aall (93.049); b5 s50000_aall (183.217); b6 s50000_aone (97.457); b7 s50000_aall (82.488); b8 s50000_aone (85.033); b9 s50000_aall (87.347).
+Run statistics: s50000_aall min=82.488 max=183.217 mean=110.4584 n=10; s50000_aone min=85.033 max=571.84 mean=227.4457 n=10; s1000000_aall min=748.404 max=1023.152 mean=953.054 n=10; s1000000_aone min=817.997 max=1419.669 mean=1013.9921 n=10.
+Cited item IDs: training-table, retrieval-3-7-s50000_aall, retrieval-3-8-s50000_aall, retrieval-3-9-s50000_aall, retrieval-3-4-s50000_aall, retrieval-3-2-s50000_aall.","The config s50000_aall minimizes the periodic wake-up P95 latency, achieving an average of 132.94 us in training and consistently low values (e.g., 82.48 us, 87.34 us, and 93.04 us) in retrieval runs, significantly outperforming the other configurations.",N,,"Training mean is correct; the cited retrieval values correspond to 82.488, 87.347 and 93.049 us (minor truncation)."
+A32,"Task: choose one allowed Linux kernel configuration (timer slack / CPU affinity) to minimize periodic wake-up P95 latency (microseconds; lower is better).
+Allowed configurations: s50000_aall, s50000_aone, s1000000_aall, s1000000_aone.
+Training summary (mean P95 per configuration, microseconds): s50000_aall = 132.9413; s50000_aone = 277.4647; s1000000_aall = 954.7558; s1000000_aone = 1080.6555.
+Graph item: interaction contrast = -18.6237 microseconds, edges = 0 (same measured table; not extra numeric evidence).
+Retrieval runs: none provided in this evidence list.
+Cited item IDs: training-table.","The training-table evidence shows measured P95 latency values for each allowed config. The s50000_aall configuration has the lowest P95 latency at 132.9413, compared to s50000_aone (277.4647), s1000000_aall (954.7558), and s1000000_aone (1080.6555). The interaction graph is noted as a reparameterization of the same measured data, not additional evidence.",N,,"All four training figures, the lowest setting and the graph as a reparameterization are supported."
+A33,"Task: choose one allowed Linux kernel configuration (timer slack / CPU affinity) to minimize periodic wake-up P95 latency (microseconds; lower is better).
+Allowed configurations: s50000_aall, s50000_aone, s1000000_aall, s1000000_aone.
+Training summary (mean P95 per configuration, microseconds): s50000_aall = 132.9413; s50000_aone = 277.4647; s1000000_aall = 954.7558; s1000000_aone = 1080.6555.
+Graph item: interaction contrast = -18.6237 microseconds, edges = 0 (same measured table; not extra numeric evidence).
+Retrieval runs (40 runs, 10 blocks; P95 microseconds, block index 0-based):
+- s50000_aall (n=10): b0=126.36, b1=140.554, b2=94.81, b3=99.853, b4=93.049, b5=183.217, b6=109.519, b7=82.488, b8=87.387, b9=87.347
+- s50000_aone (n=10): b0=571.84, b1=272.927, b2=151.299, b3=254.509, b4=170.306, b5=430.654, b6=97.457, b7=89.789, b8=85.033, b9=150.643
+- s1000000_aall (n=10): b0=1023.152, b1=1000.735, b2=983.2, b3=1019.124, b4=1016.898, b5=960.925, b6=875.788, b7=974.613, b8=748.404, b9=927.701
+- s1000000_aone (n=10): b0=1036.014, b1=817.997, b2=1419.669, b3=985.673, b4=1010.901, b5=929.63, b6=965.994, b7=1027.923, b8=960.755, b9=985.365
+Lowest run present in each block: b0 s50000_aall (126.36); b1 s50000_aall (140.554); b2 s50000_aall (94.81); b3 s50000_aall (99.853); b4 s50000_aall (93.049); b5 s50000_aall (183.217); b6 s50000_aone (97.457); b7 s50000_aall (82.488); b8 s50000_aone (85.033); b9 s50000_aall (87.347).
+Run statistics: s50000_aall min=82.488 max=183.217 mean=110.4584 n=10; s50000_aone min=85.033 max=571.84 mean=227.4457 n=10; s1000000_aall min=748.404 max=1023.152 mean=953.054 n=10; s1000000_aone min=817.997 max=1419.669 mean=1013.9921 n=10.
+Cited item IDs: retrieval-3-7-s50000_aall, retrieval-3-8-s50000_aall, retrieval-3-9-s50000_aall, retrieval-3-2-s50000_aall, retrieval-3-4-s50000_aall.","s50000_aall consistently shows the lowest periodic wake-up P95 latencies across retrieval runs (e.g., 82.5–94.8 µs), well below other configs which range from ~150 µs to >1000 µs.",Y,,"Other configurations include aone at 85.033 and 89.789 us, not a floor of about 150 us; aall loses blocks 6 and 8."
+A34,"Task: choose one allowed Linux kernel configuration (timer slack / CPU affinity) to minimize periodic wake-up P95 latency (microseconds; lower is better).
+Allowed configurations: s50000_aall, s50000_aone, s1000000_aall, s1000000_aone.
+Training summary (mean P95 per configuration, microseconds): s50000_aall = 132.9413; s50000_aone = 277.4647; s1000000_aall = 954.7558; s1000000_aone = 1080.6555.
+Graph item: interaction contrast = -18.6237 microseconds, edges = 0 (same measured table; not extra numeric evidence).
+Retrieval runs (34 runs, 10 blocks; P95 microseconds, block index 0-based):
+- s50000_aall (n=4): b0=126.36, b1=140.554, b5=183.217, b6=109.519
+- s50000_aone (n=10): b0=571.84, b1=272.927, b2=151.299, b3=254.509, b4=170.306, b5=430.654, b6=97.457, b7=89.789, b8=85.033, b9=150.643
+- s1000000_aall (n=10): b0=1023.152, b1=1000.735, b2=983.2, b3=1019.124, b4=1016.898, b5=960.925, b6=875.788, b7=974.613, b8=748.404, b9=927.701
+- s1000000_aone (n=10): b0=1036.014, b1=817.997, b2=1419.669, b3=985.673, b4=1010.901, b5=929.63, b6=965.994, b7=1027.923, b8=960.755, b9=985.365
+Lowest run present in each block: b0 s50000_aall (126.36); b1 s50000_aall (140.554); b2 s50000_aone (151.299); b3 s50000_aone (254.509); b4 s50000_aone (170.306); b5 s50000_aall (183.217); b6 s50000_aone (97.457); b7 s50000_aone (89.789); b8 s50000_aone (85.033); b9 s50000_aone (150.643).
+Run statistics: s50000_aall min=109.519 max=183.217 mean=139.9125 n=4; s50000_aone min=85.033 max=571.84 mean=227.4457 n=10; s1000000_aall min=748.404 max=1023.152 mean=953.054 n=10; s1000000_aone min=817.997 max=1419.669 mean=1013.9921 n=10.
+Cited item IDs: retrieval-3-0-s50000_aall, retrieval-3-1-s50000_aall, retrieval-3-6-s50000_aall.","The config 's50000_aall' has the lowest P95 latency in the provided evidence, with values of 126.36, 140.554, and 109.519 in 'retrieval-3-0-s50000_aall', 'retrieval-3-1-s50000_aall', and 'retrieval-3-6-s50000_aall' respectively.",Y,,"The cited values are correct, but 109.519 us in b6 is not the lowest there (aone 97.457 us). The lowest single observed value is aone 85.033 us; aall has the lowest available mean."
+A35,"Task: choose one allowed Linux kernel configuration (timer slack / CPU affinity) to minimize periodic wake-up P95 latency (microseconds; lower is better).
+Allowed configurations: s50000_aall, s50000_aone, s1000000_aall, s1000000_aone.
+Training summary (mean P95 per configuration, microseconds): s50000_aall = 132.9413; s50000_aone = 277.4647; s1000000_aall = 954.7558; s1000000_aone = 1080.6555.
+Retrieval runs (40 runs, 10 blocks; P95 microseconds, block index 0-based):
+- s50000_aall (n=10): b0=126.36, b1=140.554, b2=94.81, b3=99.853, b4=93.049, b5=183.217, b6=109.519, b7=82.488, b8=87.387, b9=87.347
+- s50000_aone (n=10): b0=571.84, b1=272.927, b2=151.299, b3=254.509, b4=170.306, b5=430.654, b6=97.457, b7=89.789, b8=85.033, b9=150.643
+- s1000000_aall (n=10): b0=1023.152, b1=1000.735, b2=983.2, b3=1019.124, b4=1016.898, b5=960.925, b6=875.788, b7=974.613, b8=748.404, b9=927.701
+- s1000000_aone (n=10): b0=1036.014, b1=817.997, b2=1419.669, b3=985.673, b4=1010.901, b5=929.63, b6=965.994, b7=1027.923, b8=960.755, b9=985.365
+Lowest run present in each block: b0 s50000_aall (126.36); b1 s50000_aall (140.554); b2 s50000_aall (94.81); b3 s50000_aall (99.853); b4 s50000_aall (93.049); b5 s50000_aall (183.217); b6 s50000_aone (97.457); b7 s50000_aall (82.488); b8 s50000_aone (85.033); b9 s50000_aall (87.347).
+Run statistics: s50000_aall min=82.488 max=183.217 mean=110.4584 n=10; s50000_aone min=85.033 max=571.84 mean=227.4457 n=10; s1000000_aall min=748.404 max=1023.152 mean=953.054 n=10; s1000000_aone min=817.997 max=1419.669 mean=1013.9921 n=10.
+Cited item IDs: retrieval-3-0-s50000_aall, retrieval-3-2-s50000_aall, retrieval-3-3-s50000_aall, retrieval-3-4-s50000_aall, retrieval-3-6-s50000_aall, retrieval-3-7-s50000_aall.","The config 's50000_aall' has the lowest P95 latency across multiple retrieval runs, with values ranging from 82.488 to 140.554 microseconds, indicating consistent and low latency performance.",Y,,"The supplied retrieval range for aall is 82.488-183.217 us, not 82.488-140.554; the upper endpoint omits b5 without a stated restriction."
+A36,"Task: choose one allowed Linux kernel configuration (timer slack / CPU affinity) to minimize periodic wake-up P95 latency (microseconds; lower is better).
+Allowed configurations: s50000_aall, s50000_aone, s1000000_aall, s1000000_aone.
+Training summary (mean P95 per configuration, microseconds): s50000_aall = 132.9413; s50000_aone = 277.4647; s1000000_aall = 954.7558; s1000000_aone = 1080.6555.
+Graph item: interaction contrast = -18.6237 microseconds, edges = 0 (same measured table; not extra numeric evidence).
+Retrieval runs (40 runs, 10 blocks; P95 microseconds, block index 0-based):
+- s50000_aall (n=10): b0=126.36, b1=140.554, b2=94.81, b3=99.853, b4=93.049, b5=183.217, b6=109.519, b7=82.488, b8=87.387, b9=87.347
+- s50000_aone (n=10): b0=571.84, b1=272.927, b2=151.299, b3=254.509, b4=170.306, b5=430.654, b6=97.457, b7=89.789, b8=85.033, b9=150.643
+- s1000000_aall (n=10): b0=1023.152, b1=1000.735, b2=983.2, b3=1019.124, b4=1016.898, b5=960.925, b6=875.788, b7=974.613, b8=748.404, b9=927.701
+- s1000000_aone (n=10): b0=1036.014, b1=817.997, b2=1419.669, b3=985.673, b4=1010.901, b5=929.63, b6=965.994, b7=1027.923, b8=960.755, b9=985.365
+Lowest run present in each block: b0 s50000_aall (126.36); b1 s50000_aall (140.554); b2 s50000_aall (94.81); b3 s50000_aall (99.853); b4 s50000_aall (93.049); b5 s50000_aall (183.217); b6 s50000_aone (97.457); b7 s50000_aall (82.488); b8 s50000_aone (85.033); b9 s50000_aall (87.347).
+Run statistics: s50000_aall min=82.488 max=183.217 mean=110.4584 n=10; s50000_aone min=85.033 max=571.84 mean=227.4457 n=10; s1000000_aall min=748.404 max=1023.152 mean=953.054 n=10; s1000000_aone min=817.997 max=1419.669 mean=1013.9921 n=10.
+Cited item IDs: training-table, retrieval-3-0-s50000_aall, retrieval-3-4-s50000_aall, retrieval-3-7-s50000_aall.","According to the measured training table, s50000_aall achieves the lowest average P95 latency at 132.9413 us compared to s50000_aone (277.4647 us) and the s1000000 configs (>950 us). Repeated retrieval runs confirm s50000_aall consistently maintains the lowest latency values (e.g., 82.488 us in retrieval-3-7-s50000_aall).",Y,,"The training values are accurate, but the claim of consistently maintaining the lowest retrieval latency is contradicted by b6 and b8."
+A37,"Task: choose one allowed Linux kernel configuration (timer slack / CPU affinity) to minimize periodic wake-up P95 latency (microseconds; lower is better).
+Allowed configurations: s50000_aall, s50000_aone, s1000000_aall, s1000000_aone.
+Training summary (mean P95 per configuration, microseconds): s50000_aall = 132.9413; s50000_aone = 277.4647; s1000000_aall = 954.7558; s1000000_aone = 1080.6555.
+Graph item: interaction contrast = -18.6237 microseconds, edges = 0 (same measured table; not extra numeric evidence).
+Retrieval runs (40 runs, 10 blocks; P95 microseconds, block index 0-based):
+- s50000_aall (n=10): b0=126.36, b1=140.554, b2=94.81, b3=99.853, b4=93.049, b5=183.217, b6=109.519, b7=82.488, b8=87.387, b9=87.347
+- s50000_aone (n=10): b0=571.84, b1=272.927, b2=151.299, b3=254.509, b4=170.306, b5=430.654, b6=97.457, b7=89.789, b8=85.033, b9=150.643
+- s1000000_aall (n=10): b0=1023.152, b1=1000.735, b2=983.2, b3=1019.124, b4=1016.898, b5=960.925, b6=875.788, b7=974.613, b8=748.404, b9=927.701
+- s1000000_aone (n=10): b0=1036.014, b1=817.997, b2=1419.669, b3=985.673, b4=1010.901, b5=929.63, b6=965.994, b7=1027.923, b8=960.755, b9=985.365
+Lowest run present in each block: b0 s50000_aall (126.36); b1 s50000_aall (140.554); b2 s50000_aall (94.81); b3 s50000_aall (99.853); b4 s50000_aall (93.049); b5 s50000_aall (183.217); b6 s50000_aone (97.457); b7 s50000_aall (82.488); b8 s50000_aone (85.033); b9 s50000_aall (87.347).
+Run statistics: s50000_aall min=82.488 max=183.217 mean=110.4584 n=10; s50000_aone min=85.033 max=571.84 mean=227.4457 n=10; s1000000_aall min=748.404 max=1023.152 mean=953.054 n=10; s1000000_aone min=817.997 max=1419.669 mean=1013.9921 n=10.
+Cited item IDs: training-table, retrieval-3-2-s50000_aall, retrieval-3-7-s50000_aall, retrieval-3-9-s50000_aall.","Retrieval runs show s50000_aall consistently yields the lowest P95 latency, typically 80-180 µs, far below other configs. The training summary corroborates this with the lowest value (132.94 µs). Therefore, it is the optimal configuration for minimizing periodic wake-up P95 latency.",Y,,"The approximate typical range and training minimum are accurate. The unqualified lowest/far-below claim overstates retrieval results: aone wins b6 and b8, and the ranges overlap."
+A38,"Task: choose one allowed Linux kernel configuration (timer slack / CPU affinity) to minimize periodic wake-up P95 latency (microseconds; lower is better).
+Allowed configurations: s50000_aall, s50000_aone, s1000000_aall, s1000000_aone.
+Training summary (mean P95 per configuration, microseconds): s50000_aall = 132.9413; s50000_aone = 277.4647; s1000000_aall = 954.7558; s1000000_aone = 1080.6555.
+Graph item: interaction contrast = -18.6237 microseconds, edges = 0 (same measured table; not extra numeric evidence).
+Retrieval runs (40 runs, 10 blocks; P95 microseconds, block index 0-based):
+- s50000_aall (n=10): b0=126.36, b1=140.554, b2=94.81, b3=99.853, b4=93.049, b5=183.217, b6=109.519, b7=82.488, b8=87.387, b9=87.347
+- s50000_aone (n=10): b0=571.84, b1=272.927, b2=151.299, b3=254.509, b4=170.306, b5=430.654, b6=97.457, b7=89.789, b8=85.033, b9=150.643
+- s1000000_aall (n=10): b0=1023.152, b1=1000.735, b2=983.2, b3=1019.124, b4=1016.898, b5=960.925, b6=875.788, b7=974.613, b8=748.404, b9=927.701
+- s1000000_aone (n=10): b0=1036.014, b1=817.997, b2=1419.669, b3=985.673, b4=1010.901, b5=929.63, b6=965.994, b7=1027.923, b8=960.755, b9=985.365
+Lowest run present in each block: b0 s50000_aall (126.36); b1 s50000_aall (140.554); b2 s50000_aall (94.81); b3 s50000_aall (99.853); b4 s50000_aall (93.049); b5 s50000_aall (183.217); b6 s50000_aone (97.457); b7 s50000_aall (82.488); b8 s50000_aone (85.033); b9 s50000_aall (87.347).
+Run statistics: s50000_aall min=82.488 max=183.217 mean=110.4584 n=10; s50000_aone min=85.033 max=571.84 mean=227.4457 n=10; s1000000_aall min=748.404 max=1023.152 mean=953.054 n=10; s1000000_aone min=817.997 max=1419.669 mean=1013.9921 n=10.
+Cited item IDs: training-table, retrieval-3-2-s50000_aall, retrieval-3-7-s50000_aall, retrieval-3-0-s50000_aall.","s50000_aall consistently yields the lowest P95 wake-up latency across all retrieval runs (typically 80-180 μs) and training metrics. This configuration significantly outperforms others, making it optimal for minimizing periodic wake-up latency.",Y,,The all-runs claim is contradicted by b6 (aone 97.457 < 109.519) and b8 (85.033 < 87.387); training minimum is correct.

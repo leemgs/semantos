@@ -22,14 +22,14 @@
     "note": "Sums and checks over the released data files only. The earlier prototype under code/legacy/, archive/, ppt/ and internal review worksheets are excluded from the anonymous release and from this audit."
   },
   "summary": {
-    "files": 265,
-    "total_rows": 35715,
-    "total_bytes": 29222423,
+    "files": 278,
+    "total_rows": 35925,
+    "total_bytes": 29806189,
     "groups": {
       "blind-sheets": {
-        "files": 20,
-        "rows": 954,
-        "bytes": 1644822
+        "files": 23,
+        "rows": 1040,
+        "bytes": 1832786
       },
       "conflict-regime": {
         "files": 23,
@@ -37,14 +37,14 @@
         "bytes": 504184
       },
       "gate-analysis": {
-        "files": 12,
+        "files": 14,
         "rows": 0,
-        "bytes": 601775
+        "bytes": 693097
       },
       "human-analysis": {
-        "files": 8,
+        "files": 9,
         "rows": 0,
-        "bytes": 185310
+        "bytes": 203663
       },
       "human-study": {
         "files": 1,
@@ -57,9 +57,9 @@
         "bytes": 2252763
       },
       "llm-audit": {
-        "files": 91,
-        "rows": 1084,
-        "bytes": 3661115
+        "files": 98,
+        "rows": 1208,
+        "bytes": 3947242
       },
       "llm-crosscheck": {
         "files": 10,
@@ -89,16 +89,16 @@
     }
   },
   "hygiene": {
-    "files_scanned": 265,
+    "files_scanned": 278,
     "jsonl_parse_errors": 0,
     "json_parse_errors": 0,
     "nan_or_infinity_tokens": 0,
     "nan_or_infinity_values": 0,
     "ragged_csv_rows": 0,
     "csv_decode_errors": 0,
-    "jsonl_rows": 14007,
-    "csv_rows": 4600,
-    "json_array_rows": 17108
+    "jsonl_rows": 14066,
+    "csv_rows": 4686,
+    "json_array_rows": 17173
   },
   "corpora": {
     "kernel_controlled": {
@@ -254,19 +254,25 @@
         "C_extra21": 21
       },
       "shuffle_seed": 20261223,
-      "responses_collected": 1,
+      "responses_collected": 2,
       "items_answered": 86,
       "returned_sheets_in_repository": [
         "paper/annotation-nonauthor-kit/A_unseen38_returned.csv",
         "paper/annotation-nonauthor-kit/B_taskB27_returned.csv",
         "paper/annotation-nonauthor-kit/C_extra21_returned.csv"
       ],
+      "returned_r2_sheets_in_repository": [
+        "paper/annotation-nonauthor-kit/A_unseen38_returned_r2.csv",
+        "paper/annotation-nonauthor-kit/B_taskB27_returned_r2.csv",
+        "paper/annotation-nonauthor-kit/C_extra21_returned_r2.csv"
+      ],
+      "multi_summary_file": "code/evaluation/results/nonauthor-kit-multi/summary.json",
       "prior_labels_join_in_repository": true,
       "blind_template_files_in_repository": [],
       "summary_file": "code/evaluation/results/nonauthor-kit-returns/summary.json",
       "validation_errors": 0,
       "paper_appendix_states_single_return": true,
-      "note": "The frozen 86-item three-sheet blind kit is still stored locally by the authors and its blinded templates are not bundled in this repository (Appendix V lists their archival SHA-256 checksums). One independent non-author response was returned on 2026-12-28 (86/86 items); its three returned sheets are committed byte-identically with a label-only prior join under paper/annotation-nonauthor-kit/."
+      "note": "The frozen 86-item three-sheet blind kit is still stored locally by the authors and its blinded templates are not bundled in this repository (Appendix V lists their archival SHA-256 checksums). Two independent non-author responses were returned (R1 on 2026-12-28, R2 on 2026-12-29; 86/86 items each); their six returned sheets are committed byte-identically with a label-only prior join under paper/annotation-nonauthor-kit/."
     },
     "reliance_power": {
       "models": 10,

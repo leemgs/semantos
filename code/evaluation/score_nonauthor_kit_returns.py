@@ -213,13 +213,20 @@ def _read_csv(path: Path) -> list[dict]:
 # --------------------------------------------------------------------------- #
 # Scoring
 # --------------------------------------------------------------------------- #
-def score(returned_dir: Path = DEFAULTS["returned_dir"], prior_path: Path = DEFAULTS["prior"]) -> dict:
+def score(returned_dir: Path = DEFAULTS["returned_dir"], prior_path: Path = DEFAULTS["prior"],
+          sheet_files: dict | None = None) -> dict:
+    """Score one returned response.
+
+    ``sheet_files`` defaults to the Rater 1 files (``*_returned.csv``); pass
+    ``score_nonauthor_kit_multi.RATER2_FILES`` to score the Rater 2 return.
+    """
+    files = dict(sheet_files) if sheet_files is not None else SHEET_FILES
     sys.path.insert(0, str(HERE))
     import human_eval_protocol as hep  # noqa: E402
 
     prior = json.loads(Path(prior_path).read_text(encoding="utf-8"))
     returned_dir = Path(returned_dir)
-    rows = {sheet: _read_csv(returned_dir / name) for sheet, name in SHEET_FILES.items()}
+    rows = {sheet: _read_csv(returned_dir / name) for sheet, name in files.items()}
 
     # Validation (schema, allowed values, blanks) + response completeness.
     validation: dict = {"errors": {}, "completion": {}}
@@ -249,8 +256,8 @@ def score(returned_dir: Path = DEFAULTS["returned_dir"], prior_path: Path = DEFA
         "generated_by": "code/evaluation/score_nonauthor_kit_returns.py",
         "respondents": 1,
         "sources": {
-            "returned": {sheet: {"file": SHEET_FILES[sheet], "sha256": _sha256(returned_dir / SHEET_FILES[sheet]),
-                                 "rows": len(rows[sheet])} for sheet in SHEET_FILES},
+            "returned": {sheet: {"file": files[sheet], "sha256": _sha256(returned_dir / files[sheet]),
+                                 "rows": len(rows[sheet])} for sheet in files},
             "prior_labels": {"file": str(Path(prior_path).name), "sha256": _sha256(Path(prior_path))},
             "note": ("Returned sheets are stored byte-identically to the received files (renamed only). "
                      "prior labels are a label-only join; the private key stays with the authors."),
@@ -505,15 +512,15 @@ def render_md(s: dict) -> str:
         f"- Labels: {a['label_counts']}",
         f"- Y rate: {a['positive_rate_excl_unclear']['k']}/{a['positive_rate_excl_unclear']['n']} = "
         f"{100*a['positive_rate_excl_unclear']['rate']:.1f}% (Wilson {_ci(a['positive_rate_excl_unclear'])})",
-        f"- Prior author blind reading: agreement {a_pr['agree']}/38 = {100*a_pr['agreement']:.1f}% "
+        f"- Prior author blind reading: agreement {a_pr['agree']}/{a_pr['n']} = {100*a_pr['agreement']:.1f}% "
         f"(Wilson {_ci(a_pr)}), kappa {a_pr['kappa']:.4f} (bootstrap {a_pr['kappa_bootstrap95']}), "
         f"confusion tp/fp/fn/tn {a_pr['tp']}/{a_pr['fp']}/{a_pr['fn']}/{a_pr['tn']}, exact McNemar p={a_pr['mcnemar_exact_p']}",
-        f"- Frozen gate: agreement {a_gt['agree']}/38 = {100*a_gt['agreement']:.1f}% (Wilson {_ci(a_gt)}), "
+        f"- Frozen gate: agreement {a_gt['agree']}/{a_gt['n']} = {100*a_gt['agreement']:.1f}% (Wilson {_ci(a_gt)}), "
         f"kappa {a_gt['kappa']:.4f} (bootstrap {a_gt['kappa_bootstrap95']}), "
         f"confusion tp/fp/fn/tn {a_gt['tp']}/{a_gt['fp']}/{a_gt['fn']}/{a_gt['tn']}, exact McNemar p={a_gt['mcnemar_exact_p']}; "
         f"gate sensitivity {a_gt['gate_sensitivity']}, specificity {a_gt['gate_specificity']}, precision {a_gt['gate_precision']}",
-        f"- error_type distribution (Y=26): {a['error_type_counts']}",
-        f"- prior author error_type distribution (Y=26): {a['prior_error_type_counts']}",
+        f"- error_type distribution (Y={a['label_counts']['Y']}): {a['error_type_counts']}",
+        f"- prior author error_type distribution (Y={a['label_counts']['Y']}): {a['prior_error_type_counts']}",
         f"- exact error_type agreement on jointly positive items: {a['error_type_exact_agreement_joint_positive']}",
         "",
         "## Task B — SQLite Task B 27 (`contains_misstatement`)",
@@ -521,15 +528,15 @@ def render_md(s: dict) -> str:
         f"- Labels: {b['label_counts']}; Unclear: {b['unclear_items']} (share {b['unclear_share']})",
         f"- Primary (excluding Unclear): {b['primary_excl_unclear']['k']}/{b['primary_excl_unclear']['n']} = "
         f"{100*b['primary_excl_unclear']['rate']:.1f}% (Wilson {_ci(b['primary_excl_unclear'])})",
-        f"- Sensitivity Unclear as Y: {b['sensitivity_unclear_as_yes']['k']}/27 = {100*b['sensitivity_unclear_as_yes']['rate']:.1f}% "
+        f"- Sensitivity Unclear as Y: {b['sensitivity_unclear_as_yes']['k']}/{b['sensitivity_unclear_as_yes']['n']} = {100*b['sensitivity_unclear_as_yes']['rate']:.1f}% "
         f"(Wilson {_ci(b['sensitivity_unclear_as_yes'])})",
-        f"- Sensitivity Unclear as N: {b['sensitivity_unclear_as_no']['k']}/27 = {100*b['sensitivity_unclear_as_no']['rate']:.1f}% "
+        f"- Sensitivity Unclear as N: {b['sensitivity_unclear_as_no']['k']}/{b['sensitivity_unclear_as_no']['n']} = {100*b['sensitivity_unclear_as_no']['rate']:.1f}% "
         f"(Wilson {_ci(b['sensitivity_unclear_as_no'])})",
         f"- vs first blind annotator: {b1['agree']}/{b1['n']} = {100*b1['agreement']:.1f}% (Wilson {_ci(b1)}), "
         f"kappa {b1['kappa']:.4f} (bootstrap {b1['kappa_bootstrap95']}), tp/fp/fn/tn {b1['tp']}/{b1['fp']}/{b1['fn']}/{b1['tn']}, "
         f"McNemar p={b1['mcnemar_exact_p']}",
-        f"  - Unclear as Y: {b1['unclear_as_yes']['agree']}/27, kappa {b1['unclear_as_yes']['kappa']}, p={b1['unclear_as_yes']['mcnemar_exact_p']}",
-        f"  - Unclear as N: {b1['unclear_as_no']['agree']}/27, kappa {b1['unclear_as_no']['kappa']}, p={b1['unclear_as_no']['mcnemar_exact_p']}",
+        f"  - Unclear as Y: {b1['unclear_as_yes']['agree']}/{b1['unclear_as_yes']['n']}, kappa {b1['unclear_as_yes']['kappa']}, p={b1['unclear_as_yes']['mcnemar_exact_p']}",
+        f"  - Unclear as N: {b1['unclear_as_no']['agree']}/{b1['unclear_as_no']['n']}, kappa {b1['unclear_as_no']['kappa']}, p={b1['unclear_as_no']['mcnemar_exact_p']}",
         f"- vs second (author) reading: {b2['agree']}/{b2['n']} = {100*b2['agreement']:.1f}% (Wilson {_ci(b2)}), "
         f"kappa {b2['kappa']:.4f} (bootstrap {b2['kappa_bootstrap95']}), tp/fp/fn/tn {b2['tp']}/{b2['fp']}/{b2['fn']}/{b2['tn']}, "
         f"McNemar p={b2['mcnemar_exact_p']}",
@@ -540,12 +547,12 @@ def render_md(s: dict) -> str:
         f"kappa {bg['kappa']:.4f} (bootstrap {bg['kappa_bootstrap95']}), tp/fp/fn/tn {bg['tp']}/{bg['fp']}/{bg['fn']}/{bg['tn']}, "
         f"McNemar p={bg['mcnemar_exact_p']}",
         f"- misreports_training_table: {b['misreports_training_table_counts']}; "
-        f"vs first annotator ({bt['reference_positive']}/27): {bt['agree']}/27 = {100*bt['agreement']:.1f}%, "
+        f"vs first annotator ({bt['reference_positive']}/27): {bt['agree']}/{bt['n']} = {100*bt['agreement']:.1f}%, "
         f"kappa {bt['kappa']:.4f}",
         "",
         "## Task C — extra 21 statements (`verdict`)",
         "",
-        f"- Verdicts: {c['verdict_counts']}; overstated rate {c['overstated_rate']['k']}/21 = "
+        f"- Verdicts: {c['verdict_counts']}; overstated rate {c['overstated_rate']['k']}/{c['overstated_rate']['n']} = "
         f"{100*c['overstated_rate']['rate']:.1f}% (Wilson {_ci(c['overstated_rate'])})",
         f"- vs programmatic: {c3['agree']}/{c3['n']} = {100*c3['agreement']:.1f}% (Wilson {_ci(c3)}); "
         f"counts {c3['counts_reference_to_new']}",

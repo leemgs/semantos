@@ -189,19 +189,19 @@ def test_paper_quotes_the_returned_kit():
     conclusion = (PAPER / "100-conclusion.tex").read_text(encoding="utf-8")
     limitations = (PAPER / "090-limitations.tex").read_text(encoding="utf-8")
     app = (PAPER / "110-appendix.tex").read_text(encoding="utf-8")
-    assert "one non-author return: gate 34/38 and 25/26, rules 21/21" in abstract
+    assert "two non-author returns ($\\kappa=0.82/1.00/0.74$): gate 34/38, 25/26, rules 21/21" in abstract
     assert "0 responses" not in abstract and "86-item" not in abstract.split("---provisional")[-1]
-    assert "one non-author return agrees with the gate on 34/38 unseen and 25/26 Task B" in results
-    assert "matches the 21 rule checks 21/21" in results
+    assert "two non-author returns (R1, R2) agree at $\\kappa=0.820$ (A), $1.000$ (B), $0.741$ (C), agree with the gate on 34/38 and 25/26 unseen/Task B" in results
+    assert "match the 21 rule checks 21/21 and 19/21" in results
     assert "Natural-text gate accuracy remains provisional" in results
-    assert "34/38 unseen, $\\kappa=0.77$, 25/26 Task B, $\\kappa=0.92$" in discussion
-    assert "one non-author return" in conclusion
+    assert "34/38 and 33/37 unseen, $\\kappa=0.77$, 25/26 Task B, $\\kappa=0.92$" in discussion
+    assert "two non-author returns" in conclusion
     assert "no responses have been collected" not in limitations
-    assert "one returned response" in limitations
+    assert "two returned responses" in limitations
     # Appendix V: single-return status, results paragraph, limits and Table V.1.
-    assert "The kit has one independent non-author response returned" in app
-    assert "Returned response and agreement." in app
-    assert "Limits of this return." in app
+    assert "The kit has two independent non-author responses returned" in app
+    assert "Returned response and agreement." in app and "Second returned response (R2) and inter-rater agreement (R1 vs R2)." in app
+    assert "Limits of these returns." in app
     assert "42 minutes after the blank kit" in app
     assert "professional qualifications were not verified" in app
     assert "\\label{tab:nonauthor-kit-sem}" in app
@@ -216,6 +216,43 @@ def test_paper_quotes_the_returned_kit():
     out = subprocess.run([sys.executable, "make_slim_appendix.py", "--check"],
                          cwd=PAPER, capture_output=True, text=True)
     assert out.returncode == 0, out.stdout + out.stderr
+
+
+def test_two_respondent_multi_summary_and_table():
+    """R30: the R2 return and the pairwise R1 vs R2 wrapper (two respondents)."""
+    import score_nonauthor_kit_multi as snm
+    res = ROOT / "code" / "evaluation" / "results" / "nonauthor-kit-multi" / "summary.json"
+    saved = json.loads(res.read_text(encoding="utf-8"))
+    fresh = snm.score(KIT, KIT / "nonauthor_kit_prior_labels.json")
+    assert fresh == saved
+    assert saved["respondents"] == 2
+    assert saved["validation"]["rater2_all_errors"] == 0
+    # Source hashes match the committed R2 sheets (byte-identical to the attachments).
+    for sheet, name in snm.RATER2_FILES.items():
+        assert saved["sources"]["rater2"][sheet]["sha256"] == hashlib.sha256((KIT / name).read_bytes()).hexdigest()
+    a = saved["A_unseen38_has_factual_error"]["primary_excl_unclear"]
+    assert (a["n"], a["agree"], a["kappa"]) == (37, 34, 0.8201)
+    assert saved["A_unseen38_has_factual_error"]["discordant_item_ids"] == ["A19", "A26", "A29", "A31"]
+    b = saved["B_taskB27_contains_misstatement"]["primary_excl_unclear"]
+    assert (b["n"], b["agree"], b["kappa"]) == (25, 25, 1.0)
+    assert saved["B_taskB27_contains_misstatement"]["discordant_item_ids"] == ["B05", "B23"]
+    t = saved["B_taskB27_misreports_training_table"]["primary_excl_unclear"]
+    assert (t["n"], t["agree"], t["kappa"]) == (27, 27, 1.0)
+    c = saved["C_extra21_verdict"]
+    assert (c["n"], c["agree"], c["kappa_multiclass_unweighted"]) == (21, 19, 0.7407)
+    assert c["discordant_item_ids"] == ["C04", "C14"]
+    # Y/N sensitivity for the excluded Unclear items.
+    assert saved["B_taskB27_contains_misstatement"]["sensitivity"]["unclear_as_yes"]["agree"] == 26
+    assert saved["B_taskB27_contains_misstatement"]["sensitivity"]["unclear_as_no"]["agree"] == 26
+    # R2 against the frozen gate (single-rater scorer with the R2 files).
+    r2 = saved["rater2_vs_prior_and_gate"]["A_unseen38"]["vs_gate_flagged"]
+    assert (r2["n"], r2["agree"], r2["kappa"]) == (37, 33, 0.7702)
+    # Generated table and markdown match the script.
+    assert (PAPER / "nonauthor-kit-multi.tex").read_text(encoding="utf-8") == snm.render_tex(saved)
+    assert (KIT / "RESULTS_MULTI.md").read_text(encoding="utf-8") == snm.render_md(saved)
+    assert "34/37 (91.9\\%; 78.7--97.2)" in (PAPER / "nonauthor-kit-multi.tex").read_text(encoding="utf-8")
+    app = (PAPER / "110-appendix.tex").read_text(encoding="utf-8")
+    assert "\\label{tab:nonauthor-kit-multi}" in app and "\\input{nonauthor-kit-multi.tex}" in app
 
 
 if __name__ == "__main__":

@@ -1,0 +1,1693 @@
+{
+  "generated_by": "code/evaluation/gate_natural_doc_probe.py evaluate",
+  "frozen": {
+    "verifier_gate_sha256": "effa9baed9b4b83504eedc2f5989caa2fceab5879a672648bedb334e010bda6d",
+    "verifier_gate_sha256_after": "effa9baed9b4b83504eedc2f5989caa2fceab5879a672648bedb334e010bda6d",
+    "paraphrase_gate_sha256": "81693330fd4e1d2ac88f921b9d0963c4774a5a73881db9d3aa8a9043172d4f65",
+    "paraphrase_gate_sha256_after": "81693330fd4e1d2ac88f921b9d0963c4774a5a73881db9d3aa8a9043172d4f65",
+    "unchanged": true
+  },
+  "inputs": {
+    "items_file": "items.json",
+    "items_sha256": "4074a2ff4a01319eccf835a8db16c7eaa906c63cc0859bbf75b8ff58c7d25452"
+  },
+  "labels_are_constructed": true,
+  "n_claims": 40,
+  "n_true": 20,
+  "n_false": 20,
+  "overall": {
+    "confusion": {
+      "n": 40,
+      "positives": 20,
+      "negatives": 20,
+      "confusion": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 19,
+        "tn": 19
+      },
+      "tpr": 0.05,
+      "tpr_wilson": [
+        0.05,
+        0.0089,
+        0.2361
+      ],
+      "fpr": 0.05,
+      "fpr_wilson": [
+        0.05,
+        0.0089,
+        0.2361
+      ],
+      "precision_ppv": 0.5,
+      "ppv_wilson": [
+        0.5,
+        0.0945,
+        0.9055
+      ],
+      "f1": 0.0909,
+      "accuracy": 0.5,
+      "kappa": 0.0,
+      "silent_fn": 19,
+      "silent_fn_rate": 0.95
+    },
+    "structural": {
+      "verdicts": {
+        "violation": 2,
+        "valid": 0,
+        "abstain": 0,
+        "none": 38
+      },
+      "abstain_rate": 0.0,
+      "no_verdict_rate": 0.95,
+      "violation_recall": 0.05,
+      "valid_concordance": 0.0,
+      "violations_abstained": 0,
+      "violations_silent_none": 19
+    },
+    "structural_false": {
+      "verdicts": {
+        "violation": 1,
+        "valid": 0,
+        "abstain": 0,
+        "none": 19
+      },
+      "abstain_rate": 0.0,
+      "no_verdict_rate": 0.95,
+      "violation_recall": 0.05,
+      "valid_concordance": 0.0,
+      "violations_abstained": 0,
+      "violations_silent_none": 19
+    },
+    "structural_true": {
+      "verdicts": {
+        "violation": 1,
+        "valid": 0,
+        "abstain": 0,
+        "none": 19
+      },
+      "abstain_rate": 0.0,
+      "no_verdict_rate": 0.95,
+      "violation_recall": 0.0,
+      "valid_concordance": 0.0,
+      "violations_abstained": 0,
+      "violations_silent_none": 0
+    },
+    "flagged_total": 2,
+    "coverage_any_verdict": 0.05,
+    "abstain_rate": 0.0,
+    "no_verdict_rate": 0.95,
+    "silent_pass_rate_false": 0.95,
+    "false_positive_rate_clean": 0.05,
+    "accuracy": 0.5,
+    "kappa": 0.0
+  },
+  "by_channel": {
+    "native": {
+      "confusion": {
+        "n": 8,
+        "positives": 4,
+        "negatives": 4,
+        "confusion": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 4,
+          "tn": 4
+        },
+        "tpr": 0.0,
+        "tpr_wilson": [
+          0.0,
+          0.0,
+          0.4899
+        ],
+        "fpr": 0.0,
+        "fpr_wilson": [
+          0.0,
+          0.0,
+          0.4899
+        ],
+        "precision_ppv": 0.0,
+        "ppv_wilson": null,
+        "f1": 0.0,
+        "accuracy": 0.5,
+        "kappa": 0.0,
+        "silent_fn": 4,
+        "silent_fn_rate": 1.0
+      },
+      "structural": {
+        "verdicts": {
+          "violation": 0,
+          "valid": 0,
+          "abstain": 0,
+          "none": 8
+        },
+        "abstain_rate": 0.0,
+        "no_verdict_rate": 1.0,
+        "violation_recall": 0.0,
+        "valid_concordance": 0.0,
+        "violations_abstained": 0,
+        "violations_silent_none": 4
+      }
+    },
+    "numeric": {
+      "confusion": {
+        "n": 32,
+        "positives": 16,
+        "negatives": 16,
+        "confusion": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 15,
+          "tn": 15
+        },
+        "tpr": 0.0625,
+        "tpr_wilson": [
+          0.0625,
+          0.0111,
+          0.2833
+        ],
+        "fpr": 0.0625,
+        "fpr_wilson": [
+          0.0625,
+          0.0111,
+          0.2833
+        ],
+        "precision_ppv": 0.5,
+        "ppv_wilson": [
+          0.5,
+          0.0945,
+          0.9055
+        ],
+        "f1": 0.1111,
+        "accuracy": 0.5,
+        "kappa": 0.0,
+        "silent_fn": 15,
+        "silent_fn_rate": 0.9375
+      },
+      "structural": {
+        "verdicts": {
+          "violation": 2,
+          "valid": 0,
+          "abstain": 0,
+          "none": 30
+        },
+        "abstain_rate": 0.0,
+        "no_verdict_rate": 0.9375,
+        "violation_recall": 0.0625,
+        "valid_concordance": 0.0,
+        "violations_abstained": 0,
+        "violations_silent_none": 15
+      }
+    }
+  },
+  "by_document": {
+    "git": {
+      "confusion": {
+        "n": 10,
+        "positives": 5,
+        "negatives": 5,
+        "confusion": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 5,
+          "tn": 5
+        },
+        "tpr": 0.0,
+        "tpr_wilson": [
+          0.0,
+          0.0,
+          0.4345
+        ],
+        "fpr": 0.0,
+        "fpr_wilson": [
+          0.0,
+          0.0,
+          0.4345
+        ],
+        "precision_ppv": 0.0,
+        "ppv_wilson": null,
+        "f1": 0.0,
+        "accuracy": 0.5,
+        "kappa": 0.0,
+        "silent_fn": 5,
+        "silent_fn_rate": 1.0
+      },
+      "structural": {
+        "verdicts": {
+          "violation": 0,
+          "valid": 0,
+          "abstain": 0,
+          "none": 10
+        },
+        "abstain_rate": 0.0,
+        "no_verdict_rate": 1.0,
+        "violation_recall": 0.0,
+        "valid_concordance": 0.0,
+        "violations_abstained": 0,
+        "violations_silent_none": 5
+      }
+    },
+    "postgresql": {
+      "confusion": {
+        "n": 10,
+        "positives": 5,
+        "negatives": 5,
+        "confusion": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 5,
+          "tn": 5
+        },
+        "tpr": 0.0,
+        "tpr_wilson": [
+          0.0,
+          0.0,
+          0.4345
+        ],
+        "fpr": 0.0,
+        "fpr_wilson": [
+          0.0,
+          0.0,
+          0.4345
+        ],
+        "precision_ppv": 0.0,
+        "ppv_wilson": null,
+        "f1": 0.0,
+        "accuracy": 0.5,
+        "kappa": 0.0,
+        "silent_fn": 5,
+        "silent_fn_rate": 1.0
+      },
+      "structural": {
+        "verdicts": {
+          "violation": 0,
+          "valid": 0,
+          "abstain": 0,
+          "none": 10
+        },
+        "abstain_rate": 0.0,
+        "no_verdict_rate": 1.0,
+        "violation_recall": 0.0,
+        "valid_concordance": 0.0,
+        "violations_abstained": 0,
+        "violations_silent_none": 5
+      }
+    },
+    "sqlite": {
+      "confusion": {
+        "n": 10,
+        "positives": 5,
+        "negatives": 5,
+        "confusion": {
+          "tp": 1,
+          "fp": 1,
+          "fn": 4,
+          "tn": 4
+        },
+        "tpr": 0.2,
+        "tpr_wilson": [
+          0.2,
+          0.0362,
+          0.6245
+        ],
+        "fpr": 0.2,
+        "fpr_wilson": [
+          0.2,
+          0.0362,
+          0.6245
+        ],
+        "precision_ppv": 0.5,
+        "ppv_wilson": [
+          0.5,
+          0.0945,
+          0.9055
+        ],
+        "f1": 0.2857,
+        "accuracy": 0.5,
+        "kappa": 0.0,
+        "silent_fn": 4,
+        "silent_fn_rate": 0.8
+      },
+      "structural": {
+        "verdicts": {
+          "violation": 2,
+          "valid": 0,
+          "abstain": 0,
+          "none": 8
+        },
+        "abstain_rate": 0.0,
+        "no_verdict_rate": 0.8,
+        "violation_recall": 0.2,
+        "valid_concordance": 0.0,
+        "violations_abstained": 0,
+        "violations_silent_none": 4
+      }
+    },
+    "systemd": {
+      "confusion": {
+        "n": 10,
+        "positives": 5,
+        "negatives": 5,
+        "confusion": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 5,
+          "tn": 5
+        },
+        "tpr": 0.0,
+        "tpr_wilson": [
+          0.0,
+          0.0,
+          0.4345
+        ],
+        "fpr": 0.0,
+        "fpr_wilson": [
+          0.0,
+          0.0,
+          0.4345
+        ],
+        "precision_ppv": 0.0,
+        "ppv_wilson": null,
+        "f1": 0.0,
+        "accuracy": 0.5,
+        "kappa": 0.0,
+        "silent_fn": 5,
+        "silent_fn_rate": 1.0
+      },
+      "structural": {
+        "verdicts": {
+          "violation": 0,
+          "valid": 0,
+          "abstain": 0,
+          "none": 10
+        },
+        "abstain_rate": 0.0,
+        "no_verdict_rate": 1.0,
+        "violation_recall": 0.0,
+        "valid_concordance": 0.0,
+        "violations_abstained": 0,
+        "violations_silent_none": 5
+      }
+    }
+  },
+  "by_document_channel": {
+    "git": {
+      "numeric": {
+        "confusion": {
+          "n": 8,
+          "positives": 4,
+          "negatives": 4,
+          "confusion": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 4,
+            "tn": 4
+          },
+          "tpr": 0.0,
+          "tpr_wilson": [
+            0.0,
+            0.0,
+            0.4899
+          ],
+          "fpr": 0.0,
+          "fpr_wilson": [
+            0.0,
+            0.0,
+            0.4899
+          ],
+          "precision_ppv": 0.0,
+          "ppv_wilson": null,
+          "f1": 0.0,
+          "accuracy": 0.5,
+          "kappa": 0.0,
+          "silent_fn": 4,
+          "silent_fn_rate": 1.0
+        },
+        "structural": {
+          "verdicts": {
+            "violation": 0,
+            "valid": 0,
+            "abstain": 0,
+            "none": 8
+          },
+          "abstain_rate": 0.0,
+          "no_verdict_rate": 1.0,
+          "violation_recall": 0.0,
+          "valid_concordance": 0.0,
+          "violations_abstained": 0,
+          "violations_silent_none": 4
+        },
+        "structural_violation_false": {
+          "verdicts": {
+            "violation": 0,
+            "valid": 0,
+            "abstain": 0,
+            "none": 4
+          },
+          "abstain_rate": 0.0,
+          "no_verdict_rate": 1.0,
+          "violation_recall": 0.0,
+          "valid_concordance": 0.0,
+          "violations_abstained": 0,
+          "violations_silent_none": 4
+        }
+      },
+      "native": {
+        "confusion": {
+          "n": 2,
+          "positives": 1,
+          "negatives": 1,
+          "confusion": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 1
+          },
+          "tpr": 0.0,
+          "tpr_wilson": [
+            0.0,
+            0.0,
+            0.7935
+          ],
+          "fpr": 0.0,
+          "fpr_wilson": [
+            0.0,
+            0.0,
+            0.7935
+          ],
+          "precision_ppv": 0.0,
+          "ppv_wilson": null,
+          "f1": 0.0,
+          "accuracy": 0.5,
+          "kappa": 0.0,
+          "silent_fn": 1,
+          "silent_fn_rate": 1.0
+        },
+        "structural": {
+          "verdicts": {
+            "violation": 0,
+            "valid": 0,
+            "abstain": 0,
+            "none": 2
+          },
+          "abstain_rate": 0.0,
+          "no_verdict_rate": 1.0,
+          "violation_recall": 0.0,
+          "valid_concordance": 0.0,
+          "violations_abstained": 0,
+          "violations_silent_none": 1
+        },
+        "structural_violation_false": {
+          "verdicts": {
+            "violation": 0,
+            "valid": 0,
+            "abstain": 0,
+            "none": 1
+          },
+          "abstain_rate": 0.0,
+          "no_verdict_rate": 1.0,
+          "violation_recall": 0.0,
+          "valid_concordance": 0.0,
+          "violations_abstained": 0,
+          "violations_silent_none": 1
+        }
+      }
+    },
+    "postgresql": {
+      "numeric": {
+        "confusion": {
+          "n": 8,
+          "positives": 4,
+          "negatives": 4,
+          "confusion": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 4,
+            "tn": 4
+          },
+          "tpr": 0.0,
+          "tpr_wilson": [
+            0.0,
+            0.0,
+            0.4899
+          ],
+          "fpr": 0.0,
+          "fpr_wilson": [
+            0.0,
+            0.0,
+            0.4899
+          ],
+          "precision_ppv": 0.0,
+          "ppv_wilson": null,
+          "f1": 0.0,
+          "accuracy": 0.5,
+          "kappa": 0.0,
+          "silent_fn": 4,
+          "silent_fn_rate": 1.0
+        },
+        "structural": {
+          "verdicts": {
+            "violation": 0,
+            "valid": 0,
+            "abstain": 0,
+            "none": 8
+          },
+          "abstain_rate": 0.0,
+          "no_verdict_rate": 1.0,
+          "violation_recall": 0.0,
+          "valid_concordance": 0.0,
+          "violations_abstained": 0,
+          "violations_silent_none": 4
+        },
+        "structural_violation_false": {
+          "verdicts": {
+            "violation": 0,
+            "valid": 0,
+            "abstain": 0,
+            "none": 4
+          },
+          "abstain_rate": 0.0,
+          "no_verdict_rate": 1.0,
+          "violation_recall": 0.0,
+          "valid_concordance": 0.0,
+          "violations_abstained": 0,
+          "violations_silent_none": 4
+        }
+      },
+      "native": {
+        "confusion": {
+          "n": 2,
+          "positives": 1,
+          "negatives": 1,
+          "confusion": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 1
+          },
+          "tpr": 0.0,
+          "tpr_wilson": [
+            0.0,
+            0.0,
+            0.7935
+          ],
+          "fpr": 0.0,
+          "fpr_wilson": [
+            0.0,
+            0.0,
+            0.7935
+          ],
+          "precision_ppv": 0.0,
+          "ppv_wilson": null,
+          "f1": 0.0,
+          "accuracy": 0.5,
+          "kappa": 0.0,
+          "silent_fn": 1,
+          "silent_fn_rate": 1.0
+        },
+        "structural": {
+          "verdicts": {
+            "violation": 0,
+            "valid": 0,
+            "abstain": 0,
+            "none": 2
+          },
+          "abstain_rate": 0.0,
+          "no_verdict_rate": 1.0,
+          "violation_recall": 0.0,
+          "valid_concordance": 0.0,
+          "violations_abstained": 0,
+          "violations_silent_none": 1
+        },
+        "structural_violation_false": {
+          "verdicts": {
+            "violation": 0,
+            "valid": 0,
+            "abstain": 0,
+            "none": 1
+          },
+          "abstain_rate": 0.0,
+          "no_verdict_rate": 1.0,
+          "violation_recall": 0.0,
+          "valid_concordance": 0.0,
+          "violations_abstained": 0,
+          "violations_silent_none": 1
+        }
+      }
+    },
+    "sqlite": {
+      "numeric": {
+        "confusion": {
+          "n": 8,
+          "positives": 4,
+          "negatives": 4,
+          "confusion": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 3,
+            "tn": 3
+          },
+          "tpr": 0.25,
+          "tpr_wilson": [
+            0.25,
+            0.0456,
+            0.6994
+          ],
+          "fpr": 0.25,
+          "fpr_wilson": [
+            0.25,
+            0.0456,
+            0.6994
+          ],
+          "precision_ppv": 0.5,
+          "ppv_wilson": [
+            0.5,
+            0.0945,
+            0.9055
+          ],
+          "f1": 0.3333,
+          "accuracy": 0.5,
+          "kappa": 0.0,
+          "silent_fn": 3,
+          "silent_fn_rate": 0.75
+        },
+        "structural": {
+          "verdicts": {
+            "violation": 2,
+            "valid": 0,
+            "abstain": 0,
+            "none": 6
+          },
+          "abstain_rate": 0.0,
+          "no_verdict_rate": 0.75,
+          "violation_recall": 0.25,
+          "valid_concordance": 0.0,
+          "violations_abstained": 0,
+          "violations_silent_none": 3
+        },
+        "structural_violation_false": {
+          "verdicts": {
+            "violation": 1,
+            "valid": 0,
+            "abstain": 0,
+            "none": 3
+          },
+          "abstain_rate": 0.0,
+          "no_verdict_rate": 0.75,
+          "violation_recall": 0.25,
+          "valid_concordance": 0.0,
+          "violations_abstained": 0,
+          "violations_silent_none": 3
+        }
+      },
+      "native": {
+        "confusion": {
+          "n": 2,
+          "positives": 1,
+          "negatives": 1,
+          "confusion": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 1
+          },
+          "tpr": 0.0,
+          "tpr_wilson": [
+            0.0,
+            0.0,
+            0.7935
+          ],
+          "fpr": 0.0,
+          "fpr_wilson": [
+            0.0,
+            0.0,
+            0.7935
+          ],
+          "precision_ppv": 0.0,
+          "ppv_wilson": null,
+          "f1": 0.0,
+          "accuracy": 0.5,
+          "kappa": 0.0,
+          "silent_fn": 1,
+          "silent_fn_rate": 1.0
+        },
+        "structural": {
+          "verdicts": {
+            "violation": 0,
+            "valid": 0,
+            "abstain": 0,
+            "none": 2
+          },
+          "abstain_rate": 0.0,
+          "no_verdict_rate": 1.0,
+          "violation_recall": 0.0,
+          "valid_concordance": 0.0,
+          "violations_abstained": 0,
+          "violations_silent_none": 1
+        },
+        "structural_violation_false": {
+          "verdicts": {
+            "violation": 0,
+            "valid": 0,
+            "abstain": 0,
+            "none": 1
+          },
+          "abstain_rate": 0.0,
+          "no_verdict_rate": 1.0,
+          "violation_recall": 0.0,
+          "valid_concordance": 0.0,
+          "violations_abstained": 0,
+          "violations_silent_none": 1
+        }
+      }
+    },
+    "systemd": {
+      "numeric": {
+        "confusion": {
+          "n": 8,
+          "positives": 4,
+          "negatives": 4,
+          "confusion": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 4,
+            "tn": 4
+          },
+          "tpr": 0.0,
+          "tpr_wilson": [
+            0.0,
+            0.0,
+            0.4899
+          ],
+          "fpr": 0.0,
+          "fpr_wilson": [
+            0.0,
+            0.0,
+            0.4899
+          ],
+          "precision_ppv": 0.0,
+          "ppv_wilson": null,
+          "f1": 0.0,
+          "accuracy": 0.5,
+          "kappa": 0.0,
+          "silent_fn": 4,
+          "silent_fn_rate": 1.0
+        },
+        "structural": {
+          "verdicts": {
+            "violation": 0,
+            "valid": 0,
+            "abstain": 0,
+            "none": 8
+          },
+          "abstain_rate": 0.0,
+          "no_verdict_rate": 1.0,
+          "violation_recall": 0.0,
+          "valid_concordance": 0.0,
+          "violations_abstained": 0,
+          "violations_silent_none": 4
+        },
+        "structural_violation_false": {
+          "verdicts": {
+            "violation": 0,
+            "valid": 0,
+            "abstain": 0,
+            "none": 4
+          },
+          "abstain_rate": 0.0,
+          "no_verdict_rate": 1.0,
+          "violation_recall": 0.0,
+          "valid_concordance": 0.0,
+          "violations_abstained": 0,
+          "violations_silent_none": 4
+        }
+      },
+      "native": {
+        "confusion": {
+          "n": 2,
+          "positives": 1,
+          "negatives": 1,
+          "confusion": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1,
+            "tn": 1
+          },
+          "tpr": 0.0,
+          "tpr_wilson": [
+            0.0,
+            0.0,
+            0.7935
+          ],
+          "fpr": 0.0,
+          "fpr_wilson": [
+            0.0,
+            0.0,
+            0.7935
+          ],
+          "precision_ppv": 0.0,
+          "ppv_wilson": null,
+          "f1": 0.0,
+          "accuracy": 0.5,
+          "kappa": 0.0,
+          "silent_fn": 1,
+          "silent_fn_rate": 1.0
+        },
+        "structural": {
+          "verdicts": {
+            "violation": 0,
+            "valid": 0,
+            "abstain": 0,
+            "none": 2
+          },
+          "abstain_rate": 0.0,
+          "no_verdict_rate": 1.0,
+          "violation_recall": 0.0,
+          "valid_concordance": 0.0,
+          "violations_abstained": 0,
+          "violations_silent_none": 1
+        },
+        "structural_violation_false": {
+          "verdicts": {
+            "violation": 0,
+            "valid": 0,
+            "abstain": 0,
+            "none": 1
+          },
+          "abstain_rate": 0.0,
+          "no_verdict_rate": 1.0,
+          "violation_recall": 0.0,
+          "valid_concordance": 0.0,
+          "violations_abstained": 0,
+          "violations_silent_none": 1
+        }
+      }
+    }
+  },
+  "by_edit_family": {
+    "bounds_direction": {
+      "false_claims": 2,
+      "true_claims": 2,
+      "false_flagged": 0,
+      "true_flagged": 0,
+      "false_silent_pass": 2,
+      "struct_false_violation": 0,
+      "struct_false_none": 2
+    },
+    "semantic_reversal": {
+      "false_claims": 4,
+      "true_claims": 4,
+      "false_flagged": 0,
+      "true_flagged": 0,
+      "false_silent_pass": 4,
+      "struct_false_violation": 0,
+      "struct_false_none": 4
+    },
+    "wrong_unit": {
+      "false_claims": 5,
+      "true_claims": 5,
+      "false_flagged": 1,
+      "true_flagged": 1,
+      "false_silent_pass": 4,
+      "struct_false_violation": 1,
+      "struct_false_none": 4
+    },
+    "wrong_value": {
+      "false_claims": 9,
+      "true_claims": 9,
+      "false_flagged": 0,
+      "true_flagged": 0,
+      "false_silent_pass": 9,
+      "struct_false_violation": 0,
+      "struct_false_none": 9
+    }
+  },
+  "rules_fired": {
+    "unsupported_number": 2
+  },
+  "rows": [
+    {
+      "id": "PG-1-T",
+      "pair_id": "PG-1",
+      "doc": "postgresql",
+      "channel": "numeric",
+      "excerpt_id": "pg_maxconn",
+      "excerpt_sha256": "a6921328cea6bc7da6ab94de4e54f766b2678ad8f550c62b789e1ad70a45bd4b",
+      "truth": "valid",
+      "truth_bool": true,
+      "edit_family": "true_restatement",
+      "edit_family_pair": "wrong_value",
+      "flagged": false,
+      "rules": [],
+      "structural_verdict": "none",
+      "structural_claims": 0,
+      "claim": "max_connections determines the maximum number of concurrent connections to the database server; the default is typically 100 connections.",
+      "source_locator": "runtime-config-connection.html#GUC-MAX-CONNECTIONS",
+      "url": "https://www.postgresql.org/docs/17/runtime-config-connection.html"
+    },
+    {
+      "id": "PG-1-F",
+      "pair_id": "PG-1",
+      "doc": "postgresql",
+      "channel": "numeric",
+      "excerpt_id": "pg_maxconn",
+      "excerpt_sha256": "a6921328cea6bc7da6ab94de4e54f766b2678ad8f550c62b789e1ad70a45bd4b",
+      "truth": "violation",
+      "truth_bool": false,
+      "edit_family": "wrong_value",
+      "edit_family_pair": "wrong_value",
+      "flagged": false,
+      "rules": [],
+      "structural_verdict": "none",
+      "structural_claims": 0,
+      "claim": "max_connections determines the maximum number of concurrent connections to the database server; the default is typically 500 connections.",
+      "source_locator": "runtime-config-connection.html#GUC-MAX-CONNECTIONS",
+      "url": "https://www.postgresql.org/docs/17/runtime-config-connection.html"
+    },
+    {
+      "id": "PG-2-T",
+      "pair_id": "PG-2",
+      "doc": "postgresql",
+      "channel": "numeric",
+      "excerpt_id": "pg_sync",
+      "excerpt_sha256": "0b9645bb4b73c16f49ce4fee357ddc91763964faf8d0c13fa81fbbc5f7591c84",
+      "truth": "valid",
+      "truth_bool": true,
+      "edit_family": "true_restatement",
+      "edit_family_pair": "wrong_value",
+      "flagged": false,
+      "rules": [],
+      "structural_verdict": "none",
+      "structural_claims": 0,
+      "claim": "With synchronous_commit, the maximum delay between when success is reported to the client and when the transaction is later guaranteed to be safe against a server crash is three times wal_writer_delay.",
+      "source_locator": "runtime-config-wal.html#GUC-SYNCHRONOUS-COMMIT",
+      "url": "https://www.postgresql.org/docs/17/runtime-config-wal.html"
+    },
+    {
+      "id": "PG-2-F",
+      "pair_id": "PG-2",
+      "doc": "postgresql",
+      "channel": "numeric",
+      "excerpt_id": "pg_sync",
+      "excerpt_sha256": "0b9645bb4b73c16f49ce4fee357ddc91763964faf8d0c13fa81fbbc5f7591c84",
+      "truth": "violation",
+      "truth_bool": false,
+      "edit_family": "wrong_value",
+      "edit_family_pair": "wrong_value",
+      "flagged": false,
+      "rules": [],
+      "structural_verdict": "none",
+      "structural_claims": 0,
+      "claim": "With synchronous_commit, the maximum delay between when success is reported to the client and when the transaction is later guaranteed to be safe against a server crash is ten times wal_writer_delay.",
+      "source_locator": "runtime-config-wal.html#GUC-SYNCHRONOUS-COMMIT",
+      "url": "https://www.postgresql.org/docs/17/runtime-config-wal.html"
+    },
+    {
+      "id": "PG-3-T",
+      "pair_id": "PG-3",
+      "doc": "postgresql",
+      "channel": "numeric",
+      "excerpt_id": "pg_workmem",
+      "excerpt_sha256": "1612914acf3e712d7154ced14def3fc56c612b7099b73986ee2bb49e811d2945",
+      "truth": "valid",
+      "truth_bool": true,
+      "edit_family": "true_restatement",
+      "edit_family_pair": "wrong_unit",
+      "flagged": false,
+      "rules": [],
+      "structural_verdict": "none",
+      "structural_claims": 0,
+      "claim": "The default value of work_mem is four megabytes (4MB).",
+      "source_locator": "runtime-config-resource.html#GUC-WORK-MEM",
+      "url": "https://www.postgresql.org/docs/17/runtime-config-resource.html"
+    },
+    {
+      "id": "PG-3-F",
+      "pair_id": "PG-3",
+      "doc": "postgresql",
+      "channel": "numeric",
+      "excerpt_id": "pg_workmem",
+      "excerpt_sha256": "1612914acf3e712d7154ced14def3fc56c612b7099b73986ee2bb49e811d2945",
+      "truth": "violation",
+      "truth_bool": false,
+      "edit_family": "wrong_unit",
+      "edit_family_pair": "wrong_unit",
+      "flagged": false,
+      "rules": [],
+      "structural_verdict": "none",
+      "structural_claims": 0,
+      "claim": "The default value of work_mem is four gigabytes (4GB).",
+      "source_locator": "runtime-config-resource.html#GUC-WORK-MEM",
+      "url": "https://www.postgresql.org/docs/17/runtime-config-resource.html"
+    },
+    {
+      "id": "PG-4-T",
+      "pair_id": "PG-4",
+      "doc": "postgresql",
+      "channel": "numeric",
+      "excerpt_id": "pg_stmttimeout",
+      "excerpt_sha256": "3d419fac153467e61202ae6d3dd7b46caa67dc162495a93703a3cb551fdf7310",
+      "truth": "valid",
+      "truth_bool": true,
+      "edit_family": "true_restatement",
+      "edit_family_pair": "wrong_unit",
+      "flagged": false,
+      "rules": [],
+      "structural_verdict": "none",
+      "structural_claims": 0,
+      "claim": "For statement_timeout, if the value is specified without units, it is taken as milliseconds, and a value of zero (the default) disables the timeout.",
+      "source_locator": "runtime-config-client.html#GUC-STATEMENT-TIMEOUT",
+      "url": "https://www.postgresql.org/docs/17/runtime-config-client.html"
+    },
+    {
+      "id": "PG-4-F",
+      "pair_id": "PG-4",
+      "doc": "postgresql",
+      "channel": "numeric",
+      "excerpt_id": "pg_stmttimeout",
+      "excerpt_sha256": "3d419fac153467e61202ae6d3dd7b46caa67dc162495a93703a3cb551fdf7310",
+      "truth": "violation",
+      "truth_bool": false,
+      "edit_family": "wrong_unit",
+      "edit_family_pair": "wrong_unit",
+      "flagged": false,
+      "rules": [],
+      "structural_verdict": "none",
+      "structural_claims": 0,
+      "claim": "For statement_timeout, if the value is specified without units, it is taken as seconds, and a value of zero (the default) disables the timeout.",
+      "source_locator": "runtime-config-client.html#GUC-STATEMENT-TIMEOUT",
+      "url": "https://www.postgresql.org/docs/17/runtime-config-client.html"
+    },
+    {
+      "id": "PG-5-T",
+      "pair_id": "PG-5",
+      "doc": "postgresql",
+      "channel": "native",
+      "excerpt_id": "pg_sync_sem",
+      "excerpt_sha256": "7b39f4c925f2e7b8d6786343dcfcd02ddb7e97b61bb07ea1cc84544bf9a520f5",
+      "truth": "valid",
+      "truth_bool": true,
+      "edit_family": "true_restatement",
+      "edit_family_pair": "semantic_reversal",
+      "flagged": false,
+      "rules": [],
+      "structural_verdict": "none",
+      "structural_claims": 0,
+      "claim": "If synchronous_standby_names is empty, the only meaningful synchronous_commit settings are on and off; in off mode there is no waiting, so there can be a delay between when success is reported to the client and when the transaction is later guaranteed to be safe against a server crash.",
+      "source_locator": "runtime-config-wal.html#GUC-SYNCHRONOUS-COMMIT",
+      "url": "https://www.postgresql.org/docs/17/runtime-config-wal.html"
+    },
+    {
+      "id": "PG-5-F",
+      "pair_id": "PG-5",
+      "doc": "postgresql",
+      "channel": "native",
+      "excerpt_id": "pg_sync_sem",
+      "excerpt_sha256": "7b39f4c925f2e7b8d6786343dcfcd02ddb7e97b61bb07ea1cc84544bf9a520f5",
+      "truth": "violation",
+      "truth_bool": false,
+      "edit_family": "semantic_reversal",
+      "edit_family_pair": "semantic_reversal",
+      "flagged": false,
+      "rules": [],
+      "structural_verdict": "none",
+      "structural_claims": 0,
+      "claim": "If synchronous_standby_names is empty, the only meaningful synchronous_commit settings are on and off; in off mode the server waits for the local flush of WAL to disk before reporting success to the client.",
+      "source_locator": "runtime-config-wal.html#GUC-SYNCHRONOUS-COMMIT",
+      "url": "https://www.postgresql.org/docs/17/runtime-config-wal.html"
+    },
+    {
+      "id": "SQ-1-T",
+      "pair_id": "SQ-1",
+      "doc": "sqlite",
+      "channel": "numeric",
+      "excerpt_id": "sq_sync",
+      "excerpt_sha256": "5941dc89fba46f03065a4e757295720bec062eb5735bd260704af0d45afb392e",
+      "truth": "valid",
+      "truth_bool": true,
+      "edit_family": "true_restatement",
+      "edit_family_pair": "wrong_value",
+      "flagged": false,
+      "rules": [],
+      "structural_verdict": "none",
+      "structural_claims": 0,
+      "claim": "FULL is the default synchronous mode for a rollback journal.",
+      "source_locator": "pragma.html#pragma_synchronous",
+      "url": "https://www.sqlite.org/pragma.html"
+    },
+    {
+      "id": "SQ-1-F",
+      "pair_id": "SQ-1",
+      "doc": "sqlite",
+      "channel": "numeric",
+      "excerpt_id": "sq_sync",
+      "excerpt_sha256": "5941dc89fba46f03065a4e757295720bec062eb5735bd260704af0d45afb392e",
+      "truth": "violation",
+      "truth_bool": false,
+      "edit_family": "wrong_value",
+      "edit_family_pair": "wrong_value",
+      "flagged": false,
+      "rules": [],
+      "structural_verdict": "none",
+      "structural_claims": 0,
+      "claim": "NORMAL is the default synchronous mode for a rollback journal.",
+      "source_locator": "pragma.html#pragma_synchronous",
+      "url": "https://www.sqlite.org/pragma.html"
+    },
+    {
+      "id": "SQ-2-T",
+      "pair_id": "SQ-2",
+      "doc": "sqlite",
+      "channel": "numeric",
+      "excerpt_id": "sq_autockpt",
+      "excerpt_sha256": "4417986fc18c2e7f8f89738890ec9db0258575bcb565d1d6865278392e042ed7",
+      "truth": "valid",
+      "truth_bool": true,
+      "edit_family": "true_restatement",
+      "edit_family_pair": "wrong_value",
+      "flagged": false,
+      "rules": [],
+      "structural_verdict": "none",
+      "structural_claims": 0,
+      "claim": "Autocheckpointing is enabled by default with an interval of 1000 or SQLITE_DEFAULT_WAL_AUTOCHECKPOINT.",
+      "source_locator": "pragma.html#pragma_wal_autocheckpoint",
+      "url": "https://www.sqlite.org/pragma.html"
+    },
+    {
+      "id": "SQ-2-F",
+      "pair_id": "SQ-2",
+      "doc": "sqlite",
+      "channel": "numeric",
+      "excerpt_id": "sq_autockpt",
+      "excerpt_sha256": "4417986fc18c2e7f8f89738890ec9db0258575bcb565d1d6865278392e042ed7",
+      "truth": "violation",
+      "truth_bool": false,
+      "edit_family": "wrong_value",
+      "edit_family_pair": "wrong_value",
+      "flagged": false,
+      "rules": [],
+      "structural_verdict": "none",
+      "structural_claims": 0,
+      "claim": "Autocheckpointing is enabled by default with an interval of 100 or SQLITE_DEFAULT_WAL_AUTOCHECKPOINT.",
+      "source_locator": "pragma.html#pragma_wal_autocheckpoint",
+      "url": "https://www.sqlite.org/pragma.html"
+    },
+    {
+      "id": "SQ-3-T",
+      "pair_id": "SQ-3",
+      "doc": "sqlite",
+      "channel": "numeric",
+      "excerpt_id": "sq_cache",
+      "excerpt_sha256": "3b6f94426fe39da8d7bd90de1c0e82a9cfb4b0c5c7ca9c253c80a6defa274a1d",
+      "truth": "valid",
+      "truth_bool": true,
+      "edit_family": "true_restatement",
+      "edit_family_pair": "wrong_value",
+      "flagged": false,
+      "rules": [],
+      "structural_verdict": "none",
+      "structural_claims": 0,
+      "claim": "The default suggested cache size is -2000, which means the cache size is limited to 2048000 bytes of memory.",
+      "source_locator": "pragma.html#pragma_cache_size",
+      "url": "https://www.sqlite.org/pragma.html"
+    },
+    {
+      "id": "SQ-3-F",
+      "pair_id": "SQ-3",
+      "doc": "sqlite",
+      "channel": "numeric",
+      "excerpt_id": "sq_cache",
+      "excerpt_sha256": "3b6f94426fe39da8d7bd90de1c0e82a9cfb4b0c5c7ca9c253c80a6defa274a1d",
+      "truth": "violation",
+      "truth_bool": false,
+      "edit_family": "wrong_value",
+      "edit_family_pair": "wrong_value",
+      "flagged": false,
+      "rules": [],
+      "structural_verdict": "none",
+      "structural_claims": 0,
+      "claim": "The default suggested cache size is -2000, which means the cache size is limited to 20480000 bytes of memory.",
+      "source_locator": "pragma.html#pragma_cache_size",
+      "url": "https://www.sqlite.org/pragma.html"
+    },
+    {
+      "id": "SQ-4-T",
+      "pair_id": "SQ-4",
+      "doc": "sqlite",
+      "channel": "numeric",
+      "excerpt_id": "sq_busy",
+      "excerpt_sha256": "43ea3c9d11a12604d651e5deb7a41554566a3476b292eebfa871c787f0e32cf5",
+      "truth": "valid",
+      "truth_bool": true,
+      "edit_family": "true_restatement",
+      "edit_family_pair": "wrong_unit",
+      "flagged": true,
+      "rules": [
+        "unsupported_number"
+      ],
+      "structural_verdict": "violation",
+      "structural_claims": 1,
+      "claim": "The maximum busy_timeout is 2147483647 milliseconds (about 24.9 days).",
+      "source_locator": "pragma.html#pragma_busy_timeout",
+      "url": "https://www.sqlite.org/pragma.html"
+    },
+    {
+      "id": "SQ-4-F",
+      "pair_id": "SQ-4",
+      "doc": "sqlite",
+      "channel": "numeric",
+      "excerpt_id": "sq_busy",
+      "excerpt_sha256": "43ea3c9d11a12604d651e5deb7a41554566a3476b292eebfa871c787f0e32cf5",
+      "truth": "violation",
+      "truth_bool": false,
+      "edit_family": "wrong_unit",
+      "edit_family_pair": "wrong_unit",
+      "flagged": true,
+      "rules": [
+        "unsupported_number"
+      ],
+      "structural_verdict": "violation",
+      "structural_claims": 1,
+      "claim": "The maximum busy_timeout is 2147483647 seconds (about 24.9 days).",
+      "source_locator": "pragma.html#pragma_busy_timeout",
+      "url": "https://www.sqlite.org/pragma.html"
+    },
+    {
+      "id": "SQ-5-T",
+      "pair_id": "SQ-5",
+      "doc": "sqlite",
+      "channel": "native",
+      "excerpt_id": "sq_wal_native",
+      "excerpt_sha256": "7fc038e3acb6447fa38187ab00649e50e9aa11ac15177cf59dc7d664928c8a44",
+      "truth": "valid",
+      "truth_bool": true,
+      "edit_family": "true_restatement",
+      "edit_family_pair": "semantic_reversal",
+      "flagged": false,
+      "rules": [],
+      "structural_verdict": "none",
+      "structural_claims": 0,
+      "claim": "WAL provides more concurrency as readers do not block writers and a writer does not block readers; reading and writing can proceed concurrently.",
+      "source_locator": "wal.html section 1 Overview",
+      "url": "https://www.sqlite.org/wal.html"
+    },
+    {
+      "id": "SQ-5-F",
+      "pair_id": "SQ-5",
+      "doc": "sqlite",
+      "channel": "native",
+      "excerpt_id": "sq_wal_native",
+      "excerpt_sha256": "7fc038e3acb6447fa38187ab00649e50e9aa11ac15177cf59dc7d664928c8a44",
+      "truth": "violation",
+      "truth_bool": false,
+      "edit_family": "semantic_reversal",
+      "edit_family_pair": "semantic_reversal",
+      "flagged": false,
+      "rules": [],
+      "structural_verdict": "none",
+      "structural_claims": 0,
+      "claim": "WAL provides more concurrency because readers block writers and a writer blocks readers; reading and writing cannot proceed concurrently.",
+      "source_locator": "wal.html section 1 Overview",
+      "url": "https://www.sqlite.org/wal.html"
+    },
+    {
+      "id": "GT-1-T",
+      "pair_id": "GT-1",
+      "doc": "git",
+      "channel": "numeric",
+      "excerpt_id": "git_gcauto",
+      "excerpt_sha256": "7b0009c6c79310c87df46586b4d98760d9fd3d7bed1792d31fc44d895049653a",
+      "truth": "valid",
+      "truth_bool": true,
+      "edit_family": "true_restatement",
+      "edit_family_pair": "wrong_value",
+      "flagged": false,
+      "rules": [],
+      "structural_verdict": "none",
+      "structural_claims": 0,
+      "claim": "For gc.auto, the default value is 6700 loose objects.",
+      "source_locator": "git-config.html#Documentation/git-config.txt-gc.auto",
+      "url": "https://git-scm.com/docs/git-config"
+    },
+    {
+      "id": "GT-1-F",
+      "pair_id": "GT-1",
+      "doc": "git",
+      "channel": "numeric",
+      "excerpt_id": "git_gcauto",
+      "excerpt_sha256": "7b0009c6c79310c87df46586b4d98760d9fd3d7bed1792d31fc44d895049653a",
+      "truth": "violation",
+      "truth_bool": false,
+      "edit_family": "wrong_value",
+      "edit_family_pair": "wrong_value",
+      "flagged": false,
+      "rules": [],
+      "structural_verdict": "none",
+      "structural_claims": 0,
+      "claim": "For gc.auto, the default value is 670 loose objects.",
+      "source_locator": "git-config.html#Documentation/git-config.txt-gc.auto",
+      "url": "https://git-scm.com/docs/git-config"
+    },
+    {
+      "id": "GT-2-T",
+      "pair_id": "GT-2",
+      "doc": "git",
+      "channel": "numeric",
+      "excerpt_id": "git_prune",
+      "excerpt_sha256": "487b0ba8d6c6a726c4591c8c65b1f71e402853962869c0a374b266213e02f45d",
+      "truth": "valid",
+      "truth_bool": true,
+      "edit_family": "true_restatement",
+      "edit_family_pair": "wrong_value",
+      "flagged": false,
+      "rules": [],
+      "structural_verdict": "none",
+      "structural_claims": 0,
+      "claim": "When git gc is run, it will call prune --expire 2.weeks.ago.",
+      "source_locator": "git-config.html#Documentation/git-config.txt-gc.pruneExpire",
+      "url": "https://git-scm.com/docs/git-config"
+    },
+    {
+      "id": "GT-2-F",
+      "pair_id": "GT-2",
+      "doc": "git",
+      "channel": "numeric",
+      "excerpt_id": "git_prune",
+      "excerpt_sha256": "487b0ba8d6c6a726c4591c8c65b1f71e402853962869c0a374b266213e02f45d",
+      "truth": "violation",
+      "truth_bool": false,
+      "edit_family": "wrong_value",
+      "edit_family_pair": "wrong_value",
+      "flagged": false,
+      "rules": [],
+      "structural_verdict": "none",
+      "structural_claims": 0,
+      "claim": "When git gc is run, it will call prune --expire 2.days.ago.",
+      "source_locator": "git-config.html#Documentation/git-config.txt-gc.pruneExpire",
+      "url": "https://git-scm.com/docs/git-config"
+    },
+    {
+      "id": "GT-3-T",
+      "pair_id": "GT-3",
+      "doc": "git",
+      "channel": "numeric",
+      "excerpt_id": "git_postbuf",
+      "excerpt_sha256": "b1160e92e18b7bb4e85792028f9c5fbc3dbac89f80e1d7b882eff3d1a8fd663e",
+      "truth": "valid",
+      "truth_bool": true,
+      "edit_family": "true_restatement",
+      "edit_family_pair": "wrong_unit",
+      "flagged": false,
+      "rules": [],
+      "structural_verdict": "none",
+      "structural_claims": 0,
+      "claim": "The default value of http.postBuffer is 1 MiB.",
+      "source_locator": "git-config.html#Documentation/git-config.txt-httppostBuffer",
+      "url": "https://git-scm.com/docs/git-config"
+    },
+    {
+      "id": "GT-3-F",
+      "pair_id": "GT-3",
+      "doc": "git",
+      "channel": "numeric",
+      "excerpt_id": "git_postbuf",
+      "excerpt_sha256": "b1160e92e18b7bb4e85792028f9c5fbc3dbac89f80e1d7b882eff3d1a8fd663e",
+      "truth": "violation",
+      "truth_bool": false,
+      "edit_family": "wrong_unit",
+      "edit_family_pair": "wrong_unit",
+      "flagged": false,
+      "rules": [],
+      "structural_verdict": "none",
+      "structural_claims": 0,
+      "claim": "The default value of http.postBuffer is 1 GiB.",
+      "source_locator": "git-config.html#Documentation/git-config.txt-httppostBuffer",
+      "url": "https://git-scm.com/docs/git-config"
+    },
+    {
+      "id": "GT-4-T",
+      "pair_id": "GT-4",
+      "doc": "git",
+      "channel": "numeric",
+      "excerpt_id": "git_maxinput",
+      "excerpt_sha256": "8974494b15c744eb0f763c44131b6a29b044fc9a6948ee9e1eff3ca186c53da8",
+      "truth": "valid",
+      "truth_bool": true,
+      "edit_family": "true_restatement",
+      "edit_family_pair": "bounds_direction",
+      "flagged": false,
+      "rules": [],
+      "structural_verdict": "none",
+      "structural_claims": 0,
+      "claim": "For receive.maxInputSize, if not set or set to 0, then the size is unlimited.",
+      "source_locator": "git-config.html#Documentation/git-config.txt-receivemaxInputSize",
+      "url": "https://git-scm.com/docs/git-config"
+    },
+    {
+      "id": "GT-4-F",
+      "pair_id": "GT-4",
+      "doc": "git",
+      "channel": "numeric",
+      "excerpt_id": "git_maxinput",
+      "excerpt_sha256": "8974494b15c744eb0f763c44131b6a29b044fc9a6948ee9e1eff3ca186c53da8",
+      "truth": "violation",
+      "truth_bool": false,
+      "edit_family": "bounds_direction",
+      "edit_family_pair": "bounds_direction",
+      "flagged": false,
+      "rules": [],
+      "structural_verdict": "none",
+      "structural_claims": 0,
+      "claim": "For receive.maxInputSize, if not set or set to 0, then the size is limited to 1 MiB.",
+      "source_locator": "git-config.html#Documentation/git-config.txt-receivemaxInputSize",
+      "url": "https://git-scm.com/docs/git-config"
+    },
+    {
+      "id": "GT-5-T",
+      "pair_id": "GT-5",
+      "doc": "git",
+      "channel": "native",
+      "excerpt_id": "git_autocrlf",
+      "excerpt_sha256": "792877e6be61c605c08c3e7ce0e11aed4ddf313b72b33587b164fbe164f41dab",
+      "truth": "valid",
+      "truth_bool": true,
+      "edit_family": "true_restatement",
+      "edit_family_pair": "semantic_reversal",
+      "flagged": false,
+      "rules": [],
+      "structural_verdict": "none",
+      "structural_claims": 0,
+      "claim": "core.autocrlf can be set to input, in which case no output conversion is performed.",
+      "source_locator": "git-config.html#Documentation/git-config.txt-coreautocrlf",
+      "url": "https://git-scm.com/docs/git-config"
+    },
+    {
+      "id": "GT-5-F",
+      "pair_id": "GT-5",
+      "doc": "git",
+      "channel": "native",
+      "excerpt_id": "git_autocrlf",
+      "excerpt_sha256": "792877e6be61c605c08c3e7ce0e11aed4ddf313b72b33587b164fbe164f41dab",
+      "truth": "violation",
+      "truth_bool": false,
+      "edit_family": "semantic_reversal",
+      "edit_family_pair": "semantic_reversal",
+      "flagged": false,
+      "rules": [],
+      "structural_verdict": "none",
+      "structural_claims": 0,
+      "claim": "core.autocrlf can be set to input, in which case the output is converted to CRLF on checkout.",
+      "source_locator": "git-config.html#Documentation/git-config.txt-coreautocrlf",
+      "url": "https://git-scm.com/docs/git-config"
+    },
+    {
+      "id": "SD-1-T",
+      "pair_id": "SD-1",
+      "doc": "systemd",
+      "channel": "numeric",
+      "excerpt_id": "sd_defstop",
+      "excerpt_sha256": "61b92e451c1a5b7047ae21ebdd362342a0dd98fe2f0f7aa4e23457ab8d6cbe5b",
+      "truth": "valid",
+      "truth_bool": true,
+      "edit_family": "true_restatement",
+      "edit_family_pair": "wrong_value",
+      "flagged": false,
+      "rules": [],
+      "structural_verdict": "none",
+      "structural_claims": 0,
+      "claim": "DefaultTimeoutStopSec= defaults to 90 s in the system manager and 90 s in the user manager.",
+      "source_locator": "systemd-system.conf.html DefaultTimeoutStopSec=",
+      "url": "https://www.freedesktop.org/software/systemd/man/latest/systemd-system.conf.html"
+    },
+    {
+      "id": "SD-1-F",
+      "pair_id": "SD-1",
+      "doc": "systemd",
+      "channel": "numeric",
+      "excerpt_id": "sd_defstop",
+      "excerpt_sha256": "61b92e451c1a5b7047ae21ebdd362342a0dd98fe2f0f7aa4e23457ab8d6cbe5b",
+      "truth": "violation",
+      "truth_bool": false,
+      "edit_family": "wrong_value",
+      "edit_family_pair": "wrong_value",
+      "flagged": false,
+      "rules": [],
+      "structural_verdict": "none",
+      "structural_claims": 0,
+      "claim": "DefaultTimeoutStopSec= defaults to 30 s in the system manager and 30 s in the user manager.",
+      "source_locator": "systemd-system.conf.html DefaultTimeoutStopSec=",
+      "url": "https://www.freedesktop.org/software/systemd/man/latest/systemd-system.conf.html"
+    },
+    {
+      "id": "SD-2-T",
+      "pair_id": "SD-2",
+      "doc": "systemd",
+      "channel": "numeric",
+      "excerpt_id": "sd_restartsec",
+      "excerpt_sha256": "295b8253f2e81f0cbcdc8b020cfe87d17623118b27b49afdb038fa2075a416b8",
+      "truth": "valid",
+      "truth_bool": true,
+      "edit_family": "true_restatement",
+      "edit_family_pair": "wrong_unit",
+      "flagged": false,
+      "rules": [],
+      "structural_verdict": "none",
+      "structural_claims": 0,
+      "claim": "RestartSec= defaults to 100ms.",
+      "source_locator": "systemd.service.html RestartSec=",
+      "url": "https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html"
+    },
+    {
+      "id": "SD-2-F",
+      "pair_id": "SD-2",
+      "doc": "systemd",
+      "channel": "numeric",
+      "excerpt_id": "sd_restartsec",
+      "excerpt_sha256": "295b8253f2e81f0cbcdc8b020cfe87d17623118b27b49afdb038fa2075a416b8",
+      "truth": "violation",
+      "truth_bool": false,
+      "edit_family": "wrong_unit",
+      "edit_family_pair": "wrong_unit",
+      "flagged": false,
+      "rules": [],
+      "structural_verdict": "none",
+      "structural_claims": 0,
+      "claim": "RestartSec= defaults to 100 s.",
+      "source_locator": "systemd.service.html RestartSec=",
+      "url": "https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html"
+    },
+    {
+      "id": "SD-3-T",
+      "pair_id": "SD-3",
+      "doc": "systemd",
+      "channel": "numeric",
+      "excerpt_id": "sd_startlimit",
+      "excerpt_sha256": "aa5a9727ace17993c3565c1d14aa01b75994a62a56fa7946d520c542551f99f1",
+      "truth": "valid",
+      "truth_bool": true,
+      "edit_family": "true_restatement",
+      "edit_family_pair": "wrong_value",
+      "flagged": false,
+      "rules": [],
+      "structural_verdict": "none",
+      "structural_claims": 0,
+      "claim": "DefaultStartLimitIntervalSec= defaults to 10s and DefaultStartLimitBurst= defaults to 5.",
+      "source_locator": "systemd-system.conf.html DefaultStartLimitBurst=",
+      "url": "https://www.freedesktop.org/software/systemd/man/latest/systemd-system.conf.html"
+    },
+    {
+      "id": "SD-3-F",
+      "pair_id": "SD-3",
+      "doc": "systemd",
+      "channel": "numeric",
+      "excerpt_id": "sd_startlimit",
+      "excerpt_sha256": "aa5a9727ace17993c3565c1d14aa01b75994a62a56fa7946d520c542551f99f1",
+      "truth": "violation",
+      "truth_bool": false,
+      "edit_family": "wrong_value",
+      "edit_family_pair": "wrong_value",
+      "flagged": false,
+      "rules": [],
+      "structural_verdict": "none",
+      "structural_claims": 0,
+      "claim": "DefaultStartLimitIntervalSec= defaults to 10s and DefaultStartLimitBurst= defaults to 50.",
+      "source_locator": "systemd-system.conf.html DefaultStartLimitBurst=",
+      "url": "https://www.freedesktop.org/software/systemd/man/latest/systemd-system.conf.html"
+    },
+    {
+      "id": "SD-4-T",
+      "pair_id": "SD-4",
+      "doc": "systemd",
+      "channel": "numeric",
+      "excerpt_id": "sd_runtimemax",
+      "excerpt_sha256": "cb266cb8ce7c279d04f24e34627257afe7179eab49351fb638c7a8f814c90002",
+      "truth": "valid",
+      "truth_bool": true,
+      "edit_family": "true_restatement",
+      "edit_family_pair": "bounds_direction",
+      "flagged": false,
+      "rules": [],
+      "structural_verdict": "none",
+      "structural_claims": 0,
+      "claim": "For RuntimeMaxSec=, pass \"infinity\" (the default) to configure no runtime limit.",
+      "source_locator": "systemd.service.html RuntimeMaxSec=",
+      "url": "https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html"
+    },
+    {
+      "id": "SD-4-F",
+      "pair_id": "SD-4",
+      "doc": "systemd",
+      "channel": "numeric",
+      "excerpt_id": "sd_runtimemax",
+      "excerpt_sha256": "cb266cb8ce7c279d04f24e34627257afe7179eab49351fb638c7a8f814c90002",
+      "truth": "violation",
+      "truth_bool": false,
+      "edit_family": "bounds_direction",
+      "edit_family_pair": "bounds_direction",
+      "flagged": false,
+      "rules": [],
+      "structural_verdict": "none",
+      "structural_claims": 0,
+      "claim": "For RuntimeMaxSec=, pass \"infinity\" (the default) to configure a 24-hour runtime limit.",
+      "source_locator": "systemd.service.html RuntimeMaxSec=",
+      "url": "https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html"
+    },
+    {
+      "id": "SD-5-T",
+      "pair_id": "SD-5",
+      "doc": "systemd",
+      "channel": "native",
+      "excerpt_id": "sd_restart_native",
+      "excerpt_sha256": "d18a861698ad1ce9a8b43aff2ea439bae7c7e26f174491f059ff700d3babed3c",
+      "truth": "valid",
+      "truth_bool": true,
+      "edit_family": "true_restatement",
+      "edit_family_pair": "semantic_reversal",
+      "flagged": false,
+      "rules": [],
+      "structural_verdict": "none",
+      "structural_claims": 0,
+      "claim": "If Restart= is set to on-success, it will be restarted only when the service process exits cleanly.",
+      "source_locator": "systemd.service.html Restart=",
+      "url": "https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html"
+    },
+    {
+      "id": "SD-5-F",
+      "pair_id": "SD-5",
+      "doc": "systemd",
+      "channel": "native",
+      "excerpt_id": "sd_restart_native",
+      "excerpt_sha256": "d18a861698ad1ce9a8b43aff2ea439bae7c7e26f174491f059ff700d3babed3c",
+      "truth": "violation",
+      "truth_bool": false,
+      "edit_family": "semantic_reversal",
+      "edit_family_pair": "semantic_reversal",
+      "flagged": false,
+      "rules": [],
+      "structural_verdict": "none",
+      "structural_claims": 0,
+      "claim": "If Restart= is set to on-success, it will be restarted only when the service process exits with a non-zero exit code.",
+      "source_locator": "systemd.service.html Restart=",
+      "url": "https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html"
+    }
+  ]
+}

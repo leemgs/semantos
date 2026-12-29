@@ -1,0 +1,42 @@
+{
+  "model": "K-EXAONE",
+  "requested_model": "k-exaone",
+  "backend": "exaone-api",
+  "endpoint": "https://api.exaone.ai/v1/chat/completions",
+  "purpose": "experiment",
+  "manifest": {
+    "format": "hosted free API (weights not hashable)",
+    "provider": "EXAONE API Platform (LG AI Research)",
+    "endpoint": "https://api.exaone.ai/v1/chat/completions",
+    "requested_model": "k-exaone",
+    "response_format": "json_schema",
+    "max_tokens": 16384,
+    "reasoning_effort": "low",
+    "temperature": 0,
+    "min_interval_seconds": 1.2,
+    "max_http_attempts": 5,
+    "key_env": "EXAONE_API_KEY",
+    "sha256": null
+  },
+  "seeds": [
+    4088,
+    4089,
+    4090,
+    4091,
+    4092
+  ],
+  "variants": [
+    "full",
+    "no_graph",
+    "no_retrieval",
+    "model_only"
+  ],
+  "system": "Select one allowed config to minimize periodic wake-up P95 latency. Return JSON with config (exact allowed name), cited_ids (evidence IDs), and explanation. Evidence contains measured training summaries and retrieval runs, not held-out test outcomes. Do not invent evidence.",
+  "temperature": 0,
+  "input_hashes_sha256": "d5a1ec2d425fd9ea1ea45b5e65b2cca91f87ca88eff3b3cf879e80435d130b2c",
+  "scope": "retrospective frozen-input selection audit; no test outcomes in prompts; main-audit protocol unchanged; max_tokens 16384 and reasoning_effort low because K-EXAONE always reasons",
+  "source_sha256": "72dd65a1c26eff36b929c474558c7fea1a4c6c69d9c51ff6a686bad78b56f294",
+  "client_sha256": "35fb938a8dff058b94ab60b5b8478467d577bb87efbbcfe0164ed0bc6a40308e",
+  "attempts_per_cell": 1,
+  "started_utc_ns": 1798523485085817896
+}

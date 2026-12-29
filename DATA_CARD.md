@@ -9,8 +9,8 @@ This card documents every released data file of the SemantOS repository: what wa
 measured, from which model, with which splits and schemas, what the annotation
 status is, and what the data may and may not be used to claim. It is a
 Datasheet-style record of the **actual committed files only**. No observation is
-imputed, simulated or invented: the 86-item non-author blind kit has **one
-returned non-author response** (86/86 items, committed byte-identically in
+imputed, simulated or invented: the 86-item non-author blind kit has **two
+returned non-author responses** (R1 and R2; 86/86 items each, committed byte-identically in
 `paper/annotation-nonauthor-kit/`), and nothing here is presented as a human
 label unless a committed sheet records it.
 
@@ -30,7 +30,7 @@ label unless a committed sheet records it.
 | SQLite domain measured runs / LLM records (valid) | **120 / 65** (57 valid) | `corpora.sqlite_domain` |
 | Optimizer-baseline replayed runs | **16,000** | `corpora.optimizer_baselines.runs_json_rows` |
 | Blind human sheets committed | variant sample 60 (30 yes/30 no); extension 65 + 28; Round-3 SQLite 27 | `corpora.blind_sheets` |
-| Independent non-author responses to the 86-item kit | **1** (86/86 items answered) | `corpora.human_eval_kit.responses_collected` / `items_answered` |
+| Independent non-author responses to the 86-item kit | **2** (86/86 items answered each) | `corpora.human_eval_kit.responses_collected` / `items_answered` |
 | Reliance power: non-estimable models / total; power at five seeds | **5 of 10**; **0%** (min attainable p 0.0625) | `corpora.reliance_power` |
 | R6 second-host SQLite measurements (W10/W100 explore 320 runs; Phase 2 120 runs), the R6-reliance family (84 templates, 10,080 runs) and the open-weight 3A audit (30 calls: 3 models x 2 variants x 5 seeds) | **320 / 120 / 10,080** runs; **30** calls | `results/conflict-h2-explore`, `results/conflict-phase2`, `results/reliance-family`, `results/conflict-models-local` |
 
@@ -227,22 +227,27 @@ and 817 / 249 / 129 / 84 / 60 / 46 at 10% background. Among the 24 estimable
 seeds: 5 cited-only, 0 uncited-only, 5 both, 14 neither (exact two-sided
 McNemar p = 0.0625; all five cited-only changes are Phi-4 at 4 bits).
 
-### 3.8 86-item non-author blind kit — one returned non-author response
+### 3.8 86-item non-author blind kit — two returned non-author responses
 
 `code/evaluation/human_eval_protocol.py` defines the pre-registered three-sheet
 kit: **`A_unseen38` 38 items + `B_taskB27` 27 items + `C_extra21` 21 items = 86**
 (shuffle seed `20261223`), with the leak-free blind-sheet schema, returned-sheet
 validators and the analytical design precision quoted in the paper's Appendix V
-(Table 69). **One independent non-author response to the 86-item kit** has been
-returned (1 respondent, 86/86 items answered; received 2026-12-28, about 42
-minutes after the blank kit e-mail): a non-author volunteer whose professional
-qualifications were not verified and whose labels are reported as returned,
-with no inter-rater agreement for this kit. The three returned sheets are
-committed byte-identically to the received files (renamed only) in
-`paper/annotation-nonauthor-kit/` (`A_unseen38_returned.csv`,
-`B_taskB27_returned.csv`, `C_extra21_returned.csv`), together with a label-only
+(Table 69). **Two independent non-author responses to the 86-item kit** have been
+returned (R1 on 2026-12-28, about 42 minutes after the blank kit e-mail; R2 on
+2026-12-29; 86/86 items answered each): two non-author volunteers whose
+professional qualifications were not verified and whose labels are reported as
+returned (R2 left the optional `error_type` column blank on all 38 A rows). The
+six returned sheets are committed byte-identically to the received files
+(renamed only) in `paper/annotation-nonauthor-kit/` (`A_unseen38_returned.csv`,
+`B_taskB27_returned.csv`, `C_extra21_returned.csv` for R1;
+`A_unseen38_returned_r2.csv`, `B_taskB27_returned_r2.csv`,
+`C_extra21_returned_r2.csv` for R2), together with a label-only
 prior join (`nonauthor_kit_prior_labels.json`: item id, gate flag, prior
-labels and prior error types; no model, seed or source id) and a `RESULTS.md`.
+labels and prior error types; no model, seed or source id), `RESULTS.md`, and
+`RESULTS_MULTI.md` (R1 vs R2: A 34/37 kappa 0.820, B 25/25 kappa 1.000, B table
+27/27, C 19/21 kappa 0.741; `code/evaluation/score_nonauthor_kit_multi.py` ->
+`results/nonauthor-kit-multi/summary.json`, Table V.2).
 `code/evaluation/score_nonauthor_kit_returns.py` validates the returns and
 recomputes `code/evaluation/results/nonauthor-kit-returns/summary.json` and
 the paper's Table V.1. The six blind kit files and their manifest themselves
@@ -375,10 +380,11 @@ decisions.
   the 28 reader pairs were produced by one author blind to the key; they are
   not independent non-author validation (Task B first-vs-second agreement
   κ = 0.32; gate vs second reading 17/27, κ = 0.22).
-* **One non-author response to the 86-item kit.** The kit has **one returned
-  non-author response** (86/86 items; a self-identified volunteer whose
-  qualifications were not verified; received about 42 minutes after the blank
-  kit e-mail), so there is no inter-rater agreement for this kit: A 26/38
+* **Two non-author responses to the 86-item kit.** The kit has **two returned
+  non-author responses** (R1 and R2, 86/86 items each; self-identified
+  volunteers whose qualifications were not verified; R1 received about 42
+  minutes after the blank kit e-mail, R2 on 2026-12-29; R1 vs R2 kappa 0.820
+  (A), 1.000 (B), 0.741 (C)), a two-rater supplementary check only: R1: A 26/38
   (agreement with the prior author reading 32/38, κ = 0.63; with the frozen
   gate 34/38, κ = 0.77), B 15/26 excluding the single Unclear item (with the
   first blind annotator 25/26, κ = 0.92; the 21 rule-checked C statements
@@ -414,7 +420,7 @@ claims = json.load(open("code/evaluation/results/model-audit-summary/claim-audit
 ```
 
 ```bash
-python3 scripts/audit_semantos_data.py --check          # manifest, hygiene, 1 kit response (86/86 items)
+python3 scripts/audit_semantos_data.py --check          # manifest, hygiene, 2 kit responses (86/86 items each)
 cd code && python3 -m pytest -q tests/test_data_audit.py
 python3 code/evaluation/reproduce_paper.py              # 265 of 265 checks
 (cd code && python3 -m pytest -q)                       # full test suite
@@ -423,7 +429,7 @@ python3 scripts/make_anonymous_release.py --out <new-dir> --zip
 
 ## 10. What this card does not claim
 
-* It claims one independent non-author response to the 86-item kit (86/86 items) and no more: it does not claim inter-rater agreement for this kit or that the respondent's qualifications were verified.
+* It claims two independent non-author responses to the 86-item kit (86/86 items each) and no more: it does not claim a multi-rater (three or more) agreement for this kit, adjudication, or that the respondents' qualifications were verified.
 * It does not claim provider-level reproducibility or immutable snapshots for
   hosted models: no immutable provider snapshot ID or weights hash is recorded.
 * It does not claim the AI-drafted, single-author-verified claim labels, the

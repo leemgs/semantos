@@ -1,0 +1,16 @@
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\textbf{Document / channel} & $n$ & False & Flagged false & Silent-pass & Struct.\ violation & No verdict \\
+\midrule
+PostgreSQL 17 (numeric) & 8 & 4 & 0/4 & 100.0\% & 0/4 & 8/8 \\
+PostgreSQL 17 (native) & 2 & 1 & 0/1 & 100.0\% & 0/1 & 2/2 \\
+SQLite (numeric) & 8 & 4 & 1/4 & 75.0\% & 1/4 & 6/8 \\
+SQLite (native) & 2 & 1 & 0/1 & 100.0\% & 0/1 & 2/2 \\
+Git (numeric) & 8 & 4 & 0/4 & 100.0\% & 0/4 & 8/8 \\
+Git (native) & 2 & 1 & 0/1 & 100.0\% & 0/1 & 2/2 \\
+systemd (numeric) & 8 & 4 & 0/4 & 100.0\% & 0/4 & 8/8 \\
+systemd (native) & 2 & 1 & 0/1 & 100.0\% & 0/1 & 2/2 \\
+\midrule
+All 40 claims & 40 & 20 & 1/20 & 95.0\% & 1/20 & 38/40 \\
+\bottomrule
+\end{tabular}

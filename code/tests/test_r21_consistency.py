@@ -87,15 +87,15 @@ class R21ReviewResponseTests(unittest.TestCase):
         self.assertIn('27 blind-60, 12 Task B, 14 unseen', body)
         self.assertIn('lowest 408/432', body)
         self.assertIn('pooled 123/125 = 98.4\\%', body)
-        self.assertIn('one non-author return agrees with the gate on 34/38 unseen and 25/26 Task B', body)
-        self.assertIn('matches the 21 rule checks 21/21', body)
+        self.assertIn('agree with the gate on 34/38 and 25/26 unseen/Task B', body)
+        self.assertIn('match the 21 rule checks 21/21 and 19/21', body)
         self.assertIn('Natural-text gate accuracy remains provisional', body)
         self.assertIn('strictest rung TP 20, FP 19', body)
 
     def test_provenance_consolidated(self):
         body = _body()
         self.assertIn('one annotator of unrecorded status', body)
-        self.assertIn('one non-author return agrees with the gate on 34/38 unseen', body)
+        self.assertIn('two non-author returns (R1, R2) agree at $\\kappa=0.820$', body)
         app = (PAPER / '110-appendix.tex').read_text()
         self.assertIn(r'\label{tab:annotation-audit}', app)
         self.assertIn('19/27 vs 14/27 (N)', app)

@@ -65,6 +65,8 @@ code/evaluation/results/gate-baselines/summary.json,gate-analysis,json-object,,4
 code/evaluation/results/gate-domain-generalization/evidence.json,gate-analysis,json-object,,26752,fa98e14668d62b8f9874cf4780270645296646d46083ca3395f6437ffd46380c
 code/evaluation/results/gate-domain-generalization/summary.json,gate-analysis,json-object,,171117,602f821a7fc2ef2c8cc4c7ef088245c86153d57e9e00376ea30cf672f59f029b
 code/evaluation/results/gate-modes/summary.json,gate-analysis,json-object,,47849,7f68bf1579d1c59c5dec0ac98cacf11366c1e72bd35e778e3c3d3266bfe6869d
+code/evaluation/results/gate-natural-doc-probe/items.json,gate-analysis,json-object,,40289,4074a2ff4a01319eccf835a8db16c7eaa906c63cc0859bbf75b8ff58c7d25452
+code/evaluation/results/gate-natural-doc-probe/summary.json,gate-analysis,json-object,,51033,f48c785c3efc3e24691effddd19ca33975cede29f5b9d497f50418659a56786f
 code/evaluation/results/gate-paraphrase/summary.json,gate-analysis,json-object,,28248,0fdf2b836f93e03ae60ea3dc9782aa624eac9dbd3f104527c070b9ce90a99345
 code/evaluation/results/gate-stress/summary.json,gate-analysis,json-object,,31944,379e14ecd2a88515a6ddc4d2934eab3ed4f1ee9a28b765a90965dab3de5f54ed
 code/evaluation/results/kernel-local-2026-09-26/SHA256SUMS.json,kernel-measurements,json-object,,265,02211b2abf6e0942aedad83ff337cf56d26175ca3405a094c8d22fc3f0b25417
@@ -127,6 +129,13 @@ code/evaluation/results/model-audit-fp-phi-4/heldout.json,llm-audit,json-array,5
 code/evaluation/results/model-audit-fp-phi-4/plan.json,llm-audit,json-object,,1059,9adae928fda68a8cd7670c48aa0d2fe3c9edbf29ae4d6340d1108c98c96bf53a
 code/evaluation/results/model-audit-fp-phi-4/records.json,llm-audit,json-array,35,230613,7ad4d963628bed7881bc9758e0e122e4e0d5ab2941ff6b09723d70c170eef0e8
 code/evaluation/results/model-audit-fp-phi-4/status.json,llm-audit,json-object,,217,bf8cf6e84a9da531fb80f3a36a1f14e88490a95018aa3f9ad29ae543eddfbd50
+code/evaluation/results/model-audit-kexaone/calls.jsonl,llm-audit,jsonl,34,19124,93ac6d57be9bfe12ea3779fb50594e190c02c9883e1b0ff50c2f91cc5613b145
+code/evaluation/results/model-audit-kexaone/heldout.json,llm-audit,json-array,40,14398,be5ab46cda9c95feb91022a6d72b6ca379e9daf92ced6c2887adadf6bf0acb97
+code/evaluation/results/model-audit-kexaone/journal.jsonl,llm-audit,jsonl,25,121072,8b64b8d3dc0f05eb2e281e8692aaea16a3ec295be4c38357ebb2d8515ab8a655
+code/evaluation/results/model-audit-kexaone/plan.json,llm-audit,json-object,,1619,3a8c3cbb7366339ffaf3279a77dbc97486ac8ee679e70cfefda2b8e125fd4d17
+code/evaluation/results/model-audit-kexaone/records.json,llm-audit,json-array,25,125650,1c7f1847604b6f3906ad75b1c6cc217179a29de6c37466e689f84bb1af6fd03a
+code/evaluation/results/model-audit-kexaone/status.json,llm-audit,json-object,,211,f9afa16727a723fd39e13b6c5ea8fb1cd52bf16fd2f0431bedb44ecd97480cf1
+code/evaluation/results/model-audit-kexaone/summary.json,llm-audit,json-object,,4053,4e2f55563e099567390eee61ba35cc7f07219496ec5ba716833b538df718b4a0
 code/evaluation/results/model-audit-llama3.1-8b/heldout.json,llm-audit,json-array,60,25043,d9c10d964c61ef0443cdd14dba981e383e359aaa4ebc0859a098dae8bb29a7ca
 code/evaluation/results/model-audit-llama3.1-8b/plan.json,llm-audit,json-object,,1639,71f4de45345aba5782fce120314a95a4a881c127a487454027c606bea4173541
 code/evaluation/results/model-audit-llama3.1-8b/probe-cited-deletion/plan.json,llm-audit,json-object,,647,b3951968dc701d83cd0bda7abacdd9920836b682143450030c06cf0a092a2b2d
@@ -180,6 +189,7 @@ code/evaluation/results/model-crosscheck/records-abandoned-openrouter.jsonl,llm-
 code/evaluation/results/model-crosscheck/records.jsonl,llm-crosscheck,jsonl,1257,1424787,5e2267cf896a3fec675df7c57093fa3d5b9afe0c5ee5d15842c9ef697f4dee39
 code/evaluation/results/model-crosscheck/summary.json,llm-crosscheck,json-object,,121942,4bfefab23369f3f53102982db3ab4b4df12a6b6189482d51d1d40f7b81b3d331
 code/evaluation/results/multiple-comparison/summary.json,human-analysis,json-object,,46999,32c6c0067a85ff6a0a773136a78b4c700cc3b0c3aa3a929704f9d8b7e3aef489
+code/evaluation/results/nonauthor-kit-multi/summary.json,human-analysis,json-object,,18353,5c77d49f7a86a1b4b7ec60dbb0a0beb19adf7bff61dff47cffef000da28432df
 code/evaluation/results/nonauthor-kit-returns/summary.json,human-analysis,json-object,,9871,7729a1fa71729dc7edde834c8cc379b10a87e88a0fae9f95df51e0cfadaf454d
 code/evaluation/results/optimizer-baselines-2026-09-27/plan.json,optimizer-baselines,json-object,,797,b9b2a26f07d7d7c15859b43e8e59ef8a98c24ff13272e0f7568ade3b06ec7e57
 code/evaluation/results/optimizer-baselines-2026-09-27/runs.json,optimizer-baselines,json-array,16000,3542426,3bb5baccf93ad632da962608f06b160d8fe4eca271b01e1fa6f6ccc9b8f92f36
@@ -247,8 +257,11 @@ paper/annotation-blind-extension/extension_key.json,blind-sheets,json-object,,53
 paper/annotation-blind-extension/sheet1_oos_and_iaa_completed.csv,blind-sheets,csv,65,126577,e0beaed4f0cc2d4bdc0a9ebaae024e796080092b7d6027205a0cb9616e49e711
 paper/annotation-blind-extension/sheet2_reader_eval_completed.csv,blind-sheets,csv,28,66432,9efd8eb8af5c181b4b74d126f7e649a553888b0017f77166ecedd2ea312823c0
 paper/annotation-nonauthor-kit/A_unseen38_returned.csv,blind-sheets,csv,38,68852,a500300ad5c21bcf53c8242ab8c9c773b35a935991fbea5e1fa9f746a19ab54b
+paper/annotation-nonauthor-kit/A_unseen38_returned_r2.csv,blind-sheets,csv,38,69252,ff939b315c0a77883b043a278f4a9e7d9cbf31463eb44c22c5c99c354986d5c3
 paper/annotation-nonauthor-kit/B_taskB27_returned.csv,blind-sheets,csv,27,62362,f3a0fcde7ebfb194c2b795b78d1bd98bb69bc7cc273274b680cf0893ce2cbdf0
+paper/annotation-nonauthor-kit/B_taskB27_returned_r2.csv,blind-sheets,csv,27,63222,7ce429b91ab870ec2bf5e0a2ef384f49d1e5af93fe312b12bbdad8af9ec0b361
 paper/annotation-nonauthor-kit/C_extra21_returned.csv,blind-sheets,csv,21,54763,966e516e2dddfaceec12873a003308a1719a0a4eaa23b16d2854d8e9efd041df
+paper/annotation-nonauthor-kit/C_extra21_returned_r2.csv,blind-sheets,csv,21,55490,1a64308600d8e84e5400d0c6998b13a40624f0c121d23fd541e921fde08e0634
 paper/annotation-nonauthor-kit/nonauthor_kit_prior_labels.json,blind-sheets,json-object,,13706,bb03f93b1e052d053273065b9e5e3137dd8eebc01c5409e7880d0898986da40c
 paper/annotation-round3/taskA-adjudication.csv,blind-sheets,csv,119,11776,b383455d2a4a2f6e8a506e3d941d1b23bc49338b3ea1f4db24532f43dd75da69
 paper/annotation-round3/taskA-claims-template.csv,blind-sheets,csv,1,85,134a9ee9d82b1640a9bc38d86477ee1948fd26e78448d9d6c42f8c83874ce9d4
