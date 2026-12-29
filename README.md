@@ -4,6 +4,13 @@
 
 # SemantOS
 
+> **ACL 2027 / ARR submission note (read before upload):** ARR requires the
+> appendix to be inside the single paper PDF; a separate appendix PDF is not
+> allowed. The tracked build splits appendices B–Z into
+> `paper/appendix_moved/appendix_moved.pdf` for review convenience only. See
+> [paper/ACL_SUBMISSION.md](paper/ACL_SUBMISSION.md) for the merge checklist,
+> the source-level Table 52/53 numbering fix, and the unbuilt-PDF note.
+
 Code and data for *Cited but Not Correct: Auditing Decisions, Citations
 and Claims in Evidence-Grounded LLM Advice* (ACL 2027 submission, anonymous
 review; sources in [paper/](paper/)). The paper audits LLM recommendations that

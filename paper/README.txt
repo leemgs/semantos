@@ -1,5 +1,13 @@
 SemantOS paper sources
 ======================
+NOTE (ACL 2027 / ARR submission): see ACL_SUBMISSION.md -- ARR requires all
+appendices inside the single paper PDF (no separate appendix PDF); the
+appendix_moved/ split is for review convenience and must be merged before
+final upload. pdflatex was not installed when the latest source fixes were
+made, so the tracked main.pdf/appendix_moved.pdf were not rebuilt (they still
+show the old Table 52/53 collision and the Alon et al. 'Faithfulness Serum'
+typo).
+
 NOTE (2026-12-28, R25): the 86-item non-author kit has received one
 independent non-author response (86/86 items; returned sheets in
 paper/annotation-nonauthor-kit/, scored by
