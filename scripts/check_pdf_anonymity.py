@@ -29,7 +29,7 @@ FORBIDDEN = [
 ]
 # Allowed document-info values: the tools, never a person or an organisation.
 ALLOWED_INFO = {'creator': {r'LaTeX with hyperref', r''},
-                'producer': {r'pdfTeX-[\d.]+', r''},
+                'producer': {r'pdfTeX-[\d.]+', r'xdvipdfmx \([\d.]+\)', r''},
                 'title': {r''}, 'author': {r''}, 'subject': {r''}, 'keywords': {r''}}
 DATE = re.compile(r"^D:(\d{14})(Z|[+-]\d{2}'?\d{2}'?)?$")
 
@@ -51,7 +51,7 @@ def check(path):
     m = DATE.match(date)
     if not m:
         problems.append(f'metadata creationDate={date!r} is not a PDF date')
-    elif m.group(2) not in ('Z', "+00'00'", '+0000'):
+    elif m.group(2) not in ('Z', "+00'00'", '+0000', "-00'00'", '-0000'):
         problems.append(f'metadata creationDate={date!r} is not UTC; build with TZ=UTC and SOURCE_DATE_EPOCH')
     for page in doc:
         for link in page.get_links():

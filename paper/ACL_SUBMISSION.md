@@ -1,79 +1,89 @@
-# ACL 2027 / ARR submission notes — single-PDF requirement and merge checklist
+# ACL 2027 / ARR submission notes — single-PDF build (rebuilt 2026-12-30)
 
-## ARR requirement (read first)
+## Current submission artifact
 
-- ARR's author guidance ("Authors Beware: Common Submission Problems") requires
-  Limitations, Ethical considerations, References and **all appendices to be
-  inside the single paper PDF**. A separate appendix PDF is not allowed;
-  reviewers are not required to read supplementary files.
-- The current repository has a split build kept for review convenience:
-  `main.pdf` (48 pages as tracked) is built from `110-appendix-slim.tex`
-  (the kept appendices only), and `appendix_moved/appendix_moved.pdf`
-  (53 pages) holds appendices B, M, N, O, S, T, U, X, Y and Z.
-- **Merge before final upload.** The full-length single source of truth is
-  `paper/110-appendix.tex` (all appendices A–AA, with the same letters and
-  table numbers). Point `main.tex` at `110-appendix.tex` in place of
-  `110-appendix-slim.tex`, rebuild, and submit only that single PDF. Do not
-  leave appendix content only in a separate `appendix_moved.pdf` inside the
-  supplementary ZIP.
+- `paper/main.pdf` is the **single submission PDF** required by ARR: it contains
+  the main text (pp. 1–8; Conclusion ends on p. 8), Limitations (starts p. 9)
+  and Ethical considerations (pp. 11–12) before References (start p. 12), then
+  **all appendices A–AA** (Appendix A starts p. 17, in the same PDF; Appendix AA,
+  the cross-domain probe, is on pp. 73–75). Total: **102 pages**.
+- `paper/main.tex` already inputs the full `paper/110-appendix.tex` (all
+  appendices A–AA); it does **not** use `110-appendix-slim.tex`. The earlier
+  split (`paper/appendix_moved/appendix_moved.pdf`, 52 pp.) is legacy
+  review-convenience output and must **not** be submitted separately — its
+  content is already in `main.pdf`.
+- Built with Tectonic 0.15.0 (this environment has no `pdflatex`/`bibtex`):
 
-## Source-level fixes in this commit (need a LaTeX rebuild to appear in the PDFs)
+  ```bash
+  cd paper
+  TZ=UTC SOURCE_DATE_EPOCH=1798554159 \
+    XDG_CACHE_HOME=/workspace/.cache \
+    TECTONIC_CACHE_DIR=/workspace/.cache/Tectonic \
+    /workspace/.tools/tectonic --keep-logs main.tex
+  ```
 
-- `paper/110-appendix.tex` + `paper/appendix_moved/manifest.json`: fixed the
-  Table 52 / Table 53 numbering collision. Kept appendix V was not receiving
-  its counter reset because the manifest key still said
-  "One Returned Response" while the section title is now
-  "Two Returned Responses". With the key fixed the reset applies, and a
-  compensating `\addtocounter{table}{-1}` after the V.2 table keeps V's two
-  regular tables at 69–70 and W at 71–72 (full-length numbering), matching
-  `appendix_moved.pdf` (S5 = 51–54, T = 55–56, U = 57–68, X = 73–76,
-  Y = 77–79, Z = 80–90). `110-appendix-slim.tex` was regenerated with
-  `python3 make_slim_appendix.py` and `--check` passes. The tracked PDFs still
-  show the old 52/53 numbers until rebuilt.
-- `paper/reference-data.bib` (and its `appendix_moved/reference-data.bib`
-  copy): the Alon et al. 2026 title is `Faithful Serum` (the tracked `main.pdf`
-  still displays the old `Faithfulness Serum` typo because it predates the
-  fix; rebuild to pick it up).
-- `paper/030-testbed.tex`: the main-text pointer to the appendix decision-path
-  figure now reads "Appendix Figure 2" instead of an unexplained "Figure 2".
-- `paper/005-abstract.tex` and main-body framing edits: ρ=0 zero added value
-  framed as a tautological ceiling by construction; W100-j7 calibrated as a
-  post-failure pre-locked amendment (1/24 candidates, n=5 answers/model, no
-  human labels, CI crossing zero vs retrieval-mean); reliance power limitations
-  foregrounded; valid citation IDs labelled schema-enforced (Appendix C);
-  Propositions 2, 4 and 5 framed as definitional decompositions; §5.6/§6
-  distinguish single-reader author checks and the unverified rapid-return
-  2-rater kit from independent expert validation, and note that the
-  432-statement/24-paraphrase benchmark was built after the paraphrase family
-  was known.
-- `paper/README.txt`, `README.md`, and `paper/arr-submission-form.md` updated
-  to point here and to sync the plain-text abstract.
+  `TECTONIC=/workspace/.tools/tectonic make tectonic` runs the same build.
+- Rebuilt `paper/main.pdf`: **102 pages, 728,931 bytes, SHA-256
+  `1aedaa5c582393e65e4afeb918adde8a3d44b3b803c0d1fec1a72449b2ad5a39`**.
 
-## Environment constraint
+## What this rebuild contains
 
-- `pdflatex`/`bibtex` are **not installed** in the environment where these
-  source edits were made, so **no PDF binary was rebuilt in this commit**.
-  The tracked `main.pdf` and `appendix_moved/appendix_moved.pdf` still reflect
-  the previous build.
-- Rebuild commands:
-  - `cd paper && make` (or `pdflatex main && bibtex main && pdflatex main && pdflatex main`)
-  - `cd paper/appendix_moved && pdflatex appendix_moved && bibtex appendix_moved && pdflatex appendix_moved && pdflatex appendix_moved` (only if the split build is kept for review)
-- After rebuilding, run `make check` (overfull boxes, undefined references,
-  PDF anonymity) and manually confirm: the body ends on page 8 (Limitations
-  starts on page 9); V's regular tables are 69–70 and W is 71–72 (no 52/53
-  collision with the moved appendix); the reference list reads "Faithful
-  Serum".
+- **Single PDF with all appendices A–AA** (no separate appendix PDF needed).
+- **Table 52/53 collision gone**: Table 52 (surface forms), Table 53 (blind
+  human audit of the 60-item sample) and Table 54 (proxy calibration) are
+  distinct captions; Appendix V keeps its regular tables at 69–70 and W at
+  71–72; V.1/V.2 remain.
+- **Alon et al. (2026)** title reads **"Faithful Serum"**; "Faithfulness Serum"
+  no longer occurs in the PDF.
+- **Abstract κ attribution clarified** (`005-abstract.tex`): "Two supplementary
+  non-author returns agree with the gate on 34/38 and 33/37 unseen explanations
+  (gate κ=0.77 each; between-return κ=0.82)." The 0.77 is the gate agreement
+  (R1 0.7669, R2 0.7702); 0.82 is the inter-return agreement (34/37). Abstract
+  word count: 171 (≤200).
+- **`arr-submission-form.md`**: title synced with `000-title.tex` (adds "on a
+  Single-Host Kernel Task"); plain-text abstract synced with `005-abstract.tex`.
+- **`ACL_SUBMISSION.md`**: checklist text corrected to the actual `main.tex`
+  state (which already inputs `110-appendix.tex`).
+- **Page limit restored under this build**: small prose-only trims in
+  `050-results.tex`, `060-discussion.tex` and `100-conclusion.tex` (no numbers,
+  claims, or data changed) put the end of the Conclusion on p. 8 so
+  Limitations starts at the top of p. 9.
+- `scripts/check_pdf_anonymity.py` now recognises Tectonic's
+  `xdvipdfmx` producer string and `-00'00'` UTC offset as anonymous/UTC.
+
+## Verification (2026-12-30)
+
+| Check | Result |
+|---|---|
+| Total pages | 102 |
+| Body page limit | Conclusion ends p. 8 (line 668); Limitations starts p. 9 |
+| References | start p. 12; Appendix A starts p. 17 in the same PDF |
+| Appendices | A–Z numbered and AA (cross-domain probe) present; all inputs of `110-appendix.tex` |
+| Broken references | 0 (`??` count 0; 0 "undefined" in `main.log`) |
+| Overfull boxes | 0 in `main.log` (498 underfull, no errors) |
+| Table 52/53 | distinct (52 = surface forms; 53 = blind human audit; 54 = proxy calibration) |
+| Bibliography | "Faithful Serum" present; "Faithfulness Serum" absent |
+| Anonymity | `scripts/check_pdf_anonymity.py`: clean — 102 pages, 90 links, creator "LaTeX with hyperref", producer "xdvipdfmx (0.1)", creationDate UTC `D:20261229142239-00'00'`; header "Anonymous ACL submission"; empty title/author/subject/keywords |
+| SHA-256 | `1aedaa5c582393e65e4afeb918adde8a3d44b3b803c0d1fec1a72449b2ad5a39` |
 
 ## Before final upload (author-side checklist)
 
-- [ ] Merge `110-appendix.tex` into the single `main.tex` build; rebuild and
-      verify page count and cross-references.
-- [ ] Remove / do not submit the separate `appendix_moved.pdf`.
-- [ ] Rebuild PDFs so the bibliography typo and table-number fixes appear.
-- [ ] Re-check the Responsible NLP checklist and OpenReview form fields; the
-      plain-text abstract in `paper/arr-submission-form.md` mirrors
-      `paper/005-abstract.tex`.
+- [x] Single PDF includes all appendices A–AA; do not submit `appendix_moved.pdf`
+      separately.
+- [x] Rebuild carries the Table 52/53 fix, Alon et al. "Faithful Serum" and the
+      clarified abstract κ wording.
+- [ ] Re-check the Responsible NLP checklist and the OpenReview form fields; use
+      the synced title/abstract in `paper/arr-submission-form.md`.
 - [ ] (Open limits, not source edits) Independent non-author labels for the
       unseen / Task B / repair items; an independent pre-registered test of
       decision value on another host, workload or larger label set;
       citation–claim support precision/recall.
+- [ ] Upload only `paper/main.pdf` as the paper PDF (plus, if desired, the
+      anonymized supplementary ZIP for code/data).
+
+## Legacy files
+
+`paper/110-appendix-slim.tex` is still generated by `make_slim_appendix.py` for
+review convenience and is not used by `main.tex`. `paper/appendix_moved/` and
+its `appendix_moved.pdf` (52 pp.) are legacy review-convenience files; do not
+submit them as the appendix.

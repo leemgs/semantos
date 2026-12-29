@@ -1,12 +1,15 @@
 SemantOS paper sources
 ======================
 NOTE (ACL 2027 / ARR submission): see ACL_SUBMISSION.md -- ARR requires all
-appendices inside the single paper PDF (no separate appendix PDF); the
-appendix_moved/ split is for review convenience and must be merged before
-final upload. pdflatex was not installed when the latest source fixes were
-made, so the tracked main.pdf/appendix_moved.pdf were not rebuilt (they still
-show the old Table 52/53 collision and the Alon et al. 'Faithfulness Serum'
-typo).
+appendices inside the single paper PDF (no separate appendix PDF).
+paper/main.pdf (102 pages) was rebuilt on 2026-12-30 with Tectonic 0.15.0 from
+main.tex, which inputs the full 110-appendix.tex (all appendices A-AA); the
+body/Conclusion ends on page 8 and Limitations starts on page 9. The rebuilt PDF
+now carries the Table 52/53 numbering fix, the Alon et al. 'Faithful Serum'
+title and the clarified abstract kappa wording (gate kappa=0.77 each;
+between-return kappa=0.82). appendix_moved/ is a legacy review-convenience
+split: do not submit appendix_moved.pdf separately (pdflatex was not installed;
+tectonic was used).
 
 NOTE (2026-12-28, R25): the 86-item non-author kit has received one
 independent non-author response (86/86 items; returned sheets in
@@ -25,8 +28,9 @@ identifies the authors (scripts/check_pdf_anonymity.py: text, metadata, links);
 `make pubcheck` runs the official aclpubcheck on a `[final]` build of the same
 sources. The build is stamped in UTC from SOURCE_DATE_EPOCH, so no time-zone
 offset reaches the metadata and a rebuild is byte-identical; the tracked
-main.pdf was built with SOURCE_DATE_EPOCH=1798200000 (set it explicitly when
-rebuilding to reproduce the tracked bytes).
+main.pdf was rebuilt with Tectonic using TZ=UTC SOURCE_DATE_EPOCH=1798554159
+(set it explicitly when rebuilding to reproduce the tracked bytes). `make
+tectonic` builds main.pdf with Tectonic when pdflatex/bibtex are unavailable.
 
 Framing: the paper is an NLP audit of evidence-grounded LLM configuration
 advice (decision value vs. an equally informed selector, explanation-claim

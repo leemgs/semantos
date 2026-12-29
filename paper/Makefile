@@ -16,6 +16,7 @@
 
 LATEX  = pdflatex -interaction=nonstopmode -halt-on-error
 BIBTEX = bibtex
+TECTONIC ?= tectonic
 SRC    = $(wildcard *.tex) reference-data.bib acl.sty acl_natbib.bst \
          $(wildcard figures/*)
 MAXPASS = 5
@@ -26,9 +27,14 @@ export FORCE_SOURCE_DATE := 1
 SOURCE_DATE_EPOCH ?= $(shell git log -1 --format=%ct -- . 2>/dev/null || date +%s)
 export SOURCE_DATE_EPOCH
 
-.PHONY: all check clean pubcheck release
+.PHONY: all check clean pubcheck release tectonic
 
 all: main.pdf
+
+# Alternative build with Tectonic (runs BibTeX itself); useful when pdflatex
+# and bibtex are not installed. Writes main.pdf and main.log in this directory.
+tectonic:
+	$(TECTONIC) --keep-logs main.tex
 
 main.pdf: $(SRC)
 	$(LATEX)  main.tex

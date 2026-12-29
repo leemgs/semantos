@@ -1,10 +1,10 @@
 # GroundKern --- appendix_moved (appendices moved out of the ACL PDF)
 
 **ARR submission warning:** ARR requires every appendix to be inside the single
-paper PDF; this split folder is for review convenience only and
-`appendix_moved.pdf` must NOT be the only place the appendix content is
-submitted. Merge `../110-appendix.tex` into the main PDF before upload; see
-`../ACL_SUBMISSION.md`.
+paper PDF; this split folder is legacy review convenience only. The single
+submission PDF `../main.pdf` (102 pages, rebuilt 2026-12-30 with Tectonic)
+already contains all appendices A–AA via `../110-appendix.tex`; do NOT submit
+`appendix_moved.pdf` separately. See `../ACL_SUBMISSION.md`.
 
 R19 slim submission. The appendices below are stored verbatim, one file per appendix, and are
 printed with the same appendix letters and table numbers as the full-length appendix (Tables 1--95 and V.1--V.2).
