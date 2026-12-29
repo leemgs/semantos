@@ -52,6 +52,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--keep', type=Path, help='copy the regenerated outputs here')
     a = ap.parse_args()
+    run("reviewer_sensitivity.py", "--check")
+    check("Reviewer sensitivity: frozen data, selectors, stale-row exclusion and claim estimands", True)
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
         res = tmp/'results'
@@ -90,9 +92,8 @@ def main():
               got_ca == (250, 249, 100, 150, 25, 24, 25, 25), str(got_ca))
         body_ca = (PAPER/'050-results.tex').read_text() + (PAPER/'110-appendix.tex').read_text()
         check('Paper quotes the call accounting: 250 calls = 200 input variants + 50 deletion, 249 schema-valid, tab:call-accounting',
-              all(t in body_ca for t in ('250 calls', '4 input variants (200)', '2 deletion arms (50)',
-                                         '249 schema-valid', 'tab:call-accounting',
-                                         '200 for the four input variants')))
+              all(t in body_ca for t in ('250 calls', '200 for the four input variants', '50 for the two deletion arms',
+                                         '249 calls are schema-valid', 'tab:call-accounting')))
         run('plot_gate_replay.py', '--root', res/'controlled-2026-09-26', '--out', tmp/'gate_replay.pdf')
         check('Gate replay figure regenerates and its counts match analysis.json', (tmp/'gate_replay.pdf').exists())
 
@@ -442,8 +443,8 @@ def main():
         check('Model-level format test: 5/6 JSON vs 2/6 logs (3 discordant, p=0.25); 0/6 docs added (5 discordant, p=0.0625); 3/6 neutral (p=0.50)',
               got_mlt == (5, 2, 3, 0, 0.25, 0, 5, 0.0625, 3, 0.5), str(got_mlt))
         check('Paper quotes the model-level format test with the exact two-sided McNemar label: p=0.25, p=0.0625, p=0.50',
-              all(t in (PAPER/'050-results.tex').read_text() for t in ('5/6 follow the runs', 'exact two-sided McNemar: $p=0.25$', 'p=0.0625', 'p=0.50'))
-              and all(t in (PAPER/'110-appendix.tex').read_text() for t in ('exact two-sided McNemar $p=0.25$', '$p=0.0625$')))
+              all(t in (PAPER/'050-results.tex').read_text() for t in ('5/6 follow the runs', 'exact two-sided McNemar: $p=0.25$'))
+              and all(t in (PAPER/'110-appendix.tex').read_text() for t in ('exact two-sided McNemar $p=0.25$', '$p=0.0625$', '$p=0.50$')))
         check('Six pre-registered probes are quoted at the same precision everywhere: abstract <=7.48% and body rho=7.48% (no 7.5% for the probe bound)',
               '7.48\\%' in (PAPER/'005-abstract.tex').read_text()
               and '\\rho=7.48\\%' in (PAPER/'050-results.tex').read_text()

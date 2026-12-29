@@ -127,6 +127,7 @@ GROUP_BY_DIR = {
     "blind-extension": "human-analysis",
     "nonauthor-kit-returns": "human-analysis",
     "claim-rate-ci": "human-analysis",
+    "reviewer-sensitivity": "human-analysis",
     "reliance-power": "human-analysis",
     "multiple-comparison": "human-analysis",
     "disagreement-audit": "human-analysis",

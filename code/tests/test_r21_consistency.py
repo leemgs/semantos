@@ -87,7 +87,7 @@ class R21ReviewResponseTests(unittest.TestCase):
         self.assertIn('27 blind-60, 12 Task B, 14 unseen', body)
         self.assertIn('lowest 408/432', body)
         self.assertIn('pooled 123/125 = 98.4\\%', body)
-        self.assertIn('agree with the gate on 34/38 and 25/26 unseen/Task B', body)
+        self.assertIn('agree with the gate on 34/38 and 33/37 unseen, and 25/26 each on Task B', body)
         self.assertIn('match the 21 rule checks 21/21 and 19/21', body)
         self.assertIn('Natural-text gate accuracy remains provisional', body)
         self.assertIn('strictest rung TP 20, FP 19', body)
@@ -115,11 +115,12 @@ class R21ReviewResponseTests(unittest.TestCase):
     def test_counterfactual_baseline_framing(self):
         body = _body()
         self.assertIn('counterfactual baseline', body)
-        self.assertIn('Proposition~\\ref{prop:epsilon} makes added value structurally zero',
+        self.assertIn('the held-out optimal selector leaves zero value (Proposition~\\ref{prop:epsilon})',
                       (PAPER / '010-introduction.tex').read_text())
         concl = (PAPER / '100-conclusion.tex').read_text()
-        self.assertIn('added nothing over the selector', concl)
-        self.assertIn('selector regret', concl)
+        self.assertIn('More informative selectors narrow apparent decision gains', concl)
+        self.assertIn('zero against all-retrieval controls', concl)
+        self.assertIn('Fixed-action regret', body)
 
     def test_moved_appendix_citations_carry_a_summary(self):
         body = _body()

@@ -212,3 +212,7 @@ here, including the fact-checkers AlignScore and MiniCheck, reach balanced
 accuracy 0.47–0.68 on the 93 evidence-based claims (92 scored; one partly wrong claim is excluded), even with all evidence as
 premise. Prompt and decoding robustness was tested only for hosted models and
 scored with automatic proxies; verified claim labels for those answers are open.
+
+### Retrospective reviewer sensitivity (no new model calls or human labels)
+
+Run `python3 code/evaluation/reviewer_sensitivity.py --check` (or `--write` to regenerate the summary). It verifies the locked evidence hash and held-out measurement hashes, selects four evidence-utilizing controls from the 32 retrieval runs and pooled table before reading held-out outcomes, and reports paired decision value against each. It also recomputes full-context, equal-model and cap-compliant-model estimates; and excludes the two documented stale-source IDs (48 and 53) as a sensitivity check. All original human return files are read only. Output: `code/evaluation/results/reviewer-sensitivity/summary.json`. The analysis is post-hoc and descriptive, not a new independent replication; fresh reblinding and length-matched generation would be needed to establish those effects.

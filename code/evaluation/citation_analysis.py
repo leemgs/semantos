@@ -13,6 +13,8 @@ import collections
 import json
 from pathlib import Path
 
+from citation_cluster_ci import MODELS
+
 HERE = Path(__file__).resolve().parent
 
 
@@ -47,9 +49,10 @@ def main():
     p.add_argument('--out', type=Path, help='write JSON here (default: stdout)')
     a = p.parse_args()
     per_model = {}
-    for path in sorted(a.results.glob('model-audit-*/records.json')):
-        if path.parent.name.startswith(('model-audit-fp-', 'model-audit-q8-')):
-            continue  # precision reruns of local models (Appendix H), not part of the main audit
+    for slug in MODELS:
+        # Freeze the same ten-model roster used by the cluster bootstrap.
+        # Exclude later K-EXAONE and precision reruns, even when their names match.
+        path = a.results / f'model-audit-{slug}' / 'records.json'
         result = analyze(json.loads(path.read_text()))
         if result['answers']:
             per_model[path.parent.name] = result

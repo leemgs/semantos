@@ -227,6 +227,7 @@ code/evaluation/results/reliance-run-local/Qwen2.5-7B/records.jsonl,reliance-fam
 code/evaluation/results/reliance-run-local/run_meta.json,reliance-family,json-object,,3171,9b810aa39bcfd57413f84077e32fef9a561987c8511af191b0caa5f88bad7720
 code/evaluation/results/reliance-run-local/summary.json,reliance-family,json-object,,1210,b59c05b4fd19abde5653a1394ff7ca8c890af82f42fde18e4cfbcab8093d872d
 code/evaluation/results/repair-consistency/summary.json,gate-analysis,json-object,,57562,4e316ea08aacff19597cbdf5b6fdae62727ff91ae8cc8696e9ef80d2eb3b20fe
+code/evaluation/results/reviewer-sensitivity/summary.json,human-analysis,json-object,,12586,7047c700fb5b79128532d1ae67b1a44e2c99f6d096cb503cf5bf96fc87c6d3a0
 code/evaluation/results/rho-def/summary.json,llm-reruns,json-object,,3381,95a7c5b36b7306de0956bb195d6ca91977028cfecb98aaa294365ca68bca9abb
 code/evaluation/results/rule-ablation/summary.json,gate-analysis,json-object,,31681,c1c17191119664ed13c7319ed3d526da55df65a8a51719053d7ee96bfcafc583
 code/evaluation/results/scope-power/summary.json,llm-reruns,json-object,,8912,39c885a51756ae11056279a2da6e918a8dd90c1e0222bd8b3f52f42eae1dafe1
