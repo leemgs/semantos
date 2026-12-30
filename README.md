@@ -12,6 +12,14 @@
 > abstract κ wording are now in the PDF. `paper/appendix_moved/appendix_moved.pdf`
 > is a legacy split kept for review convenience only; do not submit it
 > separately. See [paper/ACL_SUBMISSION.md](paper/ACL_SUBMISSION.md).
+>
+> **Provenance correction (2026-12-30):** the completed 60-item variant blind
+> sheet `paper/annotation-variant-blind/variant-blind-60-completed.csv` was
+> filled by an AI assistant (Claude, claude.ai chat, 2026-12-20) in the same
+> conversation that produced other AI-filled sheets. It is an **LLM (Claude)
+> check of the blinded sheet, not a human annotation**; the paper reports it
+> only as an LLM check and does not count it as human inter-rater agreement
+> or independent non-author validation.
 
 Code and data for *Cited but Not Correct: Auditing Decisions, Citations
 and Claims in Evidence-Grounded LLM Advice* (ACL 2027 submission, anonymous
@@ -200,8 +208,8 @@ provenance, one independent non-author response to the 86-item kit, 86/86 items)
   (11/216 -> 0; TPR 100%, FPR 0%, kappa 1.00) with nested leave-one-source-out
   (6 folds) and leave-one-template-out (27 folds) selecting theta=0 on every
   fold (out-of-fold 216/216, 0 FP); lexical router AUROC 0.972 (char cosine),
-  sweep theta=0.5 TPR 99.1%/FPR 1.9%; on human-labelled rationales the layer
-  alone matches 54/60 blind (kappa 0.80, 3 abstain), 26/27 Task B, 33/38
+  sweep theta=0.5 TPR 99.1%/FPR 1.9%; on labelled rationales the layer
+  alone matches 54/60 blind (LLM-checked; kappa 0.80, 3 abstain), 26/27 Task B, 33/38
   unseen and the two-tier router equals the literal gate (57/60, 26/27,
   32/38). `code/evaluation/results/gate-paraphrase/summary.json`, Table 7 and
   Appendix Y (Tables 65-66).
@@ -234,8 +242,8 @@ provenance, one independent non-author response to the 86-item kit, 86/86 items)
   complete/incomplete 66.7% each, duplicate texts mixed 2/2 for the second
   reading vs 0/2 for the first). `code/evaluation/gate_baseline_audit.py`
   scores trivial number-only and keyword-only checkers and token-Jaccard
-  overlap against the frozen gate on stress-432 and the three human-labelled
-  sets. New Appendix X (Tables 58-60); body adds two short pointers; tests in
+  overlap against the frozen gate on stress-432 and the three labelled
+  sets (blind-60 LLM-checked; Task B and unseen human). New Appendix X (Tables 58-60); body adds two short pointers; tests in
   `code/tests/test_disagreement_audit.py` and `test_gate_baseline_audit.py`.
   No new model call, label or human response was created.
 
@@ -303,10 +311,10 @@ provenance, one independent non-author response to the 86-item kit, 86/86 items)
   frequencies, false comparisons and one-sided citation lists. Each flag
   carries an exact-span replacement (applied right to left and re-checked);
   explanations with an ungroundable number are blocked instead. On the 60
-  blind human labels the gate agrees on 57/60 (TP 30, FP 3, FN 0, TN 27,
+  blind LLM-checked labels (Claude, not human annotation) the gate agrees on 57/60 (TP 30, FP 3, FN 0, TN 27,
   κ = 0.90), against 66.7% (κ = 0.33) for the automatic proxy and 80.0%
   (κ = 0.60) for the Gemini-3.1-Flash-Lite judge. The 27 explanations it
-  passes carry 0 blind misstatements (95% Wilson upper bound 12.5%) against
+  passes carry 0 LLM-flagged misstatements (95% Wilson upper bound 12.5%) against
   50.0% overall. It flags exactly the 25 of 27 full-context explanations with
   a verified misstated claim (κ = 1.00), flags 181 of 330 variant explanations
   (179 repaired clean, 2 blocked; 245/245 one-sided citation lists cleared),
@@ -321,8 +329,8 @@ provenance, one independent non-author response to the 86-item kit, 86/86 items)
   Results: [code/evaluation/results/verifier-gate/summary.json](code/evaluation/results/verifier-gate/summary.json),
   [held-out](code/evaluation/results/verifier-gate-heldout/summary.json),
   [270-variant audit](code/evaluation/results/verifier-gate-audit/summary.json).
-- **Blind human audit of variant explanations.** The 60-item stratified sample
-  of the 330 variant explanations was labeled blind: 30/60 explanations
+- **LLM (Claude) check of variant explanations (not human annotation).** The 60-item stratified sample
+  of the 330 variant explanations was filled by an AI assistant (Claude, claude.ai chat, 2026-12-20) as an LLM check of the blinded sheet: 30/60 explanations
   misstated the evidence (50.0%, Wilson 37.7–62.3%; post-stratified 50.4%).
   Agreement with the automatic proxy is 66.7% (κ = 0.33) and with
   Gemini-3.1-Flash-Lite 80.0% (κ = 0.60). See
@@ -387,7 +395,7 @@ make release    # anonymous supplementary release via scripts/make_anonymous_rel
 | [Verifier gate](code/evaluation/results/verifier-gate/summary.json) | Deterministic claim-to-evidence gate: blind-label agreement, repair and abstain counts on the 330 variants and the 50 main answers |
 | [Held-out gate](code/evaluation/results/verifier-gate-heldout/summary.json) | Frozen-rule out-of-sample evaluation: SQLite Task B independent blind labels (26/27), kernel instances, added hosts, controls and assigned-decision template (431 answers) |
 | [270-variant audit](code/evaluation/results/verifier-gate-audit/summary.json) | Atomic-claim audit of the 270 non-blind explanations: rule flags, decimal checks, repair fidelity and outside-grammar candidates |
-| [Blind variant audit](paper/annotation-variant-blind/RESULTS.md) | 60-item blind human audit of variant explanations (sheet, key, guidelines and results) |
+| [Blind variant audit](paper/annotation-variant-blind/RESULTS.md) | 60-item blind LLM (Claude) check of variant explanations (not human annotation; sheet, key, guidelines and results) |
 | [Blind extension audit](paper/annotation-blind-extension/RESULTS.md) | Second blind reading (27 Task B + 38 unseen items, IAA) and 28-pair reader evaluation of repaired explanations (sheets, key, results) |
 | [Database task](code/evaluation/results/domain-sqlite/) | SQLite synchronous × journal mode task: measured runs, answers and explanations |
 | [scripts/](scripts/) | Dataset audit (`audit_semantos_data.py`), PDF anonymity check (`check_pdf_anonymity.py`), reference check and anonymous-release builder |

@@ -85,4 +85,4 @@ Deterministic keyword classes over the annotator's quoted text (not verified err
 
 ## Scope
 
-One blind annotator labeled a stratified sample of 60 of the 330 distinct explanations behind the 358 proxy-scored answers; the Wilson interval treats the 60 explanations as independent although hosted models repeat claims across seeds. Labels are explanation-level (any misstatement), not claim-level.
+The blinded 60-item sheet was filled by an LLM (Claude) check on 2026-12-20, not by a human annotator; the Wilson interval treats the 60 explanations as independent although hosted models repeat claims across seeds. Labels are explanation-level (any misstatement), not claim-level.

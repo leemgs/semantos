@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Score the completed 60-item blind human annotation of the variant explanations.
+"""Score the completed 60-item blind LLM (Claude) check of the variant explanations.
 
 Reads the returned annotator sheet
 (`paper/annotation-variant-blind/variant-blind-60-completed.csv`) and the private
@@ -243,7 +243,7 @@ def render_tex(res):
     lines = [r'\begin{tabular}{@{}lrrrr@{}}', r'\toprule',
              r'Stratum / reference & $n$ & Misst./agree & Rate / $\kappa$ & 95\% CI / TP/FP/FN/TN \\',
              r'\midrule',
-             r'\multicolumn{5}{@{}l}{\textit{A. Blind human labels (misstated = yes)}} \\']
+             r'\multicolumn{5}{@{}l}{\textit{A. LLM (Claude) labels (misstated = yes)}} \\']
     src = res['by_source']
     for k in SOURCE_ORDER:
         b = src[k]
@@ -262,7 +262,7 @@ def render_tex(res):
     lines.append(r'\midrule')
     lines.append(f"\\textbf{{All items}} & {s['n']} & {s['positive']} & {_pct(s['rate'])} & {_ci(s['wilson'])} \\\\")
     lines.append(r'\midrule')
-    lines.append(r'\multicolumn{5}{@{}l}{\textit{B. Agreement with the blind human labels}} \\')
+    lines.append(r'\multicolumn{5}{@{}l}{\textit{B. Agreement with the LLM (Claude) labels}} \\')
     names = {'proxy': 'Automatic proxy'}
     for j in res['comparisons']:
         if j != 'proxy':
@@ -372,8 +372,8 @@ def render_md(res, rows, key_by):
     out.append('')
     out.append('## Scope')
     out.append('')
-    out.append('One blind annotator labeled a stratified sample of 60 of the 330 distinct explanations behind the 358 '
-               'proxy-scored answers; the Wilson interval treats the 60 explanations as independent although hosted '
+    out.append('The blinded 60-item sheet was filled by an LLM (Claude) check on 2026-12-20, not by a human '
+               'annotator; the Wilson interval treats the 60 explanations as independent although hosted '
                'models repeat claims across seeds. Labels are explanation-level (any misstatement), not claim-level.')
     return '\n'.join(out) + '\n'
 
@@ -442,7 +442,7 @@ def score(sheet, key):
         })
 
     return {
-        'purpose': 'score the completed 60-item blind human annotation of the variant explanations',
+        'purpose': 'score the completed 60-item blind LLM (Claude) check of the variant explanations (not human annotation)',
         'sheet': Path(sheet).name,
         'key': Path(key).name,
         'sheet_sha256': _sha(sheet),

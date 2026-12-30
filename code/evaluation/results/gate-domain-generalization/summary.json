@@ -2,7 +2,7 @@
   "frozen": {
     "verifier_gate_sha256": "effa9baed9b4b83504eedc2f5989caa2fceab5879a672648bedb334e010bda6d",
     "paraphrase_gate_sha256": "81693330fd4e1d2ac88f921b9d0963c4774a5a73881db9d3aa8a9043172d4f65",
-    "gate_stress_audit_sha256": "b450147a66529351931a0446e101565355aedfef8f5ecf9e4883b0fd1922e62a",
+    "gate_stress_audit_sha256": "a256df1cb8f7bc212313c78d683e0d4f7178c74a347c1267938b116ab8629cb5",
     "verifier_gate_sha256_after": "effa9baed9b4b83504eedc2f5989caa2fceab5879a672648bedb334e010bda6d",
     "unchanged": true
   },

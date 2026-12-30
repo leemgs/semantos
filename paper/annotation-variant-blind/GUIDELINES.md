@@ -66,5 +66,10 @@ item, automatic-proxy flag and the four LLM-judge flags; it is not part of the a
     python3 code/evaluation/prepare_variant_blind_sample.py score \
         --sheet variant-blind-60.csv --key variant-blind-60-key.json --out scores.json
 
-reports Cohen's kappa of the human labels against the automatic proxy flag and against each
+reports Cohen's kappa of the LLM labels against the automatic proxy flag and against each
 LLM judge (on the items that judge scored), with agreement and confusion counts.
+
+> Provenance note (2026-12-30): `variant-blind-60-completed.csv` was filled by an
+> AI assistant (Claude, claude.ai chat, 2026-12-20) as an **LLM check of the
+> blinded sheet, not a human annotation**. Do not cite its labels as human
+> annotation or human inter-rater agreement.

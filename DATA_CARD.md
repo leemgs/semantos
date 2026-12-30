@@ -29,7 +29,7 @@ label unless a committed sheet records it.
 | Audited explanation claims / misstated (paper definition) | **97 / 41** (41/97) | `corpora.claim_labels.claims` / `misstated` |
 | SQLite domain measured runs / LLM records (valid) | **120 / 65** (57 valid) | `corpora.sqlite_domain` |
 | Optimizer-baseline replayed runs | **16,000** | `corpora.optimizer_baselines.runs_json_rows` |
-| Blind human sheets committed | variant sample 60 (30 yes/30 no); extension 65 + 28; Round-3 SQLite 27 | `corpora.blind_sheets` |
+| Blind sheets committed | variant sample 60 (30 yes/30 no; LLM/Claude check, not human annotation); extension 65 + 28; Round-3 SQLite 27 | `corpora.blind_sheets` |
 | Independent non-author responses to the 86-item kit | **2** (86/86 items answered each) | `corpora.human_eval_kit.responses_collected` / `items_answered` |
 | Reliance power: non-estimable models / total; power at five seeds | **5 of 10**; **0%** (min attainable p 0.0625) | `corpora.reliance_power` |
 | R6 second-host SQLite measurements (W10/W100 explore 320 runs; Phase 2 120 runs), the R6-reliance family (84 templates, 10,080 runs) and the open-weight 3A audit (30 calls: 3 models x 2 variants x 5 seeds) | **320 / 120 / 10,080** runs; **30** calls | `results/conflict-h2-explore`, `results/conflict-phase2`, `results/reliance-family`, `results/conflict-models-local` |
@@ -192,9 +192,11 @@ directories (`model-audit-fp-llama3.1-8b`, `model-audit-fp-phi-4`,
   `paper/fourth-annotator-labels.csv` (97 rows each; misstated 37, 38 and 35).
 * **`paper/annotation-variant-blind/`** — 60-item stratified blind sample of
   variant explanations (`variant-blind-60.csv` blank, `variant-blind-60-completed.csv`
-  60 rows with **30 yes / 30 no**, `variant-blind-60-key.json`). The paper
-  reports this as a blind reading by one annotator (author/non-author status is
-  not recorded in the released files).
+  60 rows with **30 yes / 30 no**, `variant-blind-60-key.json`). The completed
+  sheet was filled by an AI assistant (Claude, claude.ai chat, 2026-12-20) as
+  an **LLM check of the blinded sheet, not a human annotation**; the paper
+  reports it only as an LLM check and does not count it as human inter-rater
+  agreement or independent non-author validation.
 * **`paper/annotation-blind-extension/`** — an author's blind second reading:
   `sheet1_oos_and_iaa_completed.csv` (65 rows: 27 SQLite Task B + 38 unseen)
   and `sheet2_reader_eval_completed.csv` (28 repaired/original pairs), with

@@ -999,7 +999,7 @@ def write_tex(res, path, stats_path=None):
         out = [
             r'\begin{tabular}{@{}lrrrrrr@{}}',
             r'\toprule',
-            r'\textbf{Human-labelled set} & $n$ & Acc.\ [95\% CI] & TPR [CI] & FPR [CI] & $F_1$ & $\kappa$ \\',
+            r'\textbf{Labelled set (LLM / human)} & $n$ & Acc.\ [95\% CI] & TPR [CI] & FPR [CI] & $F_1$ & $\kappa$ \\',
             r'\midrule',
         ]
         for label, k, stratum in rows:

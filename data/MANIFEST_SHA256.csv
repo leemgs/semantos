@@ -63,7 +63,7 @@ code/evaluation/results/evidence-instances/records.jsonl,llm-reruns,jsonl,90,643
 code/evaluation/results/evidence-instances/summary.json,llm-reruns,json-object,,36424,499cc891708ef48fd17266295a7797581477ca50394a4de14b83cd10a54b84e0
 code/evaluation/results/gate-baselines/summary.json,gate-analysis,json-object,,4468,da23e6acfb6533419e3403d9c067964f6e05235b6fda2b3bcae83f6b5df9183a
 code/evaluation/results/gate-domain-generalization/evidence.json,gate-analysis,json-object,,26752,fa98e14668d62b8f9874cf4780270645296646d46083ca3395f6437ffd46380c
-code/evaluation/results/gate-domain-generalization/summary.json,gate-analysis,json-object,,171117,602f821a7fc2ef2c8cc4c7ef088245c86153d57e9e00376ea30cf672f59f029b
+code/evaluation/results/gate-domain-generalization/summary.json,gate-analysis,json-object,,171117,a292b73bfcb5e9513fbe01c1199371f744e433744b87a532bbbcc29f4fe5d163
 code/evaluation/results/gate-modes/summary.json,gate-analysis,json-object,,47849,7f68bf1579d1c59c5dec0ac98cacf11366c1e72bd35e778e3c3d3266bfe6869d
 code/evaluation/results/gate-natural-doc-probe/items.json,gate-analysis,json-object,,40289,4074a2ff4a01319eccf835a8db16c7eaa906c63cc0859bbf75b8ff58c7d25452
 code/evaluation/results/gate-natural-doc-probe/summary.json,gate-analysis,json-object,,51033,f48c785c3efc3e24691effddd19ca33975cede29f5b9d497f50418659a56786f
@@ -177,7 +177,7 @@ code/evaluation/results/model-audit-summary/promise-audit.json,llm-audit,json-ob
 code/evaluation/results/model-audit-summary/scale-family.json,llm-audit,json-object,,6873,85d403bf94afe3e741f5c2fdb8d4cb235466ba65408b2b0c2ccdf6abea4db2ed
 code/evaluation/results/model-audit-summary/success-contrast.json,llm-audit,json-object,,9702,f08db021142c627324989cf6367ba6bd3338bfa46e175d6c80af28f58e1dc592
 code/evaluation/results/model-audit-summary/summary.json,llm-audit,json-array,10,71316,f5f050b17f781ee468f157d2c881c5eb81c0855c8ec2ac8c5ca70a1009535f9d
-code/evaluation/results/model-audit-summary/variant-blind.json,llm-audit,json-object,,23251,f8b474af4d0c639b47d90c0ae27a6b9e806eb92847485a7070855f388b139ec4
+code/evaluation/results/model-audit-summary/variant-blind.json,llm-audit,json-object,,23276,0d5a2634dabcf90b3ea51fdec55e237277bf4200d4f1fd4390c6e24a6b606ca5
 code/evaluation/results/model-crosscheck/judge-failure.json,llm-crosscheck,json-object,,5467,5c7cd3390e5942ccdfbfaf6aaefb3265125ca29fced88182eb3d8b32000c7274
 code/evaluation/results/model-crosscheck/plan-abandoned-free-v1.json,llm-crosscheck,json-object,,7769,e45a7d696fbd1fb6dbcad3332836f0dbf222f5f72469a550bcf8bb95b4c653e9
 code/evaluation/results/model-crosscheck/plan-abandoned-free-v2.json,llm-crosscheck,json-object,,8253,f8d8c134096ff5410d83d5519107af13406b10747e8b019bc271f3891ae6ab3a

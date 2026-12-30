@@ -257,7 +257,7 @@ def headline_numbers_tex(res):
     row('Constructed 432-statement benchmark (literal gate)',
         f"TPR {100 * b60['tpr']:.1f}\\% / FPR {100 * b60['fpr']:.1f}\\% ({bc['tp']}/{bc['fp']}/{bc['fn']}/{bc['tn']})",
         r'Table~\ref{tab:gate-stress}')
-    row('Blind 60 (human labels)',
+    row('Blind 60 (LLM-checked, not human)',
         f"{con['tp'] + con['tn']}/60; $\\kappa$ {bg['kappa']:.2f} (TP {con['tp']}, FP {con['fp']}, FN {con['fn']}, TN {con['tn']})",
         r'Table~\ref{tab:gate}')
     row('SQLite Task B 27 / unseen 38',

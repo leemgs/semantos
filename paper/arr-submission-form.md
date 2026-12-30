@@ -11,7 +11,7 @@ Cited but Not Correct: Auditing Decisions, Citations and Claims in Evidence-Grou
 
 ## Abstract (≤200 words, plain text; synced with `paper/005-abstract.tex`)
 
-We audit ten LLMs on a four-label kernel task with a non-LLM selector, matched deletion and exact claim checks. With evidence 45/50 calls (26/27 distinct answers) choose the optimum; all cite schema-valid IDs, but 252/260 cited runs favor the chosen label. Full-context misstatements affect 32/77 claims (blind non-author majority 27/77); across variants and labelings, 22–41/97. On the held-out-optimal grid (ρ=0), zero added value is a tautological ceiling by construction, not an empirical finding. After six failed probes (≤7.48%), a post-failure pre-locked amendment yields 1/24 second-host candidates (W100-j7) at 21.6% table-selector regret; open-weight models gain +17.0%, K-EXAONE +10.2%. Against retrieval-mean controls, gains are +3.9% (95% CI −6.0 to +13.8, crossing zero) and zero (exploratory, 5 answers/model, no labels). Reliance is inconclusive: five non-estimable models, 0% power, an 84-template substitute failing the pre-registered rule. A claim-graph layer closes the constructed paraphrase gap (0/24 to 24/24; 11/216 over-flags to zero), but natural-rationale agreement is provisional. Two supplementary non-author returns agree with the gate on 34/38 and 33/37 unseen explanations (gate κ=0.77 each; between-return κ=0.82).
+We audit ten LLMs on a single-host, four-label kernel task with an equally informed non-LLM selector, matched deletion and exact claim checks. With evidence, 45/50 calls (26/27 distinct answers) choose the optimum and all cite schema-valid IDs, but 252/260 cited runs favor the chosen label. Full-context misstatements affect 32/77 claims (27/77 by blind non-author majority); across label definitions, 22–41/97. On the held-out-optimal grid (ρ=0), zero added value is a tautological ceiling by construction, not an empirical finding. Reliance is inconclusive: five models non-estimable, 0% power, an 84-template substitute failing the pre-registered rule. In an exploratory, post-hoc second-host regime (1/24 candidates after six failed pre-registered probes), departures exceed the two-block table but not an equally informed retrieval-mean control: +3.9% (95% CI −6.0 to +13.8, crossing zero). A claim-graph layer closes the constructed paraphrase gap (0/24 to 24/24; 11/216 over-flags to zero), though natural-rationale agreement is provisional. Two supplementary non-author returns agree with the gate on 34/38 and 33/37 unseen explanations (gate κ=0.77 each; between-return κ=0.82).
 
 ## TL;DR
 
@@ -67,7 +67,13 @@ appendix).
 The ARR form asks only about earlier ARR submissions. The work was previously
 submitted to AAAI-27 under a different, systems-oriented framing; ARR does not
 require reporting submissions to non-ARR venues. **[Author check]** Check the
-current cycle's call for papers in case it asks about this.
+current cycle's call for papers in case it asks about this. **AAAI-27
+dual-submission check status (2026-12-30):** the ARR #410 record links the
+AAAI-27 OpenReview forum `VpqIKVYuDM` as an existing preprint, and that forum
+still appears on the author's OpenReview profile; no withdrawal or decision
+confirmation is stored in this repository. Before submitting, confirm that
+the AAAI-27 submission is no longer under review (withdrawn or decided), since
+concurrent formal review of the same manuscript would be a dual submission.
 
 ## Software / data upload
 

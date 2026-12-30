@@ -536,9 +536,9 @@ superlatives, significance words, universal quantifiers/frequencies and false
 carries a exact-span replacement (range endpoints, measured block count, unit,
 table value, comparison or an added competitor run); replacements are applied
 right to left and re-checked, and explanations whose unsupported number cannot
-be grounded are blocked instead.  `evaluate` reports agreement with the 60
-blind human labels (33 flagged, TP 30 / FP 3 / FN 0 / TN 27, kappa 0.90; the
-27 passed items carry 0 human misstatements, 95% Wilson upper bound 12.5%),
+be grounded are blocked instead.  `evaluate` reports agreement with the 60 blind LLM (Claude) labels (not human
+annotation; 33 flagged, TP 30 / FP 3 / FN 0 / TN 27, kappa 0.90; the
+27 passed items carry 0 LLM-flagged misstatements, 95% Wilson upper bound 12.5%),
 exactness on the 27 full-context explanations (25/25 flagged), the 330 variant
 explanations (181 flagged, 179 repaired clean, 2 blocked; 245 one-sided
 citation lists repaired) and the 50 main answers (47 flagged explanations
@@ -575,7 +575,7 @@ unrepairable ones, while abstain/flag-only mode serves only the gate-passed
 rationales unedited and withholds flagged ones for review.  It reports the
 shared detection operating point (recall, PPV, false-flag rate, F1, with Wilson
 and Clopper-Pearson 95% intervals), coverage and served-item risk with exact
-risk bounds on the blind 60, SQLite Task B (first and second blind readings),
+risk bounds on the blind 60 (LLM-checked, Claude; not human annotation), SQLite Task B (first and second blind readings),
 unseen 38, the 27 verified full-context explanations and the 432-statement
 stress benchmark, plus operational coverage on 853 unique natural explanations
 and 432 constructed statements.  Outputs: `results/gate-modes/summary.json`,

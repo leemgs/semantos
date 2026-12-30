@@ -507,6 +507,11 @@ remains open (see `paper/author-verification.md`).
 
 ## Update 2026-12-20 (third pass): completed 60-item blind variant-explanation audit
 
+> **Provenance correction (2026-12-30):** `variant-blind-60-completed.csv` was
+> filled by an AI assistant (Claude, claude.ai chat, 2026-12-20), not by a human
+> annotator. The paper now reports it only as an LLM (Claude) check of the
+> blinded sheet, not as human annotation or human inter-rater agreement.
+
 `paper/annotation-variant-blind/variant-blind-60-completed.csv` was returned and
 scored by `score_variant_blind.py`: 60/60 labeled (30 yes, 30 no), 30 of 60
 misstated (50.0%, Wilson 37.7–62.3%, post-stratified 50.4%). Agreement with the

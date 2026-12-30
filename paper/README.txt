@@ -11,6 +11,13 @@ between-return kappa=0.82). appendix_moved/ is a legacy review-convenience
 split: do not submit appendix_moved.pdf separately (pdflatex was not installed;
 tectonic was used).
 
+NOTE (2026-12-30, provenance): the completed 60-item variant blind sheet
+paper/annotation-variant-blind/variant-blind-60-completed.csv was filled by an
+AI assistant (Claude, claude.ai chat, 2026-12-20), not by a human annotator.
+The paper reports it only as an LLM (Claude) check of the blinded sheet, not
+human annotation or human inter-rater agreement. Changelog entries below that
+call it a "blind human audit" or "one blind annotator" are superseded.
+
 NOTE (2026-12-28, R25): the 86-item non-author kit has received one
 independent non-author response (86/86 items; returned sheets in
 paper/annotation-nonauthor-kit/, scored by
@@ -242,8 +249,8 @@ Success-boundary contrast and blind variant-explanation sheet (2026-12-20, secon
   Kernel relabel I2: the default-looking name s50000_aall is the true slowest
   setting (+631.2 +/- 182.7% at 5 ms, +699.0 +/- 206.4% at 8 ms); the LLM
   picks the relabelled best 30/30 with 152/152 chosen-run citations.
-- Blind human-annotation sheet for the 358 proxy-scored explanations
-  (prepare_variant_blind_sample.py export -> paper/annotation-variant-blind/):
+- Blind LLM (Claude) check sheet for the 358 proxy-scored explanations (not human annotation;
+  prepare_variant_blind_sample.py export -> paper/annotation-variant-blind/):
   deterministic stratified sample of 60 distinct explanations (prompt
   robustness 26, mitigation 15, text evidence 15, no-preference 4; 18
   proxy-flagged, 42 clean); annotator sheet variant-blind-60.csv has only
@@ -261,7 +268,7 @@ Success-boundary contrast and blind variant-explanation sheet (2026-12-20, secon
 
 Completed 60-item blind variant-explanation audit (2026-12-20, third pass)
 ---------------------------------------------------------------------------
-- Appendix S.1 (blind human audit; Table 37; `score_variant_blind.py` ->
+- Appendix S.1 (LLM (Claude) check, not human annotation; Table 37; `score_variant_blind.py` ->
   results/model-audit-summary/variant-blind.json, variant-blind.tex,
   annotation-variant-blind/RESULTS.md; completed sheet
   paper/annotation-variant-blind/variant-blind-60-completed.csv): all 60 rows

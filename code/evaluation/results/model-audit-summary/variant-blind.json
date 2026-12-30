@@ -1,5 +1,5 @@
 {
-  "purpose": "score the completed 60-item blind human annotation of the variant explanations",
+  "purpose": "score the completed 60-item blind LLM (Claude) check of the variant explanations (not human annotation)",
   "sheet": "variant-blind-60-completed.csv",
   "key": "variant-blind-60-key.json",
   "sheet_sha256": "5a9eb63469a434e71bcd3ba22894db236b2b004c4bd106863da9045d8868c9e1",

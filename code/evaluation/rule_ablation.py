@@ -362,7 +362,7 @@ def write_tex(out, path):
     # ---- Panel B: blind 60 (rule variants) ----
     L.append('\\begin{tabular}{@{}lrrrrrrrr@{}}')
     L.append('\\toprule')
-    L.append('Blind 60 rule variant (30 human pos.) & TP/FP/FN/TN & PPV & Rec. & $F_1$ & $\\kappa$ & $\\Delta$TP & $\\Delta$FP & McNemar $p$ \\\\')
+    L.append('Blind 60 rule variant (30 LLM-checked pos.) & TP/FP/FN/TN & PPV & Rec. & $F_1$ & $\\kappa$ & $\\Delta$TP & $\\Delta$FP & McNemar $p$ \\\\')
     L.append('\\midrule')
     bn = [('gate_primary', 'Frozen gate'), ('relax_quantifier_tol2', 'Quantifier tol 2 (8/10)'),
           ('drop_quantifier', 'Drop quantifier rule'), ('drop_significance', 'Drop significance rule'),

@@ -1,5 +1,12 @@
 # Author verification sheet: AI-assisted readings (Appendices J and K)
 
+> **Provenance correction (2026-12-30):** the completed 60-item variant blind
+> sheet `paper/annotation-variant-blind/variant-blind-60-completed.csv` was
+> filled by an AI assistant (Claude, claude.ai chat, 2026-12-20), not by a human
+> annotator. Earlier entries below that call it a "blind human audit" or "one
+> blind annotator" are superseded: the paper now reports it only as an LLM
+> (Claude) check, not human annotation or human inter-rater agreement.
+
 **Status: verified by an author on 2026-10-28; all 20 items confirmed.** The
 paper now states that an author verified these readings.
 
@@ -262,8 +269,8 @@ anonymity clean).
 - [X] Qualitative quote forms: 17 universal/frequency, 11 significance without
       test, 5 decimal ranges, 3 table/source/unit, 2 truncated.
 - [ ] Author sign-off of the new appendix wording and of the annotator
-      description ("one blind annotator"; no non-author or consent claim was
-      added for this sheet).
+      description (superseded 2026-12-30: the sheet is an LLM (Claude) check,
+      not a human annotator; no non-author or consent claim applies).
 
 ## Second blind reading, unseen 106 sample and reader evaluation (2026-12-22, fourth pass)
 
