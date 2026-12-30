@@ -1,5 +1,14 @@
 # Rebuttal preparation (internal; not part of the submission)
 
+> **Provenance note (2026-12-30, authoritative; supersedes earlier entries):**
+> the 60-item variant sheet is an **LLM (Claude) check, not human annotation**;
+> the 97-claim panel has three blind annotators who are not authors (non-author
+> status rests on the authors' confirmation; no independent identity audit);
+> the 86-item kit has two returned responses from self-identified non-author
+> volunteers (R1 about 42 minutes after dispatch, R2 the next day; identities
+> and workflow unrecorded), a supplementary two-rater check only. The author's
+> blind readings are not independent non-author validation.
+
 Likely reviewer concerns and answers grounded in the paper and its data. Each
 answer points to where the evidence is, so it can be adapted to the actual
 reviews. Keep rebuttals factual: concede what the paper concedes in its

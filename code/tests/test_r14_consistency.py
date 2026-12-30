@@ -163,8 +163,8 @@ class CoPrimaryAndInterpretationTests(unittest.TestCase):
         ab = (PAPER / '005-abstract.tex').read_text()
         body = _body()
         app = (PAPER / '110-appendix.tex').read_text()
-        self.assertIn('blind non-author majority 36/97', ab)
-        self.assertIn('45/50 calls; 26/27 distinct answers', ab)
+        self.assertIn('27/77 by blind non-author majority', ab)
+        self.assertIn('45/50 calls (26/27 distinct answers)', ab)
         self.assertIn('non-author majority 36/97, co-primary', body)
         self.assertIn('as a co-primary estimate alongside the verified 41/97', app)
 
@@ -174,7 +174,7 @@ class CoPrimaryAndInterpretationTests(unittest.TestCase):
         app = (PAPER / '110-appendix.tex').read_text()
         self.assertIn('three blind annotators agreed with the verified labels ($\\kappa=0.92$, $0.86$, $0.89$; 7-label $\\kappa$, Table~\\ref{tab:disagreement-panel})', proto)
         self.assertIn('agreement with the verified labels $\\kappa=0.92$, $0.86$, $0.89$', body)
-        self.assertIn('the estimable five are a citing-behaviour-selected, non-random subset', body)
+        self.assertIn('the estimable five are a citing-behaviour-selected subset', body)
         self.assertIn('between 1/10 and 6/10', app)
 
     def test_abstract_within_200_words(self):
@@ -188,10 +188,9 @@ class ScopeTheoryTransparencyTests(unittest.TestCase):
         body = _body()
         self.assertIn('Single-Host Kernel Task', title)
         self.assertIn('single-host, four-label kernel task', ab)
-        self.assertIn('one candidate; 5 answers per model', ab)
-        self.assertIn('on this single-host, four-label kernel task', body)
-        self.assertIn('one candidate qualifies (W100-j7; five full-evidence answers per model, 3$\\times$5 open-weight and K-EXAONE 5)', body)
-        self.assertIn('one qualifying candidate, five answers per model', body)
+        self.assertIn('1/24 candidates after six failed pre-registered probes', ab)
+        self.assertIn('On this single-host, four-label kernel task', body)
+        self.assertIn('one qualifies (W100-j7; five full-evidence answers per model: 3$\\times$5 open-weight, K-EXAONE 5)', body)
 
     def test_forward_citation_removed(self):
         intro = (PAPER / '010-introduction.tex').read_text()
@@ -229,7 +228,8 @@ class ScopeTheoryTransparencyTests(unittest.TestCase):
     def test_ethics_transparency(self):
         body = _body()
         self.assertIn('All three non-author annotators were unpaid volunteers (fellow researchers)', body)
-        self.assertIn('We report that status as unrecorded rather than inferring it', body)
+        self.assertIn("their non-author status rests on the authors' confirmation, not an independent identity audit", body)
+        self.assertIn('identities, qualifications and working process were not recorded or verified', body)
         self.assertIn('not relicensed beyond them', body)
 
 

@@ -15,7 +15,8 @@ What it computes from the committed files only:
   counts (8,000 wake-up events, 9,600 kernel events, 3,000 local operations,
   120 SQLite runs, 250 main-audit LLM calls / 249 valid, 97 audited claims,
   blind-sheet row counts), the status of the frozen 86-item non-author kit
-  (one returned non-author response, 86/86 items; returned sheets and a
+  (two returned responses from self-identified non-author volunteers, 86/86
+  items each; returned sheets and a
   label-only prior join committed, blinded templates not committed), the
   reliance-power summary (5/10 non-estimable, 0% power at five seeds) and the
   model/snapshot provenance (local GGUF SHA-256 hashes vs hosted API model ids
@@ -548,7 +549,7 @@ def _human_eval_kit(root: Path) -> dict:
     multi_path = root / "code/evaluation/results/nonauthor-kit-multi/summary.json"
     multi = _json(multi_path) if multi_path.is_file() else None
     appendix = (root / "paper/110-appendix.tex").read_text(encoding="utf-8")
-    paper_states_single_return = "two independent non-author responses" in appendix
+    paper_states_single_return = "two returned responses from self-identified non-author volunteers" in appendix
     filled = 0
     if summary:
         comp = summary["validation"]["completion"]
@@ -571,7 +572,8 @@ def _human_eval_kit(root: Path) -> dict:
             "The frozen 86-item three-sheet blind kit is still stored locally by "
             "the authors and its blinded templates are not bundled in this "
             "repository (Appendix V lists their archival SHA-256 checksums). "
-            "Two independent non-author responses were returned (R1 on 2026-12-28, "
+            "Two responses were returned from self-identified non-author volunteers "
+            "(R1 on 2026-12-28, "
             "R2 on 2026-12-29; 86/86 items each); their six returned sheets are "
             "committed byte-identically with a label-only prior join under "
             "paper/annotation-nonauthor-kit/."
@@ -818,7 +820,7 @@ def check(root: Path = ROOT) -> tuple[bool, str]:
     if kit["validation_errors"] != 0:
         problems.append(f"86-item kit validation_errors = {kit['validation_errors']} (expected 0)")
     if not kit["paper_appendix_states_single_return"]:
-        problems.append("paper appendix does not state the two returned non-author responses")
+        problems.append("paper appendix does not state the two self-identified non-author kit responses")
 
     ok = not problems
     lines = []
@@ -849,7 +851,7 @@ def check(root: Path = ROOT) -> tuple[bool, str]:
             f"/{c['reliance_power']['models']} power_at_n5_all_zero={c['reliance_power']['power_at_n5_all_zero']}"
         )
         lines.append(
-            f"  independent non-author responses to the 86-item kit = {c['human_eval_kit']['responses_collected']} "
+            f"  returned responses to the 86-item kit (self-identified non-author) = {c['human_eval_kit']['responses_collected']} "
             f"({c['human_eval_kit']['items_answered']}/86 items)"
         )
     else:

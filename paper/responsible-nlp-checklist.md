@@ -1,37 +1,75 @@
 # ARR Responsible NLP Checklist — draft answers
 
 Draft for the ACL 2027 (ARR) submission *Cited but Not Correct: Auditing
-Decisions, Citations and Claims in Evidence-Grounded LLM Advice*.
-Section numbers refer to the current `paper/main.pdf`:
+Decisions, Citations and Claims in Evidence-Grounded LLM Advice on a
+Single-Host Kernel Task*. Section numbers refer to the current `paper/main.pdf`:
 §1 Introduction, §2 Related Work, §3 Testbed, §4 Audit Protocol,
 §5 Results (§5.1 decisions, §5.2 citations, §5.3 explanations, §5.4 reliance,
-§5.5 generality: further evidence instances and the SQLite domain), §6 Discussion,
-§7 Conclusion, Limitations, Ethical considerations,
-Appendix A (testbed details, rank gate and its evaluation under shift),
+§5.5 regime boundary across evidence, tasks and hosts, §5.6 the constructive
+gate), §6 Discussion, §7 Conclusion, Limitations, Ethical considerations.
+
+Appendices in the current single PDF (A–AA):
+A (testbed details, rank gate and its evaluation under shift),
 B (additional measurements), C (prompt and schema, claim-label checks,
 attribution judges, compute budget), D (scale and family), E (prompt, order,
 cap and decoding robustness), F (mitigations), G (reasoning), H (precision),
-I (redesigned reliance test), J (further evidence instances), K (SQLite domain),
-L (the database task with textual evidence, and controls for the documentation
-effect), M (answer-level decomposition of the three promises, exact tests and
-formal definitions).
+I (redesigned reliance test), J (further evidence instances), K (where the
+default is not optimal), L (SQLite domain: database settings), M (textual
+evidence for the database task and controls), N (independent-model
+cross-check, multi-LLM, not human annotation), O (answer-level decomposition,
+exact tests and formal definitions), P (reporting recommendations), Q (do
+rationales follow the decision? assigned-decision test), R (claim-boundary
+taxonomy and expanded-set audit), S (stratified proxy–judge divergence; LLM
+(Claude) check of the 60-item sample, not human annotation; proxy
+calibration), T (evidence-regime boundary of added value), U (deterministic
+claim-to-evidence verifier and repair gate; held-out evaluation, gate modes,
+blind extension), V (pre-registered non-author human-evaluation protocol;
+86-item kit), W (multiplicity), X (disagreement decomposition and gate
+baselines), Y (paraphrase-robust structural layer), Z (second host),
+AA (cross-domain generalization probe).
 
 Answers are written in English so they can be pasted into the ARR form.
 All items are answered; no open decisions remain.
+
+Provenance facts used throughout these answers (2026-12-30):
+- `paper/annotation-variant-blind/variant-blind-60-completed.csv` (60 items,
+  30/60 flagged) was filled by an AI assistant (Claude, claude.ai chat,
+  2026-12-20). It is an **LLM (Claude) check, not human annotation** and not
+  human inter-rater agreement or independent non-author validation.
+- The 97-claim panel has three blind annotators who are not authors
+  (Cohen's κ 0.918, 0.856 and 0.885; majority 36/97 misstated). Their
+  non-author status rests on the authors' confirmation (author attestation);
+  no independent third-party identity audit was performed.
+- The 86-item supplementary blind kit has two returned responses: R1
+  (2026-12-28, about 42 minutes after dispatch) and R2 (2026-12-29, the next
+  day). Both are **self-identified non-author volunteers**; identities,
+  qualifications and working process were not recorded or verified, so the
+  kit is a supplementary two-rater check only.
+- The SQLite Task B first blind annotator (26/27 with the gate,
+  κ = 0.93) and the author's blind readings (32/38 unseen, κ = 0.65; Task B
+  second reading 19/27; gate 17/27, κ = 0.22; 16/28 reader pairs) are stated
+  separately; the author's readings are not independent non-author
+  validation.
 
 ---
 
 ## A. For every submission
 
 **A1. Did you describe the limitations of your work?**
-Yes. The unnumbered Limitations section covers task and generality (one task,
-English prompts, small numeric evidence, opaque labels), annotation (AI-drafted labels
-verified by one author and three further blind annotators who are not authors,
-97 claims; blind Round-3 claim extraction and SQLite readings; a blind 60-item
-variant-explanation sample with 30/60 misstated), models and prompting (one prompt, no decoding or
-formatting variation, quantized local weights, non-reproducible hosted
-serving, citation cap confounding the position effect), reliance measurement,
-measurement scope and system/safety scope.
+Yes. The unnumbered Limitations section covers task and generality (one
+single-host, four-label kernel task, English prompts, small numeric evidence,
+opaque labels), annotation (AI-drafted claim labels verified by one author
+with no changes; three blind annotators who are not authors on 97 claims
+(non-author status by author confirmation, not independently audited); blind
+Round-3 claim extraction and SQLite Task B readings; an LLM (Claude) check of
+a stratified 60-item variant-explanation sample (30/60 flagged; not human
+annotation); two author blind readings (38 unseen, Task B second reading,
+28 reader pairs) stated separately; two self-identified non-author returns to
+the 86-item supplementary kit (R1 about 42 minutes after dispatch, R2 the
+next day; identities and workflow unrecorded)), models and prompting (one
+prompt, quantized local weights, non-reproducible hosted serving, citation
+cap confounding the position effect), reliance measurement, measurement scope
+and system/safety scope.
 
 **A2. Did you discuss any potential risks of your work?**
 Yes. Ethical considerations and Limitations. The main risks are (i) over-trust in
@@ -121,7 +159,7 @@ domains, languages, and linguistic phenomena, demographic groups represented?**
 Yes. §4 and Appendices B–C document the task, data roles, evidence format,
 prompt and schema; `code/evaluation/README.md` documents every result
 directory. All prompts and responses are in English. The main domain is Linux
-per-thread timing configuration on one host; Appendix K adds SQLite settings
+per-thread timing configuration on one host; Appendix L adds SQLite settings
 measured in one container. No demographic information is involved.
 
 **B6. Did you report relevant statistics like the number of examples, details
@@ -130,9 +168,9 @@ Yes. §4: 200 runs and 8,000 events split by wake-up period into training
 (2 ms), retrieval (3 ms), calibration (4 ms) and test (5 and 8 ms), ten blocks
 per period, 40 events per run; 250 LLM calls (249 valid; Table 2 caption); 97 audited claims
 (28 local, 69 hosted); 50 full-context answers with 285 citations (§5.2).
-Appendix J: 90 calls on three further evidence instances. Appendix K: 120
+Appendix J: 90 calls on three further evidence instances. Appendix L: 120
 SQLite runs (training, retrieval and test, ten blocks each, 200 transactions
-per run) and 65 calls (60 plus five retries; 57 valid). Appendix L: 93
+per run) and 65 calls (60 plus five retries; 57 valid). Appendix M: 93
 calls (88 valid) with 90 control calls (86 valid); the AI-assisted readings of
 the 88 explanations are not yet verified by an author.
 
@@ -165,14 +203,14 @@ Yes. Parameter scale is given by the model names (7B–550B); Appendix C
   OpenRouter (about 60 calls); Qwen2.5-7B Q8_0 GGUF on the same CPU container.
 - Redesigned reliance test (Appendix I): about 200 calls, 0.64 USD.
 - Further evidence instances (Appendix J): 90 calls, 0.45 USD.
-- SQLite domain (Appendix K): 120 measured runs on the CPU container (about
+- SQLite domain (Appendix L): 120 measured runs on the CPU container (about
   a minute) and 65 calls, 0.28 USD.
-- Text-evidence rerun (Appendix L): 93 calls, 0.45 USD; its documentation
+- Text-evidence rerun (Appendix M): 93 calls, 0.45 USD; its documentation
   controls: 90 calls, 0.51 USD; its no-preference control: 30 calls, 0.22 USD;
   its model expansion on eight further hosted models: 165 calls, about 0.16 USD.
-- Multi-LLM cross-check (Appendix M, 2026-12-18): 1,257 calls plus 58 abandoned
+- Multi-LLM cross-check (Appendix N, 2026-12-18): 1,257 calls plus 58 abandoned
   paid-route attempts, on free-tier routes (about 0.01 USD).
-  (Plus 102 calls, 0.53 USD, in the assigned-decision test, Appendix P.)
+  (Plus 102 calls, 0.53 USD, in the assigned-decision test, Appendix Q.)
   Total: about 2,647 hosted calls.
 
 **C2. Did you discuss the experimental setup, including hyperparameter search
@@ -198,9 +236,11 @@ Student-t half-widths (§5.1 and Table 6); every claim, citation and decision
 count is reported with its denominator. The paper states that greedy local
 runs were byte-identical across seeds, so seeds are not independent
 replicates (§4, Limitations). Results by model scale and family, with
-Spearman's rho and Fisher's exact test, are in Appendix D. The blind 60-item
-explanation audit reports Wilson 95% intervals and Cohen's kappa against the
-proxy and LLM judges (Appendix S).
+Spearman's rho and Fisher's exact test, are in Appendix D. The LLM (Claude)
+check of the 60-item stratified sample — an LLM check, not human annotation —
+reports Wilson 95% intervals and Cohen's kappa against the automatic proxy
+and the LLM judges (Appendix S.1); the 97-claim audited panel reports the
+human blind-agreement kappas (§5.3, Appendix X).
 
 **C4. If you used existing packages (e.g., for preprocessing, normalization,
 or evaluation), did you report the implementation, model, and parameter
@@ -215,47 +255,86 @@ in the released `plan.json` files.
 
 ## D. Did you use human annotators (e.g., crowdworkers) or research with human participants?
 
-Yes. One author verified the 97 AI-drafted explanation-claim labels, and three
-further annotators who are not authors labeled all claims blind and
-independently for an agreement study (Cohen's kappa 0.918, 0.856 and 0.885;
-Fleiss' kappa 0.859 over the verified labels and the three blind annotators);
-the third also completed the same 97-claim sheet plus the blind
-claim-extraction and SQLite-reading tasks (77/77 audited claims recovered in
-reconciliation; 26/27 SQLite agreement, kappa 0.926). A further blind reading
-of a stratified 60-item sample of the variant explanations was also completed
-(30 of 60 misstated; Cohen's kappa 0.33 against the automatic proxy and 0.60
-against Gemini-3.1-Flash-Lite; Appendix S). Two further blinded sheets were
-completed by an author of this paper: a second reading of the 27 SQLite Task B
-explanations and 38 unseen explanations (kappa 0.32 on Task B; gate 17/27,
-kappa 0.22) and 28 repaired/original pairs (16/28 preferred; 12/28 repairs
-carry an awkward or false claim); these are not independent non-author
-validation. A frozen three-sheet 86-item non-author blind kit is pre-registered
-with **0 independent non-author responses** collected to date (Appendix V).
-No crowdworkers were involved.
+Yes, for the 97-claim agreement panel and the supplementary 86-item kit
+described here; no crowdworkers were involved.
+
+- **97-claim claim panel (primary human evaluation).** One author verified the
+  97 AI-drafted explanation-claim labels, changing none. Three further blind
+  annotators who are not authors labeled all 97 claims blind and independently
+  for an agreement study (Cohen's kappa 0.918, 0.856 and 0.885 against the
+  verified labels; Fleiss' kappa 0.859 over the verified labels and the three
+  blind annotators, 0.830 binary). **Their non-author status rests on the
+  authors' confirmation (author attestation); no independent third-party
+  identity audit was performed.** The third blind annotator also completed
+  the same 97-claim sheet plus the blind claim-extraction and SQLite Task B
+  reading tasks (77/77 audited claims recovered in reconciliation; Task B
+  agreement 26/27, kappa 0.926 with the author-verified reading). Because
+  single-author verification changed no AI-drafted label, that check alone
+  cannot rule out anchoring to the draft; the three blind non-author
+  annotators are the independent check and their majority (36/97) is
+  co-primary.
+- **60-item variant-explanation sample — LLM check, NOT human annotation.**
+  The stratified 60-item sample of the 330 variant explanations
+  (`paper/annotation-variant-blind/variant-blind-60-completed.csv`) was filled
+  by an AI assistant (Claude, claude.ai chat, 2026-12-20) on the blinded
+  sheet. It flagged 30 of 60 explanations (50.0%). It is an **LLM (Claude)
+  check, not a human annotation**, and is not counted as human inter-rater
+  agreement, independent non-author validation, or a blind human reading
+  (Cohen's kappa 0.33 against the automatic proxy and 0.60 against
+  Gemini-3.1-Flash-Lite; Appendix S.1).
+- **Author blind readings (stated separately, not independent non-author
+  validation).** Two further blinded sheets were completed by an author of
+  this paper: a second reading of the 27 SQLite Task B explanations (19/27
+  flagged; 18/27 agreement with the first blind annotator, kappa 0.32) and 38
+  unseen explanations (32/38 gate agreement, kappa 0.65), plus 28
+  repaired/original pairs (16/28 preferred; 12/28 repairs carry an awkward or
+  false claim). These are an author's blind readings, not independent
+  non-author annotation.
+- **86-item supplementary blind kit — two returned responses.** A frozen
+  three-sheet 86-item non-author blind kit is pre-registered; **two responses
+  have been returned**: R1 (2026-12-28, 19:46 KST, about 42 minutes after the
+  blank kit was sent at 19:04 KST) and R2 (2026-12-29, the next day), each
+  86/86 items. Both are **self-identified non-author volunteers**; their
+  identities, qualifications and working process were not recorded or
+  verified. R1 agrees with the gate on 34/38 unseen and 25/26 Task B items
+  (kappa 0.77 and 0.92) and matches 21/21 rule checks; R2 on 33/37, 25/26
+  (kappa 0.77 and 0.92) and 19/21; R1 vs R2 kappa 0.820 (A), 1.000 (B) and
+  0.741 (C). This is a supplementary two-rater check, not independent
+  non-author validation (Appendix V).
+- **No crowdworkers** were involved. No human-subject study was run (a
+  between-subjects protocol is included for future work only).
 
 **D1.** Yes. The labeling rules are in §4; the annotators received the
 written guidelines (`paper/second-annotator-guidelines.md`, Round-3
 `paper/annotation-round3/GUIDELINES.md`, label definitions, rules and the
-evidence values) and the blind sheet. The 97-claim guidelines file and the second
-annotator's blind sheet are included in the anonymous supplement, with the
-Round-3 and variant-blind guidelines; Table 4 of the paper summarizes the
-provenance of every reading.
+evidence values) and the blind sheet. The 97-claim guidelines file and the
+first annotator's blind sheet are included in the anonymous supplement, with
+the Round-3 and variant-blind guidelines. Table 92 of the paper summarizes
+the provenance of every reading (A author; N non-author, author-confirmed for
+the 97-claim panel and self-identified for R1/R2; L = LLM (Claude) check).
 
-**D2.** Yes. All three annotators are fellow researchers who are not authors
-and volunteered to contribute to the research without payment; no one was
-recruited through a platform or paid.
+**D2.** Yes. The three claim-panel annotators are fellow researchers who are
+not authors (non-author status by the authors' confirmation, not an
+independent identity audit) and volunteered to contribute to the research
+without payment; no one was recruited through a platform or paid. The two
+kit respondents are self-identified non-author volunteers; no payment was
+recorded.
 
-**D3.** Yes. All three annotators consented to labeling and to the public
-release of their labels, the blind extraction and readings, and the aggregate
-agreement (in anonymized form); the third blind annotator's non-author status
-and public release consent were confirmed by the user on 2026-12-20. No data
-from people are used.
+**D3.** Yes. All three claim-panel annotators consented to labeling and to
+the public release of their labels, the blind extraction and readings, and
+the aggregate agreement (in anonymized form); the third blind annotator's
+non-author status and public release consent were confirmed by the user on
+2026-12-20. The two kit respondents returned their completed sheets for this
+volunteer request; the sheets are released as received, and no separate
+consent record beyond the return is stored. No personal data from people are
+used.
 
 **D4.** N/A. Labeling numeric claims about machine measurements is not
 human-subjects research; no personal data were collected.
 
-**D5.** N/A beyond "one author and the blind annotators"; the labels are
-factual checks of numbers against a table.
+**D5.** N/A beyond the annotators' role (three claim-panel annotators and
+two kit respondents); the labels are factual checks of numbers against a
+table. No demographic information was collected.
 
 ---
 
@@ -267,11 +346,12 @@ Yes.
 Yes. The Ethical considerations states that the research idea, problem formulation
 and study design are the authors'; that AI assistants were used for code, for
 drafting and restructuring prose, for locating references and for drafting the
-explanation-claim labels; that every reference was checked against its
-publisher, ACL Anthology, Crossref, OpenReview or arXiv record (all 67 entries,
-last checked 2026-10-14 with `scripts/check_references.py`; see
-`paper/reference-check.md`); and that every claim label is released with its
-check.
+explanation-claim labels; that an AI assistant (Claude, claude.ai) also
+labeled the blinded 60-item variant-explanation sheet on 2026-12-20, which is
+reported only as an LLM (Claude) check, not as a human annotation; that every
+reference was checked against its publisher, ACL Anthology, Crossref,
+OpenReview or arXiv record (see `paper/reference-check.md`); and that every
+claim label is released with its check.
 
 ---
 
@@ -288,38 +368,30 @@ check.
    the remaining, small risk that reviewers find it through other wording.
 4. Fill in the ARR form from `paper/arr-submission-form.md`.
 
-## Final format check (re-verified 2026-12-23, TeX Live 2026)
+## Final format check (re-verified 2026-12-30, Tectonic 0.15.0)
 
 - Official ACL style files, unmodified (`acl.sty`, `acl_natbib.bst` identical
   byte for byte to acl-org/acl-style-files); review mode with line numbers; A4
   (595.3 x 841.9 pt).
 - Body ends on page 8 (the Conclusion ends on page 8); the unnumbered
-  Limitations (required) begins on page 9 and ends on page 11; Ethical
-  considerations on page 11 (Use of AI assistants on page 12); references from
-  page 12 (ending on page 16 where the appendix begins); appendix from page
-  16; 65 pages in total (Appendix X, Disagreement Decomposition and Gate Baselines, is the last appendix section and Tables 59-61 close the document).
-- Abstract: 198 whitespace-separated words in the current source; the ARR form
-  plain-text abstract field in `paper/arr-submission-form.md` is synced word
-  for word with it (both within the 200-word limit).
-- No undefined references or citations, no overfull boxes; cross-references
-  stable after two pdflatex passes; all fonts embedded and no Type 3: the text
-  fonts are Type 1 (Nimbus Roman/Sans, Inconsolata, Computer Modern), and the
-  matplotlib figure contributes embedded TrueType (DejaVu Serif) and STIX;
-  PDF metadata carries no author (only Creator, Producer, CreationDate,
-  the date stamped in UTC from SOURCE_DATE_EPOCH so no time-zone offset leaks),
-  and the build is byte-identical when SOURCE_DATE_EPOCH is fixed; checked by
-  `scripts/check_pdf_anonymity.py` (text, metadata and links) in `make check`.
+  Limitations (required) begins on page 9; Ethical considerations
+  on pages 11–12 (Use of AI assistants on page 12); references from page 13;
+  appendices A–AA from page 17 in the same single PDF.
+- Abstract: 166 whitespace-separated words in the current source (≤200); the
+  ARR form plain-text abstract field in `paper/arr-submission-form.md` is
+  synced word for word with it.
+- No undefined references or citations (`??` = 0), no overfull boxes; all
+  fonts embedded and no Type 3; PDF metadata carries no author (Creator
+  "LaTeX with hyperref", Producer "xdvipdfmx (0.1)", CreationDate stamped in
+  UTC from SOURCE_DATE_EPOCH); checked by `scripts/check_pdf_anonymity.py`
+  (text, metadata and links).
 - Anonymity: no author name, e-mail, earlier venue, old project name, self-
   citation or acknowledgments in the PDF text; system named GroundKern.
-  `scripts/make_anonymous_release.py` builds the 438-file release with no
-  identifying match.
-- aclpubcheck (final-mode build of the same sources): "All Clear!".
+- aclpubcheck (final-mode build of the same sources): "All Clear!" on the
+  last TeX Live run (2026-12-23); the Tectonic rebuild is checked with
+  `scripts/check_pdf_anonymity.py` and the reference/log checks above.
 - Widths: no table, figure or text extends beyond the text block or a column
-  on any page (checked on the rendered PDF). Tables 12 and 13 are full-width
-  appendix tables at natural size; no float is shrunk below about 7 pt;
-  Figure 3 is drawn at the column width with 7-8 pt labels.
-- No changed margins, line spacing, caption spacing or negative vertical space;
-  every size reduction is inside a float (`\footnotesize`/`\small` tables).
-- Bibliographic check re-run 2026-12-16: 68 entries (67 cited), no missing,
-  duplicate or wrong record (see `reference-check.md`).
-
+  on any page; no figure shrunk below about 7 pt; no changed margins, line
+  spacing, caption spacing or negative vertical space.
+- Bibliographic check: all entries compared with official records (see
+  `reference-check.md`); no missing, duplicate or wrong record.

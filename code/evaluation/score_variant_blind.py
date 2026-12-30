@@ -347,7 +347,7 @@ def render_md(res, rows, key_by):
     out.append('## Qualitative summary of the flagged misstatements')
     out.append('')
     q = res['quote_surface']
-    out.append('Deterministic keyword classes over the annotator\'s quoted text (not verified error types, not mutually exclusive):')
+    out.append('Deterministic keyword classes over the LLM reviewer\'s quoted text (not verified error types, not mutually exclusive):')
     out.append('')
     out.append(f"- Unsupported significance/magnitude without a test (`significantly`/`substantially` in quote or note): "
                f"{q['significance_no_test']['n']} ({', '.join(q['significance_no_test']['ids'])}).")
@@ -356,7 +356,7 @@ def render_md(res, rows, key_by):
     out.append(f"- Decimal range stated in the quote: {q['decimal_range']['n']} ({', '.join(q['decimal_range']['ids'])}).")
     out.append(f"- Training-table/source/allowed-set misreport in the quote: {q['table_source_unit']['n']} "
                f"({', '.join(q['table_source_unit']['ids'])}).")
-    out.append(f"- Truncated explanation (annotator note): {q['truncated_in_note']['n']} "
+    out.append(f"- Truncated explanation (LLM reviewer note): {q['truncated_in_note']['n']} "
                f"({', '.join(q['truncated_in_note']['ids'])}).")
     out.append('')
     out.append('### The flagged items')

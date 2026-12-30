@@ -1,4 +1,4 @@
-# ACL 2027 / ARR submission notes — single-PDF build (rebuilt 2026-12-30, F1 provenance + hardening pass)
+# ACL 2027 / ARR submission notes — single-PDF build (rebuilt 2026-12-30, R2→R3 provenance alignment + sentence-hardening pass)
 
 ## Current submission artifact
 
@@ -23,8 +23,8 @@
   ```
 
   `TECTONIC=/workspace/.tools/tectonic make tectonic` runs the same build.
-- Rebuilt `paper/main.pdf`: **102 pages, 729,979 bytes, SHA-256
-  `9b8b0670549a726f381df4a4b78277249d65e8ee52804e5124ab4682e5d1e4b3`**.
+- Rebuilt `paper/main.pdf`: **102 pages, 730,349 bytes, SHA-256
+  `1df2529a08900cbcff7e92b048ce3e78ecb666106e83cc6724049e5ecebde7dc`**.
 
 ## What this rebuild contains
 
@@ -36,15 +36,16 @@
   (body §5.3/§5.5/§5.6, Tables 6/53, Appendices S.1/S.2/N/U/X/headline/provenance,
   Ethics, Use of AI, Limitations, README/DATA_CARD/ARTIFACTS) now calls it an
   **LLM (Claude) check, not human annotation**; pooled 125-item wording is
-  relabelled as 60 LLM-checked + 27 Task B + 38 unseen. The two 42-minute
-  non-author returns and the three blind non-author annotators keep their
-  existing provenance caveats (self-identified volunteers, unverified
-  identities/qualifications, non-author status by author confirmation).
+  relabelled as 60 LLM-checked + 27 Task B + 38 unseen. The two 86-item kit
+  returns (R1 about 42 minutes after dispatch, R2 the next day; self-identified
+  non-author volunteers, identities and workflow unrecorded) and the three
+  blind non-author annotators (non-author status by author confirmation, no
+  independent identity audit) are described with those exact caveats.
 - **W3/W6 abstract tightened** (`005-abstract.tex`): leads with the single-host
   findings and drops the +17.0%/+10.2% table-relative figures; the post-hoc
   second host is labelled exploratory and reported only against the equally
   informed retrieval-mean control (+3.9%, 95% CI −6.0 to +13.8). Abstract word
-  count: 170 (≤200).
+  count: 166 (≤200).
 - **Sentence-level hardening (W1–W5)**: scope limited to the single-host,
   four-label kernel task; ρ=0 zero added value framed as a tautological
   ceiling by construction; reliance kept inconclusive (never "no reliance");
@@ -78,15 +79,64 @@
 | Check | Result |
 |---|---|
 | Total pages | 102 |
-| Body page limit | Conclusion ends p. 8 (line 663); Limitations starts p. 9 (line 664) |
+| Body page limit | Conclusion ends p. 8; Limitations starts p. 9 |
 | References | start p. 13; Appendix A starts p. 17 in the same PDF |
 | Appendices | A–Z numbered and AA (cross-domain probe) present; all inputs of `110-appendix.tex` |
 | Broken references | 0 (`??` count 0; 0 "undefined" in `main.log`) |
-| Overfull boxes | 0 in `main.log` (498 underfull, no errors) |
+| Overfull boxes | 0 in `main.log` (499 underfull, no errors) |
 | Table 52/53 | distinct (52 = surface forms; 53 = LLM (Claude) check, not human annotation; 54 = proxy calibration) |
 | Bibliography | "Faithful Serum" present; "Faithfulness Serum" absent |
 | Anonymity | `scripts/check_pdf_anonymity.py`: clean — 102 pages, 90 links, creator "LaTeX with hyperref", producer "xdvipdfmx (0.1)", creationDate UTC `D:20261229142239-00'00'`; header "Anonymous ACL submission"; empty title/author/subject/keywords |
-| SHA-256 | `9b8b0670549a726f381df4a4b78277249d65e8ee52804e5124ab4682e5d1e4b3` |
+| SHA-256 | `1df2529a08900cbcff7e92b048ce3e78ecb666106e83cc6724049e5ecebde7dc` |
+
+## Round-2 review → Round-3 pass (2026-12-30, R2→R3 provenance alignment)
+
+Applied the Round-2 mock review of #410 (lines 243–392) and the full
+human-annotation provenance audit without any invented number, label or
+reviewer evidence:
+
+- **Human-annotation provenance audit (paper + repo records):**
+  - `paper/responsible-nlp-checklist.md` rewritten: the 60-item variant sample
+    is an **LLM (Claude) check, not human annotation**; the 97-claim panel's
+    three blind non-author annotators have **non-author status by author
+    confirmation** (no independent identity audit; κ = 0.918/0.856/0.885,
+    majority 36/97); the 86-item kit has **two returned responses (R1, R2) from
+    self-identified non-author volunteers** (R1 about 42 minutes after dispatch
+    on 2026-12-28, R2 on 2026-12-29; identities and workflow unrecorded); the
+    SQLite Task B first blind annotator (26/27, κ = 0.93) and the author's blind
+    readings (32/38 unseen, κ = 0.65; Task B second reading 19/27) are stated
+    separately. Appendix guide updated to A–AA; stale "0 responses" and
+    human-annotation phrasing removed; formats/table numbers synced.
+  - `paper/author-verification.md`: authoritative provenance summary block
+    added; superseded "60-item blind human-annotation sheet" entries marked as
+    LLM (Claude) check; stale appendix letters (SQLite L, textual evidence M,
+    cross-check N, assigned decision Q) and "human positives" wording fixed.
+  - Paper text: `005-abstract.tex` (self-identified returns),
+    `010-introduction.tex` ("the promises come apart" instead of the general
+    "fail independently"), `050-results.tex` (Task B blind annotator named),
+    `085-ethics.tex` (author confirmation for non-author status; kit returns),
+    `090-limitations.tex` (Task B annotator wording), and `110-appendix.tex`:
+    Appendix V retitled "Pre-Registered Non-Author Human-Evaluation Protocol
+    (Two Returned Responses)", both kit returns called self-identified
+    non-author volunteers with identities/qualifications/workflow unrecorded,
+    rubric, table captions and the Table 92 provenance caption updated,
+    Appendix C adds the author-confirmation caveat for the three annotators,
+    and Appendix X/Table 92 wording aligned.
+  - Repo records aligned: `README.md`, `DATA_CARD.md`, `ARTIFACTS.md`,
+    `paper/README.txt`, `code/evaluation/README.md`,
+    `paper/annotation-nonauthor-kit/RESULTS.md` (scorer header regenerated),
+    `paper/annotation-variant-blind/RESULTS.md` (LLM reviewer wording),
+    `paper/acl-review-todo.md`, `paper/best-paper-analysis.md`,
+    `paper/rebuttal-prep.md`, `REVIEWER_ACCEPT_TODO.md` provenance banners;
+    `scripts/audit_semantos_data.py` check phrase updated; `110-appendix-slim.tex`
+    regenerated.
+- **Sentence-level hardening (W1/W6 residual density):** removed the
+  over-general "promises fail independently" claim in §1; kept single-host
+  four-label scope, ρ=0 ceiling, reliance inconclusive, anchoring caveat and
+  the W5 gate-source separation intact; `arr-submission-form.md` abstract is
+  now synced word for word with `005-abstract.tex` (166 words).
+- **No change** to any number, count, label, citation or statistical result;
+  no new annotation or verification evidence was claimed.
 
 ## Before final upload (author-side checklist)
 
@@ -100,8 +150,10 @@
       preprint, and the forum still appears on the author profile; no withdrawal
       or decision confirmation is in this repository. Confirm before upload that
       the AAAI-27 submission is no longer under review (withdrawn or decided).
-- [ ] Re-check the Responsible NLP checklist and the OpenReview form fields; use
-      the synced title/abstract in `paper/arr-submission-form.md`.
+- [x] Re-check the Responsible NLP checklist and the OpenReview form fields; use
+      the synced title/abstract in `paper/arr-submission-form.md` (done
+      2026-12-30: checklist rewritten and synced; abstract word-for-word synced,
+      166 words).
 - [ ] (Open limits, not source edits) Independent non-author labels for the
       unseen / Task B / repair items; an independent pre-registered test of
       decision value on another host, workload or larger label set;

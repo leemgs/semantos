@@ -21,12 +21,14 @@ The released data files are documented in [`DATA_CARD.md`](DATA_CARD.md) and
 verified offline by `python3 scripts/audit_semantos_data.py --check` (SHA-256
 manifest `data/MANIFEST_SHA256.csv`, audit `data/dataset_audit.json`, tests
 `code/tests/test_data_audit.py`): 265 files, 35,715 rows, zero JSONL/JSON
-parse errors, zero NaN/Infinity tokens, zero ragged CSV rows, and one
-independent non-author response to the 86-item kit (86/86 items; returned
+parse errors, zero NaN/Infinity tokens, zero ragged CSV rows, and two
+returned responses from self-identified non-author volunteers to the 86-item kit
+(86/86 items each; returned
 sheets committed byte-identically in `paper/annotation-nonauthor-kit/` with a
-label-only prior join, scored by `code/evaluation/score_nonauthor_kit_returns.py`
+label-only prior join; R1 scored by `code/evaluation/score_nonauthor_kit_returns.py`
 into `code/evaluation/results/nonauthor-kit-returns/summary.json` and the
-paper's Table V.1).
+paper's Table V.1; R1 vs R2 by `score_nonauthor_kit_multi.py` into
+`results/nonauthor-kit-multi/summary.json` and Table V.2).
 
 ## 2. Where each claim in the paper comes from
 

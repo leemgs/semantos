@@ -7,7 +7,8 @@ tokens and zero ragged CSV rows; the headline counts (8,000 wake-up events,
 9,600 kernel events, 3,000 local operations, 250 main-audit calls / 249 valid,
 97 claims / 41 misstated, 120 SQLite runs, reliance-power 5/10 non-estimable and
 0% power at five seeds) match the committed files; the frozen 86-item
-non-author kit has one returned non-author response (three returned sheets and a
+non-author kit has two returned responses from self-identified non-author
+volunteers (three returned sheets for R1 and three for R2):
 label-only prior join committed, blinded templates not committed); and the model
 provenance is stated honestly (local GGUF weight SHA-256 hashes recorded, no
 immutable provider snapshot). Every count is read from committed files only;
@@ -36,7 +37,7 @@ def _audit_doc() -> dict:
 def test_manifest_matches_committed_files_and_audit():
     files = audit.discover_data_files()
     manifest = audit.build_manifest()
-    assert len(files) == len(manifest) == 278
+    assert len(files) == len(manifest) == 279
     assert (ROOT / "data" / "MANIFEST_SHA256.csv").read_text(encoding="utf-8") == audit.render_manifest(manifest)
     audit_doc = audit.build_audit(manifest, audit.hygiene_audit(), ROOT)
     assert (ROOT / "data" / "dataset_audit.json").read_text(encoding="utf-8") == audit.render_json(audit_doc)
@@ -55,7 +56,7 @@ def test_manifest_matches_committed_files_and_audit():
 
 def test_hygiene_zero_errors():
     hygiene = audit.hygiene_audit()
-    assert hygiene["files_scanned"] == 278
+    assert hygiene["files_scanned"] == 279
     assert hygiene["jsonl_parse_errors"] == 0
     assert hygiene["json_parse_errors"] == 0
     assert hygiene["nan_or_infinity_tokens"] == 0
@@ -73,7 +74,7 @@ def test_audit_cli_check_passes():
     )
     assert result.returncode == 0, result.stderr
     assert "data audit: OK" in result.stdout
-    assert "independent non-author responses to the 86-item kit = 2 (86/86 items)" in result.stdout
+    assert "returned responses to the 86-item kit (self-identified non-author) = 2 (86/86 items)" in result.stdout
 
 
 def test_kernel_sqlite_and_optimizer_counts():
@@ -203,7 +204,7 @@ def test_data_card_states_key_facts():
         "3,000",
         "250 LLM calls",
         "41/97",
-        "two independent non-author responses to the 86-item kit",
+        "returned responses from self-identified non-author volunteers",
         "5 of 10",
         "no immutable provider snapshot",
     ):

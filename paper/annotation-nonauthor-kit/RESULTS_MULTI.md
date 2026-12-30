@@ -3,7 +3,7 @@
 - Scorer: `code/evaluation/score_nonauthor_kit_multi.py` -> `code/evaluation/results/nonauthor-kit-multi/summary.json`, `paper/nonauthor-kit-multi.tex`, this file
 - Rater 1 (R1): `A_unseen38_returned.csv`, `B_taskB27_returned.csv`, `C_extra21_returned.csv` (returned 2026-12-28 19:46 KST; byte-identical to the received files)
 - Rater 2 (R2): `A_unseen38_returned_r2.csv`, `B_taskB27_returned_r2.csv`, `C_extra21_returned_r2.csv` (returned 2026-12-29; byte-identical to the received files)
-- Both respondents are independent non-author volunteers; neither identity nor professional qualifications are recorded or verified, and their working process is unobserved.
+- Both respondents are self-identified non-author volunteers; neither identity nor professional qualifications are recorded or verified, and their working process is unobserved. They form a supplementary two-rater check only.
 - With two respondents Cohen's kappa is the primary statistic; Fleiss' kappa over two raters is reported descriptively. Unclear is excluded from the primary analysis and handled by the Y/N sensitivity analysis.
 
 ## Task A — unseen 38, has_factual_error

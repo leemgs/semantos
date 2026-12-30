@@ -1,5 +1,14 @@
 # What recent ACL best papers share, and where this paper stands (internal)
 
+> **Provenance note (2026-12-30, authoritative; supersedes earlier entries):**
+> `variant-blind-60-completed.csv` is an LLM (Claude) check, not human
+> annotation; the 97-claim panel has three blind non-author annotators
+> (non-author status by author confirmation; no independent identity audit);
+> the 86-item kit has two returned responses from self-identified non-author
+> volunteers (R1 about 42 minutes after dispatch, R2 the next day; identities
+> and workflow unrecorded); the author's blind readings are not independent
+> non-author validation.
+
 Internal note for the authors; excluded from the anonymous release. 2026-12-18.
 
 ## Sources and limits of this analysis
@@ -25,7 +34,7 @@ Internal note for the authors; excluded from the anonymous release. 2026-12-18.
 | 1 Reframing | Done: "three promises fail independently", *selective grounding* named | abstract, §1, teaser figure |
 | 2 Explanation | Partly: decision and rationale come apart (ablation), citation cap explains early items but not one-sidedness; a formal sufficiency bound; no mechanism test of *why* models cite one-sidedly | §4, §5, §6, Appendix M |
 | 3 Instrument | Done: protocol, testbed, code, saved records, 46-check reproduction | §3, `reproduce_paper.py` |
-| 4 Rigor | Strong on controls and honesty (failed predictions reported, per-model counts); weak on label validation (AI-drafted, one verifier, 2 blind annotators) | §4, Appendices J-L, Limitations |
+| 4 Rigor | Strong on controls and honesty (failed predictions reported, per-model counts); weak on label validation (AI-drafted, one verifier, 3 blind annotators; non-author status by author confirmation) | §4, Appendices J–L, Limitations |
 | 5 Reach | Weak: one kernel task, one host; SQLite second domain; textual evidence tested on templated logs and one documentation source | Limitations |
 | 6 Clarity | Done: teaser figure, three-verdict banner, per-promise structure | §1 |
 

@@ -11,7 +11,7 @@ Cited but Not Correct: Auditing Decisions, Citations and Claims in Evidence-Grou
 
 ## Abstract (≤200 words, plain text; synced with `paper/005-abstract.tex`)
 
-We audit ten LLMs on a single-host, four-label kernel task with an equally informed non-LLM selector, matched deletion and exact claim checks. With evidence, 45/50 calls (26/27 distinct answers) choose the optimum and all cite schema-valid IDs, but 252/260 cited runs favor the chosen label. Full-context misstatements affect 32/77 claims (27/77 by blind non-author majority); across label definitions, 22–41/97. On the held-out-optimal grid (ρ=0), zero added value is a tautological ceiling by construction, not an empirical finding. Reliance is inconclusive: five models non-estimable, 0% power, an 84-template substitute failing the pre-registered rule. In an exploratory, post-hoc second-host regime (1/24 candidates after six failed pre-registered probes), departures exceed the two-block table but not an equally informed retrieval-mean control: +3.9% (95% CI −6.0 to +13.8, crossing zero). A claim-graph layer closes the constructed paraphrase gap (0/24 to 24/24; 11/216 over-flags to zero), though natural-rationale agreement is provisional. Two supplementary non-author returns agree with the gate on 34/38 and 33/37 unseen explanations (gate κ=0.77 each; between-return κ=0.82).
+On a single-host, four-label kernel task, we audit ten LLMs with an equally informed non-LLM selector, matched deletion and exact claim checks. With evidence, 45/50 calls (26/27 distinct answers) choose the optimum and all cite schema-valid IDs, but 252/260 cited runs favor the chosen label. Full-context misstatements affect 32/77 claims (27/77 by blind non-author majority); across label definitions, 22–41/97. On the held-out-optimal grid (ρ=0), zero added value is a tautological ceiling by construction, not an empirical finding. Reliance is inconclusive: five models non-estimable, 0% power, an 84-template substitute failing the pre-registered rule. In an exploratory, post-hoc second-host regime (1/24 candidates after six failed pre-registered probes, ≤7.48%), departures exceed the two-block table but not an equally informed retrieval-mean control: +3.9% (95% CI −6.0 to +13.8, crossing zero). A claim-graph layer closes the constructed paraphrase gap (0/24 to 24/24; 11/216 over-flags to zero), though natural-rationale agreement is provisional. Two supplementary self-identified non-author returns agree with the gate on 34/38 and 33/37 unseen explanations (gate κ=0.77 each; between-return κ=0.82).
 
 ## TL;DR
 
@@ -80,3 +80,13 @@ concurrent formal review of the same manuscript would be a dual submission.
 Upload the zip built by
 `python3 scripts/make_anonymous_release.py --out <dir> --zip` from the final
 commit as supplementary software and data.
+
+## Submission artifact (rebuilt 2026-12-30)
+
+- File: `paper/main.pdf` (single submission PDF, all appendices A–AA).
+- Pages: 102 (Conclusion ends p. 8; Limitations starts p. 9; References from
+  p. 13; Appendix A from p. 17).
+- Size / SHA-256: 730,349 bytes /
+  `1df2529a08900cbcff7e92b048ce3e78ecb666106e83cc6724049e5ecebde7dc`.
+- Abstract above is synced word for word with `paper/005-abstract.tex`
+  (166 whitespace-separated words, ≤200).

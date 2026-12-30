@@ -16,8 +16,10 @@ packs three sheets into one frozen packet (86 items; shuffle seed 20261223):
 
 The blind sheets carry no gold label, previous label, gate verdict, model/seed
 identifier or key; the frozen template (stored locally by the authors) has
-empty response columns.  One independent non-author response to the kit was
-returned on 2026-12-28 (86/86 items); the returned sheets are committed in
+empty response columns.  Two responses from self-identified non-author
+volunteers were returned to the kit (R1 on 2026-12-28 19:46 KST, R2 on
+2026-12-29; see ``score_nonauthor_kit_returns.py`` and
+``score_nonauthor_kit_multi.py``). The returned sheets are committed in
 ``paper/annotation-nonauthor-kit/`` and scored by
 ``score_nonauthor_kit_returns.py``.
 

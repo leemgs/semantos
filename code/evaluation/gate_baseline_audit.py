@@ -15,7 +15,7 @@ same four evaluation sets, with no new model call or label:
 The sets are:
 * stress432   - the code-frozen, author-constructed 432-statement benchmark
                 (labels by construction; ``gate_stress_audit.build_benchmark``);
-* blind60     - the 60-item blind human sample of the 330 variant explanations;
+* blind60     - the 60-item blind sample of the 330 variant explanations, labeled by an LLM (Claude) check (not human annotation);
 * taskb27     - the 27 SQLite Task B explanations labeled by the independent
                 non-author blind annotator;
 * unseen38    - the 38 unseen held-out explanations read blind by an author.

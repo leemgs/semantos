@@ -10,7 +10,7 @@ measured, from which model, with which splits and schemas, what the annotation
 status is, and what the data may and may not be used to claim. It is a
 Datasheet-style record of the **actual committed files only**. No observation is
 imputed, simulated or invented: the 86-item non-author blind kit has **two
-returned non-author responses** (R1 and R2; 86/86 items each, committed byte-identically in
+returned responses from self-identified non-author volunteers** (R1 and R2; 86/86 items each, committed byte-identically in
 `paper/annotation-nonauthor-kit/`), and nothing here is presented as a human
 label unless a committed sheet records it.
 
@@ -30,7 +30,7 @@ label unless a committed sheet records it.
 | SQLite domain measured runs / LLM records (valid) | **120 / 65** (57 valid) | `corpora.sqlite_domain` |
 | Optimizer-baseline replayed runs | **16,000** | `corpora.optimizer_baselines.runs_json_rows` |
 | Blind sheets committed | variant sample 60 (30 yes/30 no; LLM/Claude check, not human annotation); extension 65 + 28; Round-3 SQLite 27 | `corpora.blind_sheets` |
-| Independent non-author responses to the 86-item kit | **2** (86/86 items answered each) | `corpora.human_eval_kit.responses_collected` / `items_answered` |
+| Returned responses to the 86-item kit (self-identified non-author volunteers) | **2** (86/86 items answered each) | `corpora.human_eval_kit.responses_collected` / `items_answered` |
 | Reliance power: non-estimable models / total; power at five seeds | **5 of 10**; **0%** (min attainable p 0.0625) | `corpora.reliance_power` |
 | R6 second-host SQLite measurements (W10/W100 explore 320 runs; Phase 2 120 runs), the R6-reliance family (84 templates, 10,080 runs) and the open-weight 3A audit (30 calls: 3 models x 2 variants x 5 seeds) | **320 / 120 / 10,080** runs; **30** calls | `results/conflict-h2-explore`, `results/conflict-phase2`, `results/reliance-family`, `results/conflict-models-local` |
 
@@ -54,8 +54,8 @@ The released dataset is everything discovered under these paths:
 * `paper/annotation-blind-extension/**`, `paper/annotation-round3/**`,
   `paper/annotation-variant-blind/**` — blind sheets, returned labels and keys (13 files);
 * `paper/second-annotator-labels.csv`, `paper/third-annotator-labels.csv`,
-  `paper/fourth-annotator-labels.csv` — the three independent non-author
-  claim-label sheets (3 files);
+  `paper/fourth-annotator-labels.csv` — the three blind non-author
+  claim-label sheets (non-author status by author confirmation; 3 files);
 * `paper/human-study/stimuli.json` — materials of a human-impact study that has
   not been run (no human data; 1 file).
 
@@ -187,7 +187,8 @@ directories (`model-audit-fp-llama3.1-8b`, `model-audit-fp-phi-4`,
   definition `{wrong, wrong attribution, overstated, wrong unit}`). The labels
   were drafted with an AI assistant and verified by one author, who changed none
   (`verification.changed_labels = 0`).
-* **Three independent non-author blind annotators** labelled the same 97 claims:
+* **Three blind annotators who are not authors** (non-author status by the
+  authors' confirmation; no independent identity audit) labelled the same 97 claims:
   `paper/second-annotator-labels.csv`, `paper/third-annotator-labels.csv`,
   `paper/fourth-annotator-labels.csv` (97 rows each; misstated 37, 38 and 35).
 * **`paper/annotation-variant-blind/`** — 60-item stratified blind sample of
@@ -229,16 +230,17 @@ and 817 / 249 / 129 / 84 / 60 / 46 at 10% background. Among the 24 estimable
 seeds: 5 cited-only, 0 uncited-only, 5 both, 14 neither (exact two-sided
 McNemar p = 0.0625; all five cited-only changes are Phi-4 at 4 bits).
 
-### 3.8 86-item non-author blind kit — two returned non-author responses
+### 3.8 86-item non-author blind kit — two returned responses from self-identified non-author volunteers
 
 `code/evaluation/human_eval_protocol.py` defines the pre-registered three-sheet
 kit: **`A_unseen38` 38 items + `B_taskB27` 27 items + `C_extra21` 21 items = 86**
 (shuffle seed `20261223`), with the leak-free blind-sheet schema, returned-sheet
 validators and the analytical design precision quoted in the paper's Appendix V
-(Table 69). **Two independent non-author responses to the 86-item kit** have been
+(Table 69). **Two returned responses from self-identified non-author volunteers to the 86-item kit** have been
 returned (R1 on 2026-12-28, about 42 minutes after the blank kit e-mail; R2 on
-2026-12-29; 86/86 items answered each): two non-author volunteers whose
-professional qualifications were not verified and whose labels are reported as
+2026-12-29; 86/86 items answered each): two self-identified non-author
+volunteers whose identities, professional qualifications and working process
+were not recorded or verified and whose labels are reported as
 returned (R2 left the optional `error_type` column blank on all 38 A rows). The
 six returned sheets are committed byte-identically to the received files
 (renamed only) in `paper/annotation-nonauthor-kit/` (`A_unseen38_returned.csv`,
@@ -359,8 +361,9 @@ claim labels as independent human labels or reporting them as such; (ii)
 treating the author's blind readings (38 unseen items, the second Task B
 reading, the 28 reader pairs) as independent non-author validation; (iii)
 filling, simulating or imputing response cells of the 86-item kit beyond the
-single returned sheet (one respondent exists) and reporting them as collected
-responses, or presenting the single return as inter-rater agreement; (iv) presenting the multi-LLM
+two returned sheets (R1 and R2 exist) and reporting them as collected
+responses, or presenting the two returns (a two-rater check only) as
+multi-rater inter-rater agreement; (iv) presenting the multi-LLM
 cross-check as human annotation; (v) reading a single-host, four-label,
 default-best kernel task as evidence of general deployment safety or of LLM
 superiority; (vi) claiming provider-level bit-for-bit reproducibility of hosted
@@ -374,17 +377,19 @@ decisions.
   a small numeric evidence table; the default is best on the test grid. The
   SQLite conflict regime is hosted-only (27 answers) and one write workload.
 * **Claim-label provenance.** The 97 labels were drafted by an AI assistant and
-  verified by one author (no label changed); three independent non-author blind
-  annotators give 37, 38 and 35 misstated. The 21 extra statements of Round 3
+  verified by one author (no label changed); three blind annotators who are not
+  authors (non-author status by author confirmation) give 37, 38 and 35
+  misstated. The 21 extra statements of Round 3
   are deterministic rule verdicts (15 supported, 6 overstated, 0 wrong), not
   human labels.
 * **Author blind reading.** The unseen 38 labels, the second Task B reading and
   the 28 reader pairs were produced by one author blind to the key; they are
   not independent non-author validation (Task B first-vs-second agreement
   κ = 0.32; gate vs second reading 17/27, κ = 0.22).
-* **Two non-author responses to the 86-item kit.** The kit has **two returned
-  non-author responses** (R1 and R2, 86/86 items each; self-identified
-  volunteers whose qualifications were not verified; R1 received about 42
+* **Two returned responses to the 86-item kit.** The kit has **two returned
+  responses from self-identified non-author volunteers** (R1 and R2, 86/86
+  items each; identities, qualifications and working process not recorded or
+  verified; R1 received about 42
   minutes after the blank kit e-mail, R2 on 2026-12-29; R1 vs R2 kappa 0.820
   (A), 1.000 (B), 0.741 (C)), a two-rater supplementary check only: R1: A 26/38
   (agreement with the prior author reading 32/38, κ = 0.63; with the frozen
@@ -431,7 +436,7 @@ python3 scripts/make_anonymous_release.py --out <new-dir> --zip
 
 ## 10. What this card does not claim
 
-* It claims two independent non-author responses to the 86-item kit (86/86 items each) and no more: it does not claim a multi-rater (three or more) agreement for this kit, adjudication, or that the respondents' qualifications were verified.
+* It claims two returned responses from self-identified non-author volunteers to the 86-item kit (86/86 items each) and no more: it does not claim a multi-rater (three or more) agreement for this kit, adjudication, independent identity verification, or that the respondents' qualifications were verified.
 * It does not claim provider-level reproducibility or immutable snapshots for
   hosted models: no immutable provider snapshot ID or weights hash is recorded.
 * It does not claim the AI-drafted, single-author-verified claim labels, the

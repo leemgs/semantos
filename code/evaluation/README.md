@@ -351,8 +351,9 @@ summarizes four runs, all on a four-core CPU container with llama-cpp-python
   for Qwen in one deterministic response; this is not a faithfulness estimate.
 * [`claim-audit.json`](results/model-audit-summary/claim-audit.json) checks all 28
   quantitative claims in the 20 distinct explanations (labels drafted with an AI
-  assistant, verified by one author with no changes, labeled blind by two
-  annotators who are not authors and a further blind annotator (Cohen's kappa 0.918, 0.856
+  assistant, verified by one author with no changes, labeled blind by three
+  annotators who are not authors (non-author status by author confirmation;
+  Cohen's kappa 0.918, 0.856
   and 0.885; Fleiss 0.859), and released with their
   checks; see `claim_review_agreement.py`): 7 correct, 1 partly
   wrong, 4 unsupported priors, 16 wrong, misattributed, overstated or in the wrong
@@ -510,7 +511,7 @@ checks in the current suite).
 `../scripts/audit_semantos_data.py` verifies the released data files against
 `../data/MANIFEST_SHA256.csv` and `../data/dataset_audit.json` (path, group,
 format, rows, bytes, SHA-256; hygiene counters; corpus counts; 86-item kit
-status (one returned non-author response, 86/86 items); model provenance):
+status (two returned responses from self-identified non-author volunteers, 86/86 items each); model provenance):
 
 ```bash
 python3 ../scripts/audit_semantos_data.py --check

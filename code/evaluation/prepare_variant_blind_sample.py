@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Prepare a blind human-annotation sheet for the 358 proxy-scored variant explanations.
+"""Prepare a blinded explanation sheet for the 358 proxy-scored variant explanations.
+
+The completed sheet (`variant-blind-60-completed.csv`) was later filled by an
+AI assistant (Claude, claude.ai chat, 2026-12-20) as an LLM (Claude) check on
+the blinded sheet, NOT by a human annotator; the paper reports it only as an
+LLM check.
 
 The paper's 358 proxy-scored answers (330 distinct explanations) come from four
 saved result directories: prompt-robustness (150 answers), mitigation-baseline

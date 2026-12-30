@@ -18,12 +18,26 @@ The paper reports it only as an LLM (Claude) check of the blinded sheet, not
 human annotation or human inter-rater agreement. Changelog entries below that
 call it a "blind human audit" or "one blind annotator" are superseded.
 
-NOTE (2026-12-28, R25): the 86-item non-author kit has received one
-independent non-author response (86/86 items; returned sheets in
-paper/annotation-nonauthor-kit/, scored by
-code/evaluation/score_nonauthor_kit_returns.py, Appendix V and Table V.1).
-Changelog entries below that say "0 responses" describe the state before
-that return.
+NOTE (2026-12-30, provenance, authoritative): the 97-claim panel has three
+blind annotators who are not authors (non-author status rests on the authors'
+confirmation; no independent identity audit). The 86-item kit has two returned
+responses from self-identified non-author volunteers (R1 on 2026-12-28, about
+42 minutes after dispatch; R2 on 2026-12-29, the next day; identities and
+working process unrecorded): a supplementary two-rater check only. The
+author's blind readings (32/38 unseen, Task B second reading, 28 reader pairs)
+are stated separately and are not independent non-author validation. Earlier
+changelog lines saying "0 responses" or "one response" or "annotator status
+unrecorded" are superseded by this note and by Appendix V.
+
+NOTE (2026-12-28, R25): the 86-item non-author kit has received two returned
+responses (R1 on 2026-12-28, R2 on 2026-12-29; 86/86 items each; returned
+sheets in paper/annotation-nonauthor-kit/, scored by
+code/evaluation/score_nonauthor_kit_returns.py and
+score_nonauthor_kit_multi.py, Appendix V and Tables V.1-V.2). Both are
+self-identified non-author volunteers; identities, qualifications and working
+process were not recorded or verified.
+Changelog entries below that say "0 responses" or "one response" describe the
+state before those returns.
 
 Target venue: ACL 2027 (ACL Rolling Review), long paper, anonymous review mode.
 `make` builds main.pdf from main.tex with the official ACL style files

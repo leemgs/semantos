@@ -1,7 +1,8 @@
-"""Tests for the returned 86-item non-author blind kit (single respondent).
+"""Tests for the returned 86-item non-author blind kit (two respondents, R1 and R2).
 
-The three returned sheets in ``paper/annotation-nonauthor-kit/`` are the raw
-record of one independent non-author response (received 2026-12-28).  These
+The six returned sheets in ``paper/annotation-nonauthor-kit/`` are the raw
+record of two responses from self-identified non-author volunteers:
+R1 (received 2026-12-28) and R2 (received 2026-12-29).  These
 tests recompute the counts and agreement statistics from those committed CSVs
 and the label-only prior join, check them against
 ``code/evaluation/results/nonauthor-kit-returns/summary.json`` and
@@ -189,17 +190,16 @@ def test_paper_quotes_the_returned_kit():
     conclusion = (PAPER / "100-conclusion.tex").read_text(encoding="utf-8")
     limitations = (PAPER / "090-limitations.tex").read_text(encoding="utf-8")
     app = (PAPER / "110-appendix.tex").read_text(encoding="utf-8")
-    assert "two non-author returns ($\\kappa=0.82/1.00/0.74$): gate 34/38, 25/26, rules 21/21" in abstract
-    assert "0 responses" not in abstract and "86-item" not in abstract.split("---provisional")[-1]
-    assert "two non-author returns (R1, R2) agree at $\\kappa=0.820$ (A), $1.000$ (B), $0.741$ (C), agree with the gate on 34/38 and 25/26 unseen/Task B" in results
-    assert "match the 21 rule checks 21/21 and 19/21" in results
+    assert "Two supplementary self-identified non-author returns agree with the gate on 34/38 and 33/37 unseen explanations (gate $\\kappa=0.77$ each; between-return $\\kappa=0.82$)" in abstract
+    assert "0 responses" not in abstract
+    assert "two self-identified non-author volunteers (R1 about 42 minutes after dispatch, R2 the next day" in results
+    assert "they agree at $\\kappa=0.820$ (A), $1.000$ (B), $0.741$ (C), with the gate on 34/38 and 33/37 unseen and 25/26 each on Task B" in results
+    assert "match 21/21 and 19/21 rule checks" in results
     assert "Natural-text gate accuracy remains provisional" in results
-    assert "34/38 and 33/37 unseen, $\\kappa=0.77$, 25/26 Task B, $\\kappa=0.92$" in discussion
-    assert "two non-author returns" in conclusion
-    assert "no responses have been collected" not in limitations
-    assert "two returned responses" in limitations
-    # Appendix V: single-return status, results paragraph, limits and Table V.1.
-    assert "The kit has two independent non-author responses returned" in app
+    assert "two self-identified non-author returns (R1 about 42 minutes after dispatch; identities and qualifications unverified, independence unauditable; 34/38 and 33/37 unseen, $\\kappa=0.77$; 25/26 Task B, $\\kappa=0.92$)" in discussion
+    assert "two self-identified non-author volunteers" in limitations
+    # Appendix V: two returned responses, results paragraph, limits and Table V.1.
+    assert "The kit has two returned responses from self-identified non-author volunteers" in app
     assert "Returned response and agreement." in app and "Second returned response (R2) and inter-rater agreement (R1 vs R2)." in app
     assert "Limits of these returns." in app
     assert "42 minutes after the blank kit" in app

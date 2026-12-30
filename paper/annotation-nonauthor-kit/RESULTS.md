@@ -1,10 +1,10 @@
-# GroundKern 86-item non-author blind kit — single returned response (results)
+# GroundKern 86-item non-author blind kit — first returned response R1 (results; see `RESULTS_MULTI.md` for R2 and R1 vs R2)
 
 - Returned sheets: `paper/annotation-nonauthor-kit/A_unseen38_returned.csv`, `B_taskB27_returned.csv`, `C_extra21_returned.csv` (byte-identical to the received files; renamed only)
 - Prior labels: `paper/annotation-nonauthor-kit/nonauthor_kit_prior_labels.json` (label-only join: item_id, gate flag, prior labels and prior error types; no model, seed or source id)
 - Scorer: `code/evaluation/score_nonauthor_kit_returns.py` -> `code/evaluation/results/nonauthor-kit-returns/summary.json`, `paper/nonauthor-kit.tex`, this file
-- Respondent: one independent non-author volunteer (self-identified as a volunteer contributor); the response was received on 2026-12-28 19:46 KST, about 42 minutes after the blank kit was e-mailed (19:04 KST). All 86 items answered (86/86); no respondent identity is stored here.
-- Limits: a single respondent (no inter-rater agreement for this kit), professional qualifications not verified, and the respondent's working process is unobserved. These are reported in the paper.
+- Respondent: one self-identified non-author volunteer (R1; non-author status self-identified, identity, qualifications and working process not recorded or verified); the response was received on 2026-12-28 19:46 KST, about 42 minutes after the blank kit was e-mailed (19:04 KST). All 86 items answered (86/86); no respondent identity is stored here.
+- Limits: this file scores R1 only; a second self-identified non-author volunteer (R2) returned all three sheets on 2026-12-29 (`RESULTS_MULTI.md`). Two respondents give a two-rater agreement only (no multi-rater agreement), their identities and qualifications are not verified, and the respondents' working processes are unobserved. These are reported in the paper.
 
 ## Validation
 

@@ -576,7 +576,7 @@ def main():
                [28, 28], [27, 28, 101, 101, 9], [21, 27], [10, 30], [30, 30],
                {'5ms': [631.2, 182.7], '8ms': [699.0, 206.4]}), str(sm))
 
-        # blind human-annotation sample of the 358 variant explanations (prepared 2026-12-20)
+        # blinded variant-explanation sample of the 358 proxy-scored answers (prepared 2026-12-20; later filled by an LLM (Claude) check, not a human annotator)
         run('prepare_variant_blind_sample.py', 'export', '--results', res, '--out', tmp/'variant-blind')
         vb_sheet = (tmp/'variant-blind/variant-blind-60.csv').read_text()
         vb_key = (tmp/'variant-blind/variant-blind-60-key.json').read_text()
@@ -590,7 +590,7 @@ def main():
               ({'mitigation': 15, 'nopref': 4, 'robustness': 26, 'text': 15}, 18, [60, 54, 12, 12]),
               str(vb_key_j['allocation']))
 
-        # completed 60-item blind human audit (returned 2026-12-20)
+        # completed 60-item LLM (Claude) check of the variant explanations (returned 2026-12-20; not human annotation)
         vb_dir = PAPER/'annotation-variant-blind'
         run('score_variant_blind.py', '--sheet', vb_dir/'variant-blind-60-completed.csv',
             '--key', vb_dir/'variant-blind-60-key.json',

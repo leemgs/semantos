@@ -1,5 +1,16 @@
 # Reviewer-accept TODO: weakness review of the current submission (internal)
 
+> **Provenance note (2026-12-30, authoritative; supersedes earlier entries):**
+> `variant-blind-60-completed.csv` is an **LLM (Claude) check, not human
+> annotation**; the 97-claim panel has three blind annotators who are not
+> authors (non-author status rests on the authors' confirmation; no independent
+> identity audit; κ = 0.918/0.856/0.885, majority 36/97); the 86-item kit has
+> two returned responses from self-identified non-author volunteers (R1 about
+> 42 minutes after dispatch, R2 the next day; identities and workflow
+> unrecorded), a supplementary two-rater check only; the author's blind
+> readings (32/38 unseen, Task B second reading, 28 reader pairs) are stated
+> separately and are not independent non-author validation.
+
 Strict reviewer-side read of `leemgs/semantos` at `687ac47` (paper: 8-page body +
 Limitations + Ethical considerations + appendices), 2026-12-17, written after the
 ACL/ARR compliance pass of the same day. This file is **not** part of the
@@ -19,7 +30,7 @@ was invented; every figure quoted here comes from the saved logs under
 
 | # | Objection | Risk | State after this pass | What closes it |
 |---|---|---|---|---|
-| 1 | Claim labels are AI-drafted and confirmed by one author; **claim extraction** is not independently validated | High | Disclosed in §4, Limitations, Ethics; two blind annotators (κ 0.918, 0.856), majority = verified for 97/97. **2026-12-18 multi-LLM cross-check** (App. M): four free-tier judges from two other families agree with the verified binary labels at κ 0.60–0.87 (81–94% agreement, majority 86/97) and re-extract 86–94% of the 77 full-context claims (precision 61–64% under the heuristic match); this is machine cross-validation, not blind human labels | **P0**: annotation round 3 (`paper/annotation-round3/`, `blind_round3.py`), author only |
+| 1 | Claim labels are AI-drafted and confirmed by one author; **claim extraction** is not independently validated | High | Disclosed in §4, Limitations, Ethics; three blind annotators (κ 0.918, 0.856, 0.885; non-author status by author confirmation), majority 36/97 as co-primary. **2026-12-18 multi-LLM cross-check** (App. M): four free-tier judges from two other families agree with the verified binary labels at κ 0.60–0.87 (81–94% agreement, majority 86/97) and re-extract 86–94% of the 77 full-context claims (precision 61–64% under the heuristic match); this is machine cross-validation, not blind human labels | **P0**: annotation round 3 (`paper/annotation-round3/`, `blind_round3.py`), author only |
 | 2 | One task, one host, four labels, default best: "no added value" is a property of the design | High | Stated in §1 and Limitations; the SQLite domain (Appendix K) shows models leaving the selector | **P1**: a task where the default is *not* best |
 | 3 | Robustness, mitigation, further-instance and text-evidence explanations are scored by **automatic proxies**, not verified labels | High | Disclosed everywhere they are used; the paper now calls the 88 text-evidence readings unverified in the body, not only in Limitations. **2026-12-18 multi-LLM reading** (App. M): two Gemini judges flag 44–69% of the 330 distinct explanations, the two Nemotron judges 96–100% of a robustness sample, against 98/330 by the proxies (κ 0.00–0.19); the judges disagree among themselves (Fleiss κ 0.37 between the two Gemini judges, −0.03 across all four on the common 79 items), so the cross-check does not replace blind labels | **P0/P1**: blind labels for 358 explanations (150 robustness, 90 mitigation, 88 text-evidence, 30 no-preference) |
 | 4 | The single-metric objection: "any other choice is a loss" was argued on mean run P95 only | Medium → **Low** | **Fixed in this pass**: Appendix B re-scores the held-out grid with mean and median lateness and 200 µs misses, and reports per-block wins (control best on all three measures at both periods) | Nothing |

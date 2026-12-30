@@ -42,13 +42,13 @@
 
 ## Qualitative summary of the flagged misstatements
 
-Deterministic keyword classes over the annotator's quoted text (not verified error types, not mutually exclusive):
+Deterministic keyword classes over the LLM reviewer's quoted text (not verified error types, not mutually exclusive):
 
 - Unsupported significance/magnitude without a test (`significantly`/`substantially` in quote or note): 11 (V02, V07, V14, V15, V26, V39, V40, V45, V49, V51, V54).
 - Universal, frequency or comparison wording in the quote (`consistently`, `often`, `frequently`, `well below`, `all`): 17 (V03, V05, V07, V08, V11, V14, V20, V22, V26, V37, V39, V40, V51, V52, V55, V56, V59).
 - Decimal range stated in the quote: 5 (V12, V21, V24, V43, V56).
 - Training-table/source/allowed-set misreport in the quote: 3 (V16, V29, V35).
-- Truncated explanation (annotator note): 2 (V22, V37).
+- Truncated explanation (LLM reviewer note): 2 (V22, V37).
 
 ### The flagged items
 

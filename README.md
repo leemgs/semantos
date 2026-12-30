@@ -20,6 +20,16 @@
 > check of the blinded sheet, not a human annotation**; the paper reports it
 > only as an LLM check and does not count it as human inter-rater agreement
 > or independent non-author validation.
+>
+> **Provenance (authoritative, 2026-12-30):** the 97-claim panel has three
+> blind annotators who are not authors (non-author status rests on the authors'
+> confirmation; no independent identity audit). The 86-item supplementary kit
+> has two returned responses from self-identified non-author volunteers
+> (R1 about 42 minutes after dispatch on 2026-12-28, R2 on 2026-12-29;
+> identities, qualifications and workflow unrecorded) — a supplementary
+> two-rater check only. The author's blind readings (32/38 unseen, the Task B
+> second reading, the 28 reader pairs) are stated separately and are not
+> independent non-author validation.
 
 Code and data for *Cited but Not Correct: Auditing Decisions, Citations
 and Claims in Evidence-Grounded LLM Advice* (ACL 2027 submission, anonymous
@@ -43,7 +53,8 @@ tuning gain is claimed.
 reproduction, a map from each result in the paper to its data and script, a
 data statement, and how to apply the audit to another advisor. See
 [DATA_CARD.md](DATA_CARD.md) for the Data & Artifact Card (manifest, hygiene,
-provenance, one independent non-author response to the 86-item kit, 86/86 items).
+provenance, two returned responses from self-identified non-author volunteers
+to the 86-item kit, 86/86 items each).
 
 ## Latest additions (2026-12-25)
 
@@ -269,7 +280,8 @@ provenance, one independent non-author response to the 86-item kit, 86/86 items)
   controlled wake-up events, 9,600 kernel events, 3,000 local operations,
   250 main-audit LLM calls / 249 valid, 97 claims / 41 misstated, reliance
   power 5 of 10 non-estimable and 0% power at five seeds), the 86-item
-  non-author kit status (one returned response, 86/86 items; blinded kit
+  non-author kit status (two returned responses from self-identified
+  non-author volunteers, 86/86 items each; blinded kit
   templates not in the repository, returned sheets and a label-only join in
   `paper/annotation-nonauthor-kit/`) and
   honest model/snapshot provenance (local GGUF weight SHA-256; no immutable
@@ -281,14 +293,19 @@ provenance, one independent non-author response to the 86-item kit, 86/86 items)
   86-item non-author blind kit (`A_unseen38` 38 + `B_taskB27` 27 + `C_extra21`
   21; shuffle seed 20261223, empty response columns, SHA-256 checksums in
   Appendix V, Table 54) is prepared and frozen locally (the kit files and
-  manifest are not bundled in this anonymous repository); 0 independent non-author
-  responses have been collected to date, and the author's blind readings are
+  manifest are not bundled in this anonymous repository); before any return the kit
+  had no responses, and the author's blind readings are
   not substituted as independent non-author validation. **Update 2026-12-28:**
-  one independent non-author response was returned (86/86 items; A 26/38, B
+  a first response was returned by a self-identified non-author volunteer (R1; 86/86 items; A 26/38, B
   15/26 excluding one Unclear, C 21/21 matching the programmatic verdict;
   gate agreement 34/38 and 25/26, κ 0.77 and 0.92); the returned sheets and a
   label-only prior join are committed under `paper/annotation-nonauthor-kit/`
-  and scored by `code/evaluation/score_nonauthor_kit_returns.py`. The leak-free
+  and scored by `code/evaluation/score_nonauthor_kit_returns.py`. **Update
+  2026-12-29:** a second response (R2; 86/86 items; A 23/37 excluding one
+  Unclear, B 14/26 excluding one Unclear, C 19/21) was returned by a second
+  self-identified non-author volunteer; R1 vs R2 κ = 0.820 (A), 1.000 (B),
+  0.741 (C); both respondents' identities, qualifications and workflow are
+  unrecorded (a supplementary two-rater check only). The leak-free
   schema/return-sheet validators and the analytical precision/power numbers
   quoted in Appendix V (Table 53) are in `code/evaluation/human_eval_protocol.py`,
   with tests in `code/tests/test_human_eval_protocol.py`.
@@ -382,7 +399,7 @@ make release    # anonymous supplementary release via scripts/make_anonymous_rel
 | Path | Contents |
 |---|---|
 | [ARTIFACTS.md](ARTIFACTS.md) | Reviewer guide: one-command reproduction, result-to-data map, data statement, applying the audit to another advisor |
-| [DATA_CARD.md](DATA_CARD.md) | Data & Artifact Card: 265 released data files (SHA-256 manifest, row counts, hygiene), 86-item kit status (one returned non-author response), model/snapshot provenance |
+| [DATA_CARD.md](DATA_CARD.md) | Data & Artifact Card: released data files (SHA-256 manifest, row counts, hygiene), 86-item kit status (two returned responses from self-identified non-author volunteers), model/snapshot provenance |
 | [data/](data/) | `MANIFEST_SHA256.csv` (per-file path, group, format, rows, bytes, SHA-256) and `dataset_audit.json` (machine-readable audit) |
 | [paper/](paper/) | Manuscript sources (`main.tex`, section files, appendices) and built PDF; `paper/README.txt` describes the build and section map |
 | [code/](code/) | Prototype, regression tests and measurement tools |

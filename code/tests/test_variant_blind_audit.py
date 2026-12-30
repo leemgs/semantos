@@ -1,4 +1,4 @@
-"""Checks for the completed 60-item blind human audit of the variant explanations.
+"""Checks for the completed 60-item LLM (Claude) check of the variant explanations (not human annotation).
 
 The returned sheet must score to the committed JSON/table/summary, validate
 completely against the private key, and be reported accurately in the paper.

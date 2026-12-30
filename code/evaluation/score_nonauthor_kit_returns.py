@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""Score the returned 86-item non-author blind kit (single respondent).
+"""Score the returned 86-item non-author blind kit (first response, R1; two respondents in total).
 
 The frozen three-sheet non-author kit (A_unseen38 38 items, B_taskB27 27
 items, C_extra21 21 items; shuffle seed 20261223) was prepared with empty
-response columns.  On 2026-12-28 19:46 KST one independent non-author
-volunteer returned the three completed sheets (100% of items answered).  The
+response columns.  On 2026-12-28 19:46 KST one self-identified non-author
+volunteer returned the three completed sheets (R1; 100% of items answered); a
+second self-identified non-author volunteer (R2) returned them on 2026-12-29
+(see ``score_nonauthor_kit_multi.py``).  The
 returned sheets are committed byte-identically under
 ``paper/annotation-nonauthor-kit/`` as ``A_unseen38_returned.csv``,
 ``B_taskB27_returned.csv`` and ``C_extra21_returned.csv``; the respondent's
@@ -487,7 +489,8 @@ def render_md(s: dict) -> str:
     c3 = c["vs_programmatic_verdict_3class"]
     cb = c["vs_programmatic_overstated_binary"]
     lines = [
-        "# GroundKern 86-item non-author blind kit — single returned response (results)",
+        "# GroundKern 86-item non-author blind kit — first returned response R1 (results; see "
+        "`RESULTS_MULTI.md` for R2 and R1 vs R2)",
         "",
         "- Returned sheets: `paper/annotation-nonauthor-kit/A_unseen38_returned.csv`, "
         "`B_taskB27_returned.csv`, `C_extra21_returned.csv` (byte-identical to the received files; renamed only)",
@@ -495,11 +498,14 @@ def render_md(s: dict) -> str:
         "(label-only join: item_id, gate flag, prior labels and prior error types; no model, seed or source id)",
         "- Scorer: `code/evaluation/score_nonauthor_kit_returns.py` -> "
         "`code/evaluation/results/nonauthor-kit-returns/summary.json`, `paper/nonauthor-kit.tex`, this file",
-        "- Respondent: one independent non-author volunteer (self-identified as a volunteer contributor); "
+        "- Respondent: one self-identified non-author volunteer (R1; non-author status self-identified, "
+        "identity, qualifications and working process not recorded or verified); "
         "the response was received on 2026-12-28 19:46 KST, about 42 minutes after the blank kit was e-mailed "
         "(19:04 KST). All 86 items answered (86/86); no respondent identity is stored here.",
-        "- Limits: a single respondent (no inter-rater agreement for this kit), professional qualifications "
-        "not verified, and the respondent's working process is unobserved. These are reported in the paper.",
+        "- Limits: this file scores R1 only; a second self-identified non-author volunteer (R2) returned "
+        "all three sheets on 2026-12-29 (`RESULTS_MULTI.md`). Two respondents give a two-rater agreement "
+        "only (no multi-rater agreement), their identities and qualifications are not verified, and the "
+        "respondents' working processes are unobserved. These are reported in the paper.",
         "",
         "## Validation",
         "",

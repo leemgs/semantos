@@ -1,4 +1,4 @@
-"""Checks for the 60-item blind human-annotation sample of the 358 variant explanations.
+"""Checks for the 60-item blinded variant-explanation sample of the 358 proxy-scored answers (later filled by an LLM (Claude) check, not a human annotator).
 
 The sample must be deterministic, stratified by perturbation family and automatic
 proxy flag, blinded (no proxy or LLM-judge label in the annotator sheet), and its

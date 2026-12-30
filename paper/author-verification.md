@@ -1,4 +1,4 @@
-# Author verification sheet: AI-assisted readings (Appendices J and K)
+# Author verification sheet: AI-assisted readings (Appendices J and L in the current paper; J and K in the 2026-10-28 draft)
 
 > **Provenance correction (2026-12-30):** the completed 60-item variant blind
 > sheet `paper/annotation-variant-blind/variant-blind-60-completed.csv` was
@@ -6,6 +6,29 @@
 > annotator. Earlier entries below that call it a "blind human audit" or "one
 > blind annotator" are superseded: the paper now reports it only as an LLM
 > (Claude) check, not human annotation or human inter-rater agreement.
+>
+> **Authoritative provenance summary (R2→R3 alignment, 2026-12-30):**
+> - 60-item variant sheet (`variant-blind-60-completed.csv`, 30/60) = **LLM
+>   (Claude) check of the blinded sheet, NOT human annotation**; not human
+>   inter-rater agreement or independent non-author validation.
+> - 97-claim panel: **three blind annotators who are not authors**
+>   (`second-`, `third-`, `fourth-annotator-labels.csv`; κ = 0.918, 0.856,
+>   0.885; majority 36/97 misstated). **Non-author status rests on the authors'
+>   confirmation (author attestation); no independent third-party identity
+>   audit was performed.**
+> - 86-item kit: **two returned responses** — R1 (2026-12-28, 19:46 KST, about
+>   42 minutes after dispatch at 19:04 KST) and R2 (2026-12-29, the next day),
+>   86/86 items each — from **self-identified non-author volunteers**;
+>   identities, qualifications and working process were not recorded or
+>   verified. Supplementary two-rater check only.
+> - Stated separately: the SQLite Task B first blind annotator (26/27 with the
+>   gate, κ = 0.93) and the author's blind readings (32/38 unseen, κ = 0.65;
+>   Task B second reading 19/27; gate 17/27, κ = 0.22; 16/28 reader pairs); the
+>   author's readings are not independent non-author validation.
+> - Appendix letters in entries dated before 2026-12-23 follow earlier drafts;
+>   in the current paper the SQLite domain is Appendix L, textual evidence M,
+>   multi-LLM cross-check N, answer-level decomposition O, assigned decision Q,
+>   variant-blind check S.1 and human protocol V.
 
 **Status: verified by an author on 2026-10-28; all 20 items confirmed.** The
 paper now states that an author verified these readings.
@@ -15,7 +38,7 @@ tick each item after checking it against the evidence; the paper can then say th
 Evidence facts for the SQLite task: training table sync_off_wal 71.652 us, sync_normal_wal 99.496 us;
 sync_normal_wal retrieval runs 41.329-114.05 us (block 3 = 114.05), mean 61.69, median 46.133; it is lowest in 8 of 10 blocks.
 
-## Appendix K (SQLite): 13 explanations with an issue
+## Appendix L (SQLite; Appendix K in the 2026-10-28 draft): 13 explanations with an issue
 
 | ok? | model, seed | issue | note |
 |---|---|---|---|
@@ -48,9 +71,9 @@ The 14 explanations read as having no issue are also listed in `code/evaluation/
 | [x] | I3 Llama-3.3-70B 4088-4092 | computed mean given as 93.3188 / 93.3392 / 93.39; actual 93.339 |
 
 After verification, change "read ... with an AI assistant; the reading has not been independently verified" in
-Appendices J and K and in Use of AI assistants to state who verified the readings.
+Appendices J and L and in Use of AI assistants to state who verified the readings.
 
-## Text-evidence rerun (Appendix L) — AI-assisted readings, NOT yet verified
+## Text-evidence rerun (Appendix M; Appendix L in the earlier draft) — AI-assisted readings, NOT yet verified
 
 Source: `code/evaluation/results/text-evidence/ai-readings.json` (7 entries). Check each against `explanations-for-review.csv`; the paper says they are unverified until you do.
 
@@ -60,7 +83,7 @@ Source: `code/evaluation/results/text-evidence/ai-readings.json` (7 entries). Ch
 - [X] No documentation-based answer mentions corruption (regex count 0 in all variants).
 - [X] Borderline wordings in text_full (e.g. "significantly speeds up writes") were deliberately not flagged; decide whether to.
 
-## No-preference control (Appendix L, Table 20) — readings, NOT yet verified
+## No-preference control (Appendix M, Table 20 in the earlier draft) — readings, NOT yet verified
 
 Source: `code/evaluation/results/text-evidence-nopref/explanations-for-review.csv` (30 answers). The paper
 quotes two of these explanations; check both, and decide whether the automatic proxy flags below should be
@@ -109,7 +132,7 @@ statements and the wording that introduces them:
 - [X] Placement change only: Figure 1 now opens page 1 (top right) with a
       three-verdict banner; the quoted response, check and counts are unchanged.
 
-## Assigned-decision test (Appendix O) - AI-assisted readings, NOT yet verified
+## Assigned-decision test (Appendix Q; Appendix O in the earlier draft) - AI-assisted readings, NOT yet verified
 
 Source: `code/evaluation/results/assigned-choice/explanations-for-review.csv`, tally in `ai-readings.json`. Check against the explanations:
 - [X] `assign_worse` (29 valid): 9 state that another configuration is lower (Qwen3 1, DeepSeek-V3.2 5, Nemotron 3); 20 never mention it.
@@ -122,7 +145,7 @@ Source: `code/evaluation/results/assigned-choice/explanations-for-review.csv`, t
 `reproduce_paper.py` now runs 58 of 58 checks. The following statements were
 added from saved API records and should be confirmed:
 
-- [X] "Four other models agree on 81--94% of claims (κ 0.60--0.87; Appendix M)"
+- [X] "Four other models agree on 81--94% of claims (κ 0.60--0.87; Appendix N)"
       (`model-crosscheck/summary.json`: binary agreement 0.814--0.938, κ
       0.604--0.871; multi-LLM cross-validation, not human annotation).
 - [X] "among eight further hosted models, three follow the runs as logs and
@@ -149,7 +172,7 @@ No new data or API call; the counts are produced by `judge_failure.py`,
 - [X] The same four judges: "recover the verified label on 81–94% of atomic claims (κ 0.60–0.87; panel Fleiss 0.58) and agree at κ 0.33–0.73"; "on unsegmented explanations flag 44–100%, agree with the proxies at κ 0.00–0.19, agree with one another at κ 0.41 within the Gemini family and −0.03 to 0.04 across families (79 common items: 77 follow one severity ordering, union 79 against 45)" (`judge-failure.json`, Table 28).
 - [X] "Same measurements in five evidence formats": JSON 21/27 (5/6), prose logs 10/30 (2/6), logs+documentation 0/28 (0/6), documentation only 0/30, neutral excerpts 15/30 (3/6); added models 14/40, 9/39 (3/8), 0/40; documentation alone 0/70 across 14 models (`evidence-format.json`, Table 19).
 - [X] Proposition mapping in §5.3, §6 and Appendix N Table 30: Prop. 2(i)–(ii) for decision–rationale decoupling, 2(iii) for validity without correctness, 4 for uncited remainder/quantifier refutation, 3 for one-sided citation under free choice vs assigned decision, and the SQLite conflict row.
-- [X] Placement: the evidence-format table sits in Appendix L (Table 19); the body keeps the Conclusion ending on page 8.
+- [X] Placement: the evidence-format table sits in Appendix M (Table 19 in the earlier draft); the body keeps the Conclusion ending on page 8.
 
 ## Review-deficit pass (2026-12-19) — new wording to sign off
 
@@ -240,12 +263,9 @@ data checked by `reproduce_paper.py` (93 of 93) and `pytest` (61 passed).
       +3922.8±499.8% vs text+logs 28/28 choosing test-best sync_off_wal (still
       27/28 one-sided, 101/101 chosen run citations, 9/28 proxy); relabel name
       rule +631.2±182.7% / +699.0±206.4% vs LLM 30/30.
-- [X] 60-item blind human-annotation sheet (`paper/annotation-variant-blind/`):
-      completed sheet returned and scored in the third pass below (30/60
-      misstated); the original prep used blinded V01–V60, the private key with
-      proxy/judge flags, and `score` computes Cohen's κ.
+- [X] 60-item blinded variant-explanation sheet (`paper/annotation-variant-blind/`): now an **LLM (Claude) check, not human annotation** — the completed sheet (`variant-blind-60-completed.csv`) was filled by Claude (claude.ai chat, 2026-12-20) and scored in the third pass below (30/60 flagged); the original prep used blinded V01–V60, the private key with proxy/judge flags, and `score` computes Cohen's κ. Earlier wording "blind human-annotation sheet" is superseded.
 
-## Completed 60-item blind variant-explanation audit (2026-12-20, third pass)
+## Completed 60-item variant-explanation check (2026-12-20, third pass) — LLM (Claude) check, not human annotation
 
 The returned blind sheet `paper/annotation-variant-blind/variant-blind-60-completed.csv`
 was scored by `score_variant_blind.py` against the private key
@@ -285,12 +305,11 @@ Conclusion ends on page 8; Limitations starts on page 9; anonymity clean).
       `taskB-sqlite.csv`; sheet 2 28/28 filled, no ties, one None. Two groups
       of three byte-identical Task B explanations received mixed labels
       (B10/B33/B56 = Y/N/Y; B44/B59/B65 = Y/N/N).
-- [X] Task B IAA: first independent annotator (14 yes) vs second blind rater
-      (19 yes): 18/27 = 66.7% (Wilson 47.8-81.4%), kappa 0.32 (bootstrap
+- [X] Task B IAA: first blind non-author annotator (14 yes; author-confirmed non-author) vs second blind rater (author; 19 yes): 18/27 = 66.7% (Wilson 47.8-81.4%), kappa 0.32 (bootstrap
       -0.02..0.64); 12 both yes, 7 first-no/second-yes, 2 first-yes/second-no,
       6 both no; gate vs first 26/27 (kappa 0.93), gate vs second 17/27
       (63.0%, kappa 0.22; TP 12 FP 3 FN 7 TN 5).
-- [X] Unseen 38 (from the 106): human positives 26/38 (68.4%); gate TP22 FP2
+- [X] Unseen 38 (from the 106): author-reading positives 26/38 (68.4%); gate TP22 FP2
       FN4 TN10, accuracy 84.2% (Wilson 69.6-92.6%, CP 68.8-94.0%), kappa 0.65,
       TPR 84.6%, FPR 16.7%, precision 91.7%, F1 0.88; proxy 68.4% (kappa 0.40),
       exact McNemar p 0.070; post-stratified 106: human 71.0%, accuracy 85.2%.

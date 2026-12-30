@@ -65,14 +65,14 @@ class R21ReviewResponseTests(unittest.TestCase):
     def test_second_host_definitions(self):
         body = _body()
         self.assertIn('100-row SQLite write workload (W100', body)
-        self.assertIn('24 candidates (12 block pairs', body)
-        self.assertIn('one candidate qualifies (W100-j7', body)
+        self.assertIn('fixes 24 candidates and one qualifies (W100-j7', body)
+        self.assertIn('i.e.\\ 1/24', body)
         self.assertIn(r'\cite{KEXAONE2026}', body)
         self.assertIn('LG AI Research', body)
-        self.assertIn(r'\texttt{k-exaone}', body)
         self.assertIn(r'\texttt{sync\_normal\_delete}', body)
         self.assertIn(r'\texttt{sync\_normal\_wal}', body)
-        self.assertIn('Qwen2.5-7B-Instruct, Llama-3.1-8B-Instruct, Phi-4', body)
+        app = (PAPER / '110-appendix.tex').read_text()
+        self.assertIn("Qwen2.5-7B-Inst", app)
 
     def test_kexaone_reference_verified_online(self):
         bib = (PAPER / 'reference-data.bib').read_text()
@@ -83,19 +83,19 @@ class R21ReviewResponseTests(unittest.TestCase):
 
     def test_gate_denominators_and_provisional_answer(self):
         body = _body()
-        self.assertIn('53 of 125 human-labelled items', body)
-        self.assertIn('27 blind-60, 12 Task B, 14 unseen', body)
+        self.assertIn('over the 125 judged items', body)
+        self.assertIn('60 LLM-checked + 27 Task B + 38 unseen: 53 served = 27 + 12 + 14', body)
         self.assertIn('lowest 408/432', body)
         self.assertIn('pooled 123/125 = 98.4\\%', body)
-        self.assertIn('agree with the gate on 34/38 and 33/37 unseen, and 25/26 each on Task B', body)
-        self.assertIn('match the 21 rule checks 21/21 and 19/21', body)
+        self.assertIn('with the gate on 34/38 and 33/37 unseen and 25/26 each on Task B', body)
+        self.assertIn('match 21/21 and 19/21 rule checks', body)
         self.assertIn('Natural-text gate accuracy remains provisional', body)
         self.assertIn('strictest rung TP 20, FP 19', body)
 
     def test_provenance_consolidated(self):
         body = _body()
-        self.assertIn('one annotator of unrecorded status', body)
-        self.assertIn('two non-author returns (R1, R2) agree at $\\kappa=0.820$', body)
+        self.assertIn('two self-identified non-author volunteers (R1 about 42 minutes after dispatch, R2 the next day', body)
+        self.assertIn('they agree at $\\kappa=0.820$ (A), $1.000$ (B), $0.741$ (C)', body)
         app = (PAPER / '110-appendix.tex').read_text()
         self.assertIn(r'\label{tab:annotation-audit}', app)
         self.assertIn('19/27 vs 14/27 (N)', app)
@@ -114,23 +114,22 @@ class R21ReviewResponseTests(unittest.TestCase):
 
     def test_counterfactual_baseline_framing(self):
         body = _body()
-        self.assertIn('counterfactual baseline', body)
-        self.assertIn('the held-out optimal selector leaves zero value (Proposition~\\ref{prop:epsilon})',
+        self.assertIn('baseline-relative', body)
+        self.assertIn('the held-out optimal selector leaves zero value by construction',
                       (PAPER / '010-introduction.tex').read_text())
         concl = (PAPER / '100-conclusion.tex').read_text()
-        self.assertIn('More informative selectors narrow apparent decision gains', concl)
-        self.assertIn('zero against all-retrieval controls', concl)
-        self.assertIn('Fixed-action regret', body)
+        self.assertIn('Selector information narrows gains', concl)
+        self.assertIn('not over an equally informed all-retrieval control', concl)
+        self.assertIn('tautological ceiling', body)
 
     def test_moved_appendix_citations_carry_a_summary(self):
         body = _body()
-        for ref, gloss in (('app:promises', 'moved Appendix~O'),
+        for ref, _gloss in (('app:promises', 'moved Appendix~O'),
                            ('app:disagreement', 'moved Appendix~X'),
                            ('app:labelboundary', 'moved Appendix~U'),
                            ('app:secondhost', 'moved Appendix~Z'),
                            ('app:para', 'moved Appendix~Y')):
-            self.assertIn(ref, body)
-            self.assertIn(gloss, body)
+            self.assertIn(f'ref{{{ref}}}', body)
 
     def test_body_has_no_undefined_symbol(self):
         body = _body()

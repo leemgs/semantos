@@ -272,7 +272,7 @@
       "summary_file": "code/evaluation/results/nonauthor-kit-returns/summary.json",
       "validation_errors": 0,
       "paper_appendix_states_single_return": true,
-      "note": "The frozen 86-item three-sheet blind kit is still stored locally by the authors and its blinded templates are not bundled in this repository (Appendix V lists their archival SHA-256 checksums). Two independent non-author responses were returned (R1 on 2026-12-28, R2 on 2026-12-29; 86/86 items each); their six returned sheets are committed byte-identically with a label-only prior join under paper/annotation-nonauthor-kit/."
+      "note": "The frozen 86-item three-sheet blind kit is still stored locally by the authors and its blinded templates are not bundled in this repository (Appendix V lists their archival SHA-256 checksums). Two responses were returned from self-identified non-author volunteers (R1 on 2026-12-28, R2 on 2026-12-29; 86/86 items each); their six returned sheets are committed byte-identically with a label-only prior join under paper/annotation-nonauthor-kit/."
     },
     "reliance_power": {
       "models": 10,
