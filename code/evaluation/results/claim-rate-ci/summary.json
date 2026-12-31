@@ -754,6 +754,566 @@
           }
         }
       }
+    },
+    "n77_full": {
+      "verified": {
+        "label": "AI-drafted, author-verified",
+        "models_ge1_full": 10,
+        "k": 32,
+        "n": 77,
+        "rate": 0.4156,
+        "wilson95": [
+          0.4156,
+          0.312092,
+          0.5271
+        ],
+        "cp95": [
+          0.3043,
+          0.5336
+        ],
+        "clusters": {
+          "model": {
+            "cr1": {
+              "p": 0.4156,
+              "se": 0.0526,
+              "ci95": [
+                0.3125,
+                0.5186
+              ],
+              "groups": 10,
+              "avg_cluster_size": 7.7,
+              "deff": 0.8766,
+              "icc": -0.0184
+            },
+            "bootstrap": {
+              "reps": 20000,
+              "seed": 20261222,
+              "groups": 10,
+              "ci95": [
+                0.321,
+                0.5556
+              ],
+              "median": 0.4196
+            },
+            "g": 10
+          },
+          "explanation": {
+            "cr1": {
+              "p": 0.4156,
+              "se": 0.0526,
+              "ci95": [
+                0.3125,
+                0.5186
+              ],
+              "groups": 10,
+              "avg_cluster_size": 7.7,
+              "deff": 0.8766,
+              "icc": -0.0184
+            },
+            "bootstrap": {
+              "reps": 20000,
+              "seed": 20261222,
+              "groups": 10,
+              "ci95": [
+                0.321,
+                0.5556
+              ],
+              "median": 0.4196
+            },
+            "g": 10
+          },
+          "sentence": {
+            "cr1": {
+              "p": 0.4156,
+              "se": 0.0815,
+              "ci95": [
+                0.2559,
+                0.5753
+              ],
+              "groups": 34,
+              "avg_cluster_size": 2.2647,
+              "deff": 2.1041,
+              "icc": 0.873
+            },
+            "bootstrap": {
+              "reps": 20000,
+              "seed": 20261222,
+              "groups": 34,
+              "ci95": [
+                0.2625,
+                0.5758
+              ],
+              "median": 0.4149
+            },
+            "g": 34
+          }
+        }
+      },
+      "annotator2": {
+        "label": "blind annotator 1",
+        "models_ge1_full": 9,
+        "k": 30,
+        "n": 77,
+        "rate": 0.3896,
+        "wilson95": [
+          0.3896,
+          0.288423,
+          0.501289
+        ],
+        "cp95": [
+          0.2805,
+          0.5075
+        ],
+        "clusters": {
+          "model": {
+            "cr1": {
+              "p": 0.3896,
+              "se": 0.0561,
+              "ci95": [
+                0.2797,
+                0.4996
+              ],
+              "groups": 10,
+              "avg_cluster_size": 7.7,
+              "deff": 1.019,
+              "icc": 0.0028
+            },
+            "bootstrap": {
+              "reps": 20000,
+              "seed": 20261222,
+              "groups": 10,
+              "ci95": [
+                0.2794,
+                0.5217
+              ],
+              "median": 0.3929
+            },
+            "g": 10
+          },
+          "explanation": {
+            "cr1": {
+              "p": 0.3896,
+              "se": 0.0561,
+              "ci95": [
+                0.2797,
+                0.4996
+              ],
+              "groups": 10,
+              "avg_cluster_size": 7.7,
+              "deff": 1.019,
+              "icc": 0.0028
+            },
+            "bootstrap": {
+              "reps": 20000,
+              "seed": 20261222,
+              "groups": 10,
+              "ci95": [
+                0.2794,
+                0.5217
+              ],
+              "median": 0.3929
+            },
+            "g": 10
+          },
+          "sentence": {
+            "cr1": {
+              "p": 0.3896,
+              "se": 0.0821,
+              "ci95": [
+                0.2286,
+                0.5506
+              ],
+              "groups": 34,
+              "avg_cluster_size": 2.2647,
+              "deff": 2.1839,
+              "icc": 0.9361
+            },
+            "bootstrap": {
+              "reps": 20000,
+              "seed": 20261222,
+              "groups": 34,
+              "ci95": [
+                0.2333,
+                0.5493
+              ],
+              "median": 0.3881
+            },
+            "g": 34
+          }
+        }
+      },
+      "annotator3": {
+        "label": "blind annotator 2",
+        "models_ge1_full": 10,
+        "k": 30,
+        "n": 77,
+        "rate": 0.3896,
+        "wilson95": [
+          0.3896,
+          0.288423,
+          0.501289
+        ],
+        "cp95": [
+          0.2805,
+          0.5075
+        ],
+        "clusters": {
+          "model": {
+            "cr1": {
+              "p": 0.3896,
+              "se": 0.0678,
+              "ci95": [
+                0.2567,
+                0.5225
+              ],
+              "groups": 10,
+              "avg_cluster_size": 7.7,
+              "deff": 1.4887,
+              "icc": 0.0729
+            },
+            "bootstrap": {
+              "reps": 20000,
+              "seed": 20261222,
+              "groups": 10,
+              "ci95": [
+                0.2885,
+                0.5741
+              ],
+              "median": 0.3929
+            },
+            "g": 10
+          },
+          "explanation": {
+            "cr1": {
+              "p": 0.3896,
+              "se": 0.0678,
+              "ci95": [
+                0.2567,
+                0.5225
+              ],
+              "groups": 10,
+              "avg_cluster_size": 7.7,
+              "deff": 1.4887,
+              "icc": 0.0729
+            },
+            "bootstrap": {
+              "reps": 20000,
+              "seed": 20261222,
+              "groups": 10,
+              "ci95": [
+                0.2885,
+                0.5741
+              ],
+              "median": 0.3929
+            },
+            "g": 10
+          },
+          "sentence": {
+            "cr1": {
+              "p": 0.3896,
+              "se": 0.0774,
+              "ci95": [
+                0.2378,
+                0.5414
+              ],
+              "groups": 34,
+              "avg_cluster_size": 2.2647,
+              "deff": 1.9413,
+              "icc": 0.7443
+            },
+            "bootstrap": {
+              "reps": 20000,
+              "seed": 20261222,
+              "groups": 34,
+              "ci95": [
+                0.25,
+                0.5479
+              ],
+              "median": 0.3889
+            },
+            "g": 34
+          }
+        }
+      },
+      "annotator4": {
+        "label": "blind annotator 3",
+        "models_ge1_full": 10,
+        "k": 26,
+        "n": 77,
+        "rate": 0.3377,
+        "wilson95": [
+          0.3377,
+          0.241999,
+          0.448754
+        ],
+        "cp95": [
+          0.2338,
+          0.4545
+        ],
+        "clusters": {
+          "model": {
+            "cr1": {
+              "p": 0.3377,
+              "se": 0.059,
+              "ci95": [
+                0.222,
+                0.4533
+              ],
+              "groups": 10,
+              "avg_cluster_size": 7.7,
+              "deff": 1.1983,
+              "icc": 0.0296
+            },
+            "bootstrap": {
+              "reps": 20000,
+              "seed": 20261222,
+              "groups": 10,
+              "ci95": [
+                0.2583,
+                0.5294
+              ],
+              "median": 0.3412
+            },
+            "g": 10
+          },
+          "explanation": {
+            "cr1": {
+              "p": 0.3377,
+              "se": 0.059,
+              "ci95": [
+                0.222,
+                0.4533
+              ],
+              "groups": 10,
+              "avg_cluster_size": 7.7,
+              "deff": 1.1983,
+              "icc": 0.0296
+            },
+            "bootstrap": {
+              "reps": 20000,
+              "seed": 20261222,
+              "groups": 10,
+              "ci95": [
+                0.2583,
+                0.5294
+              ],
+              "median": 0.3412
+            },
+            "g": 10
+          },
+          "sentence": {
+            "cr1": {
+              "p": 0.3377,
+              "se": 0.075,
+              "ci95": [
+                0.1907,
+                0.4846
+              ],
+              "groups": 34,
+              "avg_cluster_size": 2.2647,
+              "deff": 1.9363,
+              "icc": 0.7404
+            },
+            "bootstrap": {
+              "reps": 20000,
+              "seed": 20261222,
+              "groups": 34,
+              "ci95": [
+                0.2022,
+                0.493
+              ],
+              "median": 0.3373
+            },
+            "g": 34
+          }
+        }
+      },
+      "majority": {
+        "label": "blind non-author majority",
+        "models_ge1_full": 10,
+        "k": 27,
+        "n": 77,
+        "rate": 0.3506,
+        "wilson95": [
+          0.3506,
+          0.253487,
+          0.462006
+        ],
+        "cp95": [
+          0.2453,
+          0.4678
+        ],
+        "clusters": {
+          "model": {
+            "cr1": {
+              "p": 0.3506,
+              "se": 0.0622,
+              "ci95": [
+                0.2288,
+                0.4725
+              ],
+              "groups": 10,
+              "avg_cluster_size": 7.7,
+              "deff": 1.308,
+              "icc": 0.046
+            },
+            "bootstrap": {
+              "reps": 20000,
+              "seed": 20261222,
+              "groups": 10,
+              "ci95": [
+                0.2632,
+                0.5405
+              ],
+              "median": 0.3548
+            },
+            "g": 10
+          },
+          "explanation": {
+            "cr1": {
+              "p": 0.3506,
+              "se": 0.0622,
+              "ci95": [
+                0.2288,
+                0.4725
+              ],
+              "groups": 10,
+              "avg_cluster_size": 7.7,
+              "deff": 1.308,
+              "icc": 0.046
+            },
+            "bootstrap": {
+              "reps": 20000,
+              "seed": 20261222,
+              "groups": 10,
+              "ci95": [
+                0.2632,
+                0.5405
+              ],
+              "median": 0.3548
+            },
+            "g": 10
+          },
+          "sentence": {
+            "cr1": {
+              "p": 0.3506,
+              "se": 0.0747,
+              "ci95": [
+                0.2042,
+                0.4971
+              ],
+              "groups": 34,
+              "avg_cluster_size": 2.2647,
+              "deff": 1.8872,
+              "icc": 0.7015
+            },
+            "bootstrap": {
+              "reps": 20000,
+              "seed": 20261222,
+              "groups": 34,
+              "ci95": [
+                0.2154,
+                0.5062
+              ],
+              "median": 0.35
+            },
+            "g": 34
+          }
+        }
+      },
+      "strictest": {
+        "label": "strictest rung (no overstatements)",
+        "models_ge1_full": 6,
+        "k": 15,
+        "n": 77,
+        "rate": 0.1948,
+        "wilson95": [
+          0.1948,
+          0.121764,
+          0.296851
+        ],
+        "cp95": [
+          0.1133,
+          0.3009
+        ],
+        "clusters": {
+          "model": {
+            "cr1": {
+              "p": 0.1948,
+              "se": 0.0488,
+              "ci95": [
+                0.0991,
+                0.2905
+              ],
+              "groups": 10,
+              "avg_cluster_size": 7.7,
+              "deff": 1.1706,
+              "icc": 0.0255
+            },
+            "bootstrap": {
+              "reps": 20000,
+              "seed": 20261222,
+              "groups": 10,
+              "ci95": [
+                0.0938,
+                0.3036
+              ],
+              "median": 0.1967
+            },
+            "g": 10
+          },
+          "explanation": {
+            "cr1": {
+              "p": 0.1948,
+              "se": 0.0488,
+              "ci95": [
+                0.0991,
+                0.2905
+              ],
+              "groups": 10,
+              "avg_cluster_size": 7.7,
+              "deff": 1.1706,
+              "icc": 0.0255
+            },
+            "bootstrap": {
+              "reps": 20000,
+              "seed": 20261222,
+              "groups": 10,
+              "ci95": [
+                0.0938,
+                0.3036
+              ],
+              "median": 0.1967
+            },
+            "g": 10
+          },
+          "sentence": {
+            "cr1": {
+              "p": 0.1948,
+              "se": 0.0698,
+              "ci95": [
+                0.058,
+                0.3316
+              ],
+              "groups": 34,
+              "avg_cluster_size": 2.2647,
+              "deff": 2.3921,
+              "icc": 1.1007
+            },
+            "bootstrap": {
+              "reps": 20000,
+              "seed": 20261222,
+              "groups": 34,
+              "ci95": [
+                0.0789,
+                0.3407
+              ],
+              "median": 0.191
+            },
+            "g": 34
+          }
+        }
+      }
     }
   },
   "distinct_model_claim": {

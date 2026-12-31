@@ -20,7 +20,11 @@ model call, no new annotation):
 * nonparametric cluster bootstrap 95% percentile intervals (20,000 resamples,
   fixed seed) for the same three clustering levels, with the design effect and
   an intra-cluster correlation estimate;
-* the distinct-(model, claim) sensitivity count (25 of 67).
+* the distinct-(model, claim) sensitivity count (25 of 67);
+* the same intervals restricted to the 77 full-context claims (one row per
+  labeling: verified, the three blind annotators, their majority and the
+  strictest verified rung that excludes overstatements) for the reviewer's
+  full-context request (Q1), written by ``--tex-full-context``.
 
 The expansion pairs the verified (or blind-annotator) labels of the 97 audited
 claims with the programmatic rule verdicts of the 21 extra statements; those
@@ -49,6 +53,7 @@ import verifier_gate as vg  # noqa: E402
 RES = HERE / 'results'
 PAPER = HERE.parent.parent / 'paper'
 MISSTATED = {'wrong', 'wrong attribution', 'overstated', 'wrong unit'}
+STRICT = {'wrong', 'wrong attribution', 'wrong unit'}  # strictest rung: overstatements excluded
 Z95 = 1.959963984540054
 BOOT_SEED = 20261222
 BOOT_REPS = 20000
@@ -258,8 +263,16 @@ def evaluate(results=RES, paper=PAPER):
     if sum(extra_misstated) != 6:
         raise RuntimeError(f'expected 6 misstated extra statements, got {sum(extra_misstated)}')
 
+    # Full-context (77-claim) subset: majority of the three blind annotators and
+    # the strictest verified rung (overstatements excluded), as in
+    # label_boundary_sensitivity.py.
+    majority = [sum(1 for v in annotators.values() if v[i]) >= 2 for i in range(len(audit))]
+    strictest = [c['verdict'] in STRICT for c in audit]
+    full_idx = [i for i, c in enumerate(audit) if c['variant'] == 'full']
+
     clusters97 = _build_clusters(audit, claim_rows)
     clusters118 = _build_clusters(audit, claim_rows, extra=extra)
+    clusters77 = {name: [groups[i] for i in full_idx] for name, groups in clusters97.items()}
 
     labellings97 = [('verified', 'AI-drafted, author-verified', verified)] + [
         (k, {'annotator2': 'blind annotator 2', 'annotator3': 'blind annotator 3',
@@ -267,6 +280,13 @@ def evaluate(results=RES, paper=PAPER):
     labellings118 = [('verified', 'AI-drafted, author-verified', verified + extra_misstated)] + [
         (k, {'annotator2': 'blind annotator 2', 'annotator3': 'blind annotator 3',
              'annotator4': 'blind annotator 4'}[k], v + extra_misstated) for k, v in annotators.items()]
+    label77 = {'verified': 'AI-drafted, author-verified', 'annotator2': 'blind annotator 1',
+               'annotator3': 'blind annotator 2', 'annotator4': 'blind annotator 3',
+               'majority': 'blind non-author majority',
+               'strictest': 'strictest rung (no overstatements)'}
+    labellings77 = [('verified', verified), ('annotator2', annotators['annotator2']),
+                    ('annotator3', annotators['annotator3']), ('annotator4', annotators['annotator4']),
+                    ('majority', majority), ('strictest', strictest)]
 
     out = {
         'provenance': {
@@ -282,12 +302,19 @@ def evaluate(results=RES, paper=PAPER):
                 'sentence': 'full-context claims sharing the exact source sentence; variant claims separate',
             },
         },
-        'sets': {'n97': {}, 'n118': {}},
+        'sets': {'n97': {}, 'n118': {}, 'n77_full': {}},
     }
     for (key, label, y), cl in zip(labellings97, [clusters97] * 4):
         out['sets']['n97'][key] = {'label': label, **_summarize(y, cl)}
     for (key, label, y), cl in zip(labellings118, [clusters118] * 4):
         out['sets']['n118'][key] = {'label': label, **_summarize(y, cl)}
+    for key, y in labellings77:
+        y77 = [y[i] for i in full_idx]
+        models_ge1 = sum(1 for m in sorted({audit[i]['model'] for i in full_idx})
+                         if any(y[i] for i in full_idx if audit[i]['model'] == m))
+        out['sets']['n77_full'][key] = {'label': label77[key],
+                                        'models_ge1_full': models_ge1,
+                                        **_summarize(y77, clusters77)}
 
     # distinct (model, claim) sensitivity reported in Appendix C
     seen = {}
@@ -309,6 +336,15 @@ def evaluate(results=RES, paper=PAPER):
         raise RuntimeError('expanded 118 count drifted')
     if out['distinct_model_claim']['k'] != 25 or out['distinct_model_claim']['n'] != 67:
         raise RuntimeError('distinct model-claim count drifted')
+    s77 = out['sets']['n77_full']
+    if (s77['verified']['k'], s77['verified']['n']) != (32, 77):
+        raise RuntimeError('verified 77 full-context count drifted')
+    for key, k in (('annotator2', 30), ('annotator3', 30), ('annotator4', 26),
+                   ('majority', 27), ('strictest', 15)):
+        if s77[key]['k'] != k:
+            raise RuntimeError(f'{key} 77 full-context count drifted')
+    if [s77[key]['models_ge1_full'] for key in ('verified', 'majority', 'strictest')] != [10, 10, 6]:
+        raise RuntimeError('full-context model reach drifted')
     out['frozen_gate_unchanged'] = True
     return out
 
@@ -357,12 +393,46 @@ def write_tex(res, path):
     Path(path).write_text('\n'.join(lines) + '\n')
 
 
+def write_full_context_tex(res, path):
+    """Table of the 77 full-context claims under six labelings (one column per interval level)."""
+    lines = [
+        r'% generated from results/model-audit-summary/ and the three blind annotator sheets by claim_rate_cis.py',
+        r'\begin{adjustbox}{max width=\textwidth}',
+        r'{\scriptsize\setlength{\tabcolsep}{2.5pt}',
+        r'\begin{tabular}{@{}lrrrrrr@{}}',
+        r'\toprule',
+        r'Labeling & Misst./77 & Rate & Wilson 95\% & Model CR1 (bs) & Sentence CR1 & Models \\',
+        r'\midrule',
+    ]
+
+    def row(key):
+        s = res['sets']['n77_full'][key]
+        label = {'verified': 'Verified (primary)', 'annotator2': 'Blind annot.\\ 1',
+                 'annotator3': 'Blind annot.\\ 2', 'annotator4': 'Blind annot.\\ 3',
+                 'majority': 'Blind majority', 'strictest': 'Strictest (no overst.)'}[key]
+        m = s['clusters']['model']
+        se = s['clusters']['sentence']
+        return (f"{label} & {s['k']}/{s['n']} & {_pct(s['rate'])} & "
+                f"{100 * s['wilson95'][1]:.1f}--{100 * s['wilson95'][2]:.1f} & "
+                f"{100 * m['cr1']['ci95'][0]:.1f}--{100 * m['cr1']['ci95'][1]:.1f} "
+                f"(bs {100 * m['bootstrap']['ci95'][0]:.1f}--{100 * m['bootstrap']['ci95'][1]:.1f}) & "
+                f"{100 * se['cr1']['ci95'][0]:.1f}--{100 * se['cr1']['ci95'][1]:.1f} & "
+                f"{s['models_ge1_full']}/10 \\\\")
+
+    for key in ('verified', 'annotator2', 'annotator3', 'annotator4', 'majority', 'strictest'):
+        lines.append(row(key))
+    lines += [r'\bottomrule', r'\end{tabular}', r'}', r'\end{adjustbox}']
+    Path(path).write_text('\n'.join(lines) + '\n')
+
+
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest='cmd', required=True)
     e = sub.add_parser('evaluate')
     e.add_argument('--out', type=Path, default=HERE / 'results/claim-rate-ci')
     e.add_argument('--tex', type=Path, default=None)
+    e.add_argument('--tex-full-context', type=Path, default=None,
+                   help='compact table of the 77 full-context claims under six labelings')
     e.add_argument('--results', type=Path, default=RES)
     e.add_argument('--paper', type=Path, default=PAPER)
     a = ap.parse_args()
@@ -371,7 +441,9 @@ def main():
     (a.out / 'summary.json').write_text(json.dumps(res, indent=2) + '\n')
     if a.tex:
         write_tex(res, a.tex)
-    for group in ('n97', 'n118'):
+    if a.tex_full_context:
+        write_full_context_tex(res, a.tex_full_context)
+    for group in ('n97', 'n118', 'n77_full'):
         print('==', group)
         for key, s in res['sets'][group].items():
             m = s['clusters']['model']

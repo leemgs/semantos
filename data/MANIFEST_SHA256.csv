@@ -6,7 +6,7 @@ code/evaluation/results/assigned-choice/records.jsonl,llm-reruns,jsonl,102,24957
 code/evaluation/results/assigned-choice/summary.json,llm-reruns,json-object,,3077,caad058aca6204034cebc405b68aa2bca7c1d5cae219367922f2b6de7712a18f
 code/evaluation/results/blind-extension/summary.json,human-analysis,json-object,,64634,39638bd1c5dd517949d68faf133a91f94db85ff35e8419508faee57dbcb21d6d
 code/evaluation/results/citation-cluster-ci/summary.json,human-analysis,json-object,,1432,3fbabf98555d09e3faf2948d62605b5795774392bf433cb6c92c6062ff188f4b
-code/evaluation/results/claim-rate-ci/summary.json,human-analysis,json-object,,18108,002d7b99af9664469596052b3b65d7292a04afbb7abe0cea29780df4485dd9d3
+code/evaluation/results/claim-rate-ci/summary.json,human-analysis,json-object,,31213,6a8945a916a3945f574e99c43365c22b0b1a3268df2b507e6e697744bab7de23
 code/evaluation/results/conflict-h2-explore/w10/SHA256SUMS.json,sqlite-measurements,json-object,,168,cf21ceed4653ae50d3d46f68219c019f67af5cde6328aa366d45a96e1b0fb56b
 code/evaluation/results/conflict-h2-explore/w10/plan.json,sqlite-measurements,json-object,,930,245815905d2d535edcf3932597208ba9987055995a37dc3f70544c133b600af8
 code/evaluation/results/conflict-h2-explore/w10/runs.jsonl,sqlite-measurements,jsonl,160,43506,a7139531234608fb8292078338f31fb8acd4ec9b8e7365f9de080dbe7219863a

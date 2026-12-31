@@ -2,11 +2,16 @@ SemantOS paper sources
 ======================
 NOTE (ACL 2027 / ARR submission): see ACL_SUBMISSION.md -- ARR requires all
 appendices inside the single paper PDF (no separate appendix PDF).
-paper/main.pdf (103 pages) was rebuilt on 2026-12-31 with Tectonic 0.15.0 from
+paper/main.pdf (95 pages) was rebuilt on 2026-12-31 with Tectonic 0.15.0 from
 main.tex, which inputs the full 110-appendix.tex (all appendices A-AA); the
 body/Conclusion ends on page 8 and Limitations starts on page 9 (Ethical
 considerations p.12, References from p.13, Appendix A from p.18; SHA-256
-f1f92d4ec221b29879c84af2cac87f30ebf98f310c637780d9a43ba2d0303e00). The Round-3
+08171fdc4cb9557c9874f28fd4e4086edc817ad4a93d7d68bba041c7138f0384). The
+2026-12-31 review-fix pass (docs/review_fix_2026-12-31.md) removed the table
+counter hacks (continuous Tables 1-95 + V.1-V.2, Table 20 restored), re-flowed
+the appendix floats (103 -> 95 pages, sparse float pages 10 -> 1), added the
+full-context 77-claim per-labeling table (Table 64) and tightened the W1-W5
+wording. The Round-3
 mock-review -> Round-4 pass added the exact gate-validation provenance in the
 abstract (185 words) and §5.6, a Limitations 'External validity' paragraph
 (no blind human-labeled text-evidence result; transfer conditions), three

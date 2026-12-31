@@ -24,7 +24,7 @@
   "summary": {
     "files": 279,
     "total_rows": 35925,
-    "total_bytes": 29818800,
+    "total_bytes": 29831905,
     "groups": {
       "blind-sheets": {
         "files": 23,
@@ -44,7 +44,7 @@
       "human-analysis": {
         "files": 10,
         "rows": 0,
-        "bytes": 216249
+        "bytes": 229354
       },
       "human-study": {
         "files": 1,

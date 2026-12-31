@@ -223,6 +223,8 @@ checked live before inclusion:
 | `Chungkham2025ThinkRight` | Primakov Chungkham, Venktesh V, Vinay Setty, Avishek Anand. 2025. Think Right, Not More: Test-Time Scaling for Numerical Claim Verification. Findings of EMNLP 2025, pp. 24345--24363. 2025.findings-emnlp.1322 | ACL Anthology `2025.findings-emnlp.1322` landing page and citation record (authors, Findings EMNLP 2025, pages 24345--24363, DOI 10.18653/v1/2025.findings-emnlp.1322) |
 
 Bibliography total: 89 -> 92 entries; `\cite`-bibliography sync re-checked by the
-pytest suite. Current PDF after the Round-4 pass: 103 pages, 735,987 bytes, SHA-256
-`f1f92d4ec221b29879c84af2cac87f30ebf98f310c637780d9a43ba2d0303e00` (see
-`docs/mock_review_r3_to_r4_2026-12-31.md`).
+pytest suite. Current PDF after the 2026-12-31 review-fix pass: 95 pages, 737,137
+bytes, SHA-256 `08171fdc4cb9557c9874f28fd4e4086edc817ad4a93d7d68bba041c7138f0384` (see
+`docs/mock_review_r3_to_r4_2026-12-31.md` for the Round-4 provenance and
+`docs/review_fix_2026-12-31.md` for the latest pass; no reference was added or
+removed in the latest pass).

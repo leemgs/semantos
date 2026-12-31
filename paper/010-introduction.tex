@@ -36,11 +36,11 @@ Cited & \texttt{training-table}, five retrieval runs of \texttt{s50000\_aall} (a
 \begin{tcolorbox}[enhanced, colback=tpbrkbg, colframe=tpbrk!75!white, boxrule=0.35pt, arc=1.1pt,
   left=1.6pt, right=1.6pt, top=0.9pt, bottom=0.9pt, boxsep=0.3pt, width=\linewidth,
   before skip=0pt, after skip=0pt]
-{\scriptsize\itshape\bfseries which is lower than the lowest P95 observed for any other config}\hspace{1.5pt}{\upshape\scriptsize\itshape\ldots''}
+{\scriptsize\itshape\bfseries\uline{which is lower than the lowest P95 observed for any other config}}\hspace{1.5pt}{\upshape\scriptsize\itshape\ldots''}
 \end{tcolorbox}
 \end{tcolorbox}\par
 \vspace{2.6pt}
-{\scriptsize\textbf{Check:} every value is correct; the bold comparison (last clause) is \textbf{false}: the ten \texttt{s50000\_aall} runs peak at 183.217\,\textmu s, while \texttt{s50000\_aone} has a run at 85.033\,\textmu s.\par}
+{\scriptsize\textbf{Check:} every value is correct; the bold, underlined comparison (last clause) is \textbf{false}: the ten \texttt{s50000\_aall} runs peak at 183.217\,\textmu s, while \texttt{s50000\_aone} has a run at 85.033\,\textmu s.\par}
 \end{tcolorbox}
 \vspace{1.8pt}
 \caption{A real full-context response from DeepSeek-V3.2 (seed 4089), abridged. The decision is correct and every citation is valid, yet every cited retrieval run belongs to the chosen configuration and the explanation misstates the evidence. Across ten LLMs, 41 of 97 audited claims are misstated (\S\ref{sec:results}). Source runs (\texttt{results/controlled-2026-09-26/runs.jsonl}): \texttt{retrieval-3-0/1/2/5/9-s50000\_aall} and \texttt{retrieval-3-8-s50000\_aone}.}

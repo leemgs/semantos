@@ -1,4 +1,4 @@
-# ACL 2027 / ARR submission notes — single-PDF build (rebuilt 2026-12-31, Round-3 mock review → Round-4 hardening pass)
+# ACL 2027 / ARR submission notes — single-PDF build (rebuilt 2026-12-31, full mock-review fix pass; see `docs/review_fix_2026-12-31.md`)
 
 ## Current submission artifact
 
@@ -6,8 +6,8 @@
   the main text (pp. 1–8; Conclusion ends on p. 8), Limitations (starts p. 9),
   Ethical considerations (p. 12; Use of AI assistants on pp. 12–13) before
   References (start p. 13), then **all appendices A–AA** (Appendix A starts p. 18
-  in the same PDF; Appendix AA, the cross-domain probe, is on pp. 74–76).
-  Total: **103 pages**.
+  in the same PDF; Appendix AA, the cross-domain probe, is on p. 88).
+  Total: **95 pages** (was 103 before the float re-flow and table-counter fix).
 - `paper/main.tex` already inputs the full `paper/110-appendix.tex` (all
   appendices A–AA); it does **not** use `110-appendix-slim.tex`. The earlier
   split (`paper/appendix_moved/appendix_moved.pdf`, 52 pp.) is legacy
@@ -24,16 +24,17 @@
   ```
 
   `TECTONIC=/workspace/.tools/tectonic make tectonic` runs the same build.
-- Rebuilt `paper/main.pdf`: **103 pages, 735,987 bytes, SHA-256
-  `f1f92d4ec221b29879c84af2cac87f30ebf98f310c637780d9a43ba2d0303e00`**
-  (creationDate `D:20261231024955-00'00'`, UTC).
+- Rebuilt `paper/main.pdf`: **95 pages, 737,137 bytes, SHA-256
+  `08171fdc4cb9557c9874f28fd4e4086edc817ad4a93d7d68bba041c7138f0384`**
+  (creationDate `D:20261231152812-00'00'`, UTC).
 - **Page-count note:** the Round-3 mock reviewer built the pre-edit sources with
   pdfLaTeX (TeX Live 2023) and got 101 pages (Conclusion ended p. 8) versus 102
   pages with Tectonic (Conclusion p. 8, Limitations p. 9). This sandbox has only
-  Tectonic; the current Tectonic build is 103 pages (the +1 page is the new
-  Limitations "External validity" paragraph). Both builds keep the main body
-  strictly within 8 pages on p. 8, with Limitations starting on p. 9
-  (Tectonic) / p. 8 (pdfLaTeX).
+  Tectonic. The 2026-12-31 review-fix pass re-flowed the appendix floats (one
+  oversized `table*[t]` had blocked the float queue) and removed the table
+  counter hacks: the Tectonic build is now 95 pages, Conclusion ends p. 8,
+  Limitations starts p. 9, and Tables are continuous 1–95 plus V.1–V.2
+  (Table 20 restored).
 
 ## What this rebuild contains
 
@@ -116,18 +117,20 @@
 
 | Check | Result |
 |---|---|
-| Total pages | 103 |
+| Total pages | 95 |
 | Body page limit | Conclusion ends p. 8; Limitations starts p. 9 |
 | References | start p. 13; Appendix A starts p. 18 in the same PDF |
-| Appendices | A–Z numbered and AA (cross-domain probe) present (pp. 74–76); all inputs of `110-appendix.tex` |
+| Appendices | A–Z numbered and AA (cross-domain probe) present (Appendix A p. 18, AA p. 88); all inputs of `110-appendix.tex` |
 | Broken references | 0 (`??` count 0; 0 "undefined" in `main.log`) |
 | Overfull boxes | 0 in `main.log` |
-| Table 92 provenance | verified (Rater: A author; N non-author, author-confirmed / self-identified; L LLM (Claude) check, not human) |
+| Table numbering | continuous 1–95 + V.1–V.2 in page order; Table 20 restored (`tab:reasoning-audit`, p. 31); new Table 64 = full-context 77-claim label-boundary table (p. 70) |
+| Sparse float pages | 10 → 1 (only p. 93, a single full-width table page) |
+| Table 93 provenance (formerly Table 92) | verified (Rater: A author; N non-author, author-confirmed / self-identified; L LLM (Claude) check, not human) |
 | Bibliography | 92 entries; "Faithful Serum" present; "Faithfulness Serum" absent |
 | Abstract | 185 whitespace-separated words (≤ 200) |
-| Anonymity | `scripts/check_pdf_anonymity.py`: clean — 103 pages, 93 links, creator "LaTeX with hyperref", producer "xdvipdfmx (0.1)", creationDate UTC `D:20261231024955-00'00'`; header "Anonymous ACL submission"; empty title/author/subject/keywords |
-| Tests | `cd code && python3 -m pytest tests -q` → 295 passed |
-| SHA-256 | `f1f92d4ec221b29879c84af2cac87f30ebf98f310c637780d9a43ba2d0303e00` |
+| Anonymity | `scripts/check_pdf_anonymity.py`: clean — 95 pages, 93 links, creator "LaTeX with hyperref", producer "xdvipdfmx (0.1)", creationDate UTC `D:20261231152812-00'00'`; header "Anonymous ACL submission"; empty title/author/subject/keywords |
+| Tests | `cd code && python3 -m pytest tests -q` → 301 passed (300 at base c33c4df + 1 new test); `audit_semantos_data.py --check` OK; `reproduce_paper.py` 289 pass with the same 17 pre-existing stale string fails as at base |
+| SHA-256 | `08171fdc4cb9557c9874f28fd4e4086edc817ad4a93d7d68bba041c7138f0384` |
 
 ## Round-2 review → Round-3 pass (2026-12-30, R2→R3 provenance alignment)
 

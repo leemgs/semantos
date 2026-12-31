@@ -58,11 +58,27 @@ class ClaimRateCisTests(unittest.TestCase):
         self.assertEqual(e['clusters']['model']['cr1']['deff'], 1.9458)
         self.assertEqual(e['clusters']['explanation']['bootstrap']['ci95'], [0.2991, 0.5517])
 
+    def test_full_context_77_labelings(self):
+        s77 = self.res['sets']['n77_full']
+        self.assertEqual([s77[k]['k'] for k in ('verified', 'annotator2', 'annotator3', 'annotator4',
+                                                'majority', 'strictest')], [32, 30, 30, 26, 27, 15])
+        for k in ('verified', 'annotator2', 'annotator3', 'annotator4', 'majority', 'strictest'):
+            self.assertEqual(s77[k]['n'], 77)
+        self.assertEqual([s77[k]['models_ge1_full'] for k in ('verified', 'majority', 'strictest')], [10, 10, 6])
+        v = s77['verified']
+        self.assertEqual(v['rate'], 0.4156)
+        self.assertEqual([round(100 * x, 1) for x in v['wilson95'][1:]], [31.2, 52.7])
+        self.assertAlmostEqual(v['clusters']['model']['cr1']['ci95'][0], 0.3125, places=4)
+        self.assertAlmostEqual(s77['strictest']['rate'], 0.1948, places=4)
+
     def test_table_matches_regenerated(self):
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp) / 'claim-rate-ci.tex'
             crc.write_tex(self.res, out)
             self.assertEqual(out.read_text(), (PAPER / 'claim-rate-ci.tex').read_text())
+            out77 = Path(tmp) / 'label-boundary-full-context.tex'
+            crc.write_full_context_tex(self.res, out77)
+            self.assertEqual(out77.read_text(), (PAPER / 'label-boundary-full-context.tex').read_text())
 
 
 if __name__ == '__main__':
