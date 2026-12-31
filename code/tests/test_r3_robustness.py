@@ -191,8 +191,9 @@ class R3RobustnessTests(unittest.TestCase):
         body = ''.join((PAPER / f).read_text() for f in ('005-abstract.tex', '010-introduction.tex', '040-protocol.tex',
                                                         '050-results.tex', '060-discussion.tex', '100-conclusion.tex'))
         app = (PAPER / '110-appendix.tex').read_text()
-        for t in ('nine of ten models reproduce', '41/97 audited claims (full-context 32/77)', '22/97',
-                  'The union over the claim and sentence hypothesis conditions accepts 28', 'app:ablation', 'app:proxycal', 'app:epsilon',
+        for t in ('nine of ten choose it: 45/50 full-context calls, 26/27 distinct answers',
+                  '32/77 verified (7 of 8 local and 25 of 69 hosted)', '22/97',
+                  'The union over both hypothesis conditions accepts 28 of the 41 misstated claims', 'app:ablation', 'app:proxycal', 'app:epsilon',
                   'Appendices~\\ref{app:gate}, \\ref{app:para}', 'second (author) reading',
                   'inconclusive with an upper bound', 'Table~\\ref{tab:failure-taxonomy}'):
             self.assertIn(t, body)

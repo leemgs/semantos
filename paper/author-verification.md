@@ -1,5 +1,18 @@
 # Author verification sheet: AI-assisted readings (Appendices J and L in the current paper; J and K in the 2026-10-28 draft)
 
+> **Round-3 mock review → Round-4 pass (2026-12-31):** no new label, reading,
+> annotation or number was added, and no provenance record changed. The paper's
+> abstract and §5.6, the appendix captions (canonical + `appendix_moved` S7/S8/S10)
+> and `responsible-nlp-checklist.md` now state the gate-validation provenance
+> exactly: the in-sample 60-item gate labels are an LLM (Claude) check (not human
+> annotation); out-of-sample gate evaluation rests on an author's blind reading,
+> one author-confirmed blind non-author annotator (SQLite Task B) and the two
+> self-identified non-author kit returns; no independent non-author re-labeling
+> of the in-sample 60 exists. Three numerical-claim-verification references were
+> added after live verification (QuanTemp, SIGIR 2024; TabVer, TACL 2024; Think
+> Right, Not More, Findings EMNLP 2025). The stale "confirmed by the user"
+> wording was changed to "confirmed by the authors".
+>
 > **Provenance correction (2026-12-30):** the completed 60-item variant blind
 > sheet `paper/annotation-variant-blind/variant-blind-60-completed.csv` was
 > filled by an AI assistant (Claude, claude.ai chat, 2026-12-20), not by a human
@@ -202,10 +215,10 @@ nonclaim) and should be checked by the author before it is treated as an author
 verification; it covers all 77 audited claims and marks 21 extra spans, 11
 fragments and 5 period setup values. The third blind annotator's non-author
 status and consent to the release of the labels and the reported agreement were
-confirmed by the user on 2026-12-20 (below); the blind sheet still had stale sentences on rows 48 and 53 (the
+confirmed by the authors on 2026-12-20 (below); the blind sheet still had stale sentences on rows 48 and 53 (the
 annotator flagged both).
 
-**Confirmed by the user on 2026-12-20** ("OK to disclose as the third blind annotator"):
+**Confirmed by the authors on 2026-12-20** ("OK to disclose as the third blind annotator"):
 
 - [x] The returned annotator is kept as the **third blind annotator** and is not
       an author.

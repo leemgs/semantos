@@ -150,10 +150,11 @@ class RelianceClusterTests(unittest.TestCase):
     def test_paper_quotes_reliance_units(self):
         res = (PAPER / '050-results.tex').read_text()
         for t in ('Fisher $p=0.008$', '1/13 explanation units', '1/5 models', 'CP 0.5--71.6\\%',
-                  'ICC 1.0', '2/23 and 1/28', 'app:relianceunits'):
+                  'ICC 1.0', 'app:relianceunits'):
             self.assertIn(t, res)
         app = (PAPER / '110-appendix.tex').read_text()
-        for t in ('tab:reliance-units', 'app:relianceunits', '0.0079'):
+        for t in ('tab:reliance-units', 'app:relianceunits', '0.0079',
+                  '2 of 23 explanation units', '1 of 28 explanation units'):
             self.assertIn(t, app)
 
 
@@ -202,8 +203,9 @@ class EpsilonRegimeTests(unittest.TestCase):
 
     def test_paper_quotes_epsilon_map(self):
         res = (PAPER / '050-results.tex').read_text()
-        for t in ('tab:regime-map', '[-47.3,+6.1]', 'prop:epsilon', '41/97'):
+        for t in ('tab:regime-map', '[-47.3,+6.1]', 'prop:epsilon'):
             self.assertIn(t, res)
+        self.assertIn('41/97', (PAPER / '005-abstract.tex').read_text())
         app = (PAPER / '110-appendix.tex').read_text()
         for t in ('prop:epsilon', 'tab:regime-detail', 'app:epsilon'):
             self.assertIn(t, app)

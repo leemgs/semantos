@@ -207,3 +207,22 @@ No entry was found with a wrong venue, year, page range, volume, or author order
 | `docs/reference_audit_2026-12-31.md` | this audit report |
 
 No experimental numbers, claims, or unrelated prose were modified. Scratch files and raw API caches were kept outside the repository (`/workspace/scratch/ref_audit_semantos/`).
+
+
+## Addendum (2026-12-31, Round-3 mock review -> Round-4 pass)
+
+Three numerical-claim-verification references were added to `paper/reference-data.bib`
+(and the byte-identical `paper/appendix_moved/reference-data.bib`) after the Round-3
+mock review noted that prior work beyond table fact-checking was missing. Each was
+checked live before inclusion:
+
+| Key | Reference | Verified against |
+|---|---|---|
+| `Venktesh2024QuanTemp` | Venktesh V, Abhijit Anand, Avishek Anand, Vinay Setty. 2024. QuanTemp: A real-world open-domain benchmark for fact-checking numerical claims. SIGIR '24, pp. 650--660. DOI 10.1145/3626772.3657874 | Crossref `works/10.1145/3626772.3657874` (title, authors, container, pages 650--660, 2024-07-10); arXiv:2403.17169 |
+| `Aly2024TabVer` | Rami Aly, Andreas Vlachos. 2024. TabVer: Tabular Fact Verification with Natural Logic. TACL 12:1648--1671. DOI 10.1162/tacl_a_00722 | ACL Anthology `2024.tacl-1.89` landing page and citation record (authors, volume 12, pages 1648--1671, 2024) + Crossref DOI |
+| `Chungkham2025ThinkRight` | Primakov Chungkham, Venktesh V, Vinay Setty, Avishek Anand. 2025. Think Right, Not More: Test-Time Scaling for Numerical Claim Verification. Findings of EMNLP 2025, pp. 24345--24363. 2025.findings-emnlp.1322 | ACL Anthology `2025.findings-emnlp.1322` landing page and citation record (authors, Findings EMNLP 2025, pages 24345--24363, DOI 10.18653/v1/2025.findings-emnlp.1322) |
+
+Bibliography total: 89 -> 92 entries; `\cite`-bibliography sync re-checked by the
+pytest suite. Current PDF after the Round-4 pass: 103 pages, 735,987 bytes, SHA-256
+`f1f92d4ec221b29879c84af2cac87f30ebf98f310c637780d9a43ba2d0303e00` (see
+`docs/mock_review_r3_to_r4_2026-12-31.md`).

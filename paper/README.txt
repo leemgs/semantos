@@ -2,14 +2,19 @@ SemantOS paper sources
 ======================
 NOTE (ACL 2027 / ARR submission): see ACL_SUBMISSION.md -- ARR requires all
 appendices inside the single paper PDF (no separate appendix PDF).
-paper/main.pdf (102 pages) was rebuilt on 2026-12-30 with Tectonic 0.15.0 from
+paper/main.pdf (103 pages) was rebuilt on 2026-12-31 with Tectonic 0.15.0 from
 main.tex, which inputs the full 110-appendix.tex (all appendices A-AA); the
-body/Conclusion ends on page 8 and Limitations starts on page 9. The rebuilt PDF
-now carries the Table 52/53 numbering fix, the Alon et al. 'Faithful Serum'
-title and the clarified abstract kappa wording (gate kappa=0.77 each;
-between-return kappa=0.82). appendix_moved/ is a legacy review-convenience
-split: do not submit appendix_moved.pdf separately (pdflatex was not installed;
-tectonic was used).
+body/Conclusion ends on page 8 and Limitations starts on page 9 (Ethical
+considerations p.12, References from p.13, Appendix A from p.18; SHA-256
+f1f92d4ec221b29879c84af2cac87f30ebf98f310c637780d9a43ba2d0303e00). The Round-3
+mock-review -> Round-4 pass added the exact gate-validation provenance in the
+abstract (185 words) and §5.6, a Limitations 'External validity' paragraph
+(no blind human-labeled text-evidence result; transfer conditions), three
+verified numerical-claim-verification references (89 -> 92 entries) and run
+dates in Table 2. Earlier fixes remain: Table 52/53 numbering, Alon et al.
+'Faithful Serum', clarified abstract kappa wording. See
+../docs/mock_review_r3_to_r4_2026-12-31.md. appendix_moved/ is a legacy
+review-convenience split: do not submit appendix_moved.pdf separately.
 
 NOTE (2026-12-30, provenance): the completed 60-item variant blind sheet
 paper/annotation-variant-blind/variant-blind-60-completed.csv was filled by an

@@ -50,6 +50,15 @@ Provenance facts used throughout these answers (2026-12-30):
   second reading 19/27; gate 17/27, κ = 0.22; 16/28 reader pairs) are stated
   separately; the author's readings are not independent non-author
   validation.
+- Gate-validation provenance (2026-12-31): the in-sample 60-item gate
+  labels are an **LLM (Claude) check, not human annotation** (57/60, κ = 0.90);
+  out-of-sample gate evaluation rests on an author's blind reading (38 unseen,
+  32/38, κ = 0.65; 28 repair pairs), one **author-confirmed blind non-author
+  annotator** on the 27 SQLite Task B items (26/27, κ = 0.93), and the two
+  **self-identified non-author** kit returns (identities/qualifications
+  unverified; 34/38 and 33/37 unseen, 25/26 Task B each, κ = 0.77). No
+  independent non-author re-labeling of the in-sample 60 exists; gate
+  accuracy on natural text is provisional.
 
 ---
 
@@ -69,7 +78,11 @@ the 86-item supplementary kit (R1 about 42 minutes after dispatch, R2 the
 next day; identities and workflow unrecorded)), models and prompting (one
 prompt, quantized local weights, non-reproducible hosted serving, citation
 cap confounding the position effect), reliance measurement, measurement scope
-and system/safety scope.
+and system/safety scope. It also states that no blind human-labeled
+textual-evidence result exists (Appendix M readings are AI-assisted and not
+author-verified; only a small subset falls in the stratified LLM (Claude)
+check; the rest carry automatic checks only), and it spells out the transfer
+conditions of the audit protocol.
 
 **A2. Did you discuss any potential risks of your work?**
 Yes. Ethical considerations and Limitations. The main risks are (i) over-trust in
@@ -301,6 +314,16 @@ described here; no crowdworkers were involved.
   (kappa 0.77 and 0.92) and 19/21; R1 vs R2 kappa 0.820 (A), 1.000 (B) and
   0.741 (C). This is a supplementary two-rater check, not independent
   non-author validation (Appendix V).
+- **Gate-validation provenance (added 2026-12-31).** The in-sample 60-item
+  blind explanations are labeled by an **LLM (Claude) check, not human
+  annotation** (57/60, κ = 0.90). Out-of-sample gate evaluation rests on an
+  author's blind reading (38 unseen: 32/38, κ = 0.65; 28 repair pairs: 16/28
+  preferred, 12/28 issues), one author-confirmed blind non-author annotator on
+  the 27 SQLite Task B items (26/27, κ = 0.93) and the two self-identified
+  non-author kit returns (34/38 and 33/37 unseen; 25/26 Task B each; κ = 0.77;
+  identities and qualifications unverified). No independent non-author
+  re-labeling of the in-sample 60 exists; the gate's natural-text accuracy is
+  provisional.
 - **No crowdworkers** were involved. No human-subject study was run (a
   between-subjects protocol is included for future work only).
 
@@ -323,7 +346,7 @@ recorded.
 **D3.** Yes. All three claim-panel annotators consented to labeling and to
 the public release of their labels, the blind extraction and readings, and
 the aggregate agreement (in anonymized form); the third blind annotator's
-non-author status and public release consent were confirmed by the user on
+non-author status and public release consent were confirmed by the authors on
 2026-12-20. The two kit respondents returned their completed sheets for this
 volunteer request; the sheets are released as received, and no separate
 consent record beyond the return is stored. No personal data from people are
@@ -368,16 +391,16 @@ claim label is released with its check.
    the remaining, small risk that reviewers find it through other wording.
 4. Fill in the ARR form from `paper/arr-submission-form.md`.
 
-## Final format check (re-verified 2026-12-30, Tectonic 0.15.0)
+## Final format check (re-verified 2026-12-31, Tectonic 0.15.0)
 
 - Official ACL style files, unmodified (`acl.sty`, `acl_natbib.bst` identical
   byte for byte to acl-org/acl-style-files); review mode with line numbers; A4
   (595.3 x 841.9 pt).
-- Body ends on page 8 (the Conclusion ends on page 8); the unnumbered
-  Limitations (required) begins on page 9; Ethical considerations
-  on pages 11–12 (Use of AI assistants on page 12); references from page 13;
-  appendices A–AA from page 17 in the same single PDF.
-- Abstract: 166 whitespace-separated words in the current source (≤200); the
+- Total 103 pages. Body ends on page 8 (the Conclusion ends on page 8); the
+  unnumbered Limitations (required) begins on page 9; Ethical considerations
+  on page 12 (Use of AI assistants on pages 12–13); references from page 13;
+  appendices A–AA from page 18 in the same single PDF (Appendix AA pp. 74–76).
+- Abstract: 185 whitespace-separated words in the current source (≤200); the
   ARR form plain-text abstract field in `paper/arr-submission-form.md` is
   synced word for word with it.
 - No undefined references or citations (`??` = 0), no overfull boxes; all

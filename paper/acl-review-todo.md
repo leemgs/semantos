@@ -512,7 +512,7 @@ and `paper/fourth-annotator-labels.csv` (a further blind annotator on the same
 (`taskA-adjudication.csv`). `blind-round3.json` holds the summary;
 `reproduce_paper.py` 78/78; body still ends on page 8. The third blind
 annotator's non-author status and public release consent (labels, Task A, Task B)
-were confirmed by the user on 2026-12-20; the Task A reconciliation sign-off
+were confirmed by the authors on 2026-12-20; the Task A reconciliation sign-off
 remains open (see `paper/author-verification.md`).
 
 ---

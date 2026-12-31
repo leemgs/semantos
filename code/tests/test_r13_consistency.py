@@ -135,8 +135,8 @@ class TaskBAndIntervalTests(unittest.TestCase):
     def test_paper_sentences(self):
         body = (PAPER / '050-results.tex').read_text()
         app = (PAPER / '110-appendix.tex').read_text()
-        self.assertIn('the second (author) reading flags 19 of 27 against 14 by the first non-author annotator; '
-                      'the gate flags 15 and agrees with the first on 26 of 27 ($\\kappa=0.93$) and with the '
+        self.assertIn('On Task B the first non-author annotator flags 14 of 27 (including S06, which the author\'s verified reading passes) and the second (author) reading 19; '
+                      'the gate flags 15, agreeing with the first on 26/27 ($\\kappa=0.93$) and the '
                       'second on 17 (63.0\\%, $\\kappa=0.22$', body)
         self.assertNotIn('gate flags 19 against 14', body)
         self.assertIn('the 0/27 blind cell has a Clopper--Pearson 95\\% upper bound of 12.8\\% (Wilson 12.5\\%)', app)

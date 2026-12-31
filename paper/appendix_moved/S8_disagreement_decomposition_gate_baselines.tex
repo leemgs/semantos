@@ -46,7 +46,7 @@ On the 432-statement benchmark the frozen gate reaches TPR 88.9\%, FPR 5.1\% and
 
 \begin{table*}[t]
 \centering\footnotesize\setlength{\tabcolsep}{2.2pt}
-\caption{Trivial baselines versus the frozen gate on the four evaluation sets (TPR and FPR in \%; $\kappa$ over the binary labels; AUROC of token Jaccard similarity as a violation score, 0.5 = chance). Stress-432 labels are by construction (216 violations, 216 true statements); blind-60 carries an LLM (Claude) check label (not human annotation); TaskB-27 and unseen-38 carry human labels (Task B is the independent non-author reading, unseen-38 an author's blind reading). Gate rows come from the committed summaries; baselines are recomputed with no model call by \texttt{gate\_baseline\_audit.py}.}
+\caption{Trivial baselines versus the frozen gate on the four evaluation sets (TPR and FPR in \%; $\kappa$ over the binary labels; AUROC of token Jaccard similarity as a violation score, 0.5 = chance). Stress-432 labels are by construction (216 violations, 216 true statements); blind-60 carries an LLM (Claude) check label (not human annotation); TaskB-27 and unseen-38 carry human labels (Task B is the author-confirmed blind non-author reading, unseen-38 an author's blind reading). Gate rows come from the committed summaries; baselines are recomputed with no model call by \texttt{gate\_baseline\_audit.py}.}
 \label{tab:gate-baselines}
 \begin{adjustbox}{max width=\textwidth}
 \input{gate-baselines.tex}

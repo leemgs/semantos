@@ -1,12 +1,13 @@
-# ACL 2027 / ARR submission notes — single-PDF build (rebuilt 2026-12-30, R2→R3 provenance alignment + sentence-hardening pass)
+# ACL 2027 / ARR submission notes — single-PDF build (rebuilt 2026-12-31, Round-3 mock review → Round-4 hardening pass)
 
 ## Current submission artifact
 
 - `paper/main.pdf` is the **single submission PDF** required by ARR: it contains
-  the main text (pp. 1–8; Conclusion ends on p. 8), Limitations (starts p. 9)
-  and Ethical considerations (pp. 11–12) before References (start p. 13), then
-  **all appendices A–AA** (Appendix A starts p. 17, in the same PDF; Appendix AA,
-  the cross-domain probe, is on pp. 73–75). Total: **102 pages**.
+  the main text (pp. 1–8; Conclusion ends on p. 8), Limitations (starts p. 9),
+  Ethical considerations (p. 12; Use of AI assistants on pp. 12–13) before
+  References (start p. 13), then **all appendices A–AA** (Appendix A starts p. 18
+  in the same PDF; Appendix AA, the cross-domain probe, is on pp. 74–76).
+  Total: **103 pages**.
 - `paper/main.tex` already inputs the full `paper/110-appendix.tex` (all
   appendices A–AA); it does **not** use `110-appendix-slim.tex`. The earlier
   split (`paper/appendix_moved/appendix_moved.pdf`, 52 pp.) is legacy
@@ -16,15 +17,23 @@
 
   ```bash
   cd paper
-  TZ=UTC SOURCE_DATE_EPOCH=1798554159 \
+  TZ=UTC FORCE_SOURCE_DATE=1 SOURCE_DATE_EPOCH=$(date +%s) \
     XDG_CACHE_HOME=/workspace/.cache \
     TECTONIC_CACHE_DIR=/workspace/.cache/Tectonic \
     /workspace/.tools/tectonic --keep-logs main.tex
   ```
 
   `TECTONIC=/workspace/.tools/tectonic make tectonic` runs the same build.
-- Rebuilt `paper/main.pdf`: **102 pages, 730,349 bytes, SHA-256
-  `1df2529a08900cbcff7e92b048ce3e78ecb666106e83cc6724049e5ecebde7dc`**.
+- Rebuilt `paper/main.pdf`: **103 pages, 735,987 bytes, SHA-256
+  `f1f92d4ec221b29879c84af2cac87f30ebf98f310c637780d9a43ba2d0303e00`**
+  (creationDate `D:20261231024955-00'00'`, UTC).
+- **Page-count note:** the Round-3 mock reviewer built the pre-edit sources with
+  pdfLaTeX (TeX Live 2023) and got 101 pages (Conclusion ended p. 8) versus 102
+  pages with Tectonic (Conclusion p. 8, Limitations p. 9). This sandbox has only
+  Tectonic; the current Tectonic build is 103 pages (the +1 page is the new
+  Limitations "External validity" paragraph). Both builds keep the main body
+  strictly within 8 pages on p. 8, with Limitations starting on p. 9
+  (Tectonic) / p. 8 (pdfLaTeX).
 
 ## What this rebuild contains
 
@@ -41,53 +50,84 @@
   non-author volunteers, identities and workflow unrecorded) and the three
   blind non-author annotators (non-author status by author confirmation, no
   independent identity audit) are described with those exact caveats.
-- **W3/W6 abstract tightened** (`005-abstract.tex`): leads with the single-host
+- **Round-3 → Round-4 hardening (2026-12-31)** (detail:
+  `docs/mock_review_r3_to_r4_2026-12-31.md`):
+  - Abstract rewritten (185 words ≤ 200): gate provenance now explicit —
+    "57/60 in-sample against an LLM (Claude) check (not human annotation), and
+    32/38 unseen against an author's blind reading (κ=0.65)", followed by the
+    exact two-return sentence; the 84-template reliance detail and "not an
+    empirical finding" wording were dropped from the abstract; the exploratory
+    post-hoc second-host sentence is retained only against the equally informed
+    retrieval-mean control (+3.9%, 95% CI −6.0 to +13.8).
+  - §5.6 gate-validation sentence rewritten: gate validation rests on an LLM
+    (Claude) check in-sample and, out of sample, on an author's blind reading,
+    one author-confirmed blind non-author annotator (SQLite Task B) and the two
+    self-identified returns — *not* independent non-author re-labeling and not
+    expert validation.
+  - Limitations: new **"External validity"** paragraph (framing only, no digits)
+    stating there is no blind human-labeled text-evidence result (Appendix M
+    readings are AI-assisted and unverified; only a small subset falls in the
+    stratified LLM check), the concrete conditions for a confirmatory
+    textual-evidence study, and the partial probes (SQLite, text-evidence
+    controls, second host, K-EXAONE arm, additional model families).
+  - **Three new live-verified references** in §2 (numerical claim verification):
+    `Venktesh2024QuanTemp` (QuanTemp, SIGIR 2024, DOI 10.1145/3626772.3657874),
+    `Aly2024TabVer` (TabVer, TACL 12:1648–1671, 2024, DOI 10.1162/tacl_a_00722),
+    `Chungkham2025ThinkRight` (Findings of EMNLP 2025, pp. 24345–24363,
+    2025.findings-emnlp.1322). Bibliography: 89 → 92 entries; both bib copies
+    remain byte-identical.
+  - Table 2 caption now carries hosted/local run dates (local 2026-09-26--27,
+    hosted 2026-09-27); appendix captions for the SQLite Task B labels read
+    "author-confirmed blind non-author labels" (canonical + `appendix_moved`
+    S7/S8/S10).
+  - `(Appendix~\ref{app:boundary})` restored on the 47/118 sentence; prose
+    trimmed elsewhere so the Conclusion still ends on p. 8 and Limitations
+    starts on p. 9.
+- **W3/W6 abstract tightening (2026-12-30)**: leads with the single-host
   findings and drops the +17.0%/+10.2% table-relative figures; the post-hoc
   second host is labelled exploratory and reported only against the equally
-  informed retrieval-mean control (+3.9%, 95% CI −6.0 to +13.8). Abstract word
-  count: 166 (≤200).
-- **Sentence-level hardening (W1–W5)**: scope limited to the single-host,
-  four-label kernel task; ρ=0 zero added value framed as a tautological
-  ceiling by construction; reliance kept inconclusive (never "no reliance");
-  anchoring caveat added with the blind non-author majority as the independent
-  check; §5.6 gate out-of-sample sources clarified (LLM-checked in-sample,
-  author blind reading out-of-sample, two self-identified non-author returns).
-- **Editorial (W6/review)**: Table 2 caption legend for A/B/C/D and n/e; hosted
-  model run dates (2026-09-27; local 2026-09-26--27) in §4; misstated vs.
-  overstated re-defined next to Table 3; third-annotator S06 extra flag and
-  single-author repair reading stated in §5.6; table titles updated to
-  LLM-checked where needed.
+  informed retrieval-mean control.
+- **Sentence-level hardening (W1–W5, 2026-12-30)**: scope limited to the
+  single-host, four-label kernel task; ρ=0 zero added value framed as a
+  tautological ceiling by construction; reliance kept inconclusive (never "no
+  reliance"); anchoring caveat added with the blind non-author majority as the
+  independent check; §5.6 gate out-of-sample sources clarified.
+- **Editorial (W6/review, 2026-12-30)**: Table 2 caption legend for A/B/C/D and
+  n/e; hosted model run dates (2026-09-27; local 2026-09-26--27) in §4;
+  misstated vs. overstated re-defined next to Table 3; third-annotator S06
+  extra flag and single-author repair reading stated in §5.6; table titles
+  updated to LLM-checked where needed.
 - **Table 52/53 collision gone**: Table 52 (surface forms), Table 53 (LLM
   (Claude) check of the 60-item sample, not human annotation) and Table 54
   (proxy calibration) are distinct captions; Appendix V keeps its regular
-  tables at 69–70 and W at 71–72; V.1/V.2 remain.
+  tables at 69–70 and W at 71–72; V.1/V.2 remain. Table 92 is the provenance
+  table.
 - **Alon et al. (2026)** title reads **"Faithful Serum"**; "Faithfulness Serum"
   no longer occurs in the PDF.
 - **`arr-submission-form.md`**: title synced with `000-title.tex`; plain-text
-  abstract synced with the new `005-abstract.tex`; AAAI-27 dual-submission
-  check status noted (forum `VpqIKVYuDM` still linked, no withdrawal/decision
-  confirmation stored in the repo — authors must confirm before uploading).
-- **Page limit kept**: prose-only trims in `050-results.tex`,
-  `060-discussion.tex` and `010-introduction.tex` (no numbers, claims or data
-  changed) keep the Conclusion ending on p. 8 and Limitations starting at the
-  top of p. 9.
-- `scripts/check_pdf_anonymity.py` now recognises Tectonic's
-  `xdvipdfmx` producer string and `-00'00'` UTC offset as anonymous/UTC.
+  abstract synced word for word with `005-abstract.tex` (185 words); AAAI-27
+  dual-submission check status noted (forum `VpqIKVYuDM` still linked, no
+  withdrawal/decision confirmation stored in the repo — authors must confirm
+  before uploading).
+- `scripts/check_pdf_anonymity.py` recognises Tectonic's `xdvipdfmx` producer
+  string and `-00'00'` UTC offset as anonymous/UTC.
 
-## Verification (2026-12-30)
+## Verification (2026-12-31, Tectonic 0.15.0)
 
 | Check | Result |
 |---|---|
-| Total pages | 102 |
+| Total pages | 103 |
 | Body page limit | Conclusion ends p. 8; Limitations starts p. 9 |
-| References | start p. 13; Appendix A starts p. 17 in the same PDF |
-| Appendices | A–Z numbered and AA (cross-domain probe) present; all inputs of `110-appendix.tex` |
+| References | start p. 13; Appendix A starts p. 18 in the same PDF |
+| Appendices | A–Z numbered and AA (cross-domain probe) present (pp. 74–76); all inputs of `110-appendix.tex` |
 | Broken references | 0 (`??` count 0; 0 "undefined" in `main.log`) |
-| Overfull boxes | 0 in `main.log` (499 underfull, no errors) |
-| Table 52/53 | distinct (52 = surface forms; 53 = LLM (Claude) check, not human annotation; 54 = proxy calibration) |
-| Bibliography | "Faithful Serum" present; "Faithfulness Serum" absent |
-| Anonymity | `scripts/check_pdf_anonymity.py`: clean — 102 pages, 90 links, creator "LaTeX with hyperref", producer "xdvipdfmx (0.1)", creationDate UTC `D:20261229142239-00'00'`; header "Anonymous ACL submission"; empty title/author/subject/keywords |
-| SHA-256 | `1df2529a08900cbcff7e92b048ce3e78ecb666106e83cc6724049e5ecebde7dc` |
+| Overfull boxes | 0 in `main.log` |
+| Table 92 provenance | verified (Rater: A author; N non-author, author-confirmed / self-identified; L LLM (Claude) check, not human) |
+| Bibliography | 92 entries; "Faithful Serum" present; "Faithfulness Serum" absent |
+| Abstract | 185 whitespace-separated words (≤ 200) |
+| Anonymity | `scripts/check_pdf_anonymity.py`: clean — 103 pages, 93 links, creator "LaTeX with hyperref", producer "xdvipdfmx (0.1)", creationDate UTC `D:20261231024955-00'00'`; header "Anonymous ACL submission"; empty title/author/subject/keywords |
+| Tests | `cd code && python3 -m pytest tests -q` → 295 passed |
+| SHA-256 | `f1f92d4ec221b29879c84af2cac87f30ebf98f310c637780d9a43ba2d0303e00` |
 
 ## Round-2 review → Round-3 pass (2026-12-30, R2→R3 provenance alignment)
 
@@ -134,7 +174,7 @@ reviewer evidence:
   over-general "promises fail independently" claim in §1; kept single-host
   four-label scope, ρ=0 ceiling, reliance inconclusive, anchoring caveat and
   the W5 gate-source separation intact; `arr-submission-form.md` abstract is
-  now synced word for word with `005-abstract.tex` (166 words).
+  now synced word for word with `005-abstract.tex`.
 - **No change** to any number, count, label, citation or statistical result;
   no new annotation or verification evidence was claimed.
 
@@ -142,9 +182,10 @@ reviewer evidence:
 
 - [x] Single PDF includes all appendices A–AA; do not submit `appendix_moved.pdf`
       separately.
-- [x] Rebuild carries the F1 LLM (Claude) provenance correction, the tightened
-      abstract, the W1–W5 hardening, the editorial fixes, the Table 52/53 fix,
-      Alon et al. "Faithful Serum" and the clarified abstract κ wording.
+- [x] Rebuild carries the F1 LLM (Claude) provenance correction, the Round-4
+      hardening (abstract gate provenance, §5.6 provenance sentence, Limitations
+      "External validity" paragraph, 3 verified numerical-claim-verification
+      references, Table 2 run dates).
 - [ ] **AAAI-27 dual-submission check (author-side, unconfirmed):** the ARR
       #410 record links the AAAI-27 OpenReview forum `VpqIKVYuDM` as an existing
       preprint, and the forum still appears on the author profile; no withdrawal
@@ -152,12 +193,13 @@ reviewer evidence:
       the AAAI-27 submission is no longer under review (withdrawn or decided).
 - [x] Re-check the Responsible NLP checklist and the OpenReview form fields; use
       the synced title/abstract in `paper/arr-submission-form.md` (done
-      2026-12-30: checklist rewritten and synced; abstract word-for-word synced,
-      166 words).
+      2026-12-31: checklist gate-provenance/abstract/format answers synced;
+      abstract synced word for word, 185 words).
 - [ ] (Open limits, not source edits) Independent non-author labels for the
-      unseen / Task B / repair items; an independent pre-registered test of
-      decision value on another host, workload or larger label set;
-      citation–claim support precision/recall.
+      in-sample 60, unseen / Task B / repair items; an independent pre-registered
+      test of decision value on another host, workload or larger label set;
+      a blind human-labeled textual-evidence task; citation–claim support
+      precision/recall; a compensation plan for future annotators.
 - [ ] Upload only `paper/main.pdf` as the paper PDF (plus, if desired, the
       anonymized supplementary ZIP for code/data).
 
