@@ -196,8 +196,9 @@ def test_paper_quotes_the_returned_kit():
     assert "they agree at $\\kappa=0.820$ (A), $1.000$ (B), $0.741$ (C), with the gate on 34/38 and 33/37 unseen and 25/26 each on Task B" in results
     assert "match 21/21 and 19/21 rule checks" in results
     assert "Natural-text gate accuracy remains provisional" in results
-    assert "two self-identified non-author returns (R1 about 42 minutes after dispatch; identities and qualifications unverified, independence unauditable; 34/38 and 33/37 unseen, $\\kappa=0.77$; 25/26 Task B, $\\kappa=0.92$)" in discussion
+    assert "single-reader author labels and two self-identified non-author returns (unverified identities, qualifications and independence" in discussion
     assert "two self-identified non-author volunteers" in limitations
+    assert "Pooled over the 125 labelled items (60 LLM-checked, 27 Task B, 38 unseen)" in app
     # Appendix V: two returned responses, results paragraph, limits and Table V.1.
     assert "The kit has two returned responses from self-identified non-author volunteers" in app
     assert "Returned response and agreement." in app and "Second returned response (R2) and inter-rater agreement (R1 vs R2)." in app

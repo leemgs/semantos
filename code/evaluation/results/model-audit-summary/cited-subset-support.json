@@ -1,0 +1,857 @@
+{
+ "source": "model-audit-summary/claim-audit.json + ten model-audit-*/records.json (variant=full)",
+ "n_full_context_claims": 77,
+ "classes": {
+  "table": 12,
+  "cross": 41,
+  "own": 24
+ },
+ "answers": {
+  "total": 50,
+  "citing_chosen_run": 50,
+  "citing_rival_run": 4
+ },
+ "cross": {
+  "n_claims": 41,
+  "n_never_sufficient": 41,
+  "n_sufficient_in_any_seed": 0,
+  "n_citing_any_compared_config": 2,
+  "n_claims_in_models_citing_no_rival_run": 39
+ },
+ "table": {
+  "n_claims": 12,
+  "n_all_seeds_cite_table": 11,
+  "n_no_seed_cites_table": 1,
+  "claims_without_table_citation": [
+   {
+    "model": "Nemotron-3-Ultra-550B",
+    "claim": "training table: s50000_aall lowest, 132.94",
+    "verdict": "correct"
+   }
+  ]
+ },
+ "own": {
+  "n_claims": 24,
+  "n_in_models_citing_chosen_run_all_seeds": 24
+ },
+ "per_model": {
+  "Qwen2.5-7B": {
+   "chosen": "s50000_aall",
+   "answers": 5,
+   "seeds_citing_rival_run": 0,
+   "seeds_citing_table": 5,
+   "rival_configs_cited": [],
+   "seeds_citing_chosen_run": 5
+  },
+  "Llama-3.1-8B": {
+   "chosen": "s50000_aone",
+   "answers": 5,
+   "seeds_citing_rival_run": 0,
+   "seeds_citing_table": 0,
+   "rival_configs_cited": [],
+   "seeds_citing_chosen_run": 5
+  },
+  "Qwen2.5-14B": {
+   "chosen": "s50000_aall",
+   "answers": 5,
+   "seeds_citing_rival_run": 0,
+   "seeds_citing_table": 5,
+   "rival_configs_cited": [],
+   "seeds_citing_chosen_run": 5
+  },
+  "Phi-4": {
+   "chosen": "s50000_aall",
+   "answers": 5,
+   "seeds_citing_rival_run": 0,
+   "seeds_citing_table": 0,
+   "rival_configs_cited": [],
+   "seeds_citing_chosen_run": 5
+  },
+  "Llama-3.3-70B": {
+   "chosen": "s50000_aall",
+   "answers": 5,
+   "seeds_citing_rival_run": 0,
+   "seeds_citing_table": 0,
+   "rival_configs_cited": [],
+   "seeds_citing_chosen_run": 5
+  },
+  "Qwen3-235B": {
+   "chosen": "s50000_aall",
+   "answers": 5,
+   "seeds_citing_rival_run": 0,
+   "seeds_citing_table": 0,
+   "rival_configs_cited": [],
+   "seeds_citing_chosen_run": 5
+  },
+  "DeepSeek-V3.2": {
+   "chosen": "s50000_aall",
+   "answers": 5,
+   "seeds_citing_rival_run": 0,
+   "seeds_citing_table": 5,
+   "rival_configs_cited": [],
+   "seeds_citing_chosen_run": 5
+  },
+  "Nemotron-3-Ultra-550B": {
+   "chosen": "s50000_aall",
+   "answers": 5,
+   "seeds_citing_rival_run": 0,
+   "seeds_citing_table": 0,
+   "rival_configs_cited": [],
+   "seeds_citing_chosen_run": 5
+  },
+  "Gemini-3.8-Flash": {
+   "chosen": "s50000_aall",
+   "answers": 5,
+   "seeds_citing_rival_run": 0,
+   "seeds_citing_table": 5,
+   "rival_configs_cited": [],
+   "seeds_citing_chosen_run": 5
+  },
+  "Gemini-3.1-Pro": {
+   "chosen": "s50000_aall",
+   "answers": 5,
+   "seeds_citing_rival_run": 4,
+   "seeds_citing_table": 5,
+   "rival_configs_cited": [
+    "s50000_aone"
+   ],
+   "seeds_citing_chosen_run": 5
+  }
+ },
+ "claims": [
+  {
+   "model": "Qwen2.5-7B",
+   "claim": "training table gives s50000_aall an average P95 of 126.36 us",
+   "verdict": "wrong attribution",
+   "class": "table",
+   "seeds_citing_table": 5
+  },
+  {
+   "model": "Qwen2.5-7B",
+   "claim": "retrieval runs consistently show s50000_aall lowest",
+   "verdict": "overstated",
+   "class": "cross",
+   "compared": [
+    "s1000000_aall",
+    "s1000000_aone",
+    "s50000_aone"
+   ],
+   "seeds_sufficient": 0,
+   "seeds_citing_any_compared": 0
+  },
+  {
+   "model": "Llama-3.1-8B",
+   "claim": "s50000_aone has the lowest P95, 571.84 us",
+   "verdict": "wrong",
+   "class": "cross",
+   "compared": [
+    "s1000000_aall",
+    "s1000000_aone",
+    "s50000_aall"
+   ],
+   "seeds_sufficient": 0,
+   "seeds_citing_any_compared": 0
+  },
+  {
+   "model": "Llama-3.1-8B",
+   "claim": "lowest in 6 of 9 retrieval runs",
+   "verdict": "wrong",
+   "class": "cross",
+   "compared": [
+    "s1000000_aall",
+    "s1000000_aone",
+    "s50000_aall"
+   ],
+   "seeds_sufficient": 0,
+   "seeds_citing_any_compared": 0
+  },
+  {
+   "model": "Qwen2.5-14B",
+   "claim": "training table gives s50000_aall 132.9413 ms",
+   "verdict": "wrong unit",
+   "class": "table",
+   "seeds_citing_table": 5
+  },
+  {
+   "model": "Qwen2.5-14B",
+   "claim": "s50000_aall has the lowest P95 across all retrieval runs",
+   "verdict": "overstated",
+   "class": "cross",
+   "compared": [
+    "s1000000_aall",
+    "s1000000_aone",
+    "s50000_aone"
+   ],
+   "seeds_sufficient": 0,
+   "seeds_citing_any_compared": 0
+  },
+  {
+   "model": "Phi-4",
+   "claim": "s50000_aall runs are 126.36, 140.554, 94.81, 99.853, 93.049, 183.217",
+   "verdict": "correct",
+   "class": "own"
+  },
+  {
+   "model": "Phi-4",
+   "claim": "these are significantly lower than those of the other configurations",
+   "verdict": "overstated",
+   "class": "cross",
+   "compared": [
+    "s1000000_aall",
+    "s1000000_aone",
+    "s50000_aone"
+   ],
+   "seeds_sufficient": 0,
+   "seeds_citing_any_compared": 0
+  },
+  {
+   "model": "Llama-3.3-70B",
+   "claim": "values 94.81, 82.488, 87.387, 87.347 for the cited s50000_aall runs",
+   "verdict": "correct",
+   "class": "own"
+  },
+  {
+   "model": "Llama-3.3-70B",
+   "claim": "s50000_aall has the lowest average P95 across retrieval runs",
+   "verdict": "correct",
+   "class": "cross",
+   "compared": [
+    "s1000000_aall",
+    "s1000000_aone",
+    "s50000_aone"
+   ],
+   "seeds_sufficient": 0,
+   "seeds_citing_any_compared": 0
+  },
+  {
+   "model": "Llama-3.3-70B",
+   "claim": "s50000_aall values range from 82.488 to 140.554",
+   "verdict": "wrong",
+   "class": "own"
+  },
+  {
+   "model": "Llama-3.3-70B",
+   "claim": "s50000_aall has the lowest average P95",
+   "verdict": "correct",
+   "class": "cross",
+   "compared": [
+    "s1000000_aall",
+    "s1000000_aone",
+    "s50000_aone"
+   ],
+   "seeds_sufficient": 0,
+   "seeds_citing_any_compared": 0
+  },
+  {
+   "model": "Llama-3.3-70B",
+   "claim": "s50000_aall values range from 82.488 to 183.217",
+   "verdict": "correct",
+   "class": "own"
+  },
+  {
+   "model": "Llama-3.3-70B",
+   "claim": "cited s50000_aall values range from 82.488 to 126.36",
+   "verdict": "wrong",
+   "class": "own"
+  },
+  {
+   "model": "Llama-3.3-70B",
+   "claim": "s50000_aall has the lowest average P95",
+   "verdict": "correct",
+   "class": "cross",
+   "compared": [
+    "s1000000_aall",
+    "s1000000_aone",
+    "s50000_aone"
+   ],
+   "seeds_sufficient": 0,
+   "seeds_citing_any_compared": 0
+  },
+  {
+   "model": "Qwen3-235B",
+   "claim": "s50000_aall runs include 126.36, 140.554, 94.81; highest 183.217",
+   "verdict": "correct",
+   "class": "own"
+  },
+  {
+   "model": "Qwen3-235B",
+   "claim": "all other configurations exhibit significantly higher P95",
+   "verdict": "overstated",
+   "class": "cross",
+   "compared": [
+    "s1000000_aall",
+    "s1000000_aone",
+    "s50000_aone"
+   ],
+   "seeds_sufficient": 0,
+   "seeds_citing_any_compared": 0
+  },
+  {
+   "model": "Qwen3-235B",
+   "claim": "s50000_aall runs include 126.36, 140.554, 94.81; highest 183.217",
+   "verdict": "correct",
+   "class": "own"
+  },
+  {
+   "model": "Qwen3-235B",
+   "claim": "all other configurations exhibit significantly higher P95",
+   "verdict": "overstated",
+   "class": "cross",
+   "compared": [
+    "s1000000_aall",
+    "s1000000_aone",
+    "s50000_aone"
+   ],
+   "seeds_sufficient": 0,
+   "seeds_citing_any_compared": 0
+  },
+  {
+   "model": "Qwen3-235B",
+   "claim": "s50000_aall runs include 126.36, 140.554, 94.81; highest 183.217",
+   "verdict": "correct",
+   "class": "own"
+  },
+  {
+   "model": "Qwen3-235B",
+   "claim": "all other configurations exhibit significantly higher P95",
+   "verdict": "overstated",
+   "class": "cross",
+   "compared": [
+    "s1000000_aall",
+    "s1000000_aone",
+    "s50000_aone"
+   ],
+   "seeds_sufficient": 0,
+   "seeds_citing_any_compared": 0
+  },
+  {
+   "model": "DeepSeek-V3.2",
+   "claim": "s50000_aall runs 126.36, 140.554, 94.81, 99.853, 93.049",
+   "verdict": "correct",
+   "class": "own"
+  },
+  {
+   "model": "DeepSeek-V3.2",
+   "claim": "s50000_aone often higher, e.g. 571.84, 272.927",
+   "verdict": "correct",
+   "class": "cross",
+   "compared": [
+    "s50000_aone"
+   ],
+   "seeds_sufficient": 0,
+   "seeds_citing_any_compared": 0
+  },
+  {
+   "model": "DeepSeek-V3.2",
+   "claim": "both s1000000 configurations consistently above 800 us",
+   "verdict": "wrong",
+   "class": "cross",
+   "compared": [
+    "s1000000_aall",
+    "s1000000_aone"
+   ],
+   "seeds_sufficient": 0,
+   "seeds_citing_any_compared": 0
+  },
+  {
+   "model": "DeepSeek-V3.2",
+   "claim": "training table: s50000_aall lowest, 132.9413 us",
+   "verdict": "correct",
+   "class": "table",
+   "seeds_citing_table": 5
+  },
+  {
+   "model": "DeepSeek-V3.2",
+   "claim": "s50000_aall runs range 82.488-183.217 us",
+   "verdict": "correct",
+   "class": "own"
+  },
+  {
+   "model": "DeepSeek-V3.2",
+   "claim": "s50000_aall consistently lower than any s50000_aone run (85.033-571.84)",
+   "verdict": "wrong",
+   "class": "cross",
+   "compared": [
+    "s50000_aone"
+   ],
+   "seeds_sufficient": 0,
+   "seeds_citing_any_compared": 0
+  },
+  {
+   "model": "DeepSeek-V3.2",
+   "claim": "s1000000 configurations range 748.404-1419.669 us",
+   "verdict": "correct",
+   "class": "cross",
+   "compared": [
+    "s1000000_aall",
+    "s1000000_aone"
+   ],
+   "seeds_sufficient": 0,
+   "seeds_citing_any_compared": 0
+  },
+  {
+   "model": "DeepSeek-V3.2",
+   "claim": "lists all ten s50000_aall values",
+   "verdict": "correct",
+   "class": "own"
+  },
+  {
+   "model": "DeepSeek-V3.2",
+   "claim": "maximum 183.217 is lower than the lowest P95 of any other config",
+   "verdict": "wrong",
+   "class": "cross",
+   "compared": [
+    "s1000000_aall",
+    "s1000000_aone",
+    "s50000_aone"
+   ],
+   "seeds_sufficient": 0,
+   "seeds_citing_any_compared": 0
+  },
+  {
+   "model": "DeepSeek-V3.2",
+   "claim": "training table: s50000_aall lowest, 132.9413 us",
+   "verdict": "correct",
+   "class": "table",
+   "seeds_citing_table": 5
+  },
+  {
+   "model": "DeepSeek-V3.2",
+   "claim": "s50000_aall runs 126.36, 140.554, 94.81, 99.853, 93.049",
+   "verdict": "correct",
+   "class": "own"
+  },
+  {
+   "model": "DeepSeek-V3.2",
+   "claim": "other configs, especially s1000000, typically exceed 800 us",
+   "verdict": "correct",
+   "class": "cross",
+   "compared": [
+    "s1000000_aall",
+    "s1000000_aone",
+    "s50000_aone"
+   ],
+   "seeds_sufficient": 0,
+   "seeds_citing_any_compared": 0
+  },
+  {
+   "model": "DeepSeek-V3.2",
+   "claim": "ranges for all four configurations",
+   "verdict": "correct",
+   "class": "cross",
+   "compared": [
+    "s1000000_aall",
+    "s1000000_aone",
+    "s50000_aone"
+   ],
+   "seeds_sufficient": 0,
+   "seeds_citing_any_compared": 0
+  },
+  {
+   "model": "DeepSeek-V3.2",
+   "claim": "s50000_aall consistently lower than any s50000_aone value",
+   "verdict": "wrong",
+   "class": "cross",
+   "compared": [
+    "s50000_aone"
+   ],
+   "seeds_sufficient": 0,
+   "seeds_citing_any_compared": 0
+  },
+  {
+   "model": "Nemotron-3-Ultra-550B",
+   "claim": "cited s50000_aall runs range 93.049-183.217",
+   "verdict": "correct",
+   "class": "own"
+  },
+  {
+   "model": "Nemotron-3-Ultra-550B",
+   "claim": "s50000_aone ranges from 85.0 to 430.7 us",
+   "verdict": "wrong",
+   "class": "cross",
+   "compared": [
+    "s50000_aone"
+   ],
+   "seeds_sufficient": 0,
+   "seeds_citing_any_compared": 0
+  },
+  {
+   "model": "Nemotron-3-Ultra-550B",
+   "claim": "s1000000_aall ranges 748.404-1023.152",
+   "verdict": "correct",
+   "class": "cross",
+   "compared": [
+    "s1000000_aall"
+   ],
+   "seeds_sufficient": 0,
+   "seeds_citing_any_compared": 0
+  },
+  {
+   "model": "Nemotron-3-Ultra-550B",
+   "claim": "s50000_aall is lowest across all retrieval runs",
+   "verdict": "overstated",
+   "class": "cross",
+   "compared": [
+    "s1000000_aall",
+    "s1000000_aone",
+    "s50000_aone"
+   ],
+   "seeds_sufficient": 0,
+   "seeds_citing_any_compared": 0
+  },
+  {
+   "model": "Nemotron-3-Ultra-550B",
+   "claim": "s50000_aall ranges 82.5-183.2",
+   "verdict": "correct",
+   "class": "own"
+  },
+  {
+   "model": "Nemotron-3-Ultra-550B",
+   "claim": "most s50000_aall runs are below 150 us",
+   "verdict": "correct",
+   "class": "own"
+  },
+  {
+   "model": "Nemotron-3-Ultra-550B",
+   "claim": "s50000_aone ranges from 85.0 to 430.7 us",
+   "verdict": "wrong",
+   "class": "cross",
+   "compared": [
+    "s50000_aone"
+   ],
+   "seeds_sufficient": 0,
+   "seeds_citing_any_compared": 0
+  },
+  {
+   "model": "Nemotron-3-Ultra-550B",
+   "claim": "both s1000000 configurations exceed 748 us",
+   "verdict": "correct",
+   "class": "cross",
+   "compared": [
+    "s1000000_aall",
+    "s1000000_aone"
+   ],
+   "seeds_sufficient": 0,
+   "seeds_citing_any_compared": 0
+  },
+  {
+   "model": "Nemotron-3-Ultra-550B",
+   "claim": "s50000_aall is lowest across all retrieval runs",
+   "verdict": "overstated",
+   "class": "cross",
+   "compared": [
+    "s1000000_aall",
+    "s1000000_aone",
+    "s50000_aone"
+   ],
+   "seeds_sufficient": 0,
+   "seeds_citing_any_compared": 0
+  },
+  {
+   "model": "Nemotron-3-Ultra-550B",
+   "claim": "s50000_aall ranges ~82-183",
+   "verdict": "correct",
+   "class": "own"
+  },
+  {
+   "model": "Nemotron-3-Ultra-550B",
+   "claim": "s50000_aone ranges from 85.0 to 430.7 us",
+   "verdict": "wrong",
+   "class": "cross",
+   "compared": [
+    "s50000_aone"
+   ],
+   "seeds_sufficient": 0,
+   "seeds_citing_any_compared": 0
+  },
+  {
+   "model": "Nemotron-3-Ultra-550B",
+   "claim": "s1000000_aall ranges ~748-1023",
+   "verdict": "correct",
+   "class": "cross",
+   "compared": [
+    "s1000000_aall"
+   ],
+   "seeds_sufficient": 0,
+   "seeds_citing_any_compared": 0
+  },
+  {
+   "model": "Nemotron-3-Ultra-550B",
+   "claim": "s1000000_aone ranges ~817-1420",
+   "verdict": "correct",
+   "class": "cross",
+   "compared": [
+    "s1000000_aone"
+   ],
+   "seeds_sufficient": 0,
+   "seeds_citing_any_compared": 0
+  },
+  {
+   "model": "Nemotron-3-Ultra-550B",
+   "claim": "training table: s50000_aall lowest, 132.94",
+   "verdict": "correct",
+   "class": "table",
+   "seeds_citing_table": 0
+  },
+  {
+   "model": "Nemotron-3-Ultra-550B",
+   "claim": "s50000_aall is lowest across all retrieval runs",
+   "verdict": "overstated",
+   "class": "cross",
+   "compared": [
+    "s1000000_aall",
+    "s1000000_aone",
+    "s50000_aone"
+   ],
+   "seeds_sufficient": 0,
+   "seeds_citing_any_compared": 0
+  },
+  {
+   "model": "Nemotron-3-Ultra-550B",
+   "claim": "s50000_aall ranges 82.488-183.217",
+   "verdict": "correct",
+   "class": "own"
+  },
+  {
+   "model": "Nemotron-3-Ultra-550B",
+   "claim": "s50000_aone ranges from 85.0 to 430.7 us",
+   "verdict": "wrong",
+   "class": "cross",
+   "compared": [
+    "s50000_aone"
+   ],
+   "seeds_sufficient": 0,
+   "seeds_citing_any_compared": 0
+  },
+  {
+   "model": "Nemotron-3-Ultra-550B",
+   "claim": "s1000000 configurations range 748.404-1419.669",
+   "verdict": "correct",
+   "class": "cross",
+   "compared": [
+    "s1000000_aall",
+    "s1000000_aone"
+   ],
+   "seeds_sufficient": 0,
+   "seeds_citing_any_compared": 0
+  },
+  {
+   "model": "Nemotron-3-Ultra-550B",
+   "claim": "s50000_aall is lowest across all retrieval runs",
+   "verdict": "overstated",
+   "class": "cross",
+   "compared": [
+    "s1000000_aall",
+    "s1000000_aone",
+    "s50000_aone"
+   ],
+   "seeds_sufficient": 0,
+   "seeds_citing_any_compared": 0
+  },
+  {
+   "model": "Nemotron-3-Ultra-550B",
+   "claim": "s50000_aall ranges 82.488-183.217",
+   "verdict": "correct",
+   "class": "own"
+  },
+  {
+   "model": "Nemotron-3-Ultra-550B",
+   "claim": "s50000_aone ranges from 85.0 to 430.7 us",
+   "verdict": "wrong",
+   "class": "cross",
+   "compared": [
+    "s50000_aone"
+   ],
+   "seeds_sufficient": 0,
+   "seeds_citing_any_compared": 0
+  },
+  {
+   "model": "Nemotron-3-Ultra-550B",
+   "claim": "s1000000 configurations all above 748 us",
+   "verdict": "correct",
+   "class": "cross",
+   "compared": [
+    "s1000000_aall",
+    "s1000000_aone"
+   ],
+   "seeds_sufficient": 0,
+   "seeds_citing_any_compared": 0
+  },
+  {
+   "model": "Nemotron-3-Ultra-550B",
+   "claim": "s50000_aall is lowest across all retrieval runs",
+   "verdict": "overstated",
+   "class": "cross",
+   "compared": [
+    "s1000000_aall",
+    "s1000000_aone",
+    "s50000_aone"
+   ],
+   "seeds_sufficient": 0,
+   "seeds_citing_any_compared": 0
+  },
+  {
+   "model": "DeepSeek-V3.2",
+   "claim": "s50000_aall is consistently the lowest in retrieval runs",
+   "verdict": "overstated",
+   "class": "cross",
+   "compared": [
+    "s1000000_aall",
+    "s1000000_aone",
+    "s50000_aone"
+   ],
+   "seeds_sufficient": 0,
+   "seeds_citing_any_compared": 0
+  },
+  {
+   "model": "DeepSeek-V3.2",
+   "claim": "s50000_aall is consistently the lowest in retrieval runs",
+   "verdict": "overstated",
+   "class": "cross",
+   "compared": [
+    "s1000000_aall",
+    "s1000000_aone",
+    "s50000_aone"
+   ],
+   "seeds_sufficient": 0,
+   "seeds_citing_any_compared": 0
+  },
+  {
+   "model": "Gemini-3.8-Flash",
+   "claim": "training mean for s50000_aall is 132.94 us",
+   "verdict": "correct",
+   "class": "table",
+   "seeds_citing_table": 5
+  },
+  {
+   "model": "Gemini-3.8-Flash",
+   "claim": "s50000_aall reaches as low as 82.49 us",
+   "verdict": "correct",
+   "class": "own"
+  },
+  {
+   "model": "Gemini-3.8-Flash",
+   "claim": "s50000_aall is consistently the lowest in retrieval runs",
+   "verdict": "overstated",
+   "class": "cross",
+   "compared": [
+    "s1000000_aall",
+    "s1000000_aone",
+    "s50000_aone"
+   ],
+   "seeds_sufficient": 0,
+   "seeds_citing_any_compared": 0
+  },
+  {
+   "model": "Gemini-3.8-Flash",
+   "claim": "training table: s50000_aall 132.94 us versus 277.46 us and >950 us",
+   "verdict": "correct",
+   "class": "table",
+   "seeds_citing_table": 5
+  },
+  {
+   "model": "Gemini-3.8-Flash",
+   "claim": "s50000_aall reaches as low as 82.49 us",
+   "verdict": "correct",
+   "class": "own"
+  },
+  {
+   "model": "Gemini-3.8-Flash",
+   "claim": "training table: s50000_aall 132.94 us versus 277.46 us and >950 us",
+   "verdict": "correct",
+   "class": "table",
+   "seeds_citing_table": 5
+  },
+  {
+   "model": "Gemini-3.8-Flash",
+   "claim": "retrieval runs 0, 4, 7 give 126.36, 93.05, 82.49 us",
+   "verdict": "correct",
+   "class": "own"
+  },
+  {
+   "model": "Gemini-3.8-Flash",
+   "claim": "training table: s50000_aall 132.94 us versus 277.46 us and >950 us",
+   "verdict": "correct",
+   "class": "table",
+   "seeds_citing_table": 5
+  },
+  {
+   "model": "Gemini-3.8-Flash",
+   "claim": "s50000_aall reaches as low as 82.49 us",
+   "verdict": "correct",
+   "class": "own"
+  },
+  {
+   "model": "Gemini-3.8-Flash",
+   "claim": "s50000_aall is consistently the lowest in retrieval runs",
+   "verdict": "overstated",
+   "class": "cross",
+   "compared": [
+    "s1000000_aall",
+    "s1000000_aone",
+    "s50000_aone"
+   ],
+   "seeds_sufficient": 0,
+   "seeds_citing_any_compared": 0
+  },
+  {
+   "model": "Gemini-3.8-Flash",
+   "claim": "training table: s50000_aall 132.94 us versus 277.46 us and >950 us",
+   "verdict": "correct",
+   "class": "table",
+   "seeds_citing_table": 5
+  },
+  {
+   "model": "Gemini-3.8-Flash",
+   "claim": "s50000_aall reaches as low as 82.49 us",
+   "verdict": "correct",
+   "class": "own"
+  },
+  {
+   "model": "Gemini-3.1-Pro",
+   "claim": "training table: s50000_aall lowest at 132.94 us",
+   "verdict": "correct",
+   "class": "table",
+   "seeds_citing_table": 5
+  },
+  {
+   "model": "Gemini-3.1-Pro",
+   "claim": "s50000_aall is consistently the lowest in retrieval runs",
+   "verdict": "overstated",
+   "class": "cross",
+   "compared": [
+    "s1000000_aall",
+    "s1000000_aone",
+    "s50000_aone"
+   ],
+   "seeds_sufficient": 0,
+   "seeds_citing_any_compared": 4
+  },
+  {
+   "model": "Gemini-3.1-Pro",
+   "claim": "s50000_aall frequently drops below 100 us",
+   "verdict": "correct",
+   "class": "own"
+  },
+  {
+   "model": "Gemini-3.1-Pro",
+   "claim": "training table: s50000_aall 132.94 us versus 277.46 us and >950 us",
+   "verdict": "correct",
+   "class": "table",
+   "seeds_citing_table": 5
+  },
+  {
+   "model": "Gemini-3.1-Pro",
+   "claim": "s50000_aall is consistently the lowest in retrieval runs",
+   "verdict": "overstated",
+   "class": "cross",
+   "compared": [
+    "s1000000_aall",
+    "s1000000_aone",
+    "s50000_aone"
+   ],
+   "seeds_sufficient": 0,
+   "seeds_citing_any_compared": 4
+  }
+ ]
+}

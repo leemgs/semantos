@@ -84,7 +84,8 @@ class R21ReviewResponseTests(unittest.TestCase):
     def test_gate_denominators_and_provisional_answer(self):
         body = _body()
         self.assertIn('over the 125 judged items', body)
-        self.assertIn('60 LLM-checked + 27 Task B + 38 unseen: 53 served = 27 + 12 + 14', body)
+        self.assertIn('Pooled over the 125 labelled items (60 LLM-checked, 27 Task B, 38 unseen)',
+                      (PAPER / '110-appendix.tex').read_text())
         self.assertIn('lowest 408/432', body)
         self.assertIn('pooled 123/125 = 98.4\\%', body)
         self.assertIn('with the gate on 34/38 and 33/37 unseen and 25/26 each on Task B', body)

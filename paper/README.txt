@@ -2,11 +2,18 @@ SemantOS paper sources
 ======================
 NOTE (ACL 2027 / ARR submission): see ACL_SUBMISSION.md -- ARR requires all
 appendices inside the single paper PDF (no separate appendix PDF).
-paper/main.pdf (95 pages) was rebuilt on 2026-12-31 with Tectonic 0.15.0 from
+paper/main.pdf (95 pages) was rebuilt on 2027-01-01 with Tectonic 0.15.0 from
 main.tex, which inputs the full 110-appendix.tex (all appendices A-AA); the
 body/Conclusion ends on page 8 and Limitations starts on page 9 (Ethical
-considerations p.12, References from p.13, Appendix A from p.18; SHA-256
-08171fdc4cb9557c9874f28fd4e4086edc817ad4a93d7d68bba041c7138f0384). The
+considerations p.12, References from p.13, Appendix A from p.18, new Appendix
+O.3 p.50, Appendix AA p.88; SHA-256
+8a10e1034f6f62a5c6d303bcf638c097094556c4c551fe3382ebccd0dd0f128a). The
+2027-01-01 loop-1 pass (docs/review_fix_2027-01-01.md) removed the duplicated
+"Appendix X" reference, added the cited-subset sufficiency analysis
+(Appendix O.3, §5.2), clarified that the 30 confirmatory second-host blocks
+are fresh rather than selection blocks (§5.5), titled the cross-domain probe
+"(Appendix AA)", and compressed three redundant body passages to keep the
+Conclusion on p. 8 and Limitations on p. 9. The
 2026-12-31 review-fix pass (docs/review_fix_2026-12-31.md) removed the table
 counter hacks (continuous Tables 1-95 + V.1-V.2, Table 20 restored), re-flowed
 the appendix floats (103 -> 95 pages, sparse float pages 10 -> 1), added the

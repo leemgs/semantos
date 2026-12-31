@@ -853,7 +853,7 @@ Unseen; Task B reread & 38; 27 & A, 1 blind & 32/38, $\kappa=0.65$; 19/27 vs 14/
 \end{tabular}
 \end{table}
 
-\section*{Cross-Domain Generalization Probe of the Deterministic Gate}
+\section*{Cross-Domain Generalization Probe of the Deterministic Gate (Appendix AA)}
 \makeatletter\phantomsection\def\@currentlabel{AA}\label{app:gatedomain}\makeatother
 
 The gate of \S\ref{subsec:verifier} was written against the kernel claim taxonomy. \texttt{gate\_domain\_generalization.py} asks whether the frozen literal gate (\texttt{verifier\_gate.py}, SHA-256 unchanged during evaluation) and the frozen structural layer (\texttt{paraphrase\_gate.py}) transfer to three rule-based domains outside the kernel task. Each domain supplies evidence in the same four-configuration, ten-block schema so that the same code runs without edits: (i)~\emph{SQL transaction policy}: four BEGIN-mode $\times$ journal-mode configurations of the local SQLite library, P95 commit latency (us) over ten blocks of 120-transaction runs, plus a two-connection concurrency probe of which overlapping writer receives SQLITE\_BUSY; (ii)~\emph{firewall / access-control policy}: four explicit rule lists (default deny; first match wins) over ten blocks of 300 flows, P95 latency of 20-flow decision batches, plus the engine's default action, rule matches and unreachable rules; (iii)~\emph{service timeout and retry policy}: four timeout $\times$ retry configurations of a deterministic seeded request simulator (80 requests per block; lognormal base latency, median 40\,ms), P95 request latency plus 120-ms SLO breach counts and request shares. SQL and firewall latencies are measured locally; the SLA values are a deterministic simulation. No model is called.

@@ -1,4 +1,4 @@
-# ACL 2027 / ARR submission notes — single-PDF build (rebuilt 2026-12-31, full mock-review fix pass; see `docs/review_fix_2026-12-31.md`)
+# ACL 2027 / ARR submission notes — single-PDF build (rebuilt 2027-01-01, loop-1 pass; see `docs/review_fix_2027-01-01.md` and `docs/review_fix_2026-12-31.md`)
 
 ## Current submission artifact
 
@@ -24,9 +24,9 @@
   ```
 
   `TECTONIC=/workspace/.tools/tectonic make tectonic` runs the same build.
-- Rebuilt `paper/main.pdf`: **95 pages, 737,137 bytes, SHA-256
-  `08171fdc4cb9557c9874f28fd4e4086edc817ad4a93d7d68bba041c7138f0384`**
-  (creationDate `D:20261231152812-00'00'`, UTC).
+- Rebuilt `paper/main.pdf`: **95 pages, 739,980 bytes, SHA-256
+  `8a10e1034f6f62a5c6d303bcf638c097094556c4c551fe3382ebccd0dd0f128a`**
+  (creationDate `D:20261231172253-00'00'`, UTC; 2027-01-01 loop-1 text pass).
 - **Page-count note:** the Round-3 mock reviewer built the pre-edit sources with
   pdfLaTeX (TeX Live 2023) and got 101 pages (Conclusion ended p. 8) versus 102
   pages with Tectonic (Conclusion p. 8, Limitations p. 9). This sandbox has only
@@ -113,7 +113,7 @@
 - `scripts/check_pdf_anonymity.py` recognises Tectonic's `xdvipdfmx` producer
   string and `-00'00'` UTC offset as anonymous/UTC.
 
-## Verification (2026-12-31, Tectonic 0.15.0)
+## Verification (2027-01-01, Tectonic 0.15.0)
 
 | Check | Result |
 |---|---|
@@ -128,9 +128,9 @@
 | Table 93 provenance (formerly Table 92) | verified (Rater: A author; N non-author, author-confirmed / self-identified; L LLM (Claude) check, not human) |
 | Bibliography | 92 entries; "Faithful Serum" present; "Faithfulness Serum" absent |
 | Abstract | 185 whitespace-separated words (≤ 200) |
-| Anonymity | `scripts/check_pdf_anonymity.py`: clean — 95 pages, 93 links, creator "LaTeX with hyperref", producer "xdvipdfmx (0.1)", creationDate UTC `D:20261231152812-00'00'`; header "Anonymous ACL submission"; empty title/author/subject/keywords |
-| Tests | `cd code && python3 -m pytest tests -q` → 301 passed (300 at base c33c4df + 1 new test); `audit_semantos_data.py --check` OK; `reproduce_paper.py` 289 pass with the same 17 pre-existing stale string fails as at base |
-| SHA-256 | `08171fdc4cb9557c9874f28fd4e4086edc817ad4a93d7d68bba041c7138f0384` |
+| Anonymity | `scripts/check_pdf_anonymity.py`: clean — 95 pages, 93 links, creator "LaTeX with hyperref", producer "xdvipdfmx (0.1)", creationDate UTC `D:20261231172253-00'00'`; header "Anonymous ACL submission"; empty title/author/subject/keywords |
+| Tests | `cd code && python3 -m pytest tests -q` → 301 passed (296 at base 3470cca + 5 new cited-subset tests; 4 assertions updated for compressed Discussion text and the 280-file manifest); `audit_semantos_data.py --check` OK; `reproduce_paper.py` unchanged (same 17 pre-existing stale string fails) |
+| SHA-256 | `8a10e1034f6f62a5c6d303bcf638c097094556c4c551fe3382ebccd0dd0f128a` |
 
 ## Round-2 review → Round-3 pass (2026-12-30, R2→R3 provenance alignment)
 

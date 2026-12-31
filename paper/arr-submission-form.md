@@ -81,18 +81,18 @@ Upload the zip built by
 `python3 scripts/make_anonymous_release.py --out <dir> --zip` from the final
 commit as supplementary software and data.
 
-## Submission artifact (rebuilt 2026-12-31, full mock-review fix pass)
+## Submission artifact (rebuilt 2027-01-01, loop-1 pass)
 
 - File: `paper/main.pdf` (single submission PDF, all appendices A–AA).
 - Pages: 95 (Conclusion ends p. 8; Limitations starts p. 9; Ethical
   considerations p. 12; References from p. 13; Appendix A from p. 18;
-  Appendix AA p. 88).
-- Size / SHA-256: 737,137 bytes /
-  `08171fdc4cb9557c9874f28fd4e4086edc817ad4a93d7d68bba041c7138f0384`.
+  new Appendix O.3 p. 50; Appendix AA p. 88).
+- Size / SHA-256: 739,980 bytes /
+  `8a10e1034f6f62a5c6d303bcf638c097094556c4c551fe3382ebccd0dd0f128a`.
 - Abstract above is synced word for word with `paper/005-abstract.tex`
   (185 whitespace-separated words, ≤200).
 - Page-count note: the Round-3 reviewer's pdfLaTeX (TeX Live 2023) build of the
   pre-edit sources had 101 pages with the Conclusion ending p. 8; the Tectonic
   build after the 2026-12-31 float re-flow and table-counter fix is 95 pages
   and keeps Conclusion p. 8 / Limitations p. 9 (Tables 1–95 + V.1–V.2,
-  continuous).
+  continuous; the 2027-01-01 loop-1 text edits keep the same 95-page layout).
