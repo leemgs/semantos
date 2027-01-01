@@ -24,10 +24,10 @@
   ```
 
   `TECTONIC=/workspace/.tools/tectonic make tectonic` runs the same build.
-- Rebuilt `paper/main.pdf`: **97 pages, 755,328 bytes, SHA-256
-  `718dff73dd715ed20d23424013df29b83b022c1023052690ea903a1b3c5b1a63`**
-  (creationDate `D:20270101113112-00'00'`, UTC; built from `acca54f` + the
-  2027-01-01 final audit pass (cited-subset triage baselines/expanded-set
+- Rebuilt `paper/main.pdf`: **97 pages, 755,534 bytes, SHA-256
+  `b3460c4694f67166a91512af097a27a92885edc25be57c3707c18083142fed9b`**
+  (creationDate `D:20270101113303-00'00'`, UTC; built from `69e7a7b` + the
+  2027-01-01 Round-3 readability pass (Appendix O.3 triage baselines/burden and 21-statement consistency check surfaced in §5.2, Appendix W sensitivity scope in §5.6, 1.46-vs-2.41 flags-per-catch in the abstract; `docs/review_fix_2027-01-01_r3.md`) over the earlier 2027-01-01 final audit pass (cited-subset triage baselines/expanded-set
   consistency check, Appendix W scope sentence, §5.2 verified-gap wording;
   `docs/review_fix_2027-01-01_final.md`) over the earlier 2027-01-01 fixes: body compressed to 8 pages, Tectonic rebuild,
   Table 49 overfull removed, reference page numbers and TRUE wording fixed,
@@ -38,7 +38,7 @@
   Tectonic. The 2026-12-31 review-fix pass re-flowed the appendix floats (one
   oversized `table*[t]` had blocked the float queue) and removed the table
   counter hacks: the Tectonic build is now 97 pages, Conclusion ends p. 8
-  (line 654), Limitations starts p. 9 (line 655), and Tables are continuous
+  (line 656), Limitations starts p. 9 (line 657), and Tables are continuous
   1–95 plus V.1–V.2 (Table 20 restored).
 
 ## What this rebuild contains
@@ -132,10 +132,10 @@
 | Sparse float pages | 10 → 1 (only p. 93, a single full-width table page) |
 | Table 93 provenance (formerly Table 92) | verified (Rater: A author; N non-author, author-confirmed / self-identified; L LLM (Claude) check, not human) |
 | Bibliography | 108 entries; "Faithful Serum" present; "Faithfulness Serum" absent |
-| Abstract | 199 whitespace-separated words (≤ 200) |
-| Anonymity | `scripts/check_pdf_anonymity.py`: clean — 97 pages, 108 links, creator "LaTeX with hyperref", producer "xdvipdfmx (0.1)", creationDate UTC `D:20270101113112-00'00'`; header "Anonymous ACL submission"; empty title/author/subject/keywords |
+| Abstract | 200 whitespace-separated words (≤ 200) |
+| Anonymity | `scripts/check_pdf_anonymity.py`: clean — 97 pages, 108 links, creator "LaTeX with hyperref", producer "xdvipdfmx (0.1)", creationDate UTC `D:20270101113303-00'00'`; header "Anonymous ACL submission"; empty title/author/subject/keywords |
 | Tests | `cd code && python3 -m pytest tests -q` → 312 passed; `audit_semantos_data.py --check` OK (282 files); `reproduce_paper.py` 311 of 311 checks passed |
-| SHA-256 | `718dff73dd715ed20d23424013df29b83b022c1023052690ea903a1b3c5b1a63` |
+| SHA-256 | `b3460c4694f67166a91512af097a27a92885edc25be57c3707c18083142fed9b` |
 
 ## Round-2 review → Round-3 pass (2026-12-30, R2→R3 provenance alignment)
 

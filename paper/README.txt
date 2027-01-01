@@ -2,12 +2,12 @@ SemantOS paper sources
 ======================
 NOTE (ACL 2027 / ARR submission): see ACL_SUBMISSION.md -- ARR requires all
 appendices inside the single paper PDF (no separate appendix PDF).
-paper/main.pdf (97 pages, 755,328 bytes) was rebuilt on 2027-01-01 with
+paper/main.pdf (97 pages, 755,534 bytes) was rebuilt on 2027-01-01 with
 Tectonic 0.15.0 from main.tex, which inputs the full 110-appendix.tex (all
-appendices A-AA); the body/Conclusion ends on page 8 (line 654) and
-Limitations starts on page 9 (line 655) (Ethical considerations p.12,
+appendices A-AA); the body/Conclusion ends on page 8 (line 656) and
+Limitations starts on page 9 (line 657) (Ethical considerations p.12,
 References from p.13, Appendix A from p.19, Appendix AA p.92; SHA-256
-718dff73dd715ed20d23424013df29b83b022c1023052690ea903a1b3c5b1a63). The
+b3460c4694f67166a91512af097a27a92885edc25be57c3707c18083142fed9b). The
 2027-01-01 review-fix pass (after the novelty-strengthening rewrite at
 735ba67) compressed the body to 8 pages, fixed the Table 49 overfull box,
 completed the Feng 2024/Bansal 2021 page numbers and TRUE wording, updated
@@ -16,7 +16,12 @@ reproduce_paper.py (306/306). The 2027-01-01 final audit pass
 (docs/review_fix_2027-01-01_final.md) adds the triage-screen baselines and
 the 21-statement expanded-set consistency check to Appendix O.3, scopes the
 Appendix W family sentence, and leaves pytest at 312 passed and
-reproduce_paper.py at 311/311. The
+reproduce_paper.py at 311/311. The 2027-01-01 Round-3 readability pass
+(docs/review_fix_2027-01-01_r3.md) surfaces those Appendix O.3 triage
+baselines and the 21-statement consistency check in section 5.2 and the
+Appendix W sensitivity scope in section 5.6, adds the 1.46-vs-2.41
+flags-per-catch figure to the abstract, and tightens body prose; pytest stays
+at 312 passed and reproduce_paper.py at 311/311. The
 2027-01-01 loop-1 pass (docs/review_fix_2027-01-01.md) removed the duplicated
 "Appendix X" reference, added the cited-subset sufficiency analysis
 (Appendix O.3, §5.2), clarified that the 30 confirmatory second-host blocks
