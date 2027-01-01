@@ -1007,6 +1007,26 @@ The sample size of the replay is the number of held-out blocks, not the number o
 \label{app:citedsubset}
 \texttt{cited\_subset\_support.py} reads the 77 full-context claims of Table~\ref{tab:claims} and the ten models' five full-variant answers (their \texttt{answer.cited\_ids} and chosen configuration) and asks, without a new label, whether a claim's cited retrieval runs include at least one run of every configuration the claim compares; a superlative or an ``other configurations'' phrase compares with all three rivals. Deterministic text rules split the 77 claims into 12 training-table claims, 24 that state only the chosen configuration's own values, and 41 that compare configurations or state a rival configuration's values. All 50 answers cite at least one chosen-configuration run; only four answers (Gemini-3.1 Pro, four of its five seeds) cite any rival run, always two \texttt{s50000\_aone} runs and never an \texttt{s1000000} run. No cross-configuration claim therefore has a cited retrieval set covering every configuration it compares (0/41): 39 lie in the nine explanations whose answers cite no rival run in any seed, and the two Gemini-3.1 Pro claims (``consistently the lowest in retrieval runs'') are in answers that cite one of the three rivals in four of five seeds. Of the 12 training-table claims, 11 lie in explanations whose five answers all cite the training-table item; the remaining one (Nemotron-3-Ultra-550B, ``training table: \texttt{s50000\_aall} lowest, 132.94'', a correct claim) is in an explanation whose answers cite only chosen-configuration runs and no table item. This is cited-subset sufficiency at claim level, not per-citation precision, and it does not judge whether the cited runs are the right ones beyond configuration; per-citation claim support still needs human labels.
 
+\paragraph{Misstatement rate by cited-subset class.} \texttt{cited\_subset\_misstatement.py} crosses the same deterministic class split with the existing verdicts and the three blind non-author sheets (no new label). Cross-configuration claims---the class with 0/41 cited-set sufficiency---are misstated far more often than own-value or training-table claims under every labeling (Table~\ref{tab:citedsubset-misstatement}): verified 28/41 (68.3\%, Wilson 95\% CI 53.0--80.4) against 4/36 non-cross (11.1\%, 4.4--25.3), odds ratio 17.2, Fisher exact $p=2.5\times10^{-7}$ treating claims as independent; the model-cluster bootstrap gap is $+57.2$ points (95\% CI $+27.0$ to $+82.9$; 0.09\% of resamples at or below zero) and the leave-one-model-out gap ranges $+51.3$ to $+67.4$ points, so no single model carries the contrast. Blind majority gives 23/41 vs.\ 4/36 and the strictest rung (no overstatements) 11/41 vs.\ 4/36. The reading is associational: cross-configuration claims require aggregating rival runs and are intrinsically harder, and every such claim here lacks a sufficient cited set, so the design cannot separate ``unsupported by its citations'' from ``harder claim type''; nor does it show that citing rival runs would have prevented the errors. What it establishes is narrower and still useful for auditing: the claims a per-citation score cannot support are the claims that are usually wrong, so cited-subset sufficiency is a cheap triage signal for which explanations need exact claim checking.
+
+\begin{table}[!htbp]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Misstated full-context claims by cited-subset class and labeling (77 claims; classes from \texttt{cited\_subset\_support.py}, labels existing; \texttt{cited\_subset\_misstatement.py}). Cross: compares configurations or states a rival's values (0/41 cited-set sufficient).}
+\label{tab:citedsubset-misstatement}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Labeling & Cross /41 & Own /24 & Table /12 & Non-cross /36 \\
+\midrule
+Verified & 28 (68.3\%) & 2 & 2 & 4 (11.1\%) \\
+Blind annot.\ 1 & 27 & 1 & 2 & 3 \\
+Blind annot.\ 2 & 24 & 4 & 2 & 6 \\
+Blind annot.\ 3 & 22 & 2 & 2 & 4 \\
+Blind majority & 23 (56.1\%) & 2 & 2 & 4 (11.1\%) \\
+Strictest & 11 (26.8\%) & 2 & 2 & 4 (11.1\%) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \section{Reporting Recommendations for Evidence-Grounded Advice}
 \label{app:checklist}
 Each item below follows from a finding of this paper; the pointer gives the evidence. A study of cited advice can adopt it without our testbed. The list extends the usual reporting advice---show the work, including variance and the comparisons actually run~\cite{Dodge2019ShowYourWork}---to the selector, citation and claim quantities that cited advice adds.
