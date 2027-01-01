@@ -7,24 +7,26 @@ suggestions.
 
 ## Title
 
-Cited but Not Correct: Auditing Decisions, Citations and Claims in Evidence-Grounded LLM Advice on a Single-Host Kernel Task
+Cited but Not Correct: Selective Grounding and Selector-Relative Value in Evidence-Grounded LLM Advice on a Single-Host Kernel Task
 
 ## Abstract (≤200 words, plain text; synced with `paper/005-abstract.tex`)
 
-On a single-host, four-label kernel task, we audit ten LLMs with an equally informed non-LLM selector, matched deletion and exact claim checks. With evidence, 45/50 calls (26/27 distinct answers) choose the optimum and all cite schema-valid IDs, but 252/260 cited runs favor the chosen label. Full-context misstatements affect 32/77 claims (27/77 by blind non-author majority); across label definitions, 22–41/97. On the held-out-optimal grid (ρ=0), zero added value is a tautological ceiling by construction. Reliance is inconclusive: five models non-estimable and 0% power. In an exploratory, post-hoc second-host regime (1/24 candidates after six failed pre-registered probes, ≤7.48%), departures exceed the two-block table but not an equally informed retrieval-mean control: +3.9% (95% CI −6.0 to +13.8, crossing zero). A deterministic gate flags claim–evidence errors without changing the decision: 57/60 in-sample against an LLM (Claude) check (not human annotation), and 32/38 unseen against an author's blind reading (κ=0.65). Its claim-graph layer closes the constructed paraphrase gap (0/24 to 24/24; 11/216 over-flags to zero), though natural-rationale agreement is provisional. Two supplementary self-identified non-author returns agree with the gate on 34/38 and 33/37 unseen explanations (gate κ=0.77 each; between-return κ=0.82).
+A citation promises that the evidence shown is the evidence that matters. On a single-host, four-label kernel task we audit that promise jointly—decision, cited subset and claim—for ten LLMs, with an equally informed non-LLM selector, matched deletion and exact claim checks. The promises come apart: 45/50 answers choose the optimum and all cite schema-valid IDs, yet 252/260 cited runs favor the chosen label (selective grounding). Comparative claims quantify over configurations their citations never cover (0/41 cited sets sufficient)—a quantifier–citation mismatch—and misstate at 28/41 (68.3%) against 4/36 (11.1%) for other claims; all 17 overstatements are comparative. As a triage screen, mismatch flags 53% of claims and captures 87.5% of misstatements (blind non-author majority: 85.2%). Citations also rationalize an assigned worse decision (kept 59/59; its runs cited 129/139). Decision value is selector-relative: at held-out-optimal ρ=0 zero added value is a tautological ceiling, and in a post-hoc second-host regime the gain over an equally informed retrieval-mean control is +3.9% (95% CI −6.0 to +13.8)—inconclusive, as is reliance (five models non-estimable). A deterministic gate verifies rationales without touching actions, abstaining outside its grammar (decides 2/40 documentation claims). Authorize by the selector; verify claims against the full evidence; a valid citation list certifies neither.
 
 ## TL;DR
 
-LLM configuration advice that cites valid evidence is no better than a selector
-that reads the same evidence, cites it one-sidedly, and misstates it in 41 of
-97 audited claims; we propose an audit protocol that measures these gaps.
+Valid citations can selectively ground a correct decision while the rationale
+misstates exactly the comparisons its citations cannot support; decision value
+must be measured against an equally informed selector, and rationales verified
+separately from actions.
 
 ## Keywords
 
 Use these, in this order (the first ones drive reviewer matching toward
 attribution and faithfulness expertise rather than systems):
 
-attribution evaluation; citation faithfulness; explanation faithfulness;
+attribution evaluation; citation faithfulness; selective grounding;
+quantifier–citation mismatch; explanation faithfulness;
 claim verification; data-to-text factual accuracy; grounded generation;
 LLM evaluation; decision support
 

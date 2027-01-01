@@ -1,0 +1,173 @@
+{
+ "source": "cited-subset-support.json classes/verdicts + paper/{second,third,fourth}-annotator-labels.csv",
+ "screen": "flag = cross-configuration claim (cited set never covers every compared configuration, 0/41 sufficient); pass = own-value or training-table claim",
+ "n_full_context_claims": 77,
+ "triage_by_labeling": {
+  "verified": {
+   "tp": 28,
+   "fp": 13,
+   "fn": 4,
+   "tn": 32,
+   "flagged": 41,
+   "n": 77,
+   "sensitivity": 0.875,
+   "sensitivity_wilson95": [
+    0.7193,
+    0.9503
+   ],
+   "specificity": 0.7111,
+   "specificity_wilson95": [
+    0.5663,
+    0.8227
+   ],
+   "ppv": 0.6829,
+   "npv": 0.8889,
+   "lr_pos": 3.029,
+   "lr_neg": 0.176
+  },
+  "blind1": {
+   "tp": 27,
+   "fp": 14,
+   "fn": 3,
+   "tn": 33,
+   "flagged": 41,
+   "n": 77,
+   "sensitivity": 0.9,
+   "sensitivity_wilson95": [
+    0.7438,
+    0.9654
+   ],
+   "specificity": 0.7021,
+   "specificity_wilson95": [
+    0.5602,
+    0.8135
+   ],
+   "ppv": 0.6585,
+   "npv": 0.9167,
+   "lr_pos": 3.021,
+   "lr_neg": 0.142
+  },
+  "blind2": {
+   "tp": 24,
+   "fp": 17,
+   "fn": 6,
+   "tn": 30,
+   "flagged": 41,
+   "n": 77,
+   "sensitivity": 0.8,
+   "sensitivity_wilson95": [
+    0.6269,
+    0.9049
+   ],
+   "specificity": 0.6383,
+   "specificity_wilson95": [
+    0.4954,
+    0.7603
+   ],
+   "ppv": 0.5854,
+   "npv": 0.8333,
+   "lr_pos": 2.212,
+   "lr_neg": 0.313
+  },
+  "blind3": {
+   "tp": 22,
+   "fp": 19,
+   "fn": 4,
+   "tn": 32,
+   "flagged": 41,
+   "n": 77,
+   "sensitivity": 0.8462,
+   "sensitivity_wilson95": [
+    0.6647,
+    0.9385
+   ],
+   "specificity": 0.6275,
+   "specificity_wilson95": [
+    0.4903,
+    0.7468
+   ],
+   "ppv": 0.5366,
+   "npv": 0.8889,
+   "lr_pos": 2.271,
+   "lr_neg": 0.245
+  },
+  "blind_majority": {
+   "tp": 23,
+   "fp": 18,
+   "fn": 4,
+   "tn": 32,
+   "flagged": 41,
+   "n": 77,
+   "sensitivity": 0.8519,
+   "sensitivity_wilson95": [
+    0.6752,
+    0.9408
+   ],
+   "specificity": 0.64,
+   "specificity_wilson95": [
+    0.5014,
+    0.7586
+   ],
+   "ppv": 0.561,
+   "npv": 0.8889,
+   "lr_pos": 2.366,
+   "lr_neg": 0.231
+  },
+  "strictest": {
+   "tp": 11,
+   "fp": 30,
+   "fn": 4,
+   "tn": 32,
+   "flagged": 41,
+   "n": 77,
+   "sensitivity": 0.7333,
+   "sensitivity_wilson95": [
+    0.4805,
+    0.891
+   ],
+   "specificity": 0.5161,
+   "specificity_wilson95": [
+    0.3945,
+    0.6359
+   ],
+   "ppv": 0.2683,
+   "npv": 0.8889,
+   "lr_pos": 1.516,
+   "lr_neg": 0.517
+  }
+ },
+ "verified_model_cluster_bootstrap95": {
+  "sensitivity": [
+   0.64,
+   1.0
+  ],
+  "specificity": [
+   0.5522,
+   1.0
+  ],
+  "npv": [
+   0.6667,
+   1.0
+  ]
+ },
+ "verdict_decomposition_by_class": {
+  "cross": {
+   "correct": 13,
+   "overstated": 17,
+   "wrong": 11
+  },
+  "own": {
+   "correct": 22,
+   "wrong": 2
+  },
+  "table": {
+   "correct": 10,
+   "wrong attribution": 1,
+   "wrong unit": 1
+  }
+ },
+ "overstated_by_class": {
+  "cross": 17
+ },
+ "note": "Screening association only: cross-configuration claims are intrinsically harder and none has a sufficient cited set, so the screen cannot separate unsupported-by-citations from harder claim type, and it does not show that citing rival runs would prevent misstatements. Its use is triage: which claims need exact checking first."
+}
