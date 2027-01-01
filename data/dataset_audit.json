@@ -24,7 +24,7 @@
   "summary": {
     "files": 282,
     "total_rows": 35925,
-    "total_bytes": 29858828,
+    "total_bytes": 29860655,
     "groups": {
       "blind-sheets": {
         "files": 23,
@@ -59,7 +59,7 @@
       "llm-audit": {
         "files": 101,
         "rows": 1208,
-        "bytes": 3974190
+        "bytes": 3976017
       },
       "llm-crosscheck": {
         "files": 10,

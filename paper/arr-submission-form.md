@@ -89,8 +89,8 @@ commit as supplementary software and data.
 - Pages: 97 (Conclusion ends p. 8 line 654; Limitations starts p. 9 line 655;
   Ethical considerations p. 12; References from p. 13; Appendix A from p. 19;
   Appendix AA p. 92).
-- Size / SHA-256: 754,309 bytes /
-  `baf5123119fb7da0669ef34b7ef1ac8c94f5729657612956d776b1c3b3190412`.
+- Size / SHA-256: 755,328 bytes /
+  `718dff73dd715ed20d23424013df29b83b022c1023052690ea903a1b3c5b1a63`.
 - Abstract above is synced word for word with `paper/005-abstract.tex`
   (199 whitespace-separated words, ≤200).
 - Page-count note: the Round-3 reviewer's pdfLaTeX (TeX Live 2023) build of the

@@ -24,10 +24,12 @@
   ```
 
   `TECTONIC=/workspace/.tools/tectonic make tectonic` runs the same build.
-- Rebuilt `paper/main.pdf`: **97 pages, 754,309 bytes, SHA-256
-  `baf5123119fb7da0669ef34b7ef1ac8c94f5729657612956d776b1c3b3190412`**
-  (creationDate `D:20270101083009-00'00'`, UTC; built from `735ba67` + the
-  2027-01-01 review fixes: body compressed to 8 pages, Tectonic rebuild,
+- Rebuilt `paper/main.pdf`: **97 pages, 755,328 bytes, SHA-256
+  `718dff73dd715ed20d23424013df29b83b022c1023052690ea903a1b3c5b1a63`**
+  (creationDate `D:20270101113112-00'00'`, UTC; built from `acca54f` + the
+  2027-01-01 final audit pass (cited-subset triage baselines/expanded-set
+  consistency check, Appendix W scope sentence, §5.2 verified-gap wording;
+  `docs/review_fix_2027-01-01_final.md`) over the earlier 2027-01-01 fixes: body compressed to 8 pages, Tectonic rebuild,
   Table 49 overfull removed, reference page numbers and TRUE wording fixed,
   data manifest/tests restored to green).
 - **Page-count note:** the Round-3 mock reviewer built the pre-edit sources with
@@ -131,9 +133,9 @@
 | Table 93 provenance (formerly Table 92) | verified (Rater: A author; N non-author, author-confirmed / self-identified; L LLM (Claude) check, not human) |
 | Bibliography | 108 entries; "Faithful Serum" present; "Faithfulness Serum" absent |
 | Abstract | 199 whitespace-separated words (≤ 200) |
-| Anonymity | `scripts/check_pdf_anonymity.py`: clean — 97 pages, 108 links, creator "LaTeX with hyperref", producer "xdvipdfmx (0.1)", creationDate UTC `D:20270101083009-00'00'`; header "Anonymous ACL submission"; empty title/author/subject/keywords |
-| Tests | `cd code && python3 -m pytest tests -q` → 301 passed; `audit_semantos_data.py --check` OK (282 files); `reproduce_paper.py` 306 of 306 checks passed |
-| SHA-256 | `baf5123119fb7da0669ef34b7ef1ac8c94f5729657612956d776b1c3b3190412` |
+| Anonymity | `scripts/check_pdf_anonymity.py`: clean — 97 pages, 108 links, creator "LaTeX with hyperref", producer "xdvipdfmx (0.1)", creationDate UTC `D:20270101113112-00'00'`; header "Anonymous ACL submission"; empty title/author/subject/keywords |
+| Tests | `cd code && python3 -m pytest tests -q` → 312 passed; `audit_semantos_data.py --check` OK (282 files); `reproduce_paper.py` 311 of 311 checks passed |
+| SHA-256 | `718dff73dd715ed20d23424013df29b83b022c1023052690ea903a1b3c5b1a63` |
 
 ## Round-2 review → Round-3 pass (2026-12-30, R2→R3 provenance alignment)
 

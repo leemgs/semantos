@@ -50,7 +50,7 @@ def wilson(k, n):
     return [round(cen - half, 4), round(cen + half, 4)]
 
 
-def main():
+def evaluate():
     data = json.loads(
         (HERE / 'results' / 'model-audit-summary'
          / 'cited-subset-support.json').read_text())
@@ -157,6 +157,11 @@ def main():
                  'configuration (0/41); this does not show that citing '
                  'rival runs would have prevented the misstatements.'),
     }
+    return summary
+
+
+def main():
+    summary = evaluate()
     out = (HERE / 'results' / 'model-audit-summary'
            / 'cited-subset-misstatement.json')
     out.parent.mkdir(parents=True, exist_ok=True)

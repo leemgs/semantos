@@ -1285,6 +1285,37 @@ def main():
                rr['gate_vs_first_reading']['agreements']) ==
               (2, 6, 2, '18/27', {'S03': 'Y', 'S25': 'N'}, 12, 3, 7, 5, 9, 1, 26), str(rr['gate_vs_second_reading']))
 
+        # Cited-subset class x misstatement and triage screen (recomputed from
+        # committed classes, verdicts and annotator sheets; no new label).
+        import cited_subset_misstatement as _csm
+        import cited_subset_triage as _cst
+        cm = _csm.evaluate()
+        check('Cited-subset misstatement JSON regenerates from committed classes and labels',
+              cm == json.loads((HERE/'results/model-audit-summary/cited-subset-misstatement.json').read_text()))
+        cv = cm['by_labeling_and_class']['verified']
+        check('Cited-subset class x misstatement: cross 28/41 (68.3%) vs non-cross 4/36 (11.1%), OR 17.23, Fisher p 2.5e-7',
+              (cv['cross']['misstated'], cv['cross']['n'], cv['non_cross']['misstated'], cv['non_cross']['n'],
+               cm['verified_cross_vs_non_cross']['odds_ratio']) == (28, 41, 4, 36, 17.23)
+              and abs(cm['verified_cross_vs_non_cross']['fisher_two_sided_p'] - 2.5367e-7) < 1e-10)
+        ct = _cst.evaluate()
+        check('Cited-subset triage JSON regenerates from committed classes and labels',
+              ct == json.loads((HERE/'results/model-audit-summary/cited-subset-triage.json').read_text()))
+        tv = ct['triage_by_labeling']['verified']
+        check('Triage screen verified: 41/77 flagged, 28/32 caught (sens 87.5%, spec 71.1%, NPV 88.9%); blind majority sens 85.2%; flag-all 100%/0%; random-at-rate 17.0; burden 41/28=1.46 vs 77/32=2.41',
+              (tv['tp'], tv['fp'], tv['fn'], tv['tn'], tv['sensitivity'], tv['specificity'], tv['npv'],
+               ct['triage_by_labeling']['blind_majority']['sensitivity'],
+               ct['trivial_baselines_verified']['flag_all']['sensitivity'],
+               ct['trivial_baselines_verified']['flag_all']['specificity'],
+               ct['trivial_baselines_verified']['random_at_same_flag_rate']['expected_tp'],
+               ct['trivial_baselines_verified']['burden']['flagged_per_caught_misstatement'],
+               ct['trivial_baselines_verified']['burden']['flagged_per_caught_if_all_checked']) ==
+              (28, 13, 4, 32, 0.875, 0.7111, 0.8889, 0.8519, 1.0, 0.0, 17.04, 1.464, 2.406))
+        ex = ct['expanded_extra21']
+        check('Triage screen on the 21 blind-extracted unlisted statements (rule-checked): 15/21 flagged, all 6 overstated caught (spec 40%); pooled 98 statements sens 89.5%, spec 63.3%',
+              (ex['extra21_screen']['tp'], ex['extra21_screen']['fp'], ex['extra21_screen']['fn'], ex['extra21_screen']['tn'],
+               ex['combined_with_77_verified']['sensitivity'], ex['combined_with_77_verified']['specificity']) ==
+              (6, 9, 0, 6, 0.8947, 0.6333))
+
         body_r3 = ''.join((PAPER/f).read_text() for f in ('005-abstract.tex', '010-introduction.tex', '040-protocol.tex', '050-results.tex', '060-discussion.tex', '100-conclusion.tex'))
         read3 = (PAPER/'110-appendix.tex').read_text()
         import re as _re

@@ -358,8 +358,8 @@ to the 86-item kit, 86/86 items each).
 
 ```bash
 python3 scripts/audit_semantos_data.py --check        # manifest, hygiene, 282 files, 2 kit responses
-cd code && python3 -m pytest -q                       # 301 passed
-python3 code/evaluation/reproduce_paper.py            # 306 of 306 checks passed
+cd code && python3 -m pytest -q                       # 312 passed
+python3 code/evaluation/reproduce_paper.py            # 311 of 311 checks passed
 python3 scripts/check_pdf_anonymity.py paper/main.pdf # text, metadata, links clean (97 pages)
 ```
 
@@ -377,8 +377,8 @@ Python 3.10+ with `numpy`, `scipy` and `matplotlib`:
 ```bash
 pip install numpy scipy matplotlib
 python3 scripts/audit_semantos_data.py --check   # 282 files, hygiene clean, 2 kit responses
-python3 code/evaluation/reproduce_paper.py    # 306 of 306 checks passed (~40 s, CPU, no API key)
-cd code && python3 -m pytest -q               # 295 passed
+python3 code/evaluation/reproduce_paper.py    # 311 of 311 checks passed (~40 s, CPU, no API key)
+cd code && python3 -m pytest -q               # 312 passed
 ```
 
 The reproduction script copies `code/evaluation/results/` to a temporary

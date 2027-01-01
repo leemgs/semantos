@@ -169,5 +169,89 @@
  "overstated_by_class": {
   "cross": 17
  },
+ "trivial_baselines_verified": {
+  "flag_all": {
+   "flagged": 77,
+   "tp": 32,
+   "fp": 45,
+   "fn": 0,
+   "tn": 0,
+   "sensitivity": 1.0,
+   "specificity": 0.0
+  },
+  "random_at_same_flag_rate": {
+   "flag_rate": 0.5325,
+   "expected_tp": 17.04,
+   "expected_sensitivity": 0.5325
+  },
+  "burden": {
+   "flagged_by_screen": 41,
+   "caught_by_screen": 28,
+   "flagged_per_caught_misstatement": 1.464,
+   "flagged_per_caught_if_all_checked": 2.406,
+   "share_checked": 0.5325
+  }
+ },
+ "expanded_extra21": {
+  "source": "claim-boundary.json extra_catalog (21 blind-extracted unlisted statements; programmatic rule verdicts, not human labels) + the 77 audited claims (verified labels)",
+  "comparative_modes": [
+   "ranking",
+   "regularity",
+   "significance",
+   "variability"
+  ],
+  "extra21_screen": {
+   "tp": 6,
+   "fp": 9,
+   "fn": 0,
+   "tn": 6,
+   "flagged": 15,
+   "n": 21,
+   "sensitivity": 1.0,
+   "sensitivity_wilson95": [
+    0.6097,
+    1.0
+   ],
+   "specificity": 0.4,
+   "specificity_wilson95": [
+    0.1982,
+    0.6425
+   ],
+   "ppv": 0.4,
+   "npv": 1.0
+  },
+  "extra21_verdicts": {
+   "overstated": 6,
+   "supported": 15
+  },
+  "extra21_modes": {
+   "quantity": 6,
+   "ranking": 3,
+   "regularity": 6,
+   "significance": 2,
+   "variability": 4
+  },
+  "combined_with_77_verified": {
+   "tp": 34,
+   "fp": 22,
+   "fn": 4,
+   "tn": 38,
+   "flagged": 56,
+   "n": 98,
+   "sensitivity": 0.8947,
+   "sensitivity_wilson95": [
+    0.7587,
+    0.9583
+   ],
+   "specificity": 0.6333,
+   "specificity_wilson95": [
+    0.5068,
+    0.7438
+   ],
+   "ppv": 0.6071,
+   "npv": 0.9048
+  },
+  "note": "The 21 statements come from a blind extraction that did not use the audit claim list, but their verdicts are programmatic rule checks, so this is a consistency check on a second statement set, not an independent validation."
+ },
  "note": "Screening association only: cross-configuration claims are intrinsically harder and none has a sufficient cited set, so the screen cannot separate unsupported-by-citations from harder claim type, and it does not show that citing rival runs would prevent misstatements. Its use is triage: which claims need exact checking first."
 }
