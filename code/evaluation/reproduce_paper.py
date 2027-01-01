@@ -1316,6 +1316,31 @@ def main():
                ex['combined_with_77_verified']['sensitivity'], ex['combined_with_77_verified']['specificity']) ==
               (6, 9, 0, 6, 0.8947, 0.6333))
 
+        # Within-cross tiering of the triage screen (deterministic post-hoc
+        # text rule; committed classes and labels only; no new label).
+        import cited_subset_tiers as _cstg
+        cg = _cstg.evaluate()
+        check('Cited-subset tiers JSON regenerates from committed classes and labels',
+              cg == json.loads((HERE/'results/model-audit-summary/cited-subset-tiers.json').read_text()))
+        tg = cg['by_labeling']['verified']
+        opg = cg['operating_points_verified']
+        check('Within-cross tiering: tier 1 21/21 (CP 83.9-100), tier 2 7/20, tier 3 4/36; 21 flags catch 21/32 (1.00 flag per catch, no false flags); blind majority tier 1 16/21; strictest 4/21; area 0.73',
+              (tg['tier1']['misstated'], tg['tier2']['misstated'], tg['tier2']['n'], tg['tier3']['misstated'],
+               opg['tier1_only']['tp'], opg['tier1_only']['fp'], opg['tier1_only']['sensitivity'],
+               opg['tier1_only']['flags_per_catch'], cg['by_labeling']['blind_majority']['tier1']['misstated'],
+               cg['by_labeling']['strictest']['tier1']['misstated'], cg['workload_catch_curve']['normalized_area'],
+               tg['tier1']['rate_cp95'][0]) == (21, 7, 20, 4, 21, 0, 0.6562, 1.0, 16, 4, 0.7332, 0.8389))
+        rv = cg['rule_variants_verified']
+        cv = cg['class_variants']
+        exg = cg['expanded_extra21']
+        check('Tier rule variants 91.3-100% PPV (wide 23/21), predicate-only 30/23; class variants all 0-sufficient (rival-value 11/5, named 34/22); extra-21 tier 1 9 with 6 overstated; pooled 27/30',
+              (rv['wide_quantifiers_include_all_across']['n_flagged'], rv['wide_quantifiers_include_all_across']['misstated'],
+               rv['comparative_predicate_only']['n_flagged'], rv['comparative_predicate_only']['misstated'],
+               cv['rival_value_only']['n'], cv['rival_value_only']['misstated'], cv['named_rival_config_only']['n'],
+               cv['named_rival_config_only']['misstated'], exg['tier1']['n'], exg['tier1']['overstated'],
+               exg['pooled_with_77_verified']['tier1']['misstated_or_overstated']) ==
+              (23, 21, 30, 23, 11, 5, 34, 22, 9, 6, 27))
+
         body_r3 = ''.join((PAPER/f).read_text() for f in ('005-abstract.tex', '010-introduction.tex', '040-protocol.tex', '050-results.tex', '060-discussion.tex', '100-conclusion.tex'))
         read3 = (PAPER/'110-appendix.tex').read_text()
         import re as _re
@@ -1323,12 +1348,17 @@ def main():
         abs_txt = abs_src.replace('\\begin{abstract}', '').replace('\\end{abstract}', '')
         abs_txt = abs_txt.replace('$\\varepsilon>0$', 'ε>0').replace('\\%', '%').replace('$\\rho>0$', 'ρ>0').replace('--', '–').replace('$\\kappa=0.90$', 'κ=0.90').replace('~', ' ').replace('\\', '')
         abs_words = len(abs_txt.split())
+        check('Body and Appendix AB quote the within-cross tiering: 21 quantified rankings all misstated (17 overstated, 4 wrong), 7/20 and 4/36, 1.00 flag per catch; Table 97 and Figure 4 present',
+              all(t in (PAPER/'050-results.tex').read_text() for t in ('21 quantified rankings', '17 overstated, 4 wrong; exact 95\\% CI 84--100', '7/20 other comparisons and 4/36 non-cross', '1.00 flag per catch with no false flags', 'Table~\\ref{tab:citedsubset-tiers}'))
+              and all(t in read3 for t in ('Within-Cross Tiering of the Triage Screen (Appendix AB)', '\\label{tab:citedsubset-tiers}', '\\label{tab:citedsubset-variants}', '\\label{fig:triage-tiers}'))
+              and 'quantified rankings are 21/21 misstated versus 7/20 other comparisons and 4/36 own/table claims (1.00 flag per catch; blind non-author majority: 85.2\\%)' in abs_src)
         check('Abstract stays within 200 words and states the headline results: single-host four-label scope, 45/50 full-context answers and 50/50 valid IDs, 0/41, 28/41 vs 4/36, 87.5%, +3.9% CI, 2/40',
               abs_words <= 200 and all(t in abs_src for t in ('single-host, four-label kernel task',
                                                              '45/50 full-context answers choose the optimum and all 50 cite schema-valid IDs',
                                                              '0/41 cited sets sufficient', '28/41 (68.3\\%)', '4/36 (11.1\\%)',
                                                              '87.5\\%', '$+3.9\\%$ (95\\% CI $-6.0$ to $+13.8$)',
-                                                             'decides 2/40 documentation claims'))
+                                                             'decides 2/40 documentation claims',
+                                                             'quantified rankings are 21/21 misstated versus 7/20 other comparisons and 4/36 own/table claims (1.00 flag per catch; blind non-author majority: 85.2\\%)'))
               and 'matches the literal gate' not in abs_src, f'{abs_words} words')
         check('W4 summary fixes: selector-relative value and 252/260 cited runs in abstract, conclusion and discussion; modal departure bounds +6.1%/+29.5% in appendix and headline table; I1 interval in Appendix O.1',
               all(t in abs_src for t in ('252/260 cited runs', 'selector-relative', 'post-hoc second-host regime'))

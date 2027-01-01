@@ -396,14 +396,15 @@ claim label is released with its check.
 - Official ACL style files, unmodified (`acl.sty`, `acl_natbib.bst` identical
   byte for byte to acl-org/acl-style-files); review mode with line numbers; A4
   (595.3 x 841.9 pt).
-- Total 97 pages. Body ends on page 8 (the Conclusion ends on page 8, line
-  654); the unnumbered Limitations (required) begins on page 9 (line 655);
+- Total 98 pages. Body ends on page 8 (the Conclusion ends on page 8, line
+  653); the unnumbered Limitations (required) begins on page 9 (line 655);
   Ethical considerations on page 12 (Use of AI assistants on pages 12–13);
-  references from page 13; appendices A–AA from page 19 in the same single
-  PDF (Appendix AA p. 92).
-  Tables are continuous 1–95 plus V.1–V.2 (Table 20 restored; new Table 64 is
-  the full-context 77-claim label-boundary table).
-- Abstract: 199 whitespace-separated words in the current source (≤200); the
+  references from page 13; appendices A–AB from page 19 in the same single
+  PDF (Appendix AA p. 92; Appendix AB, within-cross tiering, p. 95).
+  Tables are continuous 1–98 plus V.1–V.2 (Table 20 restored; Table 64 is
+  the full-context 77-claim label-boundary table; Tables 97–98 and Figure 4
+  report the within-cross tiering and workload–catch curve).
+- Abstract: 200 whitespace-separated words in the current source (≤200); the
   ARR form plain-text abstract field in `paper/arr-submission-form.md` is
   synced word for word with it.
 - No undefined references or citations (`??` = 0), no overfull boxes; all

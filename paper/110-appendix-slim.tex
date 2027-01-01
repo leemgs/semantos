@@ -1,5 +1,5 @@
 \appendix
-\noindent\emph{Appendix letters and table numbers.} Appendix letters and table numbers follow the full-length appendix (Tables~1--95 and V.1--V.2), so every ``App.~$X$'' and ``Table~$k$'' citation in the paper keeps its number. The appendices kept in this PDF are listed in Table~G1; the appendices not printed here, with all of their tables, are stored verbatim in the folder \texttt{appendix\_moved/} of the anonymous supplementary ZIP and compiled there as \texttt{appendix\_moved/appendix\_moved.pdf} under the same letters and table numbers (Table~G2).
+\noindent\emph{Appendix letters and table numbers.} Appendix letters and table numbers follow the full-length appendix (Tables~1--98 and V.1--V.2), so every ``App.~$X$'' and ``Table~$k$'' citation in the paper keeps its number. The appendices kept in this PDF are listed in Table~G1; the appendices not printed here, with all of their tables, are stored verbatim in the folder \texttt{appendix\_moved/} of the anonymous supplementary ZIP and compiled there as \texttt{appendix\_moved/appendix\_moved.pdf} under the same letters and table numbers (Table~G2).
 
 \section*{Appendix Guide: this PDF and the supplementary archive}
 
@@ -888,3 +888,93 @@ Two things generalize and one does not. The numeric rule families are value- and
 \end{adjustbox}
 \end{table}
 
+\section*{Within-Cross Tiering of the Triage Screen (Appendix AB)}
+\makeatletter\phantomsection\def\@currentlabel{AB}\label{app:tiers}\makeatother
+
+\paragraph{Question and rule.}
+The triage screen of Appendix~\ref{app:citedsubset} flags all 41 cross-configuration claims and passes 36 own-value and training-table claims. A reviewer asked whether the screen can discriminate \emph{within} the flagged class and how its rules behave under variants. \texttt{cited\_subset\_tiers.py} applies one deterministic, exploratory text rule to the same 77 claims and the existing labels (no new label, call or observation): tier~1 is a cross-configuration claim containing a comparative predicate (lowest, highest, lower, higher, better, worse, outperform, exceed, above, below, superior, inferior) \emph{and} a universal, regularity or significance qualifier (consistently, across all, all other, all four, any other, any s\#, significantly, in all, every); tier~2 is any other cross-configuration claim (descriptive rival-value reports and unquantified comparisons); tier~3 is the 36 non-cross claims. The rule was chosen after the class split existed and is not pre-registered. Because overstatement is defined as a quantifier outrunning the evidence, tier-1 precision is partly definitional; its non-definitional content is the four wrong-valued quantified claims in tier~1 and the 13 correct claims left in tier~2.
+
+\paragraph{Result: a graded risk ordering.}
+On verified labels tier~1 has 21/21 misstated (100.0\%, exact Clopper--Pearson 95\% CI 83.9--100; 17 overstated, 4 wrong), tier~2 7/20 (35.0\%, 15.4--59.2; 13 correct, 7 wrong) and tier~3 4/36 (11.1\%, 3.1--26.1); Fisher exact $p=4.4\times10^{-6}$ for tier~1 vs.\ tier~2 and $p=0.042$ for tier~2 vs.\ tier~3, Cochran--Armitage trend $z=6.41$, $p=1.4\times10^{-10}$ (Table~\ref{tab:citedsubset-tiers}). All 21 tier-1 claims lie in 8 of the 10 models and every one is misstated; the two models without tier-1 claims are Llama-3.1-8B (its two wrong claims sit in tier~2) and Llama-3.3-70B (all its claims are correct). Blind labels keep the ordering for tiers~2 and~3 (majority 7/20 and 4/36) and give tier~1 16/21 (76.2\%, 52.8--91.8; annotators 20, 16 and 15 of 21); under the strictest rung, which removes the overstatements tier~1 is built to catch, tier~1 falls to 4/21 (19.0\%), below tier~2's 7/20. A model-cluster bootstrap (10 clusters, 20,000 resamples) puts tier-1 precision at 100\% in every resample and its sensitivity at 43.8--88.9\% (leave-one-model-out 57.7--72.7\%). Treating claims as independent, the tier-1 operating point is 21 flags (27\% of claims) for 21/32 misstatements caught (65.6\%, 46.8--81.4), PPV 100\% (83.9--100) and specificity 100\%---1.00 flag per catch with no false flags; tier~1+2 is the 41-flag screen above (28/32; 1.46 per catch) and checking all 77 gives 2.41 per catch (Table~\ref{tab:citedsubset-tiers}, Figure~\ref{fig:triage-tiers}). Against random ordering at the same flag counts (expected 8.7 and 17.0 catches), the normalized catch--workload area is 0.73 (0.50 random order; 1.00 checking all).
+
+\paragraph{Rule sensitivity and a second statement set.}
+Four variants of the quantifier/predicate pair keep tier-1 precision at 91.3--100\%: the base rule flags 21 with all 21 misstated; adding bare ``all''/``across'' to the qualifiers flags 23 with 21 misstated (PPV 91.3\%); dropping ``significantly'' flags 20 with all 20 misstated; a quantifier-only rule flags 22 with 21 misstated (95.5\%). The comparative predicate alone flags 30 with 23 misstated (76.7\%) and naming a rival configuration explicitly flags 34 with 22 (64.7\%); sensitivity is 62.5--71.9\% across the six (Table~\ref{tab:citedsubset-variants}A). Splitting the class instead of the rule preserves the mismatch: the 30 comparative-predicate claims, the 11 rival-value reports, the 21 quantified rankings and the 34 named-configuration claims all have 0 sufficient cited sets, with misstatement 23/30 (76.7\%), 5/11 (45.5\%), 21/21 (100\%) and 22/34 (64.7\%) against 4/36 non-cross (Fisher $p\le0.023$ in every case; Table~\ref{tab:citedsubset-variants}B). On the 21 unlisted statements of Appendix~\ref{app:boundary} (rule verdicts, not human labels) the same tier rule flags 9, containing all 6 overstated statements and 3 supported quantified statements (66.7\% precision); the other 12 are supported. Pooled with the 77 audited claims, tier~1 holds 27/30 misstated-or-overstated (90.0\%, 73.5--97.9) against 7/32 in tier~2 (21.9\%) and 4/36 in tier~3 (11.1\%). The statement list is independent of the claim list but its verdicts are rule-checked: a consistency check, not a second validation. Like the class contrast, the tiering is associational---tier-1 claims both quantify over all rivals and lack rival citations---and it does not separate harder claim type from unsupported-by-citations or show that citing rivals would prevent the errors.
+
+\begin{table}[!htbp]
+\centering\footnotesize\setlength{\tabcolsep}{2.5pt}
+\caption{Within-cross tiering of the triage screen (77 full-context claims; deterministic post-hoc text rule, no new label; \texttt{cited\_subset\_tiers.py}). (A)~Tier~1: cross-configuration claim with a comparative predicate and a universal/regularity/significance qualifier; tier~2: other cross-configuration claims; tier~3: own-value and training-table claims. (B)~Graded screening operating points. CP: exact Clopper--Pearson 95\% interval; random expected: misstatements caught at the same flag count if claims were flagged at random ($32k/77$); flags/catch: flagged claims per caught misstatement.}
+\label{tab:citedsubset-tiers}
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\multicolumn{6}{@{}l}{\textit{(A) Tiers (verified labels; blind majority and strictest rung)}} \\
+Tier & $n$ & Verdicts (verified) & Misstated (CP 95\%) & Blind maj. & Strictest \\
+\midrule
+1: quantified ranking & 21 & 17 overstated, 4 wrong & 21 (100.0\%, 83.9--100) & 16 (76.2\%) & 4 (19.0\%) \\
+2: other cross & 20 & 13 correct, 7 wrong & 7 (35.0\%, 15.4--59.2) & 7 (35.0\%) & 7 (35.0\%) \\
+3: own / table & 36 & 32 correct, 4 misstated & 4 (11.1\%, 3.1--26.1) & 4 (11.1\%) & 4 (11.1\%) \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{(B) Operating points (verified labels)}} \\
+Checks (flags) & Flags & Caught (CP 95\%) & PPV & Spec. & Flags/catch \; (random) \\
+\midrule
+Tier 1 (27.3\%) & 21 & 21/32 (65.6\%, 46.8--81.4) & 100\% & 100\% & 1.00 \; (8.7) \\
+Tier 1+2 (53.2\%) & 41 & 28/32 (87.5\%, 71.0--96.5) & 68.3\% & 71.1\% & 1.46 \; (17.0) \\
+All (100\%) & 77 & 32/32 (100\%, 89.1--100) & 41.6\% & 0\% & 2.41 \; (32.0) \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{table*}[!tp]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Rule sensitivity of the within-cross tiering (77 full-context claims, verified labels; \texttt{cited\_subset\_tiers.py}). (A)~Tier-1 text-rule variants: flagged claims, misstated claims, PPV (CP 95\% interval), sensitivity and flags per catch. (B)~Class-definition variants: every definition is a subset of the cross claims and stays 0-sufficient (0 signed as 0/$n$); misstated rate (CP 95\%) and two-sided Fisher $p$ against the 36 non-cross claims (4/36, 11.1\%).}
+\label{tab:citedsubset-variants}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\multicolumn{5}{@{}l}{\textit{(A) Tier-1 text-rule variants}} \\
+Variant & Flagged & Misstated & PPV \% (CP 95\%) & Sensitivity \% (flags/catch) \\
+\midrule
+Base: comparative predicate + qualifier & 21 & 21 & 100.0 (83.9--100) & 65.6 (1.00) \\
+Qualifiers add bare ``all''/``across'' & 23 & 21 & 91.3 (72.0--98.9) & 65.6 (1.10) \\
+Without ``significantly'' & 20 & 20 & 100.0 (83.2--100) & 62.5 (1.00) \\
+Quantifier only (no predicate) & 22 & 21 & 95.5 (77.2--99.9) & 65.6 (1.05) \\
+Comparative predicate only & 30 & 23 & 76.7 (57.7--90.1) & 71.9 (1.30) \\
+Named rival configuration only & 34 & 22 & 64.7 (46.5--80.2) & 68.8 (1.55) \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{(B) Class-definition variants (each subset of the cross claims, 0-sufficient)}} \\
+Class definition & $n$ & Sufficient & Misstated \% (CP 95\%) & Fisher $p$ vs.\ non-cross \\
+\midrule
+Cross, all claims & 41 & 0/41 & 68.3 (51.9--81.9) & $2.5\times10^{-7}$ \\
+Comparative predicate only & 30 & 0/30 & 76.7 (57.7--90.1) & $5.4\times10^{-8}$ \\
+Rival-value reports only & 11 & 0/11 & 45.5 (16.8--76.6) & 0.023 \\
+Quantified ranking (tier 1) & 21 & 0/21 & 100.0 (83.9--100) & $5.9\times10^{-12}$ \\
+Named rival configuration only & 34 & 0/34 & 64.7 (46.5--80.2) & $4.4\times10^{-6}$ \\
+Non-cross reference & 36 & -- & 11.1 (3.1--26.1) & -- \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table*}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[font=\scriptsize, x=0.078cm, y=0.13cm, >={Stealth[length=1.4mm]}]
+\draw[->] (0,0) -- (80,0);
+\draw[->] (0,0) -- (0,34);
+\foreach \x/\t in {21/21,41/41,77/77} {\draw (\x,0.9) -- (\x,-0.9) node[below] {\t};}
+\foreach \y/\t in {8/8,16/16,24/24,32/32} {\draw (0.9,\y) -- (-0.9,\y) node[left] {\t};}
+\node[left] at (0,0) {0};
+\node at (40,-5.5) {claims checked (of 77)};
+\node[rotate=90] at (-9,17) {misstatements caught (of 32)};
+\draw[dashed, black!45] (0,0) -- (77,32);
+\draw[very thick] (0,0) -- (21,21) -- (41,28) -- (77,32);
+\foreach \x/\y in {21/21,41/28,77/32} {\fill (\x,\y) circle (1.5pt);}
+\node[anchor=west] at (23,18.0) {21 flags $\to$ 21/32};
+\node[anchor=west] at (43,25.2) {41 $\to$ 28/32};
+\node[anchor=east] at (76,29.8) {77 $\to$ 32/32};
+\node[black!55] at (48,13.5) {random order};
+\node[anchor=west] at (1.5,32.6) {tier order: area 0.73 (random 0.50)};
+\end{tikzpicture}
+\caption{Workload--catch curve of the graded triage screen (77 full-context claims, verified labels). Solid: claims checked in tier order (tier~1 quantified rankings, tier~2 other cross claims, tier~3 own/table claims; random order within a tier), through (21,21), (41,28) and (77,32). Dashed: random claim order, with $32k/77$ misstatements expected at $k$ checks. Normalized catch--workload area 0.73 against 0.50 for random order and 1.00 for checking all (\texttt{cited\_subset\_tiers.py}).}
+\label{fig:triage-tiers}
+\end{figure}

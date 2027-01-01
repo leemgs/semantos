@@ -2,12 +2,20 @@ SemantOS paper sources
 ======================
 NOTE (ACL 2027 / ARR submission): see ACL_SUBMISSION.md -- ARR requires all
 appendices inside the single paper PDF (no separate appendix PDF).
-paper/main.pdf (97 pages, 755,534 bytes) was rebuilt on 2027-01-01 with
+paper/main.pdf (98 pages, 767,946 bytes) was rebuilt on 2027-01-01 with
 Tectonic 0.15.0 from main.tex, which inputs the full 110-appendix.tex (all
-appendices A-AA); the body/Conclusion ends on page 8 (line 656) and
-Limitations starts on page 9 (line 657) (Ethical considerations p.12,
-References from p.13, Appendix A from p.19, Appendix AA p.92; SHA-256
-b3460c4694f67166a91512af097a27a92885edc25be57c3707c18083142fed9b). The
+appendices A-AB); the body/Conclusion ends on page 8 (line 653) and
+Limitations starts on page 9 (line 655) (Ethical considerations p.12,
+References from p.13, Appendix A from p.19, Appendix AA p.92, Appendix AB
+p.95; Tables 1-98 + V.1-V.2, Figure 4 p.98; SHA-256
+0ba95f9689cf9353b4811c66b7472fde546c145d8db8650abb645a0ec498056b). The
+2027-01-01 Round-4 within-cross tiering pass (docs/review_fix_2027-01-01_r4.md)
+adds Appendix AB (cited_subset_tiers.py): tier 1 quantified rankings 21/21
+misstated vs 7/20 other comparisons and 4/36 non-cross, 21 flags catch 21/32
+(1.00 flag per catch, no false flags), rule/class variants all 0-sufficient,
+workload-catch curve (area 0.73 vs 0.50 random), Tables 97-98 and Figure 4;
+abstract and section 5.2 carry the graded numbers; pytest 322 passed,
+reproduce_paper.py 315/315, data manifest 283 files. The
 2027-01-01 review-fix pass (after the novelty-strengthening rewrite at
 735ba67) compressed the body to 8 pages, fixed the Table 49 overfull box,
 completed the Feng 2024/Bansal 2021 page numbers and TRUE wording, updated

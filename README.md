@@ -6,7 +6,7 @@
 
 > **ACL 2027 / ARR submission note (read before upload):** ARR requires the
 > appendix to be inside the single paper PDF; a separate appendix PDF is not
-> allowed. `paper/main.pdf` (97 pages, rebuilt 2027-01-01 from the current sources) is the single submission PDF:
+> allowed. `paper/main.pdf` (98 pages, rebuilt 2027-01-01 from the current sources; Round 4 adds Appendix AB within-cross tiering, Tables 97–98 and Figure 4) is the single submission PDF:
 > `main.tex` inputs the full `110-appendix.tex` (appendices A–AA), so the
 > Table 52/53 fix, the Alon et al. "Faithful Serum" title and the clarified
 > abstract κ wording are now in the PDF. `paper/appendix_moved/appendix_moved.pdf`
@@ -357,13 +357,13 @@ to the 86-item kit, 86/86 items each).
 ## Verification (latest revision)
 
 ```bash
-python3 scripts/audit_semantos_data.py --check        # manifest, hygiene, 282 files, 2 kit responses
-cd code && python3 -m pytest -q                       # 312 passed
-python3 code/evaluation/reproduce_paper.py            # 311 of 311 checks passed
-python3 scripts/check_pdf_anonymity.py paper/main.pdf # text, metadata, links clean (97 pages)
+python3 scripts/audit_semantos_data.py --check        # manifest, hygiene, 283 files, 2 kit responses
+cd code && python3 -m pytest -q                       # 322 passed
+python3 code/evaluation/reproduce_paper.py            # 315 of 315 checks passed
+python3 scripts/check_pdf_anonymity.py paper/main.pdf # text, metadata, links clean (98 pages)
 ```
 
-The rebuilt single-PDF `paper/main.pdf` (Tectonic 0.15.0, 2027-01-01; 97 pages) passes the
+The rebuilt single-PDF `paper/main.pdf` (Tectonic 0.15.0, 2027-01-01; 98 pages) passes the
 same checks as `make check` (0 overfull boxes, no undefined references, PDF
 anonymity clean); the earlier pdflatex build passed `make pubcheck` (official
 `aclpubcheck` on a `[final]` build: All Clear). The anonymous release builder scans every released text file
@@ -376,9 +376,9 @@ Python 3.10+ with `numpy`, `scipy` and `matplotlib`:
 
 ```bash
 pip install numpy scipy matplotlib
-python3 scripts/audit_semantos_data.py --check   # 282 files, hygiene clean, 2 kit responses
-python3 code/evaluation/reproduce_paper.py    # 311 of 311 checks passed (~40 s, CPU, no API key)
-cd code && python3 -m pytest -q               # 312 passed
+python3 scripts/audit_semantos_data.py --check   # 283 files, hygiene clean, 2 kit responses
+python3 code/evaluation/reproduce_paper.py    # 315 of 315 checks passed (~40 s, CPU, no API key)
+cd code && python3 -m pytest -q               # 322 passed
 ```
 
 The reproduction script copies `code/evaluation/results/` to a temporary
