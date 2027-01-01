@@ -136,12 +136,14 @@ class AnnotationRound3Tests(unittest.TestCase):
         appendix = (PAPER/'110-appendix.tex').read_text()
         limitations = (PAPER/'090-limitations.tex').read_text()
         ethics = (PAPER/'085-ethics.tex').read_text()
-        for needle in ('three blind annotators agreed', '$\\kappa=0.92$', '$0.86$', '$0.89$',
-                       'verified label is the majority'):
+        for needle in ('Three blind non-author annotators ($\\kappa=0.92$, $0.86$, $0.89$ vs.\\ verified)',
+                       'their majority (36/97) is co-primary'):
             self.assertIn(needle, protocol)
         for needle in ('$\\kappa=0.914$', '$\\kappa=0.808$', '$\\kappa=0.871$'):
             self.assertIn(needle, appendix)
-        for needle in ('37, 38 or 35 of 97', 'blind annotator agreed on 26/27', 'a blind annotator reads one more'):
+        for needle in ('37, 38 or 35 of 97',
+                       'Task B agreement is 26/27 ($\\kappa=0.93$) with the blind non-author annotator',
+                       '17/27 ($\\kappa=0.22$) with the author reading'):
             self.assertIn(needle, results)
         for needle in ('$\\kappa=0.885$', '$\\kappa=0.871$', '$\\kappa=0.926$', '$\\kappa=1.00$',
                        '92.2\\%', '59.7\\%', '77/77', '82 of 119', '68.9\\%', '26 of 27', '96.3\\%',
@@ -194,15 +196,18 @@ class AnnotationRound3Tests(unittest.TestCase):
                                      ('Llama-3.1-8B', 'delete_cited', 's1000000_aall'): 1,
                                      ('Phi-4', 'delete_cited', 's50000_aone'): 1})
         body = (PAPER / '050-results.tex').read_text()
+        appendix = (PAPER / '110-appendix.tex').read_text()
         for t in ('35 of 41 accompany a control choice', 'five Llama-3.1-8B claims',
-                  'one Phi-4 cited-deletion claim', 'switches to \\texttt{s50000\\_aone}'):
+                  'one Phi-4 cited-deletion claim', 'switching to \\texttt{s50000\\_aone}'):
             self.assertIn(t, body)
         # Table 3 note states the prior exclusion; probe bound and McNemar label are explicit
         self.assertIn('the one partly wrong claim and the four unsupported prior claims are not counted', body)
-        self.assertIn('exact two-sided McNemar: $p=0.25$', body)
+        self.assertIn('exact two-sided McNemar $p=0.25$', appendix)
+        self.assertIn('$p=0.0625$', appendix)
+        self.assertIn('$p=0.50$', appendix)
         self.assertIn('\\rho=7.48\\%', body)
         self.assertNotIn('\\rho=7.5\\%', body)
-        self.assertIn('7.48\\%', (PAPER / '005-abstract.tex').read_text())
+        self.assertIn('7.48\\%', appendix)
 
 
 if __name__ == '__main__':

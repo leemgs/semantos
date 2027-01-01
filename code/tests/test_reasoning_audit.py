@@ -72,7 +72,7 @@ class ReasoningAuditTests(unittest.TestCase):
                   'the gate flags 15 against 20', 'p=0.45', 'p=0.0625',
                   'mean 493 and 1{,}098 reasoning tokens', 'DeepSeek-R1', '2$\\times$2 crossing'):
             self.assertIn(t, app)
-        self.assertIn('reasoning leaves all 20 toggled answers one-sided and overstatement in 12/20 (16/20 before', body)
+        self.assertIn('reasoning leaves 20/20 answers one-sided', body)
 
 
 if __name__ == '__main__':

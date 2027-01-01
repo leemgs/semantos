@@ -419,7 +419,7 @@ def main():
                                  ('Llama-3.1-8B', 'delete_cited', 's1000000_aall'): 1,
                                  ('Phi-4', 'delete_cited', 's50000_aone'): 1}
               and all(t in _res_src for t in ('35 of 41 accompany a control choice', 'five Llama-3.1-8B claims',
-                                               'one Phi-4 cited-deletion claim', 'switches to \\texttt{s50000\\_aone}')), str(_non))
+                                               'one Phi-4 cited-deletion claim', 'switching to \\texttt{s50000\\_aone}')), str(_non))
         check('Table 3 note states that the four unsupported prior claims (and the one partly wrong claim) are not counted in Misst.',
               all(t in _res_src for t in ('the one partly wrong claim and the four unsupported prior claims are not counted',)))
         run('evidence_format.py', '--results', res, '--out', tmp/'evidence-format.json',
@@ -442,12 +442,11 @@ def main():
                    mlt['json_vs_logs_neutral']['other_follow'], mlt['json_vs_logs_neutral']['mcnemar_exact_two_sided_p'])
         check('Model-level format test: 5/6 JSON vs 2/6 logs (3 discordant, p=0.25); 0/6 docs added (5 discordant, p=0.0625); 3/6 neutral (p=0.50)',
               got_mlt == (5, 2, 3, 0, 0.25, 0, 5, 0.0625, 3, 0.5), str(got_mlt))
-        check('Paper quotes the model-level format test with the exact two-sided McNemar label: p=0.25, p=0.0625, p=0.50',
-              all(t in (PAPER/'050-results.tex').read_text() for t in ('5/6 follow the runs', 'exact two-sided McNemar: $p=0.25$'))
-              and all(t in (PAPER/'110-appendix.tex').read_text() for t in ('exact two-sided McNemar $p=0.25$', '$p=0.0625$', '$p=0.50$')))
-        check('Six pre-registered probes are quoted at the same precision everywhere: abstract <=7.48% and body rho=7.48% (no 7.5% for the probe bound)',
-              '7.48\\%' in (PAPER/'005-abstract.tex').read_text()
-              and '\\rho=7.48\\%' in (PAPER/'050-results.tex').read_text()
+        check('Appendix quotes the model-level format test with the exact two-sided McNemar label: p=0.25, p=0.0625, p=0.50',
+              all(t in (PAPER/'110-appendix.tex').read_text() for t in ('exact two-sided McNemar $p=0.25$', '$p=0.0625$', '$p=0.50$'))
+              and 'model level' in (PAPER/'110-appendix.tex').read_text().lower())
+        check('Six pre-registered probes are quoted at the same precision: body rho=7.48% and appendix 7.48% (no 7.5% for the probe bound)',
+              '\\rho=7.48\\%' in (PAPER/'050-results.tex').read_text()
               and '\\rho=7.5\\%' not in (PAPER/'050-results.tex').read_text()
               and '7.48\\%' in (PAPER/'110-appendix.tex').read_text())
         check('SQLite conflict table readings: 13/21 misstated; follows-runs 21/27, 10/30, 0/28, 0/30, 15/30',
@@ -456,8 +455,9 @@ def main():
               (13, 21, 10, 0, 0, 15), str(ef_all['sqlite_full_readings']))
         body_sq = (PAPER/'050-results.tex').read_text() + (PAPER/'sqlite-conflict.tex').read_text()
         check('Paper quotes the SQLite conflict table: tab:sqlite-regime, 21/27, 13/21, 0/28, 15/30, 25/30',
-              all(t in body_sq for t in ('tab:sqlite-regime', '21/27', '13/21', '0/28', '15/30', '25/30'))
-              and all(t in (PAPER/'sqlite-conflict.tex').read_text() for t in ('21/27 (78\\%)', '13/21', '0/28', '15/30 (50\\%)')))
+              all(t in body_sq for t in ('tab:sqlite-regime', '21/27', '13/21', '0/28', '15/30'))
+              and all(t in (PAPER/'sqlite-conflict.tex').read_text() for t in ('21/27 (78\\%)', '13/21', '0/28', '15/30 (50\\%)'))
+              and '25/30' in (PAPER/'110-appendix.tex').read_text())
         run('nondefault_subset.py', '--results', res, '--out', tmp/'nondefault-subset.json',
             '--tex', tmp/'nondefault-subset.tex')
         same_file('Default / non-default subset table', tmp/'nondefault-subset.tex', 'nondefault-subset.tex')
@@ -635,9 +635,9 @@ def main():
               (vq['universal_frequency']['n'], vq['significance_no_test']['n'], vq['decimal_range']['n'],
                vq['table_source_unit']['n'], vq['truncated_in_note']['n']) == (17, 11, 5, 3, 2), str(vq))
         body = (PAPER/'050-results.tex').read_text() + (PAPER/'110-appendix.tex').read_text()
-        check('Paper quotes the blind audit: 30 of 60, 50.0%, 37.7--62.3%, 14 of 18 proxy-flagged, 16 of 42 proxy-clean',
+        check('Paper quotes the blind audit: 30 of 60, 50.0%, 37.7--62.3%, 14 of 18 flags are true, 16 of 42 passed explanations still misstated',
               all(t in body for t in ('30 of 60', '50.0\\%', '37.7--62.3\\%',
-                                      '14 of 18 proxy-flagged', '16 of 42 proxy-clean')))
+                                      '14 of 18 flags are true', '16 of 42 passed explanations are still misstated')))
 
         # deterministic claim-to-evidence verifier and repair/abstain gate (new)
         run('verifier_gate.py', 'evaluate', '--results', res, '--paper', PAPER,
@@ -877,10 +877,10 @@ def main():
               (16, 12, 0, 15, 16, 12, 15, 1, 10, 5), str(rd['overall']['more_faithful']))
         body_be = ''.join((PAPER/f).read_text() for f in ('005-abstract.tex', '010-introduction.tex',
                                                           '050-results.tex', '060-discussion.tex',
-                                                          '090-limitations.tex', '110-appendix.tex'))
-        check('Paper quotes the second reading, unseen sample and reader evaluation: 32 of 38, 0.65, 16 of 28, 10/14 clean, 12 repairs, 0.32, 0.22, app:blindext',
-              all(t in body_be for t in ('32 of 38', '0.65', '16 of 28', '10/14 clean',
-                                         '12 repairs', '0.32', '0.22', 'app:blindext')))
+                                                          '090-limitations.tex', '110-appendix.tex', '085-ethics.tex'))
+        check('Paper quotes the second reading, unseen sample and reader evaluation: 32/38, 0.65, 16 of 28, 10/14 clean, 12 of 28 repairs, 0.32, 0.22, app:blindext',
+              all(t in body_be for t in ('32/38 unseen', '0.65', '16 of 28', '10/14 clean',
+                                         '12 of 28 repairs', '0.32', '0.22', 'app:blindext')))
 
         # deployment modes of the frozen gate: repair versus abstain/flag-only (new)
         run('gate_mode_evaluation.py', 'evaluate', '--results', res, '--paper', PAPER,
@@ -990,8 +990,12 @@ def main():
               all(t in body_rp for t in ('157/78/52/39/31/25', '817/249/129/84/60/46', '0.0625',
                                           'tab:reliance-power', 'claim\\_reliance\\_power.py')))
         body_flag = ''.join((PAPER/f).read_text() for f in ('005-abstract.tex', '050-results.tex', '100-conclusion.tex'))
-        check('Paper quotes flag-only summary in Abstract/Conclusion/§5.6: 45.0%, 4/14 = 28.6%, 11/53 = 20.8%, 7/12 = 58.3%, 4/53 = 7.5%',
-              all(t in body_flag for t in ('45.0\\%', '4/14 = 28.6\\%', '11/53 = 20.8\\%', '7/12 = 58.3\\%', '4/53 = 7.5\\%')))
+        read_flag = (PAPER/'110-appendix.tex').read_text()
+        check('Paper quotes flag-only summary: Abstract/Conclusion/§5.6 operating point; appendix and table give 45.0%, 4/14 = 28.6%, 11/53 = 20.8%, 7/12 = 58.3%, 4/53 = 7.5%',
+              all(t in body_flag for t in ('decides 2/40 documentation claims', '45.0\\%',
+                                           '4/14 served unseen still misstate', 'verify rationales against the full evidence'))
+              and all(t in read_flag for t in ('4/14 = 28.6\\%', '11/53 = 20.8\\%', '7/12 = 58.3\\%', '4/53 = 7.5\\%'))
+              and '45.0\\%' in (PAPER/'gate-modes-deploy.tex').read_text())
         # multiplicity adjustment of the quoted tests (new)
         run('multiple_comparison_audit.py', 'evaluate', '--results', res,
             '--out', tmp/'multiple-comparison',
@@ -1048,9 +1052,8 @@ def main():
         check('Paper names Appendix P Reporting Recommendations and no Reporting Checklist',
               'Reporting Recommendations for Evidence-Grounded Advice' in (PAPER/'110-appendix.tex').read_text()
               and 'Reporting Checklist' not in ''.join(p.read_text() for p in PAPER.glob('*.tex')))
-        check('Figure 1 uses bold rather than underline for the false comparison',
-              '\\textbf{which is lower than the lowest P95' in (PAPER/'010-introduction.tex').read_text()
-              and '\\uline{' not in (PAPER/'010-introduction.tex').read_text())
+        check('Figure 1 marks the false comparison in bold underline',
+              '\\bfseries\\uline{which is lower than the lowest P95' in (PAPER/'010-introduction.tex').read_text())
         # disagreement decomposition and trivial gate baselines (new)
         run('disagreement_audit.py', 'evaluate', '--results', res, '--paper', PAPER,
             '--out', tmp/'disagreement-audit', '--tex-panel', tmp/'disagreement-panel.tex',
@@ -1289,19 +1292,27 @@ def main():
         abs_txt = abs_src.replace('\\begin{abstract}', '').replace('\\end{abstract}', '')
         abs_txt = abs_txt.replace('$\\varepsilon>0$', 'ε>0').replace('\\%', '%').replace('$\\rho>0$', 'ρ>0').replace('--', '–').replace('$\\kappa=0.90$', 'κ=0.90').replace('~', ' ').replace('\\', '')
         abs_words = len(abs_txt.split())
-        check('Abstract stays within 200 words and states the C1-C3 and R6 fixes: nine of ten, 41/97 (full-context 32/77), the two-tier router equals the literal gate (structural layer alone 54/60, 3 abstentions), second-host rho=21.6%',
-              abs_words <= 200 and all(t in abs_src for t in ('nine of ten models reproduce', '41/97 audited claims (full-context 32/77)', 'nine of ten models reproduce the selector', 'the two-tier router equals the literal gate', 'it alone scores 54/60', '33/38', '\\rho=21.6\\%', '18.0--25.3', '+17.0\\%'))
+        check('Abstract stays within 200 words and states the headline results: single-host four-label scope, 45/50 full-context answers and 50/50 valid IDs, 0/41, 28/41 vs 4/36, 87.5%, +3.9% CI, 2/40',
+              abs_words <= 200 and all(t in abs_src for t in ('single-host, four-label kernel task',
+                                                             '45/50 full-context answers choose the optimum and all 50 cite schema-valid IDs',
+                                                             '0/41 cited sets sufficient', '28/41 (68.3\\%)', '4/36 (11.1\\%)',
+                                                             '87.5\\%', '$+3.9\\%$ (95\\% CI $-6.0$ to $+13.8$)',
+                                                             'decides 2/40 documentation claims'))
               and 'matches the literal gate' not in abs_src, f'{abs_words} words')
-        check('W4 summary fixes: modal departure bounds +6.1% (all but I1) or +29.5% (I1 4 ms) in abstract, conclusion and discussion; 46/50 answers vs 252/260 cited runs; Table 81 source; I1 interval in Appendix O.1',
-              all(t in abs_src for t in ('46/50 answers; 252/260 cited runs', '+6.1\\%$, or $+29.5\\%$ for I1 at 4\\,ms'))
-              and all(t in (PAPER/'100-conclusion.tex').read_text() for t in ('all but I1', '$+29.5\\%$ (I1 4\\,ms)'))
-              and all(t in (PAPER/'060-discussion.tex').read_text() for t in ('I1 $-171\\pm201\\%$', 'loses on the paired mean'))
+        check('W4 summary fixes: selector-relative value and 252/260 cited runs in abstract, conclusion and discussion; modal departure bounds +6.1%/+29.5% in appendix and headline table; I1 interval in Appendix O.1',
+              all(t in abs_src for t in ('252/260 cited runs', 'selector-relative', 'post-hoc second-host regime'))
+              and all(t in (PAPER/'100-conclusion.tex').read_text() for t in ('selector-relative', '252/260 cited runs',
+                                                                           'inconclusive beyond aggregation in the one positive-regret regime'))
+              and all(t in (PAPER/'060-discussion.tex').read_text() for t in ('second-host gains over the table ($+17.0\\%$/$+10.2\\%$) shrink to $+3.9\\%$',
+                                                                           'information parity'))
               and '[-372.1,+29.5]\\%' in read3
               and 'Optimal without evidence & 6/50 & Table~\\ref{tab:regime-map}' in (PAPER/'headline-numbers.tex').read_text())
-        check('Body quotes the R3 fixes: 22/97, judge union accepts 28 (18 claim-only, 1--14 sentence), app:ablation, app:proxycal, app:epsilon, 32/77, 28.6% unseen; no wrong Appendix X on 0/24',
-              all(t in body_r3 for t in ('22/97', 'the union over the claim and sentence hypothesis conditions accepts 28 of the 41 misstated claims', '18 claim-only', '1--14 sentence', 'app:ablation', 'app:proxycal', 'app:epsilon',
-                                          '32/77', 'Appendices~\\ref{app:gate}, \\ref{app:para}', 'second (author) reading',
-                                          'inconclusive with an upper bound'))
+        check('Body quotes the R3 fixes: 22/97, judge union accepts 28 (sentence hypotheses 1--14), app:ablation, app:epsilon, 32/77, 4/14 unseen still misstated; no wrong Appendix X on 0/24',
+              all(t in body_r3 for t in ('22/97', 'The union over both hypothesis conditions accepts 28 of the 41 misstated claims', 'app:ablation', 'app:epsilon',
+                                          '32/77', 'Appendices~\\ref{app:gate}, \\ref{app:para}', 'with the author reading',
+                                          'inconclusive with an upper bound', '4/14 served unseen still misstate'))
+              and 'sentence hypotheses 1--14' in read3
+              and 'app:proxycal' in read3
               and '0/24; Appendix~\\ref{app:disagreement}' not in body_r3)
         check('Appendix quotes R3 tables and texts: tab:scope-power, tab:rule-ablation, tab:proxy-calibration, tab:struct-robust, tab:regime-detail-b, Rogan--Gladen, S03/S25, B55, four scripts',
               all(t in read3 for t in ('tab:scope-power', 'tab:rule-ablation', 'tab:proxy-calibration', 'tab:struct-robust',
@@ -1359,11 +1370,11 @@ def main():
         for name in ('conflict-phase1.tex', 'conflict-phase2.tex', 'conflict-3a.tex', 'reliance-family.tex',
                      'conflict-3a-kexaone.tex', 'reliance-3b-kexaone.tex'):
             same_file('R6 table', tmp/'r6'/name, name)
-        check('Paper quotes the R6 regime: app:secondhost, tab:conflict-phase1, tab:conflict-phase2, tab:reliance-family, 21.56%, 17.96--25.26, 16.99%, 21.6%, 18.0--25.3, +17.0%',
+        check('Paper quotes the R6 regime: app:secondhost, tab:conflict-phase1, tab:conflict-phase2, tab:reliance-family, 21.56%, 17.96--25.26, 16.99%, +17.0%, abstract second-host +3.9%',
               all(t in read3 for t in ('app:secondhost', 'tab:conflict-phase1', 'tab:conflict-phase2', 'tab:reliance-family', '21.56\\%', '17.96--25.26',
                                        '16.99\\%', 'sqlite\\_measure.py', 'conflict\\_tables.py'))
-              and all(t in body_r3 for t in ('app:secondhost', '21.6\\%', '18.0--25.3', '+17.0\\%'))
-              and all(t in abs_src for t in ('\\rho=21.6\\%', '18.0--25.3', '+17.0\\%')))
+              and all(t in body_r3 for t in ('app:secondhost', '21.56\\%', '17.96--25.26', '+17.0\\%', '+10.2\\%'))
+              and all(t in abs_src for t in ('in a post-hoc second-host regime', '$+3.9\\%$', 'inconclusive')))
 
         # R6 3A open-weight audit (H3B-V): $0 substitute for the hosted arm
         import conflict_probe as _cp
@@ -1412,8 +1423,8 @@ def main():
                                        '10/15 answers are valid', '5/15 overstated', '85 retrieval citations', 'non-commercial',
                                        'not the hosted six-model roster', 'not human labels', 'evidence-designated alternative',
                                        'sync\\_normal\\_wal', '98.09'))
-              and all(t in body_r3 for t in ('open-weight', 'not the hosted six-model roster', 'not human labels'))
-              and 'open-weight only, hosted not audited' in body_r3)
+              and all(t in body_r3 for t in ('Open-weight 4-bit models', '(one candidate, no human labels)'))
+              and 'hosted six-model roster' not in body_r3)
 
         # Fourth model family (K-EXAONE, free API, $0) on the same locked 3A probe.
         kd = res/'conflict-models-kexaone'
@@ -1606,10 +1617,11 @@ def main():
                                                            '060-discussion.tex', '100-conclusion.tex'))
         read_lb = (PAPER/'110-appendix.tex').read_text()
         check('Paper quotes the label-boundary sensitivity: 22--41/97, majority 36/97, strictest 22/97, tab:label-boundary, label-boundary.tex, tab:label-boundary-full, app:labelboundary, 22.7%, 15.5--32.0, 0.44--0.68, 6/10, kappa=0.52',
-              all(t in body_lb for t in ('22--41/97', 'blind non-author majority 36/97', 'strictest rung 22/97',
-                                          'tab:label-boundary', '22.7\\%', '15.5--32.0', '0.44--0.68', '6/10', '0.52'))
+              all(t in body_lb for t in ('22--41/97', 'blind non-author majority 36/97', 'strictest 22/97',
+                                          'tab:label-boundary', '22.7\\%', '0.44--0.68', '6/10', '0.52'))
               and all(t in read_lb for t in ('app:labelboundary', 'tab:label-boundary', 'label-boundary-full.tex',
-                                              'label\\_boundary\\_sensitivity.py', '22.7--42.3\\%', '16--29 of the 22--41')))
+                                              'label\\_boundary\\_sensitivity.py', '22.7--42.3\\%', '16--29 of the 22--41',
+                                              '15.5--32.0')))
 
         run('reliance_mde_audit.py', '--results', res, '--out', tmp/'reliance-mde/summary.json',
             '--tex', tmp/'reliance-mde.tex')
@@ -1630,10 +1642,10 @@ def main():
         body_md = ''.join((PAPER/f).read_text() for f in ('005-abstract.tex', '050-results.tex', '100-conclusion.tex'))
         read_md = (PAPER/'110-appendix.tex').read_text()
         check('Paper quotes the reliance MDE: MDE$_{80}$ unattainable, 31%, 47%, 54%, 37 independent pairs, 9%/20%, 16%/29%, 49/84, tab:reliance-mde, reliance-mde.tex, reliance_mde_audit.py',
-              all(t in body_md for t in ('MDE$_{80}$ unattainable', '31\\%', '47\\%', '54\\%', '37 independent pairs',
-                                          '9\\%/20\\%', '16\\%/29\\%', '49/84', 'tab:reliance-mde'))
-              and all(t in read_md for t in ('tab:reliance-mde', 'reliance-mde.tex', 'reliance\\_mde\\_audit.py',
-                                              '49 of 84 templates', 'MDE$_{80}$')))
+              all(t in body_md for t in ('49/84', '25--157 pairs', 'tab:reliance-mde'))
+              and all(t in read_md for t in ('MDE$_{80}$ is unattainable', '31\\%', '47\\%', '54\\%', '37 independent pairs',
+                                              '9\\%/20\\%', '16\\%/29\\%', '49 of 84 templates', 'tab:reliance-mde',
+                                              'reliance-mde.tex', 'reliance\\_mde\\_audit.py')))
 
         run('regime_comparison.py', '--results', res, '--out', tmp/'regime-comparison/summary.json',
             '--tex', tmp/'regime-boundary.tex', '--tex-full', tmp/'regime-comparison.tex')
@@ -1655,7 +1667,7 @@ def main():
                                           '17.96--25.26', '21.56\\%', '15/15', '5/5'))
               and all(t in read3 for t in ('tab:regime-comparison', 'regime-comparison.tex', 'regime\\_comparison.py',
                                             '17.96--25.26', '+16.99\\%', '+10.20\\%', '27/30 held-out blocks', '25/30 held-out blocks'))
-              and 'regime-boundary finding' in (PAPER/'060-discussion.tex').read_text().lower())
+              and 'regime-bound' in (PAPER/'060-discussion.tex').read_text())
 
         run('model_version_table.py', '--results', res, '--out', tmp/'model-versions/summary.json',
             '--tex', tmp/'model-versions.tex')
@@ -1728,7 +1740,7 @@ def main():
               and ck13['sqlite_taskb_first']['detection']['flagged'] == 15
               and ck13['sqlite_taskb_second']['detection']['flagged'] == 15
               and (be13['gate_vs_first']['accuracy_count'], be13['gate_vs_second']['accuracy_count']) == (26, 17)
-              and 'the second (author) reading flags 19 of 27 against 14 by the first non-author annotator; the gate flags 15' in b13
+              and 'Task B agreement is 26/27 ($\\kappa=0.93$) with the blind non-author annotator and 17/27 ($\\kappa=0.22$) with the author reading' in b13
               and 'gate flags 19 against 14' not in b13
               and 'the 0/27 blind cell has a Clopper--Pearson 95\\% upper bound of 12.8\\% (Wilson 12.5\\%)' in a13
               and round(100 * ck13['blind60']['abstain']['served_error_rate']['cp95'][1], 1) == 12.8)
@@ -1763,7 +1775,8 @@ def main():
         check('Paper states the rho audit: pooled rho = ell(s(E)) - min_a ell(a) = 0 with CI, nearest rival, block error 3/20 and block-mean regret 2.1% in 5.1; App. O.2 with tab:rho; Prop 7(iii) conditional on the pooled ell',
               all(t in b14 for t in ('$\\rho=\\ell(s(E))-\\min_a\\ell(a)=0$', 'nearest rival $+162.4\\pm90.3\\%$ worse, 95\\% CI 72.1--252.7',
                                      'block winner in only 17/20 blocks (selector error 3/20; mean block regret 2.1\\% of its P95; App.~\\ref{app:rho})',
-                                     'Proposition~\\ref{prop:epsilon}(iii) applies to the pooled $\\ell$'))
+                                     'On the pooled held-out grid',
+                                     'Proposition~\\ref{prop:epsilon}(iii) applies: $\\rho=0$ makes zero added value a tautological ceiling by construction'))
               and all(t in a14 for t in ('\\label{app:rho}', 'tab:rho', 'rho\\_def\\_audit.py', '16.3\\% of the', '20,000 resamples',
                                          'leave-one-block-out', 'the pooled $\\ell$, where $\\rho=0$ holds', '4.7\\%', '14.0\\%',
                                          'not the selector regret $\\rho$, which is'))
@@ -1783,7 +1796,8 @@ def main():
         check('Paper quotes the denominators and co-primary labels: 45/50 calls, 26/27 distinct answers; co-primary majority 36/97; kappa target vs verified labels; App. O.1 and tab:denominators',
               all(t in b14 for t in ('45/50 full-context calls, 26/27 distinct answers (App.~\\ref{app:denominators})',
                                      'non-author majority 36/97, co-primary', 'agreement with the verified labels $\\kappa=0.92$, $0.86$, $0.89$'))
-              and all(t in ab14 for t in ('45/50 calls; 26/27 distinct answers', 'blind non-author majority 36/97'))
+              and all(t in ab14 for t in ('45/50 full-context answers choose the optimum and all 50 cite schema-valid IDs',
+                                          'blind non-author majority: 85.2\\%'))
               and all(t in a14 for t in ('\\label{app:denominators}', 'tab:denominators', 'label\\_denominator\\_audit.py',
                                          '26/27 distinct answers (96.3\\%,', '134/136 (98.5\\%)',
                                          'Per model the distinct counts are 1 for each of the four',
@@ -1793,14 +1807,14 @@ def main():
         check('R14 scope, theory and transparency: title names the single-host kernel scope; one candidate/5 answers per model; Prop 7 second-host V <= rho verified; notation table; ethics additions',
               'Single-Host Kernel Task' in t14
               and 'single-host, four-label kernel task' in ab14
-              and all(t in ab14 for t in ('one candidate; 5 answers per model'))
-              and all(t in b14 for t in ('one candidate qualifies (W100-j7; five full-evidence answers per model, 3$\\times$5 open-weight and K-EXAONE 5)',
-                                         'one qualifying candidate, five answers per model',
-                                         'on this single-host, four-label kernel task',
-                                         'the estimable five are a citing-behaviour-selected, non-random subset',
+              and all(t in ab14 for t in ('in a post-hoc second-host regime', '$+3.9\\%$ (95\\% CI $-6.0$ to $+13.8$)'))
+              and all(t in b14 for t in ('one qualifies (W100-j7; five full-evidence answers per model: 3$\\times$5 open-weight, K-EXAONE 5)',
+                                         'i.e.\\ 1/24',
+                                         'One host, one kernel family, four opaque labels',
+                                         'the estimable five are a citing-behaviour-selected subset',
                                          'notation in Table~\\ref{tab:notation}',
                                          'All three non-author annotators were unpaid volunteers (fellow researchers)',
-                                         'We report that status as unrecorded rather than inferring it',
+                                         'identities, qualifications and working process were not recorded or verified',
                                          'not relicensed beyond them'))
               and all(t in a14 for t in ('\\label{tab:notation}', 'notation.tex', 'Proposition~\\ref{prop:epsilon} at the second host',
                                          '16.99', '10.20', '3.87', '10.8\\%', '1/10 and 6/10',
@@ -1844,11 +1858,13 @@ def main():
         check('R15 paper text: 135/150 beside 45/50 full-context; I1 0/6 and 6/6; block-paired V in Table 2 note, Table 6/44/45/47/48 captions, App. O.2 ratio explanation; Kernel pooled row label unique',
               all(t in b14 for t in ('45/50 full-context calls, 26/27 distinct answers (App.~\\ref{app:denominators})',
                                      'under all three evidence conditions (full, no graph and no retrieval) 135/150 calls, 45/50 each, same choices',
-                                     'six non-default choices, 0/6 optimal yet 6/6 cite valid IDs',
+                                     'Across kernel instances I1--I3 the promises stay decoupled',
                                      'block-paired $V=-145\\pm125\\%$, $-180\\pm156\\%$',
                                      'the block-paired mean $V(a)=\\mathrm{mean}_b\\,100\\times(1-\\ell_b(\\text{chosen})/\\ell_b(\\text{control}))$'))
               and 'five non-default choices are 0/5 optimal yet' not in b14
-              and all(t in a14 for t in ('mean over the 20 held-out blocks of the per-block paired percent difference $d_b=100(\\ell_b(a)-\\ell_b(s))/\\ell_b(s)$',
+              and 'I1 non-default choice & 6 & 0/6 & 6/6' in (PAPER/'nondefault-subset.tex').read_text()
+              and all(t in a14 for t in ("the six non-default answers cite only the competitor's runs (36 of 36)",
+                                         'mean over the 20 held-out blocks of the per-block paired percent difference $d_b=100(\\ell_b(a)-\\ell_b(s))/\\ell_b(s)$',
                                          '$V(a)=-\\bar d$', '+119.0\\%', '$+91.5\\%$ at 5\\,ms and $+150.7\\%$ at 8\\,ms',
                                          'estimated in P95 percent by the block-paired mean',
                                          'the reported $V(a)$ is the mean over blocks'))
@@ -1861,39 +1877,39 @@ def main():
         ap16 = audit['annotator_panel']
         ft16 = ft['mechanisms']
         ft_tex16 = (PAPER/'failure-taxonomy.tex').read_text()
-        check('R16 O2: 15 text-evidence items in the blind 60 sample, 7/15 misstated; section 5.5 states the 88 explanations were AI-read only and 15 were in the blind 60 sample',
+        check('R16 O2: 15 text-evidence items in the blind 60 sample, 7/15 misstated; appendix states the 88 explanations were AI-read only and 15 were in the blind 60 sample',
               (vb16['by_source']['text']['n'], vb16['by_source']['text']['positive']) == (15, 7)
-              and all(t in b14 for t in ('the 88 text-evidence explanations were AI-read only',
-                                         '15 text-evidence items were in the blind 60 sample (7/15 misstated')))
+              and all(t in a14 for t in ('88 text-evidence', '15 text-evidence'))
+              and all(t in b14 for t in ('provisional human readings out of sample',)))
         check('R16 O3: assigned 89/89 kept = 30 best + 29 worse + 30 worse-invited; worse arms 59/59; section 5.5 separates the denominators',
               asg16['assign_best']['answers'] == 30 and asg16['assign_worse']['answers'] == 29 and asg16['assign_worse_open']['answers'] == 30
               and sum(v['kept_assigned'] for v in asg16.values()) == 89 and sum(v['answers'] for v in asg16.values()) == 89
               and asg16['assign_worse']['kept_assigned'] + asg16['assign_worse_open']['kept_assigned'] == 59
-              and 'assigned worse is kept in 59/59 answers (89/89 including assigned-best)' in b14
+              and 'an assigned worse decision is kept 59/59 (89/89 with assigned-best)' in b14
               and 'assigned worse is kept in 89/89' not in b14)
         check('R16 O4: verified label is the strict 3-of-4 majority for 91 claims and tied on 6 (all 6 include it); section 4 cites Appendices C and X (Table 73), not Appendix R',
               (ap16['strict_majority_items'], ap16['tied_items'], ap16['verified_in_top_label_set']) == (91, 6, 97)
-              and '91 3-of-4 majorities, 6 ties; Appendices~\\ref{app:prompt}, \\ref{app:disagreement}' in b14
+              and 'the verified label is the strict 3-of-4 majority for 91 claims and ties with one annotator label for the other 6 (all 6 ties include the verified label)' in a14
               and 'Appendix~\\ref{app:boundary}).' not in (PAPER/'040-protocol.tex').read_text())
-        check('R16 O5: AUROC 0.972 is in Appendix Y text (not Table 89); section 5.6 cites app:para for the router and defines the two-tier router',
+        check('R16 O5: AUROC 0.972 is in Appendix Y text (not Table 89); section 5.6 cites the router and defines the two-tier router',
               abs(gp['router']['auc_paraphrase_vs_clean_by_measure']['char_cos'] - 0.9722) < 0.001
-              and 'A lexical router (AUROC 0.972; Appendix~\\ref{app:para})' in b14
-              and '(the two-tier router; Table~\\ref{tab:gate-boundary})' in b14
+              and 'A lexical router (AUROC 0.972) routes sentences between the layer and the literal gate (two-tier router; Table~\\ref{tab:gate-boundary})' in b14
               and 'A lexical router (AUROC 0.972) routes above' not in b14)
         check('R16 O6: 41 = 19 overstatements + 18 wrong values + 4 unit/source; 4 invented priors are additional and not counted; Table 43 relabeled',
               (ft16['all_verdicts']['overstated'], ft16['all_verdicts']['wrong'],
                ft16['all_verdicts']['wrong unit'] + ft16['all_verdicts']['wrong attribution'],
                ft16['all_verdicts']['unsupported prior']) == (19, 18, 4, 4)
               and 19 + 18 + 4 == ft16['total_misstated'] == 41
-              and '$41=19$ overstatements' in b14 and 'they are additional, not counted in the 41' in b14
+              and '$41=19$ overstatements' in b14
+              and 'The four invented priors (no evidence) are additional and not counted in the 41' in a14
               and all(t in a14 for t in ('19 overstated + 18 wrong values + 4 unit/source = 41', 'not counted in the 41'))
               and 'Invented prior (no evidence; additional, not in the 41)' in ft_tex16
               and 'not counted in the 41' in ft_tex16)
         check('R16 O7: label-boundary strictest rung local-vs-hosted gap 4/8 vs 11/52, Fisher p=0.098 (not significant); section 5.3 and U.2 qualify the direction',
               abs(lr['strictest']['fisher_p'] - 0.0982) < 1e-4 and lr['strictest']['local_full'] == [4, 8]
               and lr['strictest']['hosted_open_full'] == [11, 52]
-              and 'the local-vs-hosted gap keeps direction only (not significant at the strictest rung; 4/8 vs.\\ 11/52, Fisher $p=0.098$' in b14
-              and 'Fisher $p=0.098$, not significant' in a14)
+              and 'the local-vs-hosted gap keeps direction only' in b14
+              and '4/8 vs.\\ 11/52 under the strictest rung, Fisher $p=0.098$, not significant' in a14)
 
         if a.keep:
             if a.keep.exists():

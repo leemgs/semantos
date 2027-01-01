@@ -2,12 +2,17 @@ SemantOS paper sources
 ======================
 NOTE (ACL 2027 / ARR submission): see ACL_SUBMISSION.md -- ARR requires all
 appendices inside the single paper PDF (no separate appendix PDF).
-paper/main.pdf (95 pages) was rebuilt on 2027-01-01 with Tectonic 0.15.0 from
-main.tex, which inputs the full 110-appendix.tex (all appendices A-AA); the
-body/Conclusion ends on page 8 and Limitations starts on page 9 (Ethical
-considerations p.12, References from p.13, Appendix A from p.18, new Appendix
-O.3 p.50, Appendix AA p.88; SHA-256
-8a10e1034f6f62a5c6d303bcf638c097094556c4c551fe3382ebccd0dd0f128a). The
+paper/main.pdf (97 pages, 754,309 bytes) was rebuilt on 2027-01-01 with
+Tectonic 0.15.0 from main.tex, which inputs the full 110-appendix.tex (all
+appendices A-AA); the body/Conclusion ends on page 8 (line 654) and
+Limitations starts on page 9 (line 655) (Ethical considerations p.12,
+References from p.13, Appendix A from p.19, Appendix AA p.92; SHA-256
+baf5123119fb7da0669ef34b7ef1ac8c94f5729657612956d776b1c3b3190412). The
+2027-01-01 review-fix pass (after the novelty-strengthening rewrite at
+735ba67) compressed the body to 8 pages, fixed the Table 49 overfull box,
+completed the Feng 2024/Bansal 2021 page numbers and TRUE wording, updated
+the 282-file data manifest, and restored pytest (301 passed) and
+reproduce_paper.py (306/306). The
 2027-01-01 loop-1 pass (docs/review_fix_2027-01-01.md) removed the duplicated
 "Appendix X" reference, added the cited-subset sufficiency analysis
 (Appendix O.3, §5.2), clarified that the 30 confirmatory second-host blocks

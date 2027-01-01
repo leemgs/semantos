@@ -108,8 +108,8 @@ class GateDomainGeneralizationTests(unittest.TestCase):
                   '92/92 native statements', '24/24 cases', '8/48 one-sided positives',
                   '104/144 coverage cases', '302 statements remain'):
             self.assertIn(t, app)
-        self.assertIn('App.~\\ref{app:gatedomain}', body)
-        self.assertIn('TPR 88.5\\%, FPR 3.8\\%', body)
+        self.assertIn('on 40 official-documentation claims it flags 1/20 false and 1/20 true ($\\kappa=0$)', body)
+        self.assertIn('As an abstention router it decides 2/40 and routes 38', body)
 
 
 if __name__ == '__main__':

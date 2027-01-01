@@ -203,9 +203,9 @@ class EpsilonRegimeTests(unittest.TestCase):
 
     def test_paper_quotes_epsilon_map(self):
         res = (PAPER / '050-results.tex').read_text()
-        for t in ('tab:regime-map', '[-47.3,+6.1]', 'prop:epsilon'):
+        for t in ('tab:regime-map', '-20.6\\pm26.7\\%', 'prop:epsilon'):
             self.assertIn(t, res)
-        self.assertIn('41/97', (PAPER / '005-abstract.tex').read_text())
+        self.assertIn('28/41 (68.3\\%) against 4/36 (11.1\\%)', (PAPER / '005-abstract.tex').read_text())
         app = (PAPER / '110-appendix.tex').read_text()
         for t in ('prop:epsilon', 'tab:regime-detail', 'app:epsilon'):
             self.assertIn(t, app)

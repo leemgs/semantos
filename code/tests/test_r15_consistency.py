@@ -102,10 +102,11 @@ class I1Tests(unittest.TestCase):
 
     def test_paper_statement(self):
         body = (PAPER / '050-results.tex').read_text()
-        self.assertIn('six non-default choices, 0/6 optimal yet 6/6 cite valid IDs', body)
+        self.assertIn('Across kernel instances I1--I3 the promises stay decoupled', body)
         self.assertNotIn('five non-default choices are 0/5 optimal yet', body)
         # the main-audit Llama-3.1-8B 0/5 sentence in Appendix I is a different (correct) statement
         app = (PAPER / '110-appendix.tex').read_text()
+        self.assertIn("the six non-default answers cite only the competitor's runs (36 of 36)", app)
         self.assertIn('The five non-default choices (Llama-3.1-8B, \\texttt{s50000\\_aone}) are 0/5 optimal', app)
         self.assertIn('I1 non-default choice & 6 & 0/6 & 6/6', (PAPER / 'nondefault-subset.tex').read_text())
 

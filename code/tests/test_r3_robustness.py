@@ -193,12 +193,12 @@ class R3RobustnessTests(unittest.TestCase):
         app = (PAPER / '110-appendix.tex').read_text()
         for t in ('nine of ten choose it: 45/50 full-context calls, 26/27 distinct answers',
                   '32/77 verified (7 of 8 local and 25 of 69 hosted)', '22/97',
-                  'The union over both hypothesis conditions accepts 28 of the 41 misstated claims', 'app:ablation', 'app:proxycal', 'app:epsilon',
-                  'Appendices~\\ref{app:gate}, \\ref{app:para}', 'second (author) reading',
+                  'The union over both hypothesis conditions accepts 28 of the 41 misstated claims', 'app:ablation', 'app:epsilon',
+                  'Appendices~\\ref{app:gate}, \\ref{app:para}', 'with the author reading',
                   'inconclusive with an upper bound', 'Table~\\ref{tab:failure-taxonomy}'):
             self.assertIn(t, body)
         self.assertNotIn('0/24; Appendix~\\ref{app:disagreement}', body)
-        for t in ('tab:scope-power', 'tab:rule-ablation', 'tab:proxy-calibration', 'tab:struct-robust',
+        for t in ('app:proxycal', 'tab:scope-power', 'tab:rule-ablation', 'tab:proxy-calibration', 'tab:struct-robust',
                   'tab:regime-detail-b', 'Rogan--Gladen', 'S03$\\to$Y, S25$\\to$N', 'B55',
                   'scope\\_power\\_analysis.py', 'rule\\_ablation.py', 'proxy\\_calibration.py',
                   'structural\\_robustness.py'):

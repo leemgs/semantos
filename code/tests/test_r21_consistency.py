@@ -49,7 +49,8 @@ class R21ReviewResponseTests(unittest.TestCase):
         self.assertIn(r'$p_{\mathrm{Holm}}{=}0.09375$', body)
         self.assertIn('the pre-registered pass rule', body)
         self.assertFalse(s['pass_holm_any'])
-        self.assertIn('supports no confirmatory reliance claim', body)
+        self.assertIn('so the pre-registered pass rule ($p_{\\mathrm{Holm}}<0.05$) fails and the hosted run remains unexecuted', body)
+        self.assertIn('supports no confirmatory reliance claim', (PAPER / '090-limitations.tex').read_text())
         self.assertIn(r'Table~\ref{tab:reliance-3b-local}', body)
         # the non-estimable share quoted in the table caption
         self.assertEqual(round(100 * (252 - estimable) / 252, 1), 66.7)
@@ -83,21 +84,24 @@ class R21ReviewResponseTests(unittest.TestCase):
 
     def test_gate_denominators_and_provisional_answer(self):
         body = _body()
-        self.assertIn('over the 125 judged items', body)
-        self.assertIn('Pooled over the 125 labelled items (60 LLM-checked, 27 Task B, 38 unseen)',
-                      (PAPER / '110-appendix.tex').read_text())
-        self.assertIn('lowest 408/432', body)
-        self.assertIn('pooled 123/125 = 98.4\\%', body)
-        self.assertIn('with the gate on 34/38 and 33/37 unseen and 25/26 each on Task B', body)
-        self.assertIn('match 21/21 and 19/21 rule checks', body)
-        self.assertIn('Natural-text gate accuracy remains provisional', body)
-        self.assertIn('strictest rung TP 20, FP 19', body)
+        app = (PAPER / '110-appendix.tex').read_text()
+        deploy = (PAPER / 'gate-modes-deploy.tex').read_text()
+        self.assertIn('pooled over the 125 labelled items (60 LLM-checked, 27 Task B, 38 unseen)', app)
+        self.assertIn('Pooled over the 125 labelled items (60 LLM-checked, 27 Task B, 38 unseen)', app)
+        self.assertIn('408/432', app)
+        self.assertIn('123/125', deploy)
+        self.assertIn('98.4\\%', deploy)
+        self.assertIn('with the gate on 34/38 and 33/37 unseen', body)
+        self.assertIn('21/21 rule-checked statements', app)
+        self.assertIn('19/21 rule-checked statements', app)
+        self.assertIn('Validation rests on an LLM check in-sample and provisional human readings out of sample', body)
+        self.assertIn('TP 20, FP 19, $\\kappa=0.52$', body)
 
     def test_provenance_consolidated(self):
         body = _body()
-        self.assertIn('two self-identified non-author volunteers (R1 about 42 minutes after dispatch, R2 the next day', body)
-        self.assertIn('they agree at $\\kappa=0.820$ (A), $1.000$ (B), $0.741$ (C)', body)
+        self.assertIn('Two self-identified non-author returns (identities and process unrecorded) agree with the gate on 34/38 and 33/37 unseen', body)
         app = (PAPER / '110-appendix.tex').read_text()
+        self.assertIn('The two respondents agree with each other on A 34/37 ($\\kappa=0.820$)', app)
         self.assertIn(r'\label{tab:annotation-audit}', app)
         self.assertIn('19/27 vs 14/27 (N)', app)
 
@@ -115,12 +119,12 @@ class R21ReviewResponseTests(unittest.TestCase):
 
     def test_counterfactual_baseline_framing(self):
         body = _body()
-        self.assertIn('baseline-relative', body)
-        self.assertIn('the held-out optimal selector leaves zero value by construction',
+        self.assertIn('selector-relative', body)
+        self.assertIn('at held-out-optimal $\\rho=0$ zero added value is a tautological ceiling',
                       (PAPER / '010-introduction.tex').read_text())
         concl = (PAPER / '100-conclusion.tex').read_text()
-        self.assertIn('Selector information narrows gains', concl)
-        self.assertIn('not over an equally informed all-retrieval control', concl)
+        self.assertIn('Decision value is selector-relative', concl)
+        self.assertIn('inconclusive beyond aggregation in the one positive-regret regime', concl)
         self.assertIn('tautological ceiling', body)
 
     def test_moved_appendix_citations_carry_a_summary(self):
@@ -134,7 +138,7 @@ class R21ReviewResponseTests(unittest.TestCase):
 
     def test_body_has_no_undefined_symbol(self):
         body = _body()
-        for token in ('Clopper--Pearson (CP) 0.2--36.0', 'I1 (calibration runs at 4\\,ms)',
+        for token in ('Clopper--Pearson (CP) 0.2--36.0', 'Across kernel instances I1--I3 the promises stay decoupled',
                       r'\texttt{s50000}) or 1\,ms'):
             self.assertIn(token, body)
         self.assertNotIn('[?]', body)

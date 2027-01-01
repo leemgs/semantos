@@ -11,7 +11,7 @@ Cited but Not Correct: Selective Grounding and Selector-Relative Value in Eviden
 
 ## Abstract (≤200 words, plain text; synced with `paper/005-abstract.tex`)
 
-A citation promises that the evidence shown is the evidence that matters. On a single-host, four-label kernel task we audit that promise jointly—decision, cited subset and claim—for ten LLMs, with an equally informed non-LLM selector, matched deletion and exact claim checks. The promises come apart: 45/50 answers choose the optimum and all cite schema-valid IDs, yet 252/260 cited runs favor the chosen label (selective grounding). Comparative claims quantify over configurations their citations never cover (0/41 cited sets sufficient)—a quantifier–citation mismatch—and misstate at 28/41 (68.3%) against 4/36 (11.1%) for other claims; all 17 overstatements are comparative. As a triage screen, mismatch flags 53% of claims and captures 87.5% of misstatements (blind non-author majority: 85.2%). Citations also rationalize an assigned worse decision (kept 59/59; its runs cited 129/139). Decision value is selector-relative: at held-out-optimal ρ=0 zero added value is a tautological ceiling, and in a post-hoc second-host regime the gain over an equally informed retrieval-mean control is +3.9% (95% CI −6.0 to +13.8)—inconclusive, as is reliance (five models non-estimable). A deterministic gate verifies rationales without touching actions, abstaining outside its grammar (decides 2/40 documentation claims). Authorize by the selector; verify claims against the full evidence; a valid citation list certifies neither.
+A citation promises that the evidence shown is what matters. On a single-host, four-label kernel task we audit that promise jointly—decision, cited subset and claim—for ten LLMs, with an equally informed non-LLM selector, matched deletion and exact claim checks. The promises come apart: 45/50 full-context answers choose the optimum and all 50 cite schema-valid IDs, yet 252/260 cited runs favor the chosen label (selective grounding). Comparative claims quantify over configurations their citations never cover (0/41 cited sets sufficient)—a quantifier–citation mismatch—and misstate at 28/41 (68.3%) against 4/36 (11.1%) for other claims; all 17 overstatements are comparative. As a triage screen, mismatch flags 53% of claims and captures 87.5% of misstatements (blind non-author majority: 85.2%). Citations also rationalize an assigned worse decision (kept 59/59; its runs cited 129/139). Decision value is selector-relative: at held-out-optimal ρ=0 zero added value is a tautological ceiling, and in a post-hoc second-host regime the gain over an equally informed retrieval-mean control is +3.9% (95% CI −6.0 to +13.8)—inconclusive, as is reliance (five models non-estimable). A deterministic gate verifies rationales without touching actions, abstaining outside its grammar (decides 2/40 documentation claims). Authorize by the selector; verify claims against the full evidence; a valid citation list certifies neither.
 
 ## TL;DR
 
@@ -83,18 +83,19 @@ Upload the zip built by
 `python3 scripts/make_anonymous_release.py --out <dir> --zip` from the final
 commit as supplementary software and data.
 
-## Submission artifact (rebuilt 2027-01-01, loop-1 pass)
+## Submission artifact (rebuilt 2027-01-01, review-fix pass)
 
 - File: `paper/main.pdf` (single submission PDF, all appendices A–AA).
-- Pages: 95 (Conclusion ends p. 8; Limitations starts p. 9; Ethical
-  considerations p. 12; References from p. 13; Appendix A from p. 18;
-  new Appendix O.3 p. 50; Appendix AA p. 88).
-- Size / SHA-256: 739,980 bytes /
-  `8a10e1034f6f62a5c6d303bcf638c097094556c4c551fe3382ebccd0dd0f128a`.
+- Pages: 97 (Conclusion ends p. 8 line 654; Limitations starts p. 9 line 655;
+  Ethical considerations p. 12; References from p. 13; Appendix A from p. 19;
+  Appendix AA p. 92).
+- Size / SHA-256: 754,309 bytes /
+  `baf5123119fb7da0669ef34b7ef1ac8c94f5729657612956d776b1c3b3190412`.
 - Abstract above is synced word for word with `paper/005-abstract.tex`
-  (185 whitespace-separated words, ≤200).
+  (199 whitespace-separated words, ≤200).
 - Page-count note: the Round-3 reviewer's pdfLaTeX (TeX Live 2023) build of the
   pre-edit sources had 101 pages with the Conclusion ending p. 8; the Tectonic
-  build after the 2026-12-31 float re-flow and table-counter fix is 95 pages
-  and keeps Conclusion p. 8 / Limitations p. 9 (Tables 1–95 + V.1–V.2,
-  continuous; the 2027-01-01 loop-1 text edits keep the same 95-page layout).
+  0.15.0 build after the 2026-12-31 float re-flow and table-counter fix was
+  95 pages, and the 2027-01-01 novelty/page-limit repair (body compressed,
+  Table 49 overfull removed) is 97 pages with Conclusion p. 8 /
+  Limitations p. 9 (Tables 1–95 + V.1–V.2, continuous).

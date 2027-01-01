@@ -80,14 +80,16 @@ removed, detail remains in the appendix.
 
 ## Build
 
-TinyTeX pdflatex + bibtex, full cycle: 96 pages, Conclusion ends p.8,
-Limitations starts p.9, 0 undefined references/citations. Local snapshot
-lacks `paper/figures/gate_replay.pdf` (not fetched), so that appendix
-figure renders as a draft box locally; the file exists on main.
-**PDF not pushed:** snapshot push is UTF-8 only, so `paper/main.pdf` on
-main remains the older build and is stale relative to the pushed .tex.
-Rebuild (with figures present) and verify p.8/p.9 before OpenReview
-replacement; OpenReview title/abstract must be updated to match.
+Tectonic 0.15.0 (repository pipeline), full cycle: **97 pages**, 754,309
+bytes, SHA-256 `baf5123119fb7da0669ef34b7ef1ac8c94f5729657612956d776b1c3b3190412`;
+Conclusion ends p.8 (line 654), Limitations starts p.9 (line 655), 0 overfull
+boxes, `??` 0, 0 undefined references/citations, anonymity clean. The
+2027-01-01 review-fix pass compressed the body to the 8-page limit, removed
+the Table 49 overfull box, completed the Feng 2024/Bansal 2021 page numbers
+and the TRUE description, registered the two new result JSON files in the
+data manifest (282 files), and restored `pytest` (301 passed) and
+`reproduce_paper.py` (306/306). `paper/main.pdf` in this commit is rebuilt
+from these sources.
 
 ## Remaining ceiling (unchanged, evidence not presentation)
 

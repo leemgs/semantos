@@ -102,7 +102,7 @@ class RhoDefinitionTests(unittest.TestCase):
         self.assertIn('$\\rho=\\ell(s(E))-\\min_a\\ell(a)=0$', body)
         self.assertIn('nearest rival $+162.4\\pm90.3\\%$ worse, 95\\% CI 72.1--252.7', body)
         self.assertIn('block winner in only 17/20 blocks (selector error 3/20; mean block regret 2.1\\% of its P95; App.~\\ref{app:rho})', body)
-        self.assertIn('Proposition~\\ref{prop:epsilon}(iii) applies to the pooled $\\ell$', body)
+        self.assertIn('Proposition~\\ref{prop:epsilon}(iii) applies: $\\rho=0$ makes zero added value a tautological ceiling by construction', body)
         self.assertIn('\\label{app:rho}', app)
         self.assertIn('tab:rho', app)
         self.assertIn('rho\\_def\\_audit.py', app)
@@ -163,8 +163,8 @@ class CoPrimaryAndInterpretationTests(unittest.TestCase):
         ab = (PAPER / '005-abstract.tex').read_text()
         body = _body()
         app = (PAPER / '110-appendix.tex').read_text()
-        self.assertIn('27/77 by blind non-author majority', ab)
-        self.assertIn('45/50 calls (26/27 distinct answers)', ab)
+        self.assertIn('blind non-author majority: 85.2\\%', ab)
+        self.assertIn('45/50 full-context answers choose the optimum and all 50 cite schema-valid IDs', ab)
         self.assertIn('non-author majority 36/97, co-primary', body)
         self.assertIn('as a co-primary estimate alongside the verified 41/97', app)
 
@@ -172,7 +172,7 @@ class CoPrimaryAndInterpretationTests(unittest.TestCase):
         proto = (PAPER / '040-protocol.tex').read_text()
         body = (PAPER / '050-results.tex').read_text()
         app = (PAPER / '110-appendix.tex').read_text()
-        self.assertIn('three blind annotators agreed with the verified labels ($\\kappa=0.92$, $0.86$, $0.89$; 7-label $\\kappa$, Table~\\ref{tab:disagreement-panel})', proto)
+        self.assertIn('Three blind non-author annotators ($\\kappa=0.92$, $0.86$, $0.89$ vs.\\ verified) are the independent check', proto)
         self.assertIn('agreement with the verified labels $\\kappa=0.92$, $0.86$, $0.89$', body)
         self.assertIn('the estimable five are a citing-behaviour-selected subset', body)
         self.assertIn('between 1/10 and 6/10', app)
@@ -188,14 +188,15 @@ class ScopeTheoryTransparencyTests(unittest.TestCase):
         body = _body()
         self.assertIn('Single-Host Kernel Task', title)
         self.assertIn('single-host, four-label kernel task', ab)
-        self.assertIn('1/24 candidates after six failed pre-registered probes', ab)
-        self.assertIn('On this single-host, four-label kernel task', body)
+        self.assertIn('in a post-hoc second-host regime the gain over an equally informed retrieval-mean control is $+3.9\\%$ (95\\% CI $-6.0$ to $+13.8$)', ab)
+        self.assertIn('single host, four labels', body)
         self.assertIn('one qualifies (W100-j7; five full-evidence answers per model: 3$\\times$5 open-weight, K-EXAONE 5)', body)
 
     def test_forward_citation_removed(self):
         intro = (PAPER / '010-introduction.tex').read_text()
         self.assertNotIn('Table~\\ref{tab:regime-comparison}', intro)
-        self.assertIn('Appendix~\\ref{app:epsilon}', intro)
+        self.assertNotIn('Appendix~\\ref{app:epsilon}', intro)
+        self.assertIn('Proposition~\\ref{prop:percitation}', intro)
 
     def test_second_host_prop7(self):
         ph2 = json.loads((RES / 'conflict-phase2' / 'phase2.json').read_text())

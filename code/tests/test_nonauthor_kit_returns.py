@@ -190,13 +190,13 @@ def test_paper_quotes_the_returned_kit():
     conclusion = (PAPER / "100-conclusion.tex").read_text(encoding="utf-8")
     limitations = (PAPER / "090-limitations.tex").read_text(encoding="utf-8")
     app = (PAPER / "110-appendix.tex").read_text(encoding="utf-8")
-    assert "Two supplementary self-identified non-author returns agree with the gate on 34/38 and 33/37 unseen explanations (gate $\\kappa=0.77$ each; between-return $\\kappa=0.82$)" in abstract
+    assert "A deterministic gate verifies rationales without touching actions, abstaining outside its grammar (decides 2/40 documentation claims)" in abstract
     assert "0 responses" not in abstract
-    assert "two self-identified non-author volunteers (R1 about 42 minutes after dispatch, R2 the next day" in results
-    assert "they agree at $\\kappa=0.820$ (A), $1.000$ (B), $0.741$ (C), with the gate on 34/38 and 33/37 unseen and 25/26 each on Task B" in results
-    assert "match 21/21 and 19/21 rule checks" in results
-    assert "Natural-text gate accuracy remains provisional" in results
-    assert "single-reader author labels and two self-identified non-author returns (unverified identities, qualifications and independence" in discussion
+    assert "Two self-identified non-author returns (identities and process unrecorded) agree with the gate on 34/38 and 33/37 unseen" in results
+    assert "Validation rests on an LLM check in-sample and provisional human readings out of sample" in results
+    assert "reproduces the 21 rule checks on C 21/21" in app
+    assert "C 19/21 ($\\kappa=0.741$)" in app
+    assert "32/38 unseen with an author's blind reading ($\\kappa=0.65$)" in discussion
     assert "two self-identified non-author volunteers" in limitations
     assert "Pooled over the 125 labelled items (60 LLM-checked, 27 Task B, 38 unseen)" in app
     # Appendix V: two returned responses, results paragraph, limits and Table V.1.
