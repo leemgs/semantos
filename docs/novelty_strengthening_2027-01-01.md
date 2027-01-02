@@ -61,8 +61,7 @@ deeper related-work analysis; forceful sentences without exaggeration.
 recomputed from committed files by `code/evaluation/cited_subset_triage.py`.
 Inconclusive stays inconclusive (strong-control +3.9%, reliance); the
 association caveat on cited-subset class is kept everywhere it is used.
-Affiliation: SKKU only (`leemgs@g.skku.edu`); the anonymous PDF carries no
-author/affiliation and no Samsung Electronics mention.
+The anonymous PDF carries no author or affiliation details.
 
 ## Positioning redesign (what changed conceptually)
 

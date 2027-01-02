@@ -52,7 +52,7 @@ full-context 77-claim label-boundary table).
 from committed files by `code/evaluation/cited_subset_misstatement.py`;
 negative/inconclusive results stay stated as such (strong-control +3.9%
 inconclusive; reliance inconclusive; gate natural-text provisional).
-Affiliation: SKKU only; the anonymous PDF carries no author/affiliation.
+The anonymous PDF carries no author/affiliation.
 
 ## Mock review of d4921dd (summary)
 
