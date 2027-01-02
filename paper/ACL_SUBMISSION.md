@@ -11,7 +11,7 @@
   the SQLite transfer check, starts p. 98 with Tables 99–101 on pp. 99–100;
   Appendix AD, the citation-budget frontier, exact permutation inference,
   tie-breaking / label-flip robustness and the definition-free operating point,
-  starts p. 100 with Tables 102–104 on pp. 100–101).
+  starts p. 100 with Tables 102–104 on p. 101).
   Total: **101 pages** (100 at `acd266b`; 98 at `9430aed`; 97 before the Round-4 pass; 95 at `d4921dd`; 103 before the float re-flow).
 - `paper/main.tex` already inputs the full `paper/110-appendix.tex` (all
   appendices A–AD); it does **not** use `110-appendix-slim.tex`. The earlier
@@ -138,7 +138,7 @@
 | Appendices | A–Z numbered, AA (cross-domain probe), AB (within-cross tiering), AC (coverage feasibility / SQLite transfer) and AD (budget frontier / exact inference / robustness) present (Appendix A p. 19, AA p. 92, AB p. 95, AC p. 98, AD p. 100); all inputs of `110-appendix.tex` |
 | Broken references | 0 (`??` count 0; 0 "undefined" in `main.log`) |
 | Overfull boxes | 0 in `main.log` |
-| Table numbering | continuous 1–104 + V.1–V.2 in page order; Table 20 restored (`tab:reasoning-audit`, p. 31); Table 64 = full-context 77-claim label-boundary table (p. 70); Table 97 = within-cross tiering and operating points (p. 97), Table 98 = rule/class variants (p. 98), Table 99 = coverage feasibility (p. 99), Table 100 = triage ordering baselines (p. 100), Table 101 = SQLite transfer check (p. 100), Table 102 = citation-budget frontier (p. 100), Table 103 = tie-breaking bounds (p. 101), Table 104 = dual-endpoint operating points (p. 101); Figure 4 = workload–catch curve (p. 98) |
+| Table numbering | continuous 1–104 + V.1–V.2 in page order; Table 20 restored (`tab:reasoning-audit`, p. 31); Table 64 = full-context 77-claim label-boundary table (p. 70); Table 97 = within-cross tiering and operating points (p. 97), Table 98 = rule/class variants (p. 98), Table 99 = coverage feasibility (p. 99), Table 100 = triage ordering baselines (p. 100), Table 101 = SQLite transfer check (p. 100), Table 102 = citation-budget frontier (p. 101), Table 103 = tie-breaking bounds (p. 101), Table 104 = dual-endpoint operating points (p. 101); Figure 4 = workload–catch curve (p. 98) |
 | Sparse float pages | 10 → 1 (only p. 93, a single full-width table page) |
 | Table 93 provenance (formerly Table 92) | verified (Rater: A author; N non-author, author-confirmed / self-identified; L LLM (Claude) check, not human) |
 | Bibliography | 108 entries; "Faithful Serum" present; "Faithfulness Serum" absent |

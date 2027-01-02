@@ -10,7 +10,7 @@ creationDate `D:20270102092320-00'00'` (UTC), built with Tectonic 0.15.0
 (`SOURCE_DATE_EPOCH` = parent `acd266b` commit time). Conclusion ends p. 8
 (line 660), Limitations starts p. 9 (line 662), Ethics p. 12, References p. 13,
 Appendix A p. 19, Appendix AA p. 92, Appendix AB p. 95, Appendix AC p. 98,
-Appendix AD p. 100; Tables 1–104 + V.1–V.2 (Tables 102–104 on pp. 100–101);
+Appendix AD p. 100; Tables 1–104 + V.1–V.2 (Tables 102–104 on p. 101);
 Figure 4 p. 98.
 
 **No new label, model call or observation was made.** Every new number is a
@@ -60,7 +60,7 @@ the frozen tier rule.
 | `python3 paper/make_slim_appendix.py --check` | exit 0 |
 | `cd code/evaluation && python3 cited_subset_audit.py` | exit 0; regenerates the committed JSON exactly |
 | Tectonic 0.15.0 build (twice, clean) | **101 pages**, 792,291 bytes, SHA-256 `4734f808533db3eac236b23b4dfec0ae293fa787ad7c584e118d25e77cc95fec` (byte-identical rebuild); creationDate `D:20270102092320-00'00'` (UTC) |
-| Page boundary | Conclusion ends p. 8 (line 660); Limitations starts p. 9 (line 662); Ethics p. 12; References p. 13; Appendix A p. 19; AA p. 92; AB p. 95; AC p. 98; AD p. 100; Tables 102–104 pp. 100–101 |
+| Page boundary | Conclusion ends p. 8 (line 660); Limitations starts p. 9 (line 662); Ethics p. 12; References p. 13; Appendix A p. 19; AA p. 92; AB p. 95; AC p. 98; AD p. 100; Tables 102–104 p. 101 |
 | `main.log` | Overfull `\hbox` **0**; undefined reference/citation **0**; LaTeX Warning **0**; PDF `??` **0** |
 | Anonymity | `scripts/check_pdf_anonymity.py`: "101 pages, 109 distinct links, creationDate D:20270102092320-00'00', creator 'LaTeX with hyperref'; anonymous: text, metadata and links clean" |
 | Abstract | 200 words (unchanged); `arr-submission-form.md` unchanged |

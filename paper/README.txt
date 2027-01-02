@@ -8,7 +8,7 @@ appendices A-AD); the body/Conclusion ends on page 8 (line 660) and
 Limitations starts on page 9 (line 662) (Ethical considerations p.12,
 References from p.13, Appendix A from p.19, Appendix AA p.92, Appendix AB
 p.95, Appendix AC p.98, Appendix AD p.100; Tables 1-104 + V.1-V.2, Tables
-99-101 on pp.99-100 and Tables 102-104 on pp.100-101, Figure 4 p.98; SHA-256
+99-101 on pp.99-100 and Tables 102-104 on p.101, Figure 4 p.98; SHA-256
 4734f808533db3eac236b23b4dfec0ae293fa787ad7c584e118d25e77cc95fec). The
 2027-01-02 R6 pass (docs/review_fix_2027-01-02_r6.md) adds Appendix AD
 (cited_subset_audit.py): citation-budget frontier (a four-ID cap already
