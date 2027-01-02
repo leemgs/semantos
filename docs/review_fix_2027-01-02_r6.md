@@ -1,5 +1,56 @@
 # R6 pass (2027-01-02): citation-budget frontier, exact permutation inference, tie-breaking / label-flip robustness and the definition-free operating point
 
+<!-- at-a-glance -->
+> **What this page gives you:** the R6 pass — how small a citation budget would have sufficed (four IDs, 41/41), how far the observed answers were from it (0/41 sufficient vs 21.58 expected from a random draw), exact permutation p-values with multiplicity control, how many label flips it takes to change a conclusion, and the definition-free value-error operating point.
+
+## At a glance
+
+| Item | Value | Source (section below) |
+|---|---|---|
+| Baseline → result | `acd266b` (100 pp.) → `paper/main.pdf` **101 pages** (byte-identical rebuild) | header |
+| Budget frontier | 4-ID cap **41/41** · 3-ID 16/41 · 2-ID 11/41; six-ID cap not binding | What was added #1 |
+| Allocation shortfall | 94 swaps = **39.2%** of 240 cited slots vs **4** observed rival citations (1.7%) | #1 |
+| Random draw vs observed | expected **21.58/41** sufficient (52.6%) vs observed **0/41** | #1 |
+| Exact inference | 417 states · trend p **1.32e-11** · area p **1.49e-11** · Holm and BH reject all 6 tests | #2 |
+| Robustness | tier ordering 21/32 under every tie-breaking · minimum flips 3 / 7 / 13 / 15 | #3 |
+| Value-error endpoint | tier 1: sensitivity 26.7%, PPV 19.0% · tiers 1–2: 73.3%, PPV 26.8% | #4 |
+| New appendix / tables | Appendix AD · Tables 102–104 | header |
+| Tests | ✅ 338 passed · `reproduce_paper.py` **326/326** · manifest 285 files | Verification log |
+| LaTeX / anonymity | Overfull 0 · undefined 0 · LaTeX Warning 0 · `??` 0 · anonymity clean | Verification log |
+| Still external | ⏳ pre-registered host/workload confirmation · paid non-author blind labels · powered reliance design | Honest limits |
+
+```mermaid
+flowchart LR
+    R5["R5: 41/41 feasible<br/>within 6 IDs"] --> B["Budget frontier<br/>4 IDs enough"]
+    B --> G["Gap: 94 swaps needed<br/>4 rival cites observed"]
+    T["Tier counts 21 / 7 / 4"] --> X["Exact permutation<br/>417 states"]
+    X --> M["Holm + BH<br/>6/6 rejected"]
+    T --> L["Label-flip distance<br/>3 / 7 / 13 / 15"]
+    T --> V["Value-error endpoint<br/>tier 1 catches 4/15"]
+    G --> AD["Appendix AD<br/>Tables 102-104"]
+    M --> AD
+    L --> AD
+    V --> AD
+```
+
+![Claims with a sufficient list under a citation cap: 2-ID 11, 3-ID 16, 4-ID 41, six-ID 41](figures/r6_budget_frontier.svg)
+
+<sub>Figure R6.1 — budget frontier: a four-ID cap already admits a sufficient list for every claim. Source: item 1 below (six-ID value from R5).</sub>
+
+![Sufficient claims: best four-ID list 41, random six-ID draw expected 21.58, observed answers 0](figures/r6_sufficiency_gap.svg)
+
+<sub>Figure R6.2 — even a uniformly random six-ID draw would have been sufficient for about half of the claims; the observed answers reached none. Source: item 1 below.</sub>
+
+![Sensitivity, specificity and PPV of the tier screen for overstatement (tier 1) and value errors (tier 1, tiers 1–2)](figures/r6_operating_points.svg)
+
+<sub>Figure R6.3 — the tier-1 screen is an overstatement detector; on definition-free value errors it is weak. Source: item 4 below; the tiers 1–2 specificity (32/62 = 51.6%) is derived from TN 32 / FP 30.</sub>
+
+![Minimum label flips to change a conclusion: 3, 7, 13, 15](figures/r6_flip_distance.svg)
+
+<sub>Figure R6.4 — distances in verified-label space, not probabilities that such changes occur. Source: item 3 below.</sub>
+
+---
+
 **Baseline:** `acd266b8770135722c241801917c7a2c53a77334` (100 pages,
 780,981 bytes, SHA-256
 `03609cf254c46015873082c98580484ce2c38cdd361e3c4e853fea795db68a41`, R5

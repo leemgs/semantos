@@ -1,5 +1,52 @@
 # R5 pass (2027-01-02): coverage feasibility, triage orderings and a database-domain transfer check
 
+<!-- at-a-glance -->
+> **What this page gives you:** the R5 pass — whether the 41 mismatched cross-configuration claims *could* have cited a sufficient set within the six-ID cap (yes, 41/41), whether the tier ordering beats simple text orderings (yes, area 0.7332 vs ≤ 0.6918), and how the frozen tier-1 rule transfers to 27 SQLite explanations (12/13 caught, 12/14 clean passed).
+
+## At a glance
+
+| Item | Value | Source (section below) |
+|---|---|---|
+| Baseline → result | `9430aed` (98 pp.) → `paper/main.pdf` **100 pages** | header |
+| Coverage feasibility | sufficient set of 2 / 3 / 4 IDs for 11 / 5 / 25 claims — **41/41** within the six-ID cap; padding the existing list: **0/41** (see item 1) | What was added #1 |
+| Triage orderings | tier ordering area **0.7332**, 21/32 caught at 21 flags; best one-feature ordering 0.6918 (qualifier only); random 0.5065 | #2 |
+| SQLite transfer (frozen rule) | sensitivity **92.3%** (12/13) · specificity **85.7%** (12/14) · accuracy 24/27 | #3 |
+| Bibliography | 108 entries, **108/108 cited** (Xing 2025 now cited) | #4 |
+| New appendix / tables | Appendix AC · Tables 99–101 | header |
+| Tests | ✅ 331 passed · `reproduce_paper.py` **320/320** · manifest 284 files | Verification log |
+| LaTeX / anonymity | Overfull 0 · undefined 0 · `??` 0 · anonymity clean | Verification log |
+| Still external | ⏳ ρ>0 confirmation regime · independent human labels · powered reliance design | Honest limits |
+
+```mermaid
+flowchart LR
+    C["41 mismatched<br/>cross claims"] --> F["Coverage feasibility<br/>41/41 fit the 6-ID cap"]
+    T["77 claims<br/>tier rule"] --> O["Ordering baselines<br/>area 0.7332 vs 0.6918 best"]
+    T --> S["SQLite transfer<br/>27 explanations"]
+    S --> SR["12/13 caught<br/>12/14 clean passed"]
+    F --> AC["Appendix AC<br/>Tables 99-101"]
+    O --> AC
+    SR --> AC
+    AC --> B["Rebuild 100 pp.<br/>331 tests · 320/320"]
+```
+
+![Smallest sufficient citation set: 2 IDs for 11 claims, 3 IDs for 5, 4 IDs for 25 — all 41 within the six-ID cap](figures/r5_min_sufficient_set.svg)
+
+<sub>Figure R5.1 — the six-ID cap never forced a mismatch: every claim had a sufficient set of at most four IDs. Source: item 1 below.</sub>
+
+![Catch–workload area: tier ordering 0.7332, qualifier 0.6918, cross class 0.6778, predicate 0.6126, claim words 0.6015, characters 0.5830, random 0.5065, configuration mentions 0.5034, numeric tokens 0.3563](figures/r5_ordering_area.svg)
+
+<sub>Figure R5.2 — the tier ordering is not verbosity or numeric density: every one-feature ordering has a smaller area, and numeric density is worse than random. Source: item 2 below.</sub>
+
+![Misstatements caught at 21 flags: tier 21, qualifier 20.05, cross class 14.34, predicate 12.38, words 9.33, characters 9.00, random 8.73, configuration mentions 9.16, numeric 3.86](figures/r5_caught_at21.svg)
+
+<sub>Figure R5.3 — caught at the same 21-flag budget (exact expectations over tie-breaking). Source: item 2 below.</sub>
+
+![SQLite confusion matrix: 12 caught, 1 missed, 2 false flags, 12 clean passed](figures/r5_sqlite_confusion.svg)
+
+<sub>Figure R5.4 — the frozen tier-1 rule on the 27 SQLite explanation readings (no tuning on SQLite). Source: item 3 below.</sub>
+
+---
+
 **Baseline:** `9430aed` (98 pages, 767,868 bytes, SHA-256
 `1878f350a90342b7a16f2f98ffd7ca9a11cbf7bdee3ade2bb667c58825c122fa`, R4
 within-cross tiering + 2027-01-02 live reference audit).

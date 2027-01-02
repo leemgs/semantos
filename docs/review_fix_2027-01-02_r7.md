@@ -1,5 +1,64 @@
 # R7 pass (2027-01-02): optimal citation allocation, in-prompt refutation witnesses, cost-sensitive triage and cross-validated robustness
 
+<!-- at-a-glance -->
+> **What this page gives you:** the R7 pass — the minimum citation allocation that makes every cross claim sufficient (137 IDs), proof that every tier-1 universal claim had an uncited counterexample in its own prompt (21/21, cited 0/21), the cost ratios at which each review policy is optimal, and leave-one-out robustness across models, cue families, classes and SQLite readings.
+
+## At a glance
+
+| Item | Value | Source (section below) |
+|---|---|---|
+| Baseline → result | `718f36d` (101 pp.) → `paper/main.pdf` **103 pages** (byte-identical rebuild) | header |
+| Optimal allocation | **137 IDs** (mean 3.34), 96 rival IDs = 70.1% · saves 103 of 240 slots · minimum edits **94**, gap 0 on 41/41 | What was added #1 |
+| Knapsack frontier | 41 IDs → 17/41 · 100 → 31/41 · 137 → 41/41 sufficient | #1 |
+| Refutation witnesses | **21/21** tier-1 universal claims have an in-prompt counterexample; cited **0/21**; 0/4 rival citations refute | #2 |
+| Cost-optimal policy | any misstatement: tier 1 for 1 ≤ r ≤ 20/7 · tiers 1–2 for 20/7 ≤ r ≤ 9 · value error: tier 1 never optimal | #3 |
+| Review workload | catch 21/32 with **21** reviews (random 51, word length 39) | #3 |
+| Cross-validation | LOMO tier-1 misstated in **10/10** folds · area 0.7044–0.7524 · cue-family 3/3 · class 3/3 | #4 |
+| New appendix / tables | Appendix AE · Tables 105–108 | header |
+| Tests | ✅ 344 passed · `reproduce_paper.py` **332/332** · manifest 286 files | Verification log |
+| LaTeX / anonymity | Overfull 0 · undefined 0 · LaTeX Warning 0 · `??` 0 · anonymity clean | Verification log |
+| Model-level fragility | rival citations only from Gemini-3.1-Pro; tier-1 value errors only DeepSeek-V3.2 | Honest limits |
+| Still external | ⏳ pre-registered host/workload confirmation · paid non-author blind labels · powered reliance design | Honest limits |
+
+```mermaid
+flowchart LR
+    P["Same 40-run prompt<br/>10 runs per configuration"] --> A["Allocation optimizer<br/>137 IDs, 94 edits"]
+    P --> W["Refutation witnesses<br/>21/21 present, 0/21 cited"]
+    A --> Z["Zero-extra-cost lemma<br/>witness cover stays 137"]
+    W --> Z
+    K["77 verified claims"] --> C["Cost-sensitive triage<br/>break-even ratios"]
+    K --> R["Cross-validated robustness<br/>LOMO, cue family, class, SQLite"]
+    Z --> AE["Appendix AE<br/>Tables 105-108"]
+    C --> AE
+    R --> AE
+```
+
+![Citation slots: 240 observed, 137 minimum sufficient, 96 rival IDs within it, 94 minimum edits](figures/r7_allocation.svg)
+
+<sub>Figure R7.1 — a sufficient allocation is smaller than the observed one; the answers spent their slots on the chosen configuration. Source: item 1 below.</sub>
+
+![Knapsack frontier: 17, 31 and 41 sufficient claims at 41, 100 and 137 IDs](figures/r7_knapsack.svg)
+
+<sub>Figure R7.2 — exact 0-1 knapsack frontier of total citation budget vs sufficient claims. Source: item 1 below.</sub>
+
+![Refutation witnesses: 21/21 refutable, 0/21 cite the witness, 0 of 299 records carry a primary witness ID, 0/4 rival citations refute](figures/r7_witness_kpis.svg)
+
+<sub>Figure R7.3 — the counterexample was in the prompt every time and never cited. Source: item 2 below.</sub>
+
+![Cost-optimal policy regions over r for three endpoints](figures/r7_cost_regions.svg)
+
+<sub>Figure R7.4 — read across: as a missed misstatement becomes more costly relative to a review (r grows), the optimal policy widens. Grey = region the record does not state. Source: item 3 below.</sub>
+
+![Reviews needed: catch 21 of 32 with 21 (tier), 39 (word length), 51 (random); catch 28 of 32 with 41, 50, 68](figures/r7_review_budget.svg)
+
+<sub>Figure R7.5 — review workload for the same catch target. Source: item 3 (Workload) below.</sub>
+
+![Catch–workload area ranges: leave-one-model-out 0.7044–0.7524, cue family 0.7337–0.7365, class 0.6311–0.7290; full data 0.7332](figures/r7_area_robustness.svg)
+
+<sub>Figure R7.6 — cross-validated area ranges against the full-data value (dashed line, from R5). Source: item 4 below.</sub>
+
+---
+
 **Baseline:** `718f36dd577c24a3cacf4935a9d71fa174d6d29d` (R6 was 101 pages, 792,291 bytes, SHA-256
 `4734f808533db3eac236b23b4dfec0ae293fa787ad7c584e118d25e77cc95fec`).
 **Resulting artifact:** `paper/main.pdf` — **103 pages**, **807,197 bytes**,
