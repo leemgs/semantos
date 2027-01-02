@@ -2,25 +2,38 @@ SemantOS paper sources
 ======================
 NOTE (ACL 2027 / ARR submission): see ACL_SUBMISSION.md -- ARR requires all
 appendices inside the single paper PDF (no separate appendix PDF).
-paper/main.pdf (100 pages, 780,981 bytes) was rebuilt on 2027-01-02 with
+paper/main.pdf (101 pages, 792,291 bytes) was rebuilt on 2027-01-02 with
 Tectonic 0.15.0 from main.tex, which inputs the full 110-appendix.tex (all
-appendices A-AC); the body/Conclusion ends on page 8 (line 660) and
+appendices A-AD); the body/Conclusion ends on page 8 (line 660) and
 Limitations starts on page 9 (line 662) (Ethical considerations p.12,
 References from p.13, Appendix A from p.19, Appendix AA p.92, Appendix AB
-p.95, Appendix AC p.98; Tables 1-101 + V.1-V.2, Tables 99-101 on pp.99-100,
-Figure 4 p.98; SHA-256
-03609cf254c46015873082c98580484ce2c38cdd361e3c4e853fea795db68a41). The
-2027-01-02 R5 pass (docs/review_fix_2027-01-02_r5.md) adds Appendix AC
-(cited_subset_feasibility.py): coverage feasibility of the 41 mismatches (every
-prompt holds 10 runs of each configuration; a minimal sufficient set of 2-4 IDs
-fits the six-ID cap for 41/41; padding the existing list fits 0/41), triage
-ordering baselines (tier-order area 0.7332 vs 0.6015 for claim length and
-0.3563 for numeric tokens; 21/32 vs 9.33/32 and 3.86/32 at 21 flags) and the
-frozen tier-1 rule on the 27 SQLite explanations (12/13 misstated caught,
-12/14 clean passed; 6/6 table-keeping clean), Tables 99-101; cites Xing 2025
-(108/108 bibliography entries cited); Section 5.2 carries the feasibility and
-SQLite sentences; pytest 331 passed, reproduce_paper.py 320/320, data manifest
-284 files. The 2027-01-01 Round-4 within-cross tiering pass
+p.95, Appendix AC p.98, Appendix AD p.100; Tables 1-104 + V.1-V.2, Tables
+99-101 on pp.99-100 and Tables 102-104 on pp.100-101, Figure 4 p.98; SHA-256
+4734f808533db3eac236b23b4dfec0ae293fa787ad7c584e118d25e77cc95fec). The
+2027-01-02 R6 pass (docs/review_fix_2027-01-02_r6.md) adds Appendix AD
+(cited_subset_audit.py): citation-budget frontier (a four-ID cap already
+suffices for 41/41 claims; 94 swaps = 39.2% of 240 cited-ID slots against 4
+observed rival citations (1.7%); a random six-ID draw from the same 40 runs
+would have been sufficient for an expected 21.58/41); exact permutation
+inference (417 hypergeometric states; P(tier-1 all 21) = 3.23e-11;
+Cochran-Armitage exact p = 1.32e-11; area exact p = 1.49e-11; Holm and BH
+over the six tier tests reject all six); tie-breaking and label-flip
+robustness (tier order 21/32 under every tie-breaking; single-flip Fisher
+p <= 5.1e-5, area 0.7182-0.7491; minimum flips 3/7/13/15); and the
+definition-free value-error operating point (tier 1 catches 4/15 at PPV
+19.0%; tiers 1-2 11/15 at 26.8%), Tables 102-104; Section 5.2 gains one
+compact sentence; pytest 338 passed, reproduce_paper.py 326/326, data
+manifest 285 files. The 2027-01-02 R5 pass (docs/review_fix_2027-01-02_r5.md)
+adds Appendix AC (cited_subset_feasibility.py): coverage feasibility of the
+41 mismatches (every prompt holds 10 runs of each configuration; a minimal
+sufficient set of 2-4 IDs fits the six-ID cap for 41/41; padding the existing
+list fits 0/41), triage ordering baselines (tier-order area 0.7332 vs 0.6015
+for claim length and 0.3563 for numeric tokens; 21/32 vs 9.33/32 and 3.86/32
+at 21 flags) and the frozen tier-1 rule on the 27 SQLite explanations (12/13
+misstated caught, 12/14 clean passed; 6/6 table-keeping clean), Tables 99-101;
+cites Xing 2025 (108/108 bibliography entries cited); Section 5.2 carries the
+feasibility and SQLite sentences; pytest 331 passed, reproduce_paper.py
+320/320, data manifest 284 files. The 2027-01-01 Round-4 within-cross tiering pass
 (docs/review_fix_2027-01-01_r4.md) adds Appendix AB (cited_subset_tiers.py):
 tier 1 quantified rankings 21/21 misstated vs 7/20 other comparisons and 4/36
 non-cross, 21 flags catch 21/32 (1.00 flag per catch, no false flags),

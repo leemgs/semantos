@@ -2026,6 +2026,85 @@ def main():
                   '\\label{tab:sqlite-transfer}', '\\label{app:feasibility}'))
               and 'Xing2025EvidenceAttribution' in (PAPER/'015-background_related.tex').read_text())
 
+        # Appendix AD: citation-budget frontier, exact inference, tie-breaking
+        # and label-flip robustness, and the definition-free endpoint (no new
+        # label, call or observation).
+        import cited_subset_audit as _csa
+        ca6 = _csa.evaluate()
+        check('Cited-subset R6 audit JSON regenerates from committed files',
+              ca6 == json.loads((HERE/'results/model-audit-summary/cited-subset-audit.json').read_text()))
+        bf6 = ca6['budget_frontier']
+        check('Budget frontier: four-ID cap suffices 41/41 (3-ID 16, 2-ID 11); 94 swaps = 39.2% of 240 slots vs 4 observed rival citations (1.7%); random six-ID draw expected 21.58/41 sufficient',
+              (bf6['cap_feasibility'], bf6['required_swaps_total'],
+               bf6['required_rival_share_of_cited_slots'],
+               bf6['observed_rival_run_citations'],
+               bf6['observed_rival_share_of_cited_slots'],
+               bf6['coverage_definition_sensitivity'],
+               bf6['random_allocation_baseline']['expected_sufficient_claims']) ==
+              ({'2': 11, '3': 16, '4': 41, '5': 41, '6': 41}, 94,
+               [0.3917, 0.4017], 4, [0.0167, 0.0171],
+               {'n': 41, 'any_rival_run_cited': 2,
+                'at_least_half_of_compared_rivals_cited': 0,
+                'all_compared_rivals_cited': 0}, 21.58))
+        ex6 = ca6['exact_permutation_inference']
+        check('Exact inference: 417 hypergeometric states; P(tier-1 all 21)=3.23e-11; CA exact p=1.32e-11 (asymptotic 1.45e-10); area exact p=1.49e-11 (null 0.5065); Holm and BH reject all six tier tests',
+              (ex6['hypergeometric_state_space'],
+               ex6['hypergeom_p_tier1_all21'], ex6['ca_exact_p_two_sided'],
+               ex6['area_exact_p_ge_observed'], ex6['area_null_mean'],
+               ex6['tier_test_family']['m'],
+               len(ex6['tier_test_family']['holm_reject']),
+               len(ex6['tier_test_family']['bh_reject'])) ==
+              (417, 3.228e-11, 1.317e-11, 1.492e-11, 0.5065, 6, 6, 6))
+        tb6 = ca6['tiebreak_bounds']['orderings']
+        fp6 = ca6['label_flip_perturbation']
+        check('Tie-breaking and flips: tier order 21/32 under every tie-breaking; qualifier-only 20-21; word-length 8-12; single-flip envelope Fisher<=5.1e-5, area 0.7182-0.7491; min flips 3/7/13/15',
+              (tb6['tier_order']['worst_caught_at_21'],
+               tb6['tier_order']['best_caught_at_21'],
+               tb6['quant_only']['worst_caught_at_21'],
+               tb6['quant_only']['best_caught_at_21'],
+               tb6['word_count']['worst_caught_at_21'],
+               tb6['word_count']['best_caught_at_21'],
+               fp6['single_flip_envelope']['fisher_tier1_vs_tier2_max'],
+               fp6['single_flip_envelope']['area_normalized_min'],
+               fp6['single_flip_envelope']['area_normalized_max'],
+               fp6['min_flips_to_boundary']['area_below_second_best_0.6983']['min_flips'],
+               fp6['min_flips_to_boundary']['fisher_tier1_vs_tier2_p_gt_0.05']['min_flips'],
+               fp6['min_flips_to_boundary']['tier1_rate_le_tier2_rate']['min_flips'],
+               fp6['min_flips_to_boundary']['trend_exact_p_gt_0.05']['min_flips']) ==
+              (21, 21, 20, 21, 8, 12, 5.059e-05, 0.7182, 0.7491,
+               3, 7, 13, 15))
+        de6 = ca6['dual_endpoint_operating_points']['endpoints']
+        v16 = de6['value_error_only']['operating_points']['tier1_only']
+        v126 = de6['value_error_only']['operating_points']['tier1_tier2']
+        o16 = de6['overstatement_only']['operating_points']['tier1_only']
+        check('Dual endpoint: overstatement tier-1 sens 100%/spec 93.3%/PPV 81.0%; definition-free value error tier-1 TP4/FP17/FN11/TN45 (26.7%, PPV 19.0%), tiers 1-2 11/15 at PPV 26.8%; cues 7/6/4',
+              ((v16['tp'], v16['fp'], v16['fn'], v16['tn'],
+                v16['sensitivity'], v16['specificity'], v16['ppv'],
+                v126['tp'], v126['fp'], v126['ppv'],
+                o16['tp'], o16['fp'], o16['sensitivity'],
+                o16['specificity'], o16['ppv']),
+               ca6['dual_endpoint_operating_points']['tier1_overstatement_cues'],
+               ca6['dual_endpoint_operating_points']['tier1_wrong_value_claims']) ==
+              ((4, 17, 11, 45, 0.2667, 0.7258, 0.1905,
+                11, 30, 0.2683, 17, 4, 1.0, 0.9333, 0.8095),
+               {'consistently': 7, 'across_all': 6, 'significantly': 4},
+               {'n': 4, 'models': ['DeepSeek-V3.2']}))
+        body_r6 = (PAPER/'050-results.tex').read_text()
+        read6 = (PAPER/'110-appendix.tex').read_text()
+        check('Body and Appendix AD quote the budget frontier, exact inference, tie-breaking and the definition-free endpoint; Tables 102-104 present',
+              all(t in body_r6 for t in (
+                  'A four-ID cap already covers 41/41 claims',
+                  'a random six-ID draw would have been sufficient for 21.6/41',
+                  'definition-free value errors are caught 4/15 at tier~1 and 11/15 at tiers 1--2',
+                  'Appendix~\\ref{app:budget}'))
+              and all(t in read6 for t in (
+                  'Citation-Budget Frontier, Exact Inference and Robustness of the Triage Screen (Appendix AD)',
+                  '\\label{app:budget}', '\\label{tab:budget-frontier}',
+                  '\\label{tab:tiebreak-bounds}', '\\label{tab:dual-endpoint}',
+                  '0.701 / 0.566 / 0.442', '=3.2\\times10^{-11}$',
+                  '0.7182--0.7491', '4/15 (26.7\\%, CP 7.8--55.1)'))
+              and 'Tables~1--104' in (PAPER/'appendix_moved/guide.tex').read_text())
+
         if a.keep:
             if a.keep.exists():
                 shutil.rmtree(a.keep)

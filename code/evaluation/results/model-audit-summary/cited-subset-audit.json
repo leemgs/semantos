@@ -1,0 +1,647 @@
+{
+ "source": "results/model-audit-summary/cited-subset-support.json; cited-subset-feasibility.json; cited-subset-tiers.json; paper/{second,third,fourth}-annotator-labels.csv (frozen tier rule)",
+ "budget_frontier": {
+  "source": "results/model-audit-summary/cited-subset-feasibility.json (41 cross-claim rows; committed classes, records and labels only)",
+  "n_cross_claims": 41,
+  "cap": 6,
+  "cap_feasibility": {
+   "2": 11,
+   "3": 16,
+   "4": 41,
+   "5": 41,
+   "6": 41
+  },
+  "cap_feasibility_share": {
+   "2": 0.2683,
+   "3": 0.3902,
+   "4": 1.0,
+   "5": 1.0,
+   "6": 1.0
+  },
+  "minimal_sufficient_set_size_dist": {
+   "2": 11,
+   "3": 5,
+   "4": 25
+  },
+  "required_swaps_dist": {
+   "1": 11,
+   "2": 7,
+   "3": 23
+  },
+  "required_swaps_total": 94,
+  "required_swaps_mean": 2.2927,
+  "cited_id_slots_min": 234,
+  "cited_id_slots_max": 240,
+  "required_rival_share_of_cited_slots": [
+   0.3917,
+   0.4017
+  ],
+  "observed_rival_run_citations": 4,
+  "observed_rival_share_of_cited_slots": [
+   0.0167,
+   0.0171
+  ],
+  "rival_share_shortfall_factor": 23.5,
+  "coverage_definition_sensitivity": {
+   "n": 41,
+   "any_rival_run_cited": 2,
+   "at_least_half_of_compared_rivals_cited": 0,
+   "all_compared_rivals_cited": 0
+  },
+  "random_allocation_baseline": {
+   "draw_size": 6,
+   "pool_runs": 40,
+   "runs_per_configuration": 10,
+   "p_sufficient_by_minimal_set_size": {
+    "2": 0.7007,
+    "3": 0.5662,
+    "4": 0.4416
+   },
+   "expected_sufficient_claims": 21.58,
+   "expected_sufficient_share": 0.5263,
+   "observed_sufficient_claims": 0
+  },
+  "coverage_budget_lemma": "Given a prompt that holds at least one run of every compared configuration and a k-ID citation cap, a sufficient citation set (at least one run of every compared configuration: the chosen one plus each rival) exists iff k >= m, and any sufficient list of length k spends at least m-1 slots on rival configurations (rival share >= (m-1)/k); under one-sided citation the sufficient share is zero.  Observed: m = 2, 3, 4 for 11/5/25 claims, k = 6, required rival share 94/240 = 39.2%, observed 4/240 = 1.7%.",
+  "note": "All counts are recomputed from committed claim classes, verdicts and answer citation lists; no new label, call or observation. Sufficiency is the structural coverage definition of the paper (one cited run of every compared configuration); it does not say that citing a rival run would make a claim true."
+ },
+ "exact_permutation_inference": {
+  "source": "results/model-audit-summary/cited-subset-support.json (77 verified full-context labels) and cited-subset-tiers.json (between-tier tests)",
+  "tier_sizes": [
+   21,
+   20,
+   36
+  ],
+  "tier_misstated": [
+   21,
+   7,
+   4
+  ],
+  "total_misstated": 32,
+  "hypergeometric_state_space": 417,
+  "hypergeom_p_observed_state": 9.9e-13,
+  "hypergeom_p_tier1_all21": 3.228e-11,
+  "ca_statistic_observed": 81,
+  "ca_statistic_null_mean": 57.7662,
+  "ca_exact_p_two_sided": 1.317e-11,
+  "ca_exact_p_one_sided": 1.309e-11,
+  "ca_asymptotic_z": 6.411,
+  "ca_asymptotic_p_two_sided": 1.447e-10,
+  "area_observed": 0.7332,
+  "area_null_mean": 0.5065,
+  "area_exact_p_ge_observed": 1.492e-11,
+  "tier_test_family": {
+   "tests": {
+    "fisher_tier1_vs_tier3": 5.932e-12,
+    "fisher_tier1_vs_tier2": 4.4e-06,
+    "fisher_tier1_vs_rest": 3.228e-11,
+    "fisher_tier2_vs_tier3": 0.0415,
+    "ca_trend_exact_two_sided": 1.317e-11,
+    "area_exact_permutation": 1.492e-11
+   },
+   "m": 6,
+   "holm_adjusted": {
+    "fisher_tier1_vs_tier3": 0.0,
+    "ca_trend_exact_two_sided": 0.0,
+    "area_exact_permutation": 0.0,
+    "fisher_tier1_vs_rest": 0.0,
+    "fisher_tier1_vs_tier2": 9e-06,
+    "fisher_tier2_vs_tier3": 0.0415
+   },
+   "bh_adjusted": {
+    "fisher_tier2_vs_tier3": 0.0415,
+    "fisher_tier1_vs_tier2": 5e-06,
+    "fisher_tier1_vs_rest": 0.0,
+    "area_exact_permutation": 0.0,
+    "ca_trend_exact_two_sided": 0.0,
+    "fisher_tier1_vs_tier3": 0.0
+   },
+   "holm_reject": [
+    "area_exact_permutation",
+    "ca_trend_exact_two_sided",
+    "fisher_tier1_vs_rest",
+    "fisher_tier1_vs_tier2",
+    "fisher_tier1_vs_tier3",
+    "fisher_tier2_vs_tier3"
+   ],
+   "bh_reject": [
+    "area_exact_permutation",
+    "ca_trend_exact_two_sided",
+    "fisher_tier1_vs_rest",
+    "fisher_tier1_vs_tier2",
+    "fisher_tier1_vs_tier3",
+    "fisher_tier2_vs_tier3"
+   ]
+  },
+  "note": "Exact permutation null: the 32 misstated labels are placed uniformly over the 77 claims with the tier sizes (21, 20, 36) fixed (multivariate hypergeometric, 417 states).  The Cochran-Armitage statistic uses scores 3/2/1; two-sided p sums states at least as far from the null mean as the observed 81 (null mean 57.77).  The normalized area expectation reproduces the random-order baseline 0.5065.  Holm/BH apply to the six distinct tier-family tests (the four Fisher tests of Appendix AB plus the two exact tests here; the hypergeometric probability equals the tier-1-vs-rest Fisher p and is not counted twice)."
+ },
+ "tiebreak_bounds": {
+  "source": "results/model-audit-summary/cited-subset-support.json; same deterministic one-feature orderings as Appendix AC",
+  "orderings": {
+   "tier_order": {
+    "expected_caught_at_21": 21.0,
+    "worst_caught_at_21": 21,
+    "best_caught_at_21": 21,
+    "expected_area": 0.7332,
+    "worst_area": 0.6887,
+    "best_area": 0.7776
+   },
+   "rank_and_quant": {
+    "expected_caught_at_21": 21.0,
+    "worst_caught_at_21": 21,
+    "best_caught_at_21": 21,
+    "expected_area": 0.6983,
+    "worst_area": 0.5978,
+    "best_area": 0.7987
+   },
+   "quant_only": {
+    "expected_caught_at_21": 20.05,
+    "worst_caught_at_21": 20,
+    "best_caught_at_21": 21,
+    "expected_area": 0.6918,
+    "worst_area": 0.5893,
+    "best_area": 0.7942
+   },
+   "cross_class": {
+    "expected_caught_at_21": 14.34,
+    "worst_caught_at_21": 8,
+    "best_caught_at_21": 21,
+    "expected_area": 0.6778,
+    "worst_area": 0.5779,
+    "best_area": 0.7776
+   },
+   "rank_only": {
+    "expected_caught_at_21": 12.38,
+    "worst_caught_at_21": 5,
+    "best_caught_at_21": 21,
+    "expected_area": 0.6126,
+    "worst_area": 0.485,
+    "best_area": 0.7403
+   },
+   "word_count": {
+    "expected_caught_at_21": 9.33,
+    "worst_caught_at_21": 8,
+    "best_caught_at_21": 12,
+    "expected_area": 0.6015,
+    "worst_area": 0.554,
+    "best_area": 0.6489
+   },
+   "char_count": {
+    "expected_caught_at_21": 9.0,
+    "worst_caught_at_21": 9,
+    "best_caught_at_21": 9,
+    "expected_area": 0.583,
+    "worst_area": 0.5747,
+    "best_area": 0.5913
+   },
+   "config_names": {
+    "expected_caught_at_21": 9.16,
+    "worst_caught_at_21": 2,
+    "best_caught_at_21": 21,
+    "expected_area": 0.5034,
+    "worst_area": 0.3162,
+    "best_area": 0.6907
+   },
+   "numeric_tokens": {
+    "expected_caught_at_21": 3.86,
+    "worst_caught_at_21": 1,
+    "best_caught_at_21": 8,
+    "expected_area": 0.3563,
+    "worst_area": 0.3076,
+    "best_area": 0.405
+   },
+   "random_order": {
+    "expected_caught_at_21": 8.73,
+    "worst_caught_at_21": 0,
+    "best_caught_at_21": 21,
+    "expected_area": 0.5065,
+    "worst_area": 0.2143,
+    "best_area": 0.7987
+   }
+  },
+  "note": "expected_* is the uniform random tie-breaking expectation (identical to Appendix AC); worst/best bound the count and the area over every possible ordering inside an equal-score group (misstated claims last for the worst case, first for the best).  rank_and_quant is the binary predicate-and-qualifier member of the tier rule itself."
+ },
+ "label_flip_perturbation": {
+  "source": "results/model-audit-summary/cited-subset-support.json (77 verified labels; tier counts 21/7/4)",
+  "single_flip_types": [
+   {
+    "tier": 1,
+    "direction": "misstated->correct",
+    "flips": 21,
+    "counts": [
+     20,
+     7,
+     4
+    ],
+    "fisher_tier1_vs_tier2": 5.059e-05,
+    "area_normalized": 0.7287,
+    "trend_exact_two_sided": 1.774e-10
+   },
+   {
+    "tier": 2,
+    "direction": "misstated->correct",
+    "flips": 7,
+    "counts": [
+     21,
+     6,
+     4
+    ],
+    "fisher_tier1_vs_tier2": 1.1e-06,
+    "area_normalized": 0.7373,
+    "trend_exact_two_sided": 1.755e-11
+   },
+   {
+    "tier": 3,
+    "direction": "misstated->correct",
+    "flips": 4,
+    "counts": [
+     21,
+     7,
+     3
+    ],
+    "fisher_tier1_vs_tier2": 4.4e-06,
+    "area_normalized": 0.7491,
+    "trend_exact_two_sided": 1.373e-12
+   },
+   {
+    "tier": 2,
+    "direction": "correct->misstated",
+    "flips": 13,
+    "counts": [
+     21,
+     8,
+     4
+    ],
+    "fisher_tier1_vs_tier2": 1.595e-05,
+    "area_normalized": 0.7292,
+    "trend_exact_two_sided": 9.6e-12
+   },
+   {
+    "tier": 3,
+    "direction": "correct->misstated",
+    "flips": 32,
+    "counts": [
+     21,
+     7,
+     5
+    ],
+    "fisher_tier1_vs_tier2": 4.4e-06,
+    "area_normalized": 0.7182,
+    "trend_exact_two_sided": 1.059e-10
+   }
+  ],
+  "single_flip_envelope": {
+   "fisher_tier1_vs_tier2_max": 5.059e-05,
+   "trend_exact_two_sided_max": 1.774e-10,
+   "area_normalized_min": 0.7182,
+   "area_normalized_max": 0.7491,
+   "all_single_flips_keep_area_above_0.6983": true
+  },
+  "min_flips_to_boundary": {
+   "area_below_second_best_0.6983": {
+    "min_flips": 3,
+    "examples": [
+     [
+      21,
+      7,
+      7
+     ]
+    ]
+   },
+   "fisher_tier1_vs_tier2_p_gt_0.05": {
+    "min_flips": 7,
+    "examples": [
+     [
+      14,
+      7,
+      4
+     ],
+     [
+      15,
+      8,
+      4
+     ],
+     [
+      16,
+      9,
+      4
+     ]
+    ]
+   },
+   "tier1_rate_le_tier2_rate": {
+    "min_flips": 13,
+    "examples": [
+     [
+      21,
+      20,
+      4
+     ]
+    ]
+   },
+   "trend_exact_p_gt_0.05": {
+    "min_flips": 15,
+    "examples": [
+     [
+      6,
+      7,
+      4
+     ],
+     [
+      7,
+      7,
+      5
+     ],
+     [
+      8,
+      7,
+      6
+     ]
+    ]
+   }
+  },
+  "note": "A flip changes one verified claim label (misstated <-> not misstated).  A single flip can move a misstated claim to the correct class or the reverse in any tier; the minimum flip distance is searched over all count states (21 x 20 x 36).  The 0.6983 boundary is the expected area of the next-best ordering (predicate and qualifier, Appendix AC)."
+ },
+ "dual_endpoint_operating_points": {
+  "source": "results/model-audit-summary/cited-subset-support.json (77 verified full-context claims)",
+  "n_claims": 77,
+  "verdicts_by_tier": {
+   "tier1": {
+    "overstated": 17,
+    "wrong": 4
+   },
+   "tier2": {
+    "correct": 13,
+    "wrong": 7
+   },
+   "tier3": {
+    "correct": 32,
+    "wrong": 2,
+    "wrong attribution": 1,
+    "wrong unit": 1
+   }
+  },
+  "endpoints": {
+   "any_misstatement": {
+    "positives": 32,
+    "operating_points": {
+     "tier1_only": {
+      "tp": 21,
+      "fp": 0,
+      "fn": 11,
+      "tn": 45,
+      "flagged": 21,
+      "sensitivity": 0.6562,
+      "sensitivity_cp95": [
+       0.4681,
+       0.8143
+      ],
+      "specificity": 1.0,
+      "specificity_cp95": [
+       0.9213,
+       1.0
+      ],
+      "ppv": 1.0,
+      "ppv_cp95": [
+       0.8389,
+       1.0
+      ],
+      "npv": 0.8036,
+      "npv_cp95": [
+       0.6757,
+       0.8977
+      ]
+     },
+     "tier1_tier2": {
+      "tp": 28,
+      "fp": 13,
+      "fn": 4,
+      "tn": 32,
+      "flagged": 41,
+      "sensitivity": 0.875,
+      "sensitivity_cp95": [
+       0.7101,
+       0.9649
+      ],
+      "specificity": 0.7111,
+      "specificity_cp95": [
+       0.5569,
+       0.8363
+      ],
+      "ppv": 0.6829,
+      "ppv_cp95": [
+       0.5191,
+       0.8192
+      ],
+      "npv": 0.8889,
+      "npv_cp95": [
+       0.7394,
+       0.9689
+      ]
+     },
+     "all": {
+      "tp": 32,
+      "fp": 45,
+      "fn": 0,
+      "tn": 0,
+      "flagged": 77,
+      "sensitivity": 1.0,
+      "sensitivity_cp95": [
+       0.8911,
+       1.0
+      ],
+      "specificity": 0.0,
+      "specificity_cp95": [
+       0.0,
+       0.0787
+      ],
+      "ppv": 0.4156,
+      "ppv_cp95": [
+       0.3043,
+       0.5336
+      ],
+      "npv": null,
+      "npv_cp95": null
+     }
+    }
+   },
+   "overstatement_only": {
+    "positives": 17,
+    "operating_points": {
+     "tier1_only": {
+      "tp": 17,
+      "fp": 4,
+      "fn": 0,
+      "tn": 56,
+      "flagged": 21,
+      "sensitivity": 1.0,
+      "sensitivity_cp95": [
+       0.8049,
+       1.0
+      ],
+      "specificity": 0.9333,
+      "specificity_cp95": [
+       0.838,
+       0.9815
+      ],
+      "ppv": 0.8095,
+      "ppv_cp95": [
+       0.5809,
+       0.9455
+      ],
+      "npv": 1.0,
+      "npv_cp95": [
+       0.9362,
+       1.0
+      ]
+     },
+     "tier1_tier2": {
+      "tp": 17,
+      "fp": 24,
+      "fn": 0,
+      "tn": 36,
+      "flagged": 41,
+      "sensitivity": 1.0,
+      "sensitivity_cp95": [
+       0.8049,
+       1.0
+      ],
+      "specificity": 0.6,
+      "specificity_cp95": [
+       0.4654,
+       0.7244
+      ],
+      "ppv": 0.4146,
+      "ppv_cp95": [
+       0.2632,
+       0.5789
+      ],
+      "npv": 1.0,
+      "npv_cp95": [
+       0.9026,
+       1.0
+      ]
+     },
+     "all": {
+      "tp": 17,
+      "fp": 60,
+      "fn": 0,
+      "tn": 0,
+      "flagged": 77,
+      "sensitivity": 1.0,
+      "sensitivity_cp95": [
+       0.8049,
+       1.0
+      ],
+      "specificity": 0.0,
+      "specificity_cp95": [
+       0.0,
+       0.0596
+      ],
+      "ppv": 0.2208,
+      "ppv_cp95": [
+       0.1342,
+       0.3298
+      ],
+      "npv": null,
+      "npv_cp95": null
+     }
+    }
+   },
+   "value_error_only": {
+    "positives": 15,
+    "operating_points": {
+     "tier1_only": {
+      "tp": 4,
+      "fp": 17,
+      "fn": 11,
+      "tn": 45,
+      "flagged": 21,
+      "sensitivity": 0.2667,
+      "sensitivity_cp95": [
+       0.0779,
+       0.551
+      ],
+      "specificity": 0.7258,
+      "specificity_cp95": [
+       0.5977,
+       0.8315
+      ],
+      "ppv": 0.1905,
+      "ppv_cp95": [
+       0.0545,
+       0.4191
+      ],
+      "npv": 0.8036,
+      "npv_cp95": [
+       0.6757,
+       0.8977
+      ]
+     },
+     "tier1_tier2": {
+      "tp": 11,
+      "fp": 30,
+      "fn": 4,
+      "tn": 32,
+      "flagged": 41,
+      "sensitivity": 0.7333,
+      "sensitivity_cp95": [
+       0.449,
+       0.9221
+      ],
+      "specificity": 0.5161,
+      "specificity_cp95": [
+       0.3856,
+       0.645
+      ],
+      "ppv": 0.2683,
+      "ppv_cp95": [
+       0.1422,
+       0.4294
+      ],
+      "npv": 0.8889,
+      "npv_cp95": [
+       0.7394,
+       0.9689
+      ]
+     },
+     "all": {
+      "tp": 15,
+      "fp": 62,
+      "fn": 0,
+      "tn": 0,
+      "flagged": 77,
+      "sensitivity": 1.0,
+      "sensitivity_cp95": [
+       0.782,
+       1.0
+      ],
+      "specificity": 0.0,
+      "specificity_cp95": [
+       0.0,
+       0.0578
+      ],
+      "ppv": 0.1948,
+      "ppv_cp95": [
+       0.1133,
+       0.3009
+      ],
+      "npv": null,
+      "npv_cp95": null
+     }
+    }
+   }
+  },
+  "tier1_overstatement_cues": {
+   "consistently": 7,
+   "across_all": 6,
+   "significantly": 4
+  },
+  "tier1_wrong_value_claims": {
+   "n": 4,
+   "models": [
+    "DeepSeek-V3.2"
+   ]
+  },
+  "note": "The overstatement endpoint (17 positives, all in tier 1) is definition-laden: an overstatement is a quantifier outrunning the evidence.  The value-error endpoint (15 positives: wrong value, wrong unit or wrong attribution) contains no overstatement.  On that endpoint the tier-1 screen catches 4/15 (PPV 19.0%) and tiers 1+2 catch 11/15 at 53.2% of claims flagged.  Intervals are exact Clopper-Pearson 95%.  The three cue words split the 17 overstatements exactly (no claim carries two of them)."
+ },
+ "note": "R6 deterministic audit from committed files only; no new label, model call or observation."
+}
