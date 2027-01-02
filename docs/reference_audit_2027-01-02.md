@@ -1,5 +1,49 @@
 # Semantos reference audit — 2027-01-02 (live re-verification + claim-to-reference alignment)
 
+<!-- at-a-glance -->
+> **What this page gives you:** the 2027-01-02 live re-verification of all 108 entries **plus** the first claim-to-reference content alignment audit — one misattribution found and fixed, one loose group label tightened, with the rebuild and verification record.
+
+## At a glance
+
+| Item | Value | Source (section below) |
+|---|---|---|
+| Entries | **108** (no bib edit needed) | §1 |
+| Cited | 107 / 108 (`Xing2025EvidenceAttribution` uncited) | §1 |
+| Live-resolved and metadata-matched | ✅ **108 / 108** | §1, §3 |
+| Retracted · duplicates | ✅ 0 · 0/0/0/0 | §1 |
+| Claim-to-reference mismatches | 🔧 **1 genuine** (`Vasconcelos2023Overreliance`, 2 places) + 1 loose group label | §1, §4.2 |
+| Citation clusters confirmed accurate | ✅ 37 rows in §4.1 (산출) | §4.1 |
+| Rebuilt PDF | **98 pages** · layout identical to pre-audit | §1, §5 |
+| Tests / reproduction | ✅ 322 passed · 315 / 315 | §5 |
+| Author-decision notes | 3 | §6 |
+
+```mermaid
+pie showData
+    title 108 entries by verification route
+    "ACL Anthology" : 35
+    "arXiv API + abs" : 29
+    "Crossref DOI" : 27
+    "Landing pages / PDF" : 17
+```
+
+**Two-layer audit used in this pass**:
+
+```mermaid
+flowchart TD
+    B["108 bib entries"] --> L["Layer 1 - live metadata<br/>title, authors, year, pages, venue,<br/>retraction, duplicates, HTTP status"]
+    B --> C["Layer 2 - claim alignment<br/>each cite read in its sentence<br/>vs cited record's abstract"]
+    L --> R1["108/108 match<br/>no bib edit"]
+    C --> R2{"claim supported<br/>by the cited work?"}
+    R2 -- yes --> OK["Verified accurate<br/>section 4.1"]
+    R2 -- no --> FIX["Reword so each citation<br/>supports its own clause<br/>section 4.2"]
+    FIX --> BLD["Rebuild 98 pp.<br/>8-page body unchanged"]
+```
+
+> [!NOTE]
+> The complete 108-row verification table (§3) is folded below; every row is kept verbatim.
+
+---
+
 **Paper:** ACL 2027 / ARR #410, *Cited but Not Correct: Selective Grounding and Selector-Relative Value in Evidence-Grounded LLM Advice on a Single-Host Kernel Task* (internal project name *Semantos*).
 **Repository:** `leemgs/semantos`, branch `main`.
 **Audit base:** `a68f5eca0539120ee5d39597b313aff87c231556` (current `origin/main`, Round 4; newer than the brief's base `b7ef5f3`). **Result:** one follow-up commit on `main` (see §8).
@@ -64,6 +108,8 @@ Flags that are presentational only (documented previously and reconfirmed live):
 * **DOI resolver** — all 27 `doi.org` links redirect; 403s from ACM/SIAM/MIT-Press/TACL/Foundations pages are bot-blocking of the publisher page, not dead links (metadata verified through Crossref API, HTTP 200).
 
 ### Complete verification table (108 entries)
+
+<details><summary>Complete verification table — all 108 entries (click to expand)</summary>
 
 | # | Bib key | Verified against (live) | Result |
 |---:|---|---|---|
@@ -175,6 +221,8 @@ Flags that are presentational only (documented previously and reconfirmed live):
 | 106 | `Mallen2023Trust` | Crossref DOI `10.18653/v1/2023.acl-long.546` | exact |
 | 107 | `Rudin2019Interpretable` | Crossref DOI `10.1038/s42256-019-0048-x` | exact |
 | 108 | `Honovich2022TRUE` | Crossref DOI `10.18653/v1/2022.naacl-main.287` | exact |
+
+</details>
 
 ## 4. Claim-to-reference content alignment (deep audit)
 

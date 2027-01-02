@@ -1,5 +1,59 @@
 # Semantos #410 — novelty / positioning strengthening (2027-01-01)
 
+<!-- at-a-glance -->
+> **What this page gives you:** the 2027-01-01 novelty/positioning pass — six conceptual repositioning moves, the new quantifier–citation triage analysis, 16 verified related-work additions, the rewritten sections and the rebuild.
+
+## At a glance
+
+| Item | Value | Source (section below) |
+|---|---|---|
+| Base | `bab3734` (Overall 3.5 borderline mock review) | header |
+| Positioning moves | **6** | Positioning redesign |
+| New analysis | quantifier–citation mismatch triage over 77 claims | New analysis |
+| Triage sensitivity / specificity | **87.5%** (Wilson 71.9–95.0) / 71.1% | New analysis |
+| Related-work additions | **16** verified, all cited in text | Related work deepened |
+| Bibliography | 92 → **108** entries | Related work deepened |
+| Abstract | 199 words (≤ 200) | Text rewritten |
+| Rebuilt PDF | **97 pages** · Conclusion p.8 · Limitations p.9 | Build |
+
+```mermaid
+mindmap
+  root((Selective grounding))
+    Named failure mode
+      quantifier-citation mismatch
+      0/41 sufficient
+    Joint vs marginal evaluation
+      45/50, 50/50, 32/77
+    Selector-relative value
+      +3.9% under equal information
+    Informative missingness
+      inconclusive is not null
+    Gate as abstention router
+      decides 2/40
+    Assigned-decision rationalization
+      kept 59/59, cited 129/139
+```
+
+**Triage confusion counts on the 77 verified claims** (New analysis):
+
+| | Misstated | Not misstated |
+|---|---:|---:|
+| **Flagged** | TP 28 | FP 13 |
+| **Not flagged** | FN 4 | TN 32 |
+
+```mermaid
+xychart-beta
+    title "Triage screen operating point (%)"
+    x-axis [ "sensitivity", "specificity", "PPV", "NPV" ]
+    y-axis "Percent" 0 --> 100
+    bar [87.5, 71.1, 68.3, 88.9]
+```
+
+> [!NOTE]
+> The screen is prioritization, not a validated diagnostic: model-cluster bootstrap sensitivity is wide (64–100%), and it does not show rival citations would prevent errors.
+
+---
+
 **Base:** `leemgs/semantos` main `bab3734` (Overall 3.5 borderline mock review).
 **Request:** strengthen novelty, originality and approach 4–6x in intensity;
 deeper related-work analysis; forceful sentences without exaggeration.

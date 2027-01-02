@@ -1,5 +1,51 @@
 # Semantos reference audit — 2026-12-31 (live, 100% of references)
 
+<!-- at-a-glance -->
+> **What this page gives you:** the first full live verification of all 89 bibliography entries (2026-12-31) — sources used, the two corrections, the complete per-entry table, benign flags, published-version notes, sync and rebuild checks, plus the Round-4 addendum (89 → 92 entries).
+
+## At a glance
+
+| Item | Value | Source (section below) |
+|---|---|---|
+| Entries audited | **89** (57 `@inproceedings` · 22 `@misc` · 10 `@article`) | §1 |
+| Live-verified | ✅ **89 / 89 (100%)** | §1 |
+| Fabricated / retracted | ✅ 0 / 0 | §1 |
+| Corrections applied | 🔧 **2** (`Golovin2017Vizier` URL → DOI · `Shi2023Distracted` author) | §3 |
+| `\cite` ↔ bib sync | ✅ 89 ↔ 89; 0 undefined, 0 uncited, 0 duplicates | §1, §7 |
+| Published-version notes | ⚠️ 2 (author decision, unchanged) | §6 |
+| OpenAlex second pass | 83 exact title matches + 6 documentation pages not indexed | §2 |
+| Rebuilt PDF | 102 pages · Conclusion p.8 · Limitations p.9 | §1, §8 |
+| Addendum | +3 numerical-claim-verification references → **92** entries | Addendum |
+
+```mermaid
+pie showData
+    title 89 entries by bib type
+    "@inproceedings" : 57
+    "@misc" : 22
+    "@article" : 10
+```
+
+```mermaid
+xychart-beta
+    title "Primary verification source (entries, section 2)"
+    x-axis [ "ACL Anthology", "arXiv", "Crossref", "Official docs", "PMLR", "NeurIPS", "NVIDIA PDF" ]
+    y-axis "Entries" 0 --> 40
+    bar [34, 26, 13, 7, 4, 4, 1]
+```
+
+```mermaid
+flowchart LR
+    B["paper/reference-data.bib<br/>89 entries"] --> P["Live primary sources<br/>Anthology, Crossref, arXiv, PMLR,<br/>NeurIPS, official pages"]
+    P --> O["Independent OpenAlex pass<br/>83 exact + 6 docs pages"]
+    O --> C["2 corrections<br/>mirrored to appendix_moved copy"]
+    C --> R["Tectonic rebuild<br/>102 pages, anonymity clean"]
+```
+
+> [!NOTE]
+> The complete 89-row verification table (§4) is folded below to keep the page scannable; every row is kept verbatim.
+
+---
+
 **Paper**: ACL 2027 (ARR January 2027) anonymous submission, "Cited but Not Correct: Auditing Decisions, Citations and Claims in Evidence-Grounded LLM Advice on a Single-Host Kernel Task" (internal project name *Semantos*; the testbed is anonymized as `GroundKern` in the PDF).
 **Repository**: `leemgs/semantos`, branch `main` (pre-audit HEAD `bee84a019eda371bce37d0bc03f2b512338fa029`).
 **Bibliography audited**: `paper/reference-data.bib` (the only bibliography used by `paper/main.tex` via `\bibliography{reference-data}`).
@@ -61,6 +107,8 @@ No other change was made to the bibliography; no experimental number, claim, or 
 ## 4. Complete verification table (all 89 references)
 
 Every row was verified live on 2026-12-31. "verified (exact)" = title, authors, year, venue, pages/volume and DOI/URL all match the cited record (benign publisher-index formatting differences are listed in Section 5).
+
+<details><summary>Complete verification table — all 89 references (click to expand)</summary>
 
 | # | Bib key | Type | Venue / howpublished (year) | Verification source & ID | Link | Status |
 |---|---|---|---|---|---|---|
@@ -153,6 +201,8 @@ Every row was verified live on 2026-12-31. "verified (exact)" = title, authors, 
 | 87 | `Arunkumar2026ContentDetermination` | inproceedings | Proceedings of the 19th International Natural Language Generation Conference: Long Papers (2026) | ACL Anthology `2026.inlg-long.45` | https://aclanthology.org/2026.inlg-long.45/ | verified (exact) |
 | 88 | `KEXAONE2026` | misc | LG AI Research EXAONE API Platform docs (`Models`, K-EXAONE) (2026) | Official page (HTTP 200, citation_*/title meta) | https://docs.exaone.ai/en/docs/models | verified (exact) |
 | 89 | `Chuang2025SelfCite` | inproceedings | Proceedings of the 42nd International Conference on Machine Learning (2025) | PMLR `v267/chuang25a` + OpenAlex W4407590567 | https://proceedings.mlr.press/v267/chuang25a.html | verified (exact) |
+
+</details>
 
 
 ## 5. Flagged but left unchanged (benign / by design)

@@ -1,5 +1,54 @@
 # Semantos #410 — full mock-review fix pass (2026-12-31)
 
+<!-- at-a-glance -->
+> **What this page gives you:** the full mock-review fix pass of 2026-12-31 — layout and table-numbering fixes that cut the PDF from 103 to 95 pages, the W1–W5 text strengthening, the new 77-claim per-labeling table, desk-reject checks and what still needs the authors.
+
+## At a glance
+
+| Item | Value | Source (section below) |
+|---|---|---|
+| Rebuilt PDF | **95 pages** (was 103) · Conclusion p.8 · Limitations p.9 | header |
+| Sparse float pages | **10 → 1** | §0, §1 item 2 |
+| Table numbering | continuous 1–95 + V.1–V.2, 0 gaps | §0, §1 item 1 |
+| Tests | ✅ 301 passed (300 + 1 new) | §0 |
+| `reproduce_paper.py` | 289 pass · 17 pre-existing fails (same as base) | §0, §7 |
+| New full-context table | Table 64 — 77 claims under six labelings | §2 W3 |
+| Bibliography | 92 entries, unchanged | §1 item 8 |
+| Author-only items | 5 | §6 |
+
+```mermaid
+xychart-beta
+    title "Before and after this pass"
+    x-axis [ "PDF pages", "sparse float pages" ]
+    y-axis "Count" 0 --> 110
+    bar [103, 10]
+    line [95, 1]
+```
+
+*Bars = before, line = after (values from the header and §0).*
+
+**Full-context 77-claim misstatement counts under different labelings** (new Table 64, §2 W3):
+
+```mermaid
+xychart-beta
+    title "Misstated full-context claims (of 77) by labeling"
+    x-axis [ "verified", "annotator 1", "annotator 2", "annotator 3", "majority", "strictest" ]
+    y-axis "Claims" 0 --> 40
+    bar [32, 30, 30, 26, 27, 15]
+```
+
+| Area | Rows | Outcome mix (산출 from the status columns) |
+|---|---:|---|
+| §1 Formatting / layout | 8 | 🔧 6 fixed (incl. 10 → 1 and 1 partial) · ⏸️ 1 deferred · ✅ 1 verified |
+| §2 W1–W5 | 5 | 🔧 1 fixed · 💪 4 strengthened (new data author-only) |
+| §3 Questions | 5 | 🔧 2 fixed · 💪 2 text strengthened · ⏳ 1 author-only |
+| §4 Desk items | 8 | ✅ 6 verified · 📄 1 checklist synced · ⏳ 1 author-only |
+
+> [!NOTE]
+> No number, label, citation or outcome was invented; Table 64 is recomputed from committed labels by `claim_rate_cis.py --tex-full-context`.
+
+---
+
 **Paper:** ACL 2027 / ARR #410, *Cited but Not Correct: Auditing Decisions, Citations and Claims in Evidence-Grounded LLM Advice on a Single-Host Kernel Task* (internal project name *Semantos*; testbed anonymized as `GroundKern` in the PDF).
 **Repository:** `leemgs/semantos`, branch `main`.
 **Base commit:** `c33c4dfdddaf88fecb76f667eee467f8cdeaec8e` (Round 3 → Round 4 mock-review hardening).

@@ -1,5 +1,46 @@
 # Semantos #410 — ACL 2027 loop iteration 1 fix pass (2027-01-01)
 
+<!-- at-a-glance -->
+> **What this page gives you:** the loop iteration 1 fix pass (2027-01-01) — the new cited-subset support analysis, wording and typo fixes, the page-budget compressions, and the verification summary.
+
+## At a glance
+
+| Item | Value | Source (section below) |
+|---|---|---|
+| Base → result | `3470cca` → `paper/main.pdf` **95 pages** | header |
+| Changes made | **7** | §1 |
+| Tests | ✅ 301 passed (296 + 5 new) | §0 |
+| `reproduce_paper.py` | 289 of 306 pass (same 17 pre-existing fails) | §0 |
+| Data manifest | 280 files (one new JSON) | §0 |
+| Anonymity check | ✅ text, metadata and links clean | §0 |
+| Still external | 4 items (re-labeling, confirmatory replication, claim-support precision, theory) | §2 |
+
+**How the 77 full-context claims split, and how many cross-configuration claims have a sufficient cited set** (§1 item 2):
+
+```mermaid
+pie showData
+    title 77 full-context claims by class
+    "cross-configuration" : 41
+    "own-configuration" : 24
+    "training-table" : 12
+```
+
+| Measure | Value |
+|---|---|
+| Answers citing any rival run | 4 / 50 |
+| Cross-configuration claims with a cited set covering every compared configuration | **0 / 41** |
+| Training-table claims whose answer cites the table item | 11 / 12 |
+
+```mermaid
+flowchart LR
+    R["Independent review<br/>of 3470cca"] --> C["7 changes<br/>typos, W3 analysis, W1 wording,<br/>App. AA title, page budget, docs"]
+    C --> B["Tectonic rebuild<br/>95 pages"]
+    B --> V{"Conclusion ends p.8?"}
+    V -- yes --> OK["Verified: pytest 301,<br/>anonymity clean"]
+```
+
+---
+
 **Paper:** ACL 2027 / ARR #410, *Cited but Not Correct: Auditing Decisions, Citations and Claims in Evidence-Grounded LLM Advice on a Single-Host Kernel Task* (internal project name *Semantos*; testbed anonymized as `GroundKern` in the PDF).
 **Repository:** `leemgs/semantos`, branch `main`.
 **Base commit:** `3470ccaa6915ee17d98c5a71f1c37c5343ed48fc` (2027-01-01 00:30 +0900, 95-page rebuild).

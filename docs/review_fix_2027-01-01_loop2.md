@@ -1,5 +1,49 @@
 # Semantos #410 — ACL 2027 loop iteration 2 fix pass (2027-01-01)
 
+<!-- at-a-glance -->
+> **What this page gives you:** the loop iteration 2 fix pass (2027-01-01) — the mock-review scores of `d4921dd`, the three analyses/edits that answer W1, W3 and W4, what could not be done, and the honest ceiling.
+
+## At a glance
+
+| Item | Value | Source (section below) |
+|---|---|---|
+| Mock review of `d4921dd` | Soundness 3.5 · Excitement 3.0 · Overall 3.0 (Findings) · Confidence 4 · Reproducibility 4 | Mock review |
+| Desk-reject issues | ✅ none | Mock review |
+| Weaknesses listed | 6 (W1–W6) | Mock review |
+| Changes in this pass | 4 (W3 analysis · W1/Q3 sensitivity · W4 gate operating point · page budget) | Changes |
+| PDF rebuild | ❌ not performed (Tectonic bundle HTTP 403, no TeX Live) | Not done |
+| Re-review after pass | Soundness 3.5 · Excitement 3.5 · Overall **3.5 at most** | Not done / honest ceiling |
+
+**Cited-subset class vs. misstatement** (W3, verified labels; from Changes item 1):
+
+```mermaid
+xychart-beta
+    title "Misstated share by claim class (%)"
+    x-axis [ "cross-configuration (28/41)", "own-value or table (4/36)" ]
+    y-axis "Misstated (%)" 0 --> 100
+    bar [68.3, 11.1]
+```
+
+| Labeling | Cross-configuration | Own-value / table |
+|---|---:|---:|
+| Verified | 28/41 (68.3%) | 4/36 (11.1%) |
+| Blind majority | 23/41 | 4/36 |
+| Strictest | 11/41 | 4/36 |
+
+```mermaid
+xychart-beta
+    title "ARR scores: mock review (bars) vs re-review ceiling (line)"
+    x-axis [ "Soundness", "Excitement", "Overall" ]
+    y-axis "Score" 0 --> 5
+    bar [3.5, 3.0, 3.0]
+    line [3.5, 3.5, 3.5]
+```
+
+> [!WARNING]
+> `paper/main.pdf` on main stays the `d4921dd` 95-page build after this pass and is stale relative to the pushed `.tex`; rebuild and check the p.8/p.9 boundary before any portal replacement.
+
+---
+
 **Base:** `leemgs/semantos` main `d4921dd` (95-page PDF; loop iteration 1→2
 already applied: cited-subset sufficiency O.3, table numbering restored,
 full-context 77-claim label-boundary table).

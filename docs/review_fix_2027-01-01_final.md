@@ -1,5 +1,49 @@
 # Semantos #410 — ACL 2027 final audit pass (2027-01-01, R31)
 
+<!-- at-a-glance -->
+> **What this page gives you:** the R31 final audit pass (2027-01-01) — the strict audit of `acca54f`, the two fixable findings, the six changes (triage baselines, second statement set, multiplicity scope, live reference audit), verification and the Round-2 re-review.
+
+## At a glance
+
+| Item | Value | Source (section below) |
+|---|---|---|
+| Strict audit of `acca54f` | Soundness 3.5 · Excitement 3.5 · Overall 3.5 · Confidence 4 · Reproducibility 4 | §1 |
+| Fixable findings acted on | 2 | §1 |
+| Changes made | 6 | §2 |
+| Tests | ✅ 306 → **312 passed** | §2 item 5, §3 |
+| `reproduce_paper.py` | 306 → **311 / 311** | §2 item 5, §3 |
+| Reference audit | ✅ 108/108 matched, 0 retracted, 0 corrections | §2 item 6 |
+| Rebuilt PDF | **97 pages** · Conclusion p.8 · Limitations p.9 | §3 |
+| `aclpubcheck` | ✅ All Clear | §3 |
+| Re-review | unchanged — Overall 3.5; 4.0 blocked on new data | §4 |
+
+**Burden: flags per caught misstatement** (§2 item 1; lower is better):
+
+```mermaid
+xychart-beta
+    title "Flags per caught misstatement"
+    x-axis [ "triage screen (41 flags, 28 catches)", "check all 77" ]
+    y-axis "Flags per catch" 0 --> 3
+    bar [1.46, 2.41]
+```
+
+| Baseline on the verified 77 | Result |
+|---|---|
+| Flag all | TP 32 · FP 45 · sensitivity 100% · specificity 0% |
+| Random flagging at 41/77 | expected 17.04 of 32 caught (53.25%) |
+| Screen on 21 unlisted statements | sensitivity 100% · specificity 40.0% |
+| Pooled 98 statements | sensitivity 89.5% · specificity 63.3% · PPV 60.7% · NPV 90.5% |
+
+```mermaid
+flowchart LR
+    A["Round 1<br/>strict audit"] --> F["2 findings<br/>no baseline, over-claiming scope"]
+    F --> C["6 changes<br/>recomputed from committed files"]
+    C --> V["Verify<br/>pytest 312, reproduce 311/311"]
+    V --> R2["Round 2 re-review<br/>scores unchanged"]
+```
+
+---
+
 **Paper:** ACL 2027 / ARR #410, *Cited but Not Correct: Selective Grounding and
 Selector-Relative Value in Evidence-Grounded LLM Advice on a Single-Host Kernel
 Task* (internal project name *Semantos*; testbed anonymized as `GroundKern`).

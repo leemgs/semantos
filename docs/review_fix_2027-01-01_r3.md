@@ -1,5 +1,44 @@
 # Semantos #410 — ACL 2027 Round-3 readability / main-body self-containment pass (2027-01-01)
 
+<!-- at-a-glance -->
+> **What this page gives you:** the Round-3 readability / main-body self-containment pass (2027-01-01) — five changes that move already-verified numbers into the abstract and §5.2/§5.6, the $0 analyses that were inspected but not promoted, and the verification record.
+
+## At a glance
+
+| Item | Value | Source (section below) |
+|---|---|---|
+| Base | `69e7a7b` (97-page PDF) | header |
+| Changes | **5** (abstract · §5.2 triage · §5.6 multiplicity · prose tightening · metadata sync) | §1 |
+| New numbers | none — all committed in Round 2 | header |
+| Extra analyses inspected, not promoted | 3 (hosted-only triage, per-model confusion, keyword baseline) | §2 |
+| Tests | ✅ 312 passed | §3 |
+| `reproduce_paper.py` | ✅ 311 / 311 | §3 |
+| Rebuilt PDF | **97 pages** · Conclusion p.8 · Limitations p.9 | §3 |
+| `aclpubcheck` | ✅ All Clear | §3 |
+| Review status | Soundness 3.5 · Excitement 3.5 · Overall 3.5 — unchanged | §4 |
+
+**Re-cuts inspected in §2 but not promoted** (post-hoc, no new information; the keyword baseline is worse than the citation-subset class split):
+
+```mermaid
+xychart-beta
+    title "Inspected re-cuts: sensitivity and specificity (%)"
+    x-axis [ "keyword baseline sens.", "keyword baseline spec.", "hosted-only triage sens.", "hosted-only triage spec." ]
+    y-axis "Percent" 0 --> 100
+    bar [71.9, 55.6, 92.0, 70.5]
+```
+
+```mermaid
+flowchart LR
+    V["Verified in Round 2<br/>cited-subset-triage.json"] --> A["Abstract<br/>1.46 vs 2.41 flags per catch"]
+    V --> S2["Section 5.2<br/>baselines + 21-statement check"]
+    V --> S6["Section 5.6<br/>p values descriptive, unadjusted"]
+    A --> P["Prose tightened<br/>8-page body kept"]
+    S2 --> P
+    S6 --> P
+```
+
+---
+
 **Paper:** ACL 2027 / ARR #410, *Cited but Not Correct: Selective Grounding and
 Selector-Relative Value in Evidence-Grounded LLM Advice on a Single-Host Kernel
 Task* (internal project name *Semantos*; testbed anonymized as `GroundKern`).

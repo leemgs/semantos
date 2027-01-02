@@ -1,5 +1,43 @@
 # Semantos reference audit — 2027-01-01 (live, 108/108 entries)
 
+<!-- at-a-glance -->
+> **What this page gives you:** the 2027-01-01 live re-check of all 108 bibliography entries, with per-entry evidence for the 16 entries added that day and notes on presentation-only differences.
+
+## At a glance
+
+| Item | Value | Source (section below) |
+|---|---|---|
+| Entries | **108** (92 + 16 added on 2027-01-01) | §1 |
+| Live-resolved and title-matched | ✅ **108 / 108 (100%)** | §1 |
+| Fabricated / nonexistent / retracted / duplicate | ✅ 0 | §1 |
+| Corrections needed | ✅ 0 | §1, §5 |
+| New entries verified individually | 16 | §3 |
+| Presentation-only notes | 6 bullets | §4 |
+
+```mermaid
+pie showData
+    title 108 entries by verification route
+    "ACL Anthology .bib" : 35
+    "arXiv abs page" : 29
+    "Crossref by DOI" : 27
+    "Official pages / PDF" : 17
+```
+
+```mermaid
+flowchart LR
+    B["reference-data.bib<br/>108 entries"] --> I["Identifier from<br/>note refurl"]
+    I --> D["doi.org: Crossref"]
+    I --> X["arXiv: abs meta + OpenAlex"]
+    I --> A["Anthology: .bib"]
+    I --> O["Other: HTTP fetch"]
+    D --> M["Title / first author / year match<br/>retraction + duplicate scan"]
+    X --> M
+    A --> M
+    O --> M
+```
+
+---
+
 **Paper:** ACL 2027 / ARR #410, *Cited but Not Correct: Selective Grounding and
 Selector-Relative Value in Evidence-Grounded LLM Advice on a Single-Host Kernel
 Task* (internal project name *Semantos*).

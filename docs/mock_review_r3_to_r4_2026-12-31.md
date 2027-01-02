@@ -1,5 +1,47 @@
 # Semantos #410 — Round-3 mock review → Round-4 hardening pass (2026-12-31)
 
+<!-- at-a-glance -->
+> **What this page gives you:** the item-by-item Round-3 → Round-4 status (2026-12-31) — what was fixed, strengthened, maintained or left to the authors for each weakness, desk-reject check and question, the exact files changed, and the verification log.
+
+## At a glance
+
+| Item | Value | Source (section below) |
+|---|---|---|
+| Rebuilt PDF | **103 pages** · Conclusion p.8 · Limitations p.9 | header, §1 |
+| Tests | ✅ 295 passed | header, §5 |
+| Abstract | 185 words (≤ 200) | §2 W6, §5 |
+| Bibliography | 89 → **92** entries (3 live-verified additions) | §2 Desk g |
+| Items tracked in §2 | **20** (W1–W6, Desk a–i, comments, new finding, Q1–Q4, repo hygiene) | §2 |
+| Still author-only | 5 actions (dual-submission check, re-labeling, text-evidence study, ρ>0 task, annotator compensation) | §4 |
+
+**Status of the 20 tracked items** (primary status of each row in §2; 산출):
+
+```mermaid
+pie showData
+    title Round-4 status of 20 tracked items
+    "Fixed" : 6
+    "Maintained" : 6
+    "Strengthened" : 3
+    "Author-only" : 3
+    "Verified" : 2
+```
+
+```mermaid
+flowchart LR
+    R3["Round-3 mock review<br/>W1-W6, Desk a-i, Q1-Q4"] --> T{"Fixable from<br/>the repository?"}
+    T -- "defect" --> F["Fixed"]
+    T -- "framing only" --> S["Strengthened<br/>with existing evidence"]
+    T -- "already done" --> M["Maintained"]
+    T -- "needs new data<br/>or portal" --> A["Author-only<br/>nothing fabricated"]
+    F --> B["Rebuild 103 pp.<br/>pytest 295 passed"]
+    S --> B
+```
+
+> [!IMPORTANT]
+> Author-only items are the real blockers: the AAAI-27 dual-submission confirmation, independent non-author re-labeling, a blind human-labeled text-evidence study and a ρ>0 / reliance redesign (§4).
+
+---
+
 **Paper:** ACL 2027 / ARR #410, *Cited but Not Correct: Auditing Decisions, Citations and Claims in Evidence-Grounded LLM Advice on a Single-Host Kernel Task* (internal project name *Semantos*; testbed anonymized as `GroundKern` in the PDF).
 **Repository:** `leemgs/semantos`, branch `main`.
 **Base commit:** `32033c2addae9c4879d720b800107b40cd852a52` (2026-12-31, reference audit).

@@ -1,5 +1,53 @@
 # Round-4 pass (2027-01-01): within-cross tiering of the triage screen
 
+<!-- at-a-glance -->
+> **What this page gives you:** the Round-4 pass (2027-01-01) — a post-hoc within-cross tiering of the triage screen, its graded operating point and sensitivity variants, the new Appendix AB, and the honest limits.
+
+## At a glance
+
+| Item | Value | Source (section below) |
+|---|---|---|
+| Base → result | `b7ef5f3` (97 pp.) → **98 pages** | header |
+| New labels / model calls | ❌ none (deterministic recomputation) | header |
+| Changes | **7** | What was added |
+| Tier 1 precision | **21/21** misstated (100%, CP 83.9–100) | What was added #1 |
+| Tier 1 alone | 21 flags catch 21/32 · **1.00 flag per catch** | What was added #2 |
+| New appendix content | Appendix AB · Tables 97–98 · Figure 4 | What was added #5 |
+| Tests | ✅ **322 passed** (10 new) | Verification log |
+| `reproduce_paper.py` | ✅ 315 / 315 | Verification log |
+| Honest limits listed | 6 | Honest limits |
+
+**Misstated share by tier** (verified labels, What was added #1):
+
+```mermaid
+xychart-beta
+    title "Misstated share by tier (%)"
+    x-axis [ "tier 1 (21/21)", "tier 2 (7/20)", "tier 3 (4/36)" ]
+    y-axis "Misstated (%)" 0 --> 100
+    bar [100, 35.0, 11.1]
+```
+
+**Workload vs. catch** (What was added #2): more flags catch more, at a rising cost per catch.
+
+| Flag set | Flags | Misstatements caught (of 32) | Flags per catch |
+|---|---:|---:|---:|
+| Tier 1 only | 21 | 21 | 1.00 |
+| Tier 1 + 2 | 41 | 28 | 1.46 |
+| All 77 | 77 | 32 | 2.41 |
+
+```mermaid
+flowchart TD
+    C["41 cross-configuration claims"] --> R{"comparative predicate AND<br/>universal/regularity/significance qualifier?"}
+    R -- yes --> T1["Tier 1<br/>quantified ranking, 21"]
+    R -- no --> T2["Tier 2<br/>other cross claims, 20"]
+    N["36 non-cross claims"] --> T3["Tier 3, 36"]
+```
+
+> [!WARNING]
+> The tier rule is exploratory and post-hoc; tier-1 precision is partly definitional, and under the strictest rung tier 1 (4/21) falls below tier 2 (7/20).
+
+---
+
 **Baseline:** `b7ef5f3` (97 pages; Round-3 readability pass).
 **Resulting artifact:** `paper/main.pdf` — **98 pages**, 767,946 bytes, SHA-256
 `0ba95f9689cf9353b4811c66b7472fde546c145d8db8650abb645a0ec498056b`,
