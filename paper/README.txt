@@ -2,15 +2,34 @@ SemantOS paper sources
 ======================
 NOTE (ACL 2027 / ARR submission): see ACL_SUBMISSION.md -- ARR requires all
 appendices inside the single paper PDF (no separate appendix PDF).
-paper/main.pdf (101 pages, 792,291 bytes) was rebuilt on 2027-01-02 with
+paper/main.pdf (103 pages, 807,197 bytes) was rebuilt on 2027-01-02 with
 Tectonic 0.15.0 from main.tex, which inputs the full 110-appendix.tex (all
-appendices A-AD); the body/Conclusion ends on page 8 (line 660) and
-Limitations starts on page 9 (line 662) (Ethical considerations p.12,
+appendices A-AE); the body/Conclusion ends on page 8 (line 663) and
+Limitations starts on page 9 (line 664) (Ethical considerations p.12,
 References from p.13, Appendix A from p.19, Appendix AA p.92, Appendix AB
-p.95, Appendix AC p.98, Appendix AD p.100; Tables 1-104 + V.1-V.2, Tables
-99-101 on pp.99-100 and Tables 102-104 on p.101, Figure 4 p.98; SHA-256
-4734f808533db3eac236b23b4dfec0ae293fa787ad7c584e118d25e77cc95fec). The
-2027-01-02 R6 pass (docs/review_fix_2027-01-02_r6.md) adds Appendix AD
+p.95, Appendix AC p.98, Appendix AD p.100, Appendix AE p.101; Tables 1-108
++ V.1-V.2, Tables 99-101 on pp.99-100, Tables 102-104 on p.101 and Tables
+105-108 on pp.102-103, Figure 4 p.98; SHA-256
+34b99fa12254a331c8f2e25227571c8deeb0c0a9162df8c1c30ce031d3078113). The
+2027-01-02 R7 pass (docs/review_fix_2027-01-02_r7.md) adds Appendix AE
+(cited_subset_r7.py): optimal citation allocation (minimum sufficient
+allocation 137 IDs, mean 3.34; 96 rival IDs = 70.1%; minimum-edit theorem
+94 edits with zero optimality gap on 41/41; exact knapsack frontier
+41/100/137 IDs -> 17/31/41 claims; random six-ID draw expected 21.58
+sufficient, 14.85 missing rival configurations, 6.13 witness captures);
+in-prompt refutation witnesses (21/21 tier-1 universal claims have a
+contradicting prompt run; 0/21 cited; 0 primary witness IDs in all 299
+records; four observed rival citations in blocks 4 and 7 refuting 0;
+zero-extra-cost witness covering stays 137 IDs); cost-sensitive triage
+(break-evens any 1, 20/7, 9; overstatement 21/17; value error 41/11 and 9
+with tier 1 never optimal; auto-pass risk 11/56 and 4/36 with CP bounds;
+marginal yield 7/20 = 35.0%; catch-21 review budgets 21 vs 51 random / 39
+word length); cross-validation (LOMO 10/10 tier-1 all misstated, Fisher <=
+8.16e-4, trend <= 1.77e-8, area 0.7044-0.7524; cue-family 3/3; class 3/3;
+SQLite leave-one-out); Tables 105-108; Section 5.2 clause on 137 IDs and
+0/21 witness capture; Xing 2025 sentence expanded; pytest 344 passed,
+reproduce_paper.py 332/332, data manifest 286 files. The 2027-01-02 R6
+pass (docs/review_fix_2027-01-02_r6.md) added Appendix AD
 (cited_subset_audit.py): citation-budget frontier (a four-ID cap already
 suffices for 41/41 claims; 94 swaps = 39.2% of 240 cited-ID slots against 4
 observed rival citations (1.7%); a random six-ID draw from the same 40 runs

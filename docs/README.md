@@ -6,10 +6,10 @@
 
 | Item | Value | Source |
 |---|---|---|
-| Records | **13** markdown files (8 review-fix passes · 1 mock-review status · 1 novelty pass · 3 reference audits) (산출) | file list below |
+| Records | **14** markdown files (9 review-fix passes · 1 mock-review status · 1 novelty pass · 3 reference audits) (산출) | file list below |
 | Period covered | **2026-12-31 → 2027-01-02** | file names |
-| Latest PDF | **101 pages** · Conclusion p.8 · Limitations p.9 | [`review_fix_2027-01-02_r6.md`](review_fix_2027-01-02_r6.md) |
-| Latest tests | ✅ 338 passed · `reproduce_paper.py` 326 / 326 | [`review_fix_2027-01-02_r6.md`](review_fix_2027-01-02_r6.md) |
+| Latest PDF | **103 pages** · Conclusion p.8 · Limitations p.9 | [`review_fix_2027-01-02_r7.md`](review_fix_2027-01-02_r7.md) |
+| Latest tests | ✅ 344 passed · `reproduce_paper.py` 332 / 332 | [`review_fix_2027-01-02_r7.md`](review_fix_2027-01-02_r7.md) |
 | Bibliography | **108** entries, 108/108 live-verified, 0 retracted | [`reference_audit_2027-01-02.md`](reference_audit_2027-01-02.md) |
 | Latest review status | Soundness 3.5 · Excitement 3.5 · Overall 3.5 (borderline conference) | [`review_fix_2027-01-01_r3.md`](review_fix_2027-01-01_r3.md) |
 | Stated blocker to 4.0 | new confirmatory evidence (ρ>0 regime, independent human gate labels, powered reliance design) | [`review_fix_2027-01-01_r4.md`](review_fix_2027-01-01_r4.md) |
@@ -37,6 +37,7 @@ flowchart TD
         RA3["reference_audit_2027-01-02<br/>claim-to-reference alignment"]
         RA3 --> R5["review_fix_2027-01-02_r5<br/>coverage feasibility, SQLite transfer, 100 pp."]
         R5 --> R6["review_fix_2027-01-02_r6<br/>budget, exact inference, robustness, 101 pp."]
+        R6 --> R7["review_fix_2027-01-02_r7<br/>allocation, witnesses, triage, cross-validation, 103 pp."]
     end
     RF0 --> L1
     R4 --> RA3
@@ -63,7 +64,7 @@ timeline
     title Review and audit rounds
     2026-12-31 : Reference audit, 89 entries : Round 3 to Round 4 hardening : Full mock-review fix pass
     2027-01-01 : Loop iteration 1 : Loop iteration 2 : Novelty strengthening : R31 final audit + reference audit 108 : Round 3 readability : Round 4 within-cross tiering
-    2027-01-02 : Reference audit + claim alignment : R5 coverage feasibility + SQLite transfer : R6 budget frontier + exact inference + robustness
+    2027-01-02 : Reference audit + claim alignment : R5 coverage feasibility + SQLite transfer : R6 budget frontier + exact inference + robustness : R7 allocation + refutation witnesses + cost triage + cross-validation
 ```
 
 **PDF, tests and bibliography per round** (values stated in each record; "—" = not stated or not rebuilt):
@@ -82,21 +83,22 @@ timeline
 | Reference audit 01-02 | 98 | 322 | 108 | [`reference_audit_2027-01-02.md`](reference_audit_2027-01-02.md) |
 | R5 feasibility + SQLite | 100 | 331 | 108 | [`review_fix_2027-01-02_r5.md`](review_fix_2027-01-02_r5.md) |
 | R6 budget + exact inference | 101 | 338 | 108 | [`review_fix_2027-01-02_r6.md`](review_fix_2027-01-02_r6.md) |
+| R7 allocation + witnesses + triage | 103 | 344 | 108 | [`review_fix_2027-01-02_r7.md`](review_fix_2027-01-02_r7.md) |
 
 ```mermaid
 xychart-beta
     title "main.pdf pages per rebuilt round"
-    x-axis [ "ref 12-31", "R3 to R4", "fix 12-31", "loop 1", "novelty", "R31", "R3", "R4", "ref 01-02", "R5", "R6" ]
+    x-axis [ "ref 12-31", "R3 to R4", "fix 12-31", "loop 1", "novelty", "R31", "R3", "R4", "ref 01-02", "R5", "R6", "R7" ]
     y-axis "Pages" 90 --> 105
-    bar [102, 103, 95, 95, 97, 97, 97, 98, 98, 100, 101]
+    bar [102, 103, 95, 95, 97, 97, 97, 98, 98, 100, 101, 103]
 ```
 
 ```mermaid
 xychart-beta
     title "pytest passed per round"
-    x-axis [ "R3 to R4", "fix 12-31", "loop 1", "novelty", "R31", "R3", "R4", "ref 01-02", "R5", "R6" ]
+    x-axis [ "R3 to R4", "fix 12-31", "loop 1", "novelty", "R31", "R3", "R4", "ref 01-02", "R5", "R6", "R7" ]
     y-axis "Tests passed" 280 --> 345
-    bar [295, 301, 301, 301, 312, 312, 322, 322, 331, 338]
+    bar [295, 301, 301, 301, 312, 312, 322, 322, 331, 338, 344]
 ```
 
 ## Document catalog
@@ -115,11 +117,12 @@ xychart-beta
 | [`review_fix_2027-01-01_r4.md`](review_fix_2027-01-01_r4.md) | Within-cross tiering (tier 1 21/21), Appendix AB, Tables 97–98, Figure 4 | 2027-01-01 | you need the latest analysis |
 | [`reference_audit_2027-01-02.md`](reference_audit_2027-01-02.md) | 108/108 live + claim-to-reference alignment; 1 misattribution fixed | 2027-01-02 | you need the latest bibliography state |
 | [`review_fix_2027-01-02_r5.md`](review_fix_2027-01-02_r5.md) | Coverage feasibility of the 41 mismatches, triage ordering baselines, SQLite transfer check; Appendix AC, Tables 99–101 | 2027-01-02 | you need the R5 analysis |
-| [`review_fix_2027-01-02_r6.md`](review_fix_2027-01-02_r6.md) | Citation-budget frontier, exact permutation inference + multiplicity, tie-breaking / label-flip robustness, definition-free operating point; Appendix AD, Tables 102–104 | 2027-01-02 | you need the latest analysis |
+| [`review_fix_2027-01-02_r6.md`](review_fix_2027-01-02_r6.md) | Citation-budget frontier, exact permutation inference + multiplicity, tie-breaking / label-flip robustness, definition-free operating point; Appendix AD, Tables 102–104 | 2027-01-02 | you need the R6 analysis |
+| [`review_fix_2027-01-02_r7.md`](review_fix_2027-01-02_r7.md) | Optimal citation allocation + minimum-edit theorem, in-prompt refutation witnesses (0/21 cited), cost-sensitive triage break-evens, leave-one-model/cue-family/class-out robustness; Appendix AE, Tables 105–108 | 2027-01-02 | you need the latest analysis |
 
 ## Where to start
 
-1. **Latest state in 2 minutes** → the *At a glance* blocks of [`review_fix_2027-01-02_r6.md`](review_fix_2027-01-02_r6.md) and [`reference_audit_2027-01-02.md`](reference_audit_2027-01-02.md).
+1. **Latest state in 2 minutes** → the *At a glance* blocks of [`review_fix_2027-01-02_r7.md`](review_fix_2027-01-02_r7.md) and [`reference_audit_2027-01-02.md`](reference_audit_2027-01-02.md).
 2. **Review history** → [`mock_review_r3_to_r4_2026-12-31.md`](mock_review_r3_to_r4_2026-12-31.md) → [`review_fix_2026-12-31.md`](review_fix_2026-12-31.md) → the 2027-01-01 passes in the structure-map order.
 3. **Citations** → read the three reference audits in date order; the 2027-01-02 one adds the claim-alignment layer.
 4. **What still needs the authors** → the *author-only* / *honest ceiling* sections (for example §4 of the Round 3 → 4 record and §6 of the 2026-12-31 fix pass).

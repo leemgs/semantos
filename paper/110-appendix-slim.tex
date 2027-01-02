@@ -1,5 +1,5 @@
 \appendix
-\noindent\emph{Appendix letters and table numbers.} Appendix letters and table numbers follow the full-length appendix (Tables~1--104 and V.1--V.2), so every ``App.~$X$'' and ``Table~$k$'' citation in the paper keeps its number. The appendices kept in this PDF are listed in Table~G1; the appendices not printed here, with all of their tables, are stored verbatim in the folder \texttt{appendix\_moved/} of the anonymous supplementary ZIP and compiled there as \texttt{appendix\_moved/appendix\_moved.pdf} under the same letters and table numbers (Table~G2).
+\noindent\emph{Appendix letters and table numbers.} Appendix letters and table numbers follow the full-length appendix (Tables~1--108 and V.1--V.2), so every ``App.~$X$'' and ``Table~$k$'' citation in the paper keeps its number. The appendices kept in this PDF are listed in Table~G1; the appendices not printed here, with all of their tables, are stored verbatim in the folder \texttt{appendix\_moved/} of the anonymous supplementary ZIP and compiled there as \texttt{appendix\_moved/appendix\_moved.pdf} under the same letters and table numbers (Table~G2).
 
 \section*{Appendix Guide: this PDF and the supplementary archive}
 
@@ -33,6 +33,7 @@ AA & Cross-Domain Generalization Probe of the Deterministic Gate & Cross-domain 
 AB & Within-Cross Tiering of the Triage Screen & Within-cross tiering (quantified rankings vs.\ other cross claims vs.\ non-cross); rule and class sensitivity; workload--catch curve. \\
 AC & Coverage Feasibility and a Database-Domain Probe of the Triage Rule & Coverage feasibility of the 41 mismatches (prompt runs, six-ID cap, padding vs.\ reallocation); triage ordering baselines; SQLite transfer check. \\
 AD & Citation-Budget Frontier, Exact Inference and Robustness of the Triage Screen & Citation-budget frontier and allocation accounting; exact permutation inference and multiplicity; tie-breaking and label-flip robustness; definition-free (value-error) operating point. \\
+AE & Optimal Citation Allocation, Refutation Witnesses, Cost-Sensitive Triage and Cross-Validation & Minimum-budget sufficient allocation and exact edit theorem (137 IDs; 94 edits; zero gap), selector comparison and knapsack frontier; in-prompt refutation witnesses (21/21 present, 0/21 cited); cost-sensitive triage break-evens and Clopper--Pearson auto-pass risk; leave-one-model/cue-family/class-out and SQLite leave-one-out robustness. \\
 \bottomrule
 \end{tabularx}
 \end{table*}
@@ -1151,6 +1152,106 @@ Overstatement & T1 & 17 & 4 & 0 & 56 & 100.0 (80.5--100) & 93.3 (83.8--98.2) & 8
 \midrule
 Value error & T1 & 4 & 17 & 11 & 45 & 26.7 (7.8--55.1) & 72.6 (59.8--83.1) & 19.0 (5.5--41.9) \\
 (15) & T1--2 & 11 & 30 & 4 & 32 & 73.3 (44.9--92.2) & 51.6 (38.6--64.5) & 26.8 (14.2--42.9) \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\section*{Optimal Citation Allocation, Refutation Witnesses, Cost-Sensitive Triage and Cross-Validation (Appendix AE)}
+\makeatletter\phantomsection\def\@currentlabel{AE}\label{app:r7}\makeatother
+
+\paragraph{Question.}
+Appendix~\ref{app:budget} showed that the six-ID cap does not bind and that a sufficient list requires a reallocation of citations. This appendix asks (i) what the minimum-cost sufficient allocation is and whether a simple selector attains it, (ii) whether the prompt itself contained a run that refutes the claim and whether any answer cited it, (iii) when a triage screen is worth its review cost, and (iv) whether the findings survive leaving out a model, a cue family or a claim class. \texttt{cited\_subset\_r7.py} computes everything from committed files only (no new label, call or observation).
+
+\paragraph{The minimum sufficient allocation costs 137 IDs; the observed 240-slot lists miss 94 rival configurations.}
+A sufficient list needs one cited run of the chosen configuration and one of each compared rival ($m=2,3,4$ for 11/5/25 claims): the minimum-cardinality allocation spends 137 IDs (mean 3.34 per claim), 96 of them rival IDs (70.1\% of its slots), saving 103 of the 240 observed slots (42.9\%). The minimum-edit theorem: with the cap $K\ge m$, a prompt run for every compared configuration and the chosen configuration already cited, the minimum number of single-slot edits (replacement of a citation that is not the sole representative of a required configuration, or appending when the list is shorter than $K$) is exactly $u=(m-1)-c$ missing rival configurations ($c$ distinct rivals already cited), because one edit adds at most one new rival configuration and keeping one chosen run while replacing for the $u$ missing rivals attains $u$. On the 41 claims the lower bound and the greedy repair are both 94 (zero optimality gap on 41/41). An exact 0-1 knapsack over the per-claim minimum costs gives the budget--coverage frontier (Table~\ref{tab:r7-allocation}): 41 IDs suffice for 17/41 claims, 100 IDs for 31/41 (all 28 misstated claims), and 137 IDs for 41/41. Selector baselines separate coverage from relevance: the first six retrieval IDs in prompt order already cover all four configurations (41/41 sufficient, 0 witness), a uniform random six-ID draw would be sufficient for 21.58/41 claims with 14.85 missing rival configurations and 6.13 witness captures in expectation, while the observed allocation is 0/41 at 94 missing configurations (6.3 times the random edit distance).
+
+\begin{table}[!htbp]
+\centering\scriptsize\setlength{\tabcolsep}{2.2pt}
+\caption{Minimum-budget citation allocation and selector comparison for the 41 cross-configuration claims (committed files only; \texttt{cited\_subset\_r7.py}). A sufficient list has one cited run of the chosen configuration and of every compared rival ($m$ configurations); witness capture is over the 21 tier-1 claims of Table~\ref{tab:r7-witness}. (A) Selector comparison; edits are the minimum single-slot edits to make the observed list sufficient (the theorem gives $u=m-1-c$). (B) Exact 0-1 knapsack frontier over the 41 minimum costs; the misstated row counts misstated cross claims among those made sufficient.}
+\label{tab:r7-allocation}
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\multicolumn{5}{@{}l}{\textit{(A) Selector comparison (41 cross-configuration claims)}} \\
+\midrule
+Selector & IDs & Sufficient & Witness & Edits \\
+\midrule
+Observed models & 234--240 & 0/41 & 0/21 & 94 \\
+Majority configuration (six chosen runs) & 246 & 0/41 & 0/21 & 96 \\
+Recency (first six retrieval IDs) & 246 & 41/41 & 0/21 & 0 \\
+Random six-ID draw (expected) & 246 & 21.58/41 & 6.13/21 & 14.85 \\
+Greedy repair of observed & 234--240 & 41/41 & 21/21 & 94 \\
+Optimal witness-aware selector & 137 & 41/41 & 21/21 & -- \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{(B) Exact budget--coverage frontier (minimum sufficient allocation: 137 IDs, mean 3.34)}} \\
+\midrule
+Budget (IDs) & 41 & 100 & 137 & 240 \\
+Max sufficient claims (of 41) & 17 & 31 & 41 & 41 \\
+Misstated claims sufficient (of 28) & 14 & 28 & 28 & 28 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\paragraph{The prompt contained the refutation; no answer cited it.}
+Every full prompt carries the same 40 retrieval runs (10 per configuration, blocks 0--9). For the 21 tier-1 universal claims the prompt literally contains a run that contradicts the claim (Table~\ref{tab:r7-witness}): 19 claims assert the chosen configuration is lowest, and the chosen configuration is lowest in only 8/10 paired blocks---blocks 6 (109.519 vs.\ 97.457 us) and 8 (87.387 vs.\ 85.033 us) are counterexample blocks; one claim puts both \texttt{s1000000} configurations above 800 us and \texttt{retrieval-3-8-s1000000\_aall} is 748.404 us; one puts the stated maximum 183.217 below every rival run and six \texttt{s50000\_aone} runs are below it. Every tier-1 claim has at least one in-prompt witness; its strongest single witness is \texttt{retrieval-3-8-s50000\_aone} (20 claims) or \texttt{retrieval-3-8-s1000000\_aall} (1). No observed answer captures it: 0/21 claims cite any of their own witness runs, none of the three primary witness IDs occurs in all 299 committed records, and the four observed rival-run citations (two Gemini-3.1-Pro claims) are in blocks 4 and 7, where the chosen configuration still wins in that block (93.049 vs.\ 170.306; 82.488 vs.\ 89.789), so 0/4 refute. Because every witness run belongs to a compared rival configuration, a minimum-length sufficient list can carry it at zero extra citation cost: the minimum witness-covering allocation is still 137 IDs, covering 21/21 witnesses.
+
+\begin{table}[!htbp]
+\centering\scriptsize\setlength{\tabcolsep}{2.2pt}
+\caption{In-prompt refutation witnesses for the 21 tier-1 universal claims and observed capture (\texttt{cited\_subset\_r7.py}). Witness runs are committed prompt runs that contradict the claim itself; the strongest witness is the lowest-p95 witness run. All 299 committed records were scanned for the three primary witness IDs (0 occurrences). The four observed rival citations are two Gemini-3.1-Pro claims citing blocks 4 and 7, both blocks where the chosen configuration still wins.}
+\label{tab:r7-witness}
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Witness kind (claims) & Witness runs & Strongest (p95, us) & Captured \\
+\midrule
+Chosen lowest in every block (19) & 2 (blocks 6, 8) & \texttt{retrieval-3-8-s50000\_aone} (85.033) & 0/19 \\
+Above 800 us threshold (1) & 1 (block 8) & \texttt{retrieval-3-8-s1000000\_aall} (748.404) & 0/1 \\
+Stated max below rival runs (1) & 6 & \texttt{retrieval-3-8-s50000\_aone} (85.033) & 0/1 \\
+\midrule
+Total (21 tier-1 claims) & 21/21 have $\ge$1 & 2 IDs cover 21/21 & 0/21 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\paragraph{When triage is worth its review cost.}
+With cost $r\cdot\mathrm{FN}+\mathrm{flagged}$ ($r=c_{\mathrm{FN}}/c_{\mathrm{R}}$: cost of a missed misstatement over cost of one review), the optimal cut among none, tier~1, tiers 1--2 and all has exact break-even ratios on the 77 verified claims (Table~\ref{tab:r7-cost}). For any misstatement: none for $r\le1$, tier~1 for $1\le r\le20/7$, tiers 1--2 for $20/7\le r\le9$, all for $r\ge9$. For overstatements only, tier~1 is optimal for $r\ge21/17$ and dominates all (zero false negatives); tiers 1--2 and all are never optimal. On the definition-free value-error endpoint tier~1 is \emph{never} cost-optimal: none for $r\le41/11$, tiers 1--2 for $41/11\le r\le9$, all for $r\ge9$. Tier order dominates every one-feature ordering in expected catch for review budgets 1--51 and catches 21/32 with 21 reviews (random order needs 51, word length 39); to catch 28/32 it needs 41 reviews against 68 (random) and 50 (word length). Auto-pass misstatement risk is 11/56 (19.6\%, CP 10.2--32.4) at tier~1 and 4/36 (11.1\%, CP 3.1--26.1) at tiers 1--2; the extra 20 flags over tier~1 catch 7 more misstatements (35.0\%, CP 15.4--59.2). No non-trivial cut gives a $\le20\%$ auto-pass risk guarantee at 95\% or 90\% one-sided confidence; tiers 1--2 cross 20\% only at 80\% one-sided confidence (17.97\%).
+
+\begin{table}[!htbp]
+\centering\scriptsize\setlength{\tabcolsep}{2.2pt}
+\caption{Cost-sensitive triage on the 77 verified claims (\texttt{cited\_subset\_r7.py}). Cost is $r\cdot\mathrm{FN}+\mathrm{flagged}$, $r=c_{\mathrm{FN}}/c_{\mathrm{R}}$; break-evens delimit the cost-optimal cut. Auto-pass risk is the misstatement rate among unflagged claims with exact Clopper--Pearson 95\% intervals. Workload: tier order catches 21/32 with 21 reviews (random 51, word length 39) and 28/32 with 41 (random 68, word length 50).}
+\label{tab:r7-cost}
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{@{}lcll@{}}
+\toprule
+Endpoint (positives) & Break-evens $r$ & Optimal cut & Auto-pass risk (CP 95\%) \\
+\midrule
+Any misstatement (32) & $1$, $20/7$, $9$ & none; T1; T1--2; all & 11/56: 19.6\% (10.2--32.4); 4/36: 11.1\% (3.1--26.1) \\
+Overstatement (17) & $21/17$ & none; T1 (T1 dominates) & 0/56 (0--6.4) \\
+Value error (15) & $41/11$, $9$ & none; T1--2; all (T1 never) & 11/56; 4/36 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\paragraph{Cross-validation and model-level fragility.}
+Leaving out one model at a time (10 folds), one overstatement cue family (3 folds: ``consistently'' 7 overstated claims, ``across all'' 6, ``significantly'' 4) or one claim class (3 folds) keeps every tier-1 claim misstated (rate 1.00 in every fold) and the tier evidence significant (Table~\ref{tab:r7-robust}): Fisher tier-1 vs.\ tier-2 $p\le8.16\times10^{-4}$ (leave-one-model-out), exact trend $p\le1.77\times10^{-8}$, area 0.7044--0.7524; cue-family folds $p\le4.38\times10^{-4}$; class folds $p\le4.4\times10^{-6}$. The allocation finding is model-dependent in one honest way: the only four observed rival citations come from two Gemini-3.1-Pro claims, so dropping that model leaves zero rival citations (the shortfall becomes total), and all four tier-1 value errors are DeepSeek-V3.2, so dropping it leaves 0/11 value errors caught at tier~1 (sensitivity range 0.0--0.40 across folds). The leave-one-out of the 27 SQLite readings stays at sensitivity 91.7--100\%, specificity 84.6--92.3\% and PPV 84.6--92.3\%. Every number is a deterministic recomputation from committed files; no new evidence is created, and the coverage and cost results remain structural statements about the committed data.
+
+\begin{table}[!htbp]
+\centering\scriptsize\setlength{\tabcolsep}{2.2pt}
+\caption{Cross-validated robustness of the tier evidence and allocation accounting (\texttt{cited\_subset\_r7.py}). Exact permutation $p$ values are recomputed per fold from the fold-specific tier sizes and misstated counts. Leave-one-model-out ranges: missing rival configurations 65--91, observed rival citations 0 or 4, value-error tier-1 sensitivity 0.0--0.40. Areas across class folds are not comparable because dropping a class changes the tier composition (0.6311--0.7290). SQLite leave-one-out is over the four outcome cells of the committed 27-explanation count table (base 92.3\%/85.7\%/85.7\%).}
+\label{tab:r7-robust}
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{@{}lrrrrl@{}}
+\toprule
+Fold family (folds) & T1 all mis. & Fisher max & Trend max & Area range & Note \\
+\midrule
+One-model-out (10) & 10/10 & $8.16\times10^{-4}$ & $1.77\times10^{-8}$ & 0.7044--0.7524 & values above \\
+One-cue-family-out (3) & 3/3 & $4.38\times10^{-4}$ & $9.83\times10^{-8}$ & 0.7337--0.7365 & dropped 4--10 \\
+One-class-out (3) & 3/3 & $4.4\times10^{-6}$ & $4.4\times10^{-6}$ & 0.6311--0.7290 & 2--3 tiers \\
+SQLite leave-one-out (27) & -- & -- & -- & sens 91.7--100 & spec/PPV 84.6--92.3 \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}

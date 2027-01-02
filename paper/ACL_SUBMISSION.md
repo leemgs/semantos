@@ -1,20 +1,22 @@
-# ACL 2027 / ARR submission notes — single-PDF build (rebuilt 2027-01-02 after the R6 budget-frontier / exact-inference / robustness pass; see `docs/review_fix_2027-01-02_r6.md`; prior pass `docs/review_fix_2027-01-02_r5.md`)
+# ACL 2027 / ARR submission notes — single-PDF build (rebuilt 2027-01-02 after the R7 allocation / refutation-witness / cost-sensitive-triage / cross-validation pass; see `docs/review_fix_2027-01-02_r7.md`; prior pass `docs/review_fix_2027-01-02_r6.md`; earlier `docs/review_fix_2027-01-02_r5.md`)
 
 ## Current submission artifact
 
 - `paper/main.pdf` is the **single submission PDF** required by ARR: it contains
   the main text (pp. 1–8; Conclusion ends on p. 8), Limitations (starts p. 9),
   Ethical considerations (p. 12; Use of AI assistants on pp. 12–13) before
-  References (start p. 13), then **all appendices A–AD** (Appendix A starts p. 19
+  References (start p. 13), then **all appendices A–AE** (Appendix A starts p. 19
   in the same PDF; Appendix AA, the cross-domain probe, is on p. 92; Appendix AB,
   the within-cross tiering, is on p. 95; Appendix AC, coverage feasibility and
   the SQLite transfer check, starts p. 98 with Tables 99–101 on pp. 99–100;
   Appendix AD, the citation-budget frontier, exact permutation inference,
   tie-breaking / label-flip robustness and the definition-free operating point,
-  starts p. 100 with Tables 102–104 on p. 101).
-  Total: **101 pages** (100 at `acd266b`; 98 at `9430aed`; 97 before the Round-4 pass; 95 at `d4921dd`; 103 before the float re-flow).
+  starts p. 100 with Tables 102–104 on p. 101; Appendix AE, optimal citation
+  allocation, refutation witnesses, cost-sensitive triage and cross-validation,
+  starts p. 101 with Tables 105–108 on pp. 102–103).
+  Total: **103 pages** (101 at `718f36d`; 100 at `acd266b`; 98 at `9430aed`; 97 before the Round-4 pass; 95 at `d4921dd`).
 - `paper/main.tex` already inputs the full `paper/110-appendix.tex` (all
-  appendices A–AD); it does **not** use `110-appendix-slim.tex`. The earlier
+  appendices A–AE); it does **not** use `110-appendix-slim.tex`. The earlier
   split (`paper/appendix_moved/appendix_moved.pdf`, 52 pp.) is legacy
   review-convenience output and must **not** be submitted separately — its
   content is already in `main.pdf`.
@@ -29,9 +31,25 @@
   ```
 
   `TECTONIC=/workspace/.tools/tectonic make tectonic` runs the same build.
-- Rebuilt `paper/main.pdf`: **101 pages, 792,291 bytes, SHA-256
-  `4734f808533db3eac236b23b4dfec0ae293fa787ad7c584e118d25e77cc95fec`**
-  (creationDate `D:20270102092320-00'00'`, UTC; built from `acd266b` + the
+- Rebuilt `paper/main.pdf`: **103 pages, 807,197 bytes, SHA-256
+  `34b99fa12254a331c8f2e25227571c8deeb0c0a9162df8c1c30ce031d3078113`**
+  (creationDate `D:20270102112646-00'00'`, UTC; built from `718f36d` + the
+  2027-01-02 R7 pass (Appendix AE: optimal citation allocation — minimum
+  sufficient allocation 137 IDs (mean 3.34; 96 rival IDs = 70.1% of its
+  slots), minimum-edit theorem 94 edits with zero gap on 41/41, exact
+  knapsack frontier 41/100/137 -> 17/31/41, random draw expected 21.58
+  sufficient / 14.85 missing / 6.13 witness; in-prompt refutation witnesses
+  — 21/21 tier-1 universal claims have a contradicting prompt run, 0/21
+  cited, 0 primary witness IDs in 299 records, four observed rival citations
+  in blocks 4 and 7 refuting 0, zero-extra-cost witness covering stays 137
+  IDs; cost-sensitive triage — break-evens any 1, 20/7, 9; overstatement
+  21/17; value error 41/11 and 9 with tier 1 never optimal; auto-pass risk
+  11/56 and 4/36 with CP bounds; marginal yield 7/20 = 35.0%; catch-21 review
+  budgets 21 vs 51 random / 39 word length; cross-validation — LOMO 10/10
+  tier-1 all misstated, Fisher <= 8.16e-4, trend <= 1.77e-8, area
+  0.7044–0.7524; cue-family 3/3; class 3/3; SQLite LOO; Tables 105–108);
+  §5.2 clause on 137 IDs and 0/21 witness capture; Xing 2025 sentence
+  expanded; `docs/review_fix_2027-01-02_r7.md`) over the
   2027-01-02 R6 pass (Appendix AD: citation-budget frontier — four-ID cap
   suffices for 41/41, 94 swaps = 39.2% of 240 cited-ID slots against 4
   observed rival citations (1.7%), random six-ID draw expected sufficient for
@@ -40,20 +58,20 @@
   area $p=1.49\times10^{-11}$, Holm/BH reject all six tier tests;
   tie-breaking and label-flip robustness — tier order 21/32 under every
   tie-breaking, min flips 3/7/13/15; definition-free value-error endpoint
-  — tier 1 catches 4/15 at PPV 19.0%, tiers 1–2 11/15; Tables 102–104); §5.2
-  gains one compact sentence; `docs/review_fix_2027-01-02_r6.md`) over the
+  — tier 1 catches 4/15 at PPV 19.0%, tiers 1–2 11/15; Tables 102–104;
+  `docs/review_fix_2027-01-02_r6.md`) over the
   2027-01-02 R5 pass (Appendix AC, Tables 99–101), the 2027-01-02 live
   reference audit (`4906716`; 108/108 entries re-verified live, one
   misattribution fixed) and the 2027-01-01 Round-4 within-cross tiering pass
   (Appendix AB, Tables 97–98, Figure 4) over the earlier 2027-01-01 Round-3
   readability pass, final audit pass and first round-1 review repair.
-- **Page-count note:** the Tectonic build is now 101 pages, Conclusion ends p. 8
-  (line 660), Limitations starts p. 9 (line 662), and Tables are continuous
-  1–104 plus V.1–V.2 (Table 20 restored).
+- **Page-count note:** the Tectonic build is now 103 pages, Conclusion ends p. 8
+  (line 663), Limitations starts p. 9 (line 664), and Tables are continuous
+  1–108 plus V.1–V.2 (Table 20 restored).
 
 ## What this rebuild contains
 
-- **Single PDF with all appendices A–AD** (no separate appendix PDF needed).
+- **Single PDF with all appendices A–AE** (no separate appendix PDF needed).
 - **F1 provenance correction (2026-12-30)**: the completed 60-item variant blind
   sheet `paper/annotation-variant-blind/variant-blind-60-completed.csv` was
   filled by an AI assistant (Claude, claude.ai chat, 2026-12-20), not a human
@@ -132,20 +150,20 @@
 
 | Check | Result |
 |---|---|
-| Total pages | 101 |
+| Total pages | 103 |
 | Body page limit | Conclusion ends p. 8; Limitations starts p. 9 |
 | References | start p. 13; Appendix A starts p. 19 in the same PDF |
-| Appendices | A–Z numbered, AA (cross-domain probe), AB (within-cross tiering), AC (coverage feasibility / SQLite transfer) and AD (budget frontier / exact inference / robustness) present (Appendix A p. 19, AA p. 92, AB p. 95, AC p. 98, AD p. 100); all inputs of `110-appendix.tex` |
+| Appendices | A–Z numbered, AA (cross-domain probe), AB (within-cross tiering), AC (coverage feasibility / SQLite transfer), AD (budget frontier / exact inference / robustness) and AE (optimal allocation / refutation witnesses / cost-sensitive triage / cross-validation) present (Appendix A p. 19, AA p. 92, AB p. 95, AC p. 98, AD p. 100, AE p. 101); all inputs of `110-appendix.tex` |
 | Broken references | 0 (`??` count 0; 0 "undefined" in `main.log`) |
 | Overfull boxes | 0 in `main.log` |
-| Table numbering | continuous 1–104 + V.1–V.2 in page order; Table 20 restored (`tab:reasoning-audit`, p. 31); Table 64 = full-context 77-claim label-boundary table (p. 70); Table 97 = within-cross tiering and operating points (p. 97), Table 98 = rule/class variants (p. 98), Table 99 = coverage feasibility (p. 99), Table 100 = triage ordering baselines (p. 100), Table 101 = SQLite transfer check (p. 100), Table 102 = citation-budget frontier (p. 101), Table 103 = tie-breaking bounds (p. 101), Table 104 = dual-endpoint operating points (p. 101); Figure 4 = workload–catch curve (p. 98) |
+| Table numbering | continuous 1–108 + V.1–V.2 in page order; Table 20 restored (`tab:reasoning-audit`, p. 31); Table 64 = full-context 77-claim label-boundary table (p. 70); Table 97 = within-cross tiering and operating points (p. 97), Table 98 = rule/class variants (p. 98), Table 99 = coverage feasibility (p. 99), Table 100 = triage ordering baselines (p. 100), Table 101 = SQLite transfer check (p. 100), Table 102 = citation-budget frontier (p. 101), Table 103 = tie-breaking bounds (p. 101), Table 104 = dual-endpoint operating points (p. 101), Table 105 = optimal allocation and selector comparison (p. 102), Table 106 = refutation witnesses (p. 102), Table 107 = cost-sensitive triage (p. 103), Table 108 = cross-validation robustness (p. 103); Figure 4 = workload–catch curve (p. 98) |
 | Sparse float pages | 10 → 1 (only p. 93, a single full-width table page) |
 | Table 93 provenance (formerly Table 92) | verified (Rater: A author; N non-author, author-confirmed / self-identified; L LLM (Claude) check, not human) |
 | Bibliography | 108 entries; "Faithful Serum" present; "Faithfulness Serum" absent |
 | Abstract | 200 whitespace-separated words (≤ 200) |
-| Anonymity | `scripts/check_pdf_anonymity.py`: clean — 101 pages, 109 links, creator "LaTeX with hyperref", producer "xdvipdfmx (0.1)", creationDate UTC `D:20270102092320-00'00'`; header "Anonymous ACL submission"; empty title/author/subject/keywords |
-| Tests | `cd code && python3 -m pytest tests -q` → 338 passed; `audit_semantos_data.py --check` OK (285 files); `reproduce_paper.py` 326 of 326 checks passed |
-| SHA-256 | `4734f808533db3eac236b23b4dfec0ae293fa787ad7c584e118d25e77cc95fec` |
+| Anonymity | `scripts/check_pdf_anonymity.py`: clean — 103 pages, 109 links, creator "LaTeX with hyperref", producer "xdvipdfmx (0.1)", creationDate UTC `D:20270102112646-00'00'`; header "Anonymous ACL submission"; empty title/author/subject/keywords |
+| Tests | `cd code && python3 -m pytest tests -q` → 344 passed; `audit_semantos_data.py --check` OK (286 files); `reproduce_paper.py` 332 of 332 checks passed |
+| SHA-256 | `34b99fa12254a331c8f2e25227571c8deeb0c0a9162df8c1c30ce031d3078113` |
 
 ## Round-2 review → Round-3 pass (2026-12-30, R2→R3 provenance alignment)
 
@@ -198,7 +216,7 @@ reviewer evidence:
 
 ## Before final upload (author-side checklist)
 
-- [x] Single PDF includes all appendices A–AD; do not submit `appendix_moved.pdf`
+- [x] Single PDF includes all appendices A–AE; do not submit `appendix_moved.pdf`
       separately.
 - [x] Rebuild carries the F1 LLM (Claude) provenance correction, the Round-4
       hardening (abstract gate provenance, §5.6 provenance sentence, Limitations

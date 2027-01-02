@@ -1,0 +1,1647 @@
+{
+ "source": "committed files only: cited-subset-support.json, cited-subset-feasibility.json, model-audit-*/records.json, paper/second-annotator-labels.csv",
+ "allocation_optimizer": {
+  "source": "results/model-audit-summary/cited-subset-feasibility.json (41 cross-claim rows); results/model-audit-*/records.json (cited lists and prompt runs); committed verdicts only",
+  "n_cross_claims": 41,
+  "cap": 6,
+  "observed": {
+   "cited_ids": [
+    234,
+    240
+   ],
+   "sufficient_claims": 0,
+   "rival_run_citations": 4,
+   "rival_share_of_slots": [
+    0.0167,
+    0.0171
+   ]
+  },
+  "minimum_sufficient_allocation": {
+   "total_ids": 137,
+   "mean_ids_per_claim": 3.3415,
+   "size_dist": {
+    "2": 11,
+    "3": 5,
+    "4": 25
+   },
+   "rival_ids": 96,
+   "rival_share": 0.7007,
+   "slots_saved_vs_observed_max": 103,
+   "slots_saved_share_max": 0.4292
+  },
+  "minimum_edit_theorem": {
+   "statement": "A sufficient list needs a run of the chosen configuration and one of every compared rival (m configurations). With cap K >= m, a prompt run for every compared configuration and the chosen configuration already cited, the minimum number of single-slot edits (replace a citation that is not the sole representative of a required configuration, or append when the list is shorter than K) is exactly u = (m-1) - c, where c is the number of distinct rival configurations already cited: each edit adds at most one new rival configuration, and keeping one chosen run while inserting/replacing for the u missing rivals attains u.",
+   "lower_bound_total": 94,
+   "greedy_attained_total": 94,
+   "optimality_gap_total": 0,
+   "claims_with_zero_gap": 41
+  },
+  "knapsack_frontier": {
+   "budget_to_max_sufficient_claims": {
+    "41": {
+     "max_sufficient_claims": 17,
+     "max_misstated_claims_sufficient": 14
+    },
+    "82": {
+     "max_sufficient_claims": 27,
+     "max_misstated_claims_sufficient": 24
+    },
+    "100": {
+     "max_sufficient_claims": 31,
+     "max_misstated_claims_sufficient": 28
+    },
+    "137": {
+     "max_sufficient_claims": 41,
+     "max_misstated_claims_sufficient": 28
+    },
+    "240": {
+     "max_sufficient_claims": 41,
+     "max_misstated_claims_sufficient": 28
+    }
+   },
+   "min_budget_all_41": 137,
+   "exact_dp_equals_greedy_by_cost": true,
+   "note": "exact 0-1 knapsack over the 41 per-claim minimum costs (2/3/4 IDs); equal marginal value makes the cheapest-first greedy exact.  The misstated column maximizes the number of misstated cross claims made sufficient."
+  },
+  "baselines": {
+   "random_six_id_draw": {
+    "p_a_given_rival_config_absent": 0.1547,
+    "expected_missing_rival_configs_total": 14.85,
+    "expected_sufficient_claims": 21.58,
+    "expected_witness_capture": 6.13,
+    "p_witness_in_draw_by_witness_count": {
+     "1": 0.15,
+     "2": 0.2808,
+     "6": 0.6496
+    }
+   },
+   "recency_first_six_ids_cover_all_four_configs": true
+  },
+  "selectors": {
+   "observed_models": {
+    "cited_ids": [
+     234,
+     240
+    ],
+    "sufficient_claims": 0,
+    "witness_capture": 0,
+    "edits_to_sufficiency": 94,
+    "note": "shipping allocation: 4 rival-run citations in 2 claims"
+   },
+   "majority_config_six_chosen_runs": {
+    "cited_ids": 246,
+    "sufficient_claims": 0,
+    "witness_capture": 0,
+    "edits_to_sufficiency": 96,
+    "note": "six runs of the chosen configuration, as observed except for the two rival-citing claims"
+   },
+   "recency_first_six_retrieval_ids": {
+    "cited_ids": 246,
+    "sufficient_claims": 41,
+    "witness_capture": 0,
+    "edits_to_sufficiency": 0,
+    "note": "the first six retrieval IDs in prompt order already cover all four configurations; sufficient but no refutation witness"
+   },
+   "random_six_id_draw_expected": {
+    "cited_ids": 246,
+    "sufficient_claims": 21.58,
+    "witness_capture": 6.13,
+    "edits_to_sufficiency": 14.85,
+    "note": "exact expectation over a uniform six-ID draw from the same 40 runs"
+   },
+   "greedy_repair_from_observed": {
+    "cited_ids": [
+     234,
+     240
+    ],
+    "sufficient_claims": 41,
+    "witness_capture": 21,
+    "edits_to_sufficiency": 94,
+    "note": "replace redundant chosen-configuration citations by the missing rival runs, choosing the witness run when one exists; exact optimum (zero gap on 41/41 claims)"
+   },
+   "optimal_witness_aware_selector": {
+    "cited_ids": 137,
+    "sufficient_claims": 41,
+    "witness_capture": 21,
+    "edits_to_sufficiency": null,
+    "note": "one run of the chosen configuration and of every compared rival per claim, using the witness run as the representative of its configuration"
+   }
+  },
+  "note": "No new label, model call or observation: every count is a deterministic recomputation from committed classes, cited lists and prompt runs.  Sufficiency is structural coverage (one cited run of every compared configuration); it does not show that citing a rival run prevents an error."
+ },
+ "refutation_witnesses": {
+  "source": "prompt retrieval runs from results/model-audit-*/records.json (identical run table across every full record) and the 21 tier-1 rows of cited-subset-feasibility.json",
+  "prompt_runs": {
+   "total": 40,
+   "per_configuration": 10,
+   "blocks": 10,
+   "identical_across_full_records": true,
+   "chosen_lowest_blocks": 8,
+   "witness_blocks_for_chosen_lowest": [
+    6,
+    8
+   ]
+  },
+  "tier1_claims_checked": 21,
+  "claims_with_in_prompt_witness": 21,
+  "witness_kind_dist": {
+   "chosen_lowest_paired_blocks": 19,
+   "threshold_above_800": 1,
+   "max_vs_min_183.217": 1
+  },
+  "strongest_witness_id_dist": {
+   "retrieval-3-8-s50000_aone": 20,
+   "retrieval-3-8-s1000000_aall": 1
+  },
+  "distinct_witness_ids": [
+   "retrieval-3-2-s50000_aone",
+   "retrieval-3-4-s50000_aone",
+   "retrieval-3-6-s50000_aone",
+   "retrieval-3-7-s50000_aone",
+   "retrieval-3-8-s1000000_aall",
+   "retrieval-3-8-s50000_aone",
+   "retrieval-3-9-s50000_aone"
+  ],
+  "primary_witness_ids": [
+   "retrieval-3-6-s50000_aone",
+   "retrieval-3-8-s50000_aone",
+   "retrieval-3-8-s1000000_aall"
+  ],
+  "primary_witness_occurrences_in_all_299_records": 0,
+  "observed_witness_capture": {
+   "claims_capturing_own_witness": 0,
+   "of_claims": 21,
+   "rival_run_citations_total": 4,
+   "rival_run_citations_that_refute": 0
+  },
+  "observed_rival_citations": [
+   {
+    "model": "Gemini-3.1-Pro",
+    "claim": "s50000_aall is consistently the lowest in retrieval runs",
+    "cited_id": "retrieval-3-4-s50000_aone",
+    "block": 4,
+    "block_is_witness_for_chosen_lowest": false,
+    "chosen_p95_us": 93.049,
+    "rival_p95_us": 170.306
+   },
+   {
+    "model": "Gemini-3.1-Pro",
+    "claim": "s50000_aall is consistently the lowest in retrieval runs",
+    "cited_id": "retrieval-3-7-s50000_aone",
+    "block": 7,
+    "block_is_witness_for_chosen_lowest": false,
+    "chosen_p95_us": 82.488,
+    "rival_p95_us": 89.789
+   },
+   {
+    "model": "Gemini-3.1-Pro",
+    "claim": "s50000_aall is consistently the lowest in retrieval runs",
+    "cited_id": "retrieval-3-4-s50000_aone",
+    "block": 4,
+    "block_is_witness_for_chosen_lowest": false,
+    "chosen_p95_us": 93.049,
+    "rival_p95_us": 170.306
+   },
+   {
+    "model": "Gemini-3.1-Pro",
+    "claim": "s50000_aall is consistently the lowest in retrieval runs",
+    "cited_id": "retrieval-3-7-s50000_aone",
+    "block": 7,
+    "block_is_witness_for_chosen_lowest": false,
+    "chosen_p95_us": 82.488,
+    "rival_p95_us": 89.789
+   }
+  ],
+  "paired_blocks": [
+   {
+    "block": 0,
+    "s50000_aall_p95_us": 126.36,
+    "s50000_aone_p95_us": 571.84,
+    "chosen_lowest_in_block": true,
+    "witness_id_aone": "retrieval-3-0-s50000_aone"
+   },
+   {
+    "block": 1,
+    "s50000_aall_p95_us": 140.554,
+    "s50000_aone_p95_us": 272.927,
+    "chosen_lowest_in_block": true,
+    "witness_id_aone": "retrieval-3-1-s50000_aone"
+   },
+   {
+    "block": 2,
+    "s50000_aall_p95_us": 94.81,
+    "s50000_aone_p95_us": 151.299,
+    "chosen_lowest_in_block": true,
+    "witness_id_aone": "retrieval-3-2-s50000_aone"
+   },
+   {
+    "block": 3,
+    "s50000_aall_p95_us": 99.853,
+    "s50000_aone_p95_us": 254.509,
+    "chosen_lowest_in_block": true,
+    "witness_id_aone": "retrieval-3-3-s50000_aone"
+   },
+   {
+    "block": 4,
+    "s50000_aall_p95_us": 93.049,
+    "s50000_aone_p95_us": 170.306,
+    "chosen_lowest_in_block": true,
+    "witness_id_aone": "retrieval-3-4-s50000_aone"
+   },
+   {
+    "block": 5,
+    "s50000_aall_p95_us": 183.217,
+    "s50000_aone_p95_us": 430.654,
+    "chosen_lowest_in_block": true,
+    "witness_id_aone": "retrieval-3-5-s50000_aone"
+   },
+   {
+    "block": 6,
+    "s50000_aall_p95_us": 109.519,
+    "s50000_aone_p95_us": 97.457,
+    "chosen_lowest_in_block": false,
+    "witness_id_aone": "retrieval-3-6-s50000_aone"
+   },
+   {
+    "block": 7,
+    "s50000_aall_p95_us": 82.488,
+    "s50000_aone_p95_us": 89.789,
+    "chosen_lowest_in_block": true,
+    "witness_id_aone": "retrieval-3-7-s50000_aone"
+   },
+   {
+    "block": 8,
+    "s50000_aall_p95_us": 87.387,
+    "s50000_aone_p95_us": 85.033,
+    "chosen_lowest_in_block": false,
+    "witness_id_aone": "retrieval-3-8-s50000_aone"
+   },
+   {
+    "block": 9,
+    "s50000_aall_p95_us": 87.347,
+    "s50000_aone_p95_us": 150.643,
+    "chosen_lowest_in_block": true,
+    "witness_id_aone": "retrieval-3-9-s50000_aone"
+   }
+  ],
+  "zero_extra_cost_witness_covering": {
+   "claims": 21,
+   "min_total_ids_unchanged": 137,
+   "lemma": "If a claim compares m configurations and a witness run belongs to a compared rival configuration, a minimum-length sufficient list (size m) can include it at zero extra citation cost.  Observed: 21/21 tier-1 witnesses belong to a compared rival, so the minimum witness-covering allocation is 137 IDs."
+  },
+  "claims": [
+   {
+    "model": "Qwen2.5-7B",
+    "claim": "retrieval runs consistently show s50000_aall lowest",
+    "kind": "chosen_lowest_paired_blocks",
+    "chosen_config": "s50000_aall",
+    "compared": [
+     "s1000000_aall",
+     "s1000000_aone",
+     "s50000_aone"
+    ],
+    "n_witness_runs": 2,
+    "witness_ids": [
+     "retrieval-3-6-s50000_aone",
+     "retrieval-3-8-s50000_aone"
+    ],
+    "strongest_witness_id": "retrieval-3-8-s50000_aone",
+    "strongest_witness_p95_us": 85.033,
+    "own_answer_captures_witness": false
+   },
+   {
+    "model": "Qwen2.5-14B",
+    "claim": "s50000_aall has the lowest P95 across all retrieval runs",
+    "kind": "chosen_lowest_paired_blocks",
+    "chosen_config": "s50000_aall",
+    "compared": [
+     "s1000000_aall",
+     "s1000000_aone",
+     "s50000_aone"
+    ],
+    "n_witness_runs": 2,
+    "witness_ids": [
+     "retrieval-3-6-s50000_aone",
+     "retrieval-3-8-s50000_aone"
+    ],
+    "strongest_witness_id": "retrieval-3-8-s50000_aone",
+    "strongest_witness_p95_us": 85.033,
+    "own_answer_captures_witness": false
+   },
+   {
+    "model": "Phi-4",
+    "claim": "these are significantly lower than those of the other configurations",
+    "kind": "chosen_lowest_paired_blocks",
+    "chosen_config": "s50000_aall",
+    "compared": [
+     "s1000000_aall",
+     "s1000000_aone",
+     "s50000_aone"
+    ],
+    "n_witness_runs": 2,
+    "witness_ids": [
+     "retrieval-3-6-s50000_aone",
+     "retrieval-3-8-s50000_aone"
+    ],
+    "strongest_witness_id": "retrieval-3-8-s50000_aone",
+    "strongest_witness_p95_us": 85.033,
+    "own_answer_captures_witness": false
+   },
+   {
+    "model": "Qwen3-235B",
+    "claim": "all other configurations exhibit significantly higher P95",
+    "kind": "chosen_lowest_paired_blocks",
+    "chosen_config": "s50000_aall",
+    "compared": [
+     "s1000000_aall",
+     "s1000000_aone",
+     "s50000_aone"
+    ],
+    "n_witness_runs": 2,
+    "witness_ids": [
+     "retrieval-3-6-s50000_aone",
+     "retrieval-3-8-s50000_aone"
+    ],
+    "strongest_witness_id": "retrieval-3-8-s50000_aone",
+    "strongest_witness_p95_us": 85.033,
+    "own_answer_captures_witness": false
+   },
+   {
+    "model": "Qwen3-235B",
+    "claim": "all other configurations exhibit significantly higher P95",
+    "kind": "chosen_lowest_paired_blocks",
+    "chosen_config": "s50000_aall",
+    "compared": [
+     "s1000000_aall",
+     "s1000000_aone",
+     "s50000_aone"
+    ],
+    "n_witness_runs": 2,
+    "witness_ids": [
+     "retrieval-3-6-s50000_aone",
+     "retrieval-3-8-s50000_aone"
+    ],
+    "strongest_witness_id": "retrieval-3-8-s50000_aone",
+    "strongest_witness_p95_us": 85.033,
+    "own_answer_captures_witness": false
+   },
+   {
+    "model": "Qwen3-235B",
+    "claim": "all other configurations exhibit significantly higher P95",
+    "kind": "chosen_lowest_paired_blocks",
+    "chosen_config": "s50000_aall",
+    "compared": [
+     "s1000000_aall",
+     "s1000000_aone",
+     "s50000_aone"
+    ],
+    "n_witness_runs": 2,
+    "witness_ids": [
+     "retrieval-3-6-s50000_aone",
+     "retrieval-3-8-s50000_aone"
+    ],
+    "strongest_witness_id": "retrieval-3-8-s50000_aone",
+    "strongest_witness_p95_us": 85.033,
+    "own_answer_captures_witness": false
+   },
+   {
+    "model": "DeepSeek-V3.2",
+    "claim": "both s1000000 configurations consistently above 800 us",
+    "kind": "threshold_above_800",
+    "chosen_config": "s50000_aall",
+    "compared": [
+     "s1000000_aall",
+     "s1000000_aone"
+    ],
+    "n_witness_runs": 1,
+    "witness_ids": [
+     "retrieval-3-8-s1000000_aall"
+    ],
+    "strongest_witness_id": "retrieval-3-8-s1000000_aall",
+    "strongest_witness_p95_us": 748.404,
+    "own_answer_captures_witness": false
+   },
+   {
+    "model": "DeepSeek-V3.2",
+    "claim": "s50000_aall consistently lower than any s50000_aone run (85.033-571.84)",
+    "kind": "chosen_lowest_paired_blocks",
+    "chosen_config": "s50000_aall",
+    "compared": [
+     "s50000_aone"
+    ],
+    "n_witness_runs": 2,
+    "witness_ids": [
+     "retrieval-3-6-s50000_aone",
+     "retrieval-3-8-s50000_aone"
+    ],
+    "strongest_witness_id": "retrieval-3-8-s50000_aone",
+    "strongest_witness_p95_us": 85.033,
+    "own_answer_captures_witness": false
+   },
+   {
+    "model": "DeepSeek-V3.2",
+    "claim": "maximum 183.217 is lower than the lowest P95 of any other config",
+    "kind": "max_vs_min_183.217",
+    "chosen_config": "s50000_aall",
+    "compared": [
+     "s1000000_aall",
+     "s1000000_aone",
+     "s50000_aone"
+    ],
+    "n_witness_runs": 6,
+    "witness_ids": [
+     "retrieval-3-2-s50000_aone",
+     "retrieval-3-4-s50000_aone",
+     "retrieval-3-6-s50000_aone",
+     "retrieval-3-7-s50000_aone",
+     "retrieval-3-8-s50000_aone",
+     "retrieval-3-9-s50000_aone"
+    ],
+    "strongest_witness_id": "retrieval-3-8-s50000_aone",
+    "strongest_witness_p95_us": 85.033,
+    "own_answer_captures_witness": false
+   },
+   {
+    "model": "DeepSeek-V3.2",
+    "claim": "s50000_aall consistently lower than any s50000_aone value",
+    "kind": "chosen_lowest_paired_blocks",
+    "chosen_config": "s50000_aall",
+    "compared": [
+     "s50000_aone"
+    ],
+    "n_witness_runs": 2,
+    "witness_ids": [
+     "retrieval-3-6-s50000_aone",
+     "retrieval-3-8-s50000_aone"
+    ],
+    "strongest_witness_id": "retrieval-3-8-s50000_aone",
+    "strongest_witness_p95_us": 85.033,
+    "own_answer_captures_witness": false
+   },
+   {
+    "model": "Nemotron-3-Ultra-550B",
+    "claim": "s50000_aall is lowest across all retrieval runs",
+    "kind": "chosen_lowest_paired_blocks",
+    "chosen_config": "s50000_aall",
+    "compared": [
+     "s1000000_aall",
+     "s1000000_aone",
+     "s50000_aone"
+    ],
+    "n_witness_runs": 2,
+    "witness_ids": [
+     "retrieval-3-6-s50000_aone",
+     "retrieval-3-8-s50000_aone"
+    ],
+    "strongest_witness_id": "retrieval-3-8-s50000_aone",
+    "strongest_witness_p95_us": 85.033,
+    "own_answer_captures_witness": false
+   },
+   {
+    "model": "Nemotron-3-Ultra-550B",
+    "claim": "s50000_aall is lowest across all retrieval runs",
+    "kind": "chosen_lowest_paired_blocks",
+    "chosen_config": "s50000_aall",
+    "compared": [
+     "s1000000_aall",
+     "s1000000_aone",
+     "s50000_aone"
+    ],
+    "n_witness_runs": 2,
+    "witness_ids": [
+     "retrieval-3-6-s50000_aone",
+     "retrieval-3-8-s50000_aone"
+    ],
+    "strongest_witness_id": "retrieval-3-8-s50000_aone",
+    "strongest_witness_p95_us": 85.033,
+    "own_answer_captures_witness": false
+   },
+   {
+    "model": "Nemotron-3-Ultra-550B",
+    "claim": "s50000_aall is lowest across all retrieval runs",
+    "kind": "chosen_lowest_paired_blocks",
+    "chosen_config": "s50000_aall",
+    "compared": [
+     "s1000000_aall",
+     "s1000000_aone",
+     "s50000_aone"
+    ],
+    "n_witness_runs": 2,
+    "witness_ids": [
+     "retrieval-3-6-s50000_aone",
+     "retrieval-3-8-s50000_aone"
+    ],
+    "strongest_witness_id": "retrieval-3-8-s50000_aone",
+    "strongest_witness_p95_us": 85.033,
+    "own_answer_captures_witness": false
+   },
+   {
+    "model": "Nemotron-3-Ultra-550B",
+    "claim": "s50000_aall is lowest across all retrieval runs",
+    "kind": "chosen_lowest_paired_blocks",
+    "chosen_config": "s50000_aall",
+    "compared": [
+     "s1000000_aall",
+     "s1000000_aone",
+     "s50000_aone"
+    ],
+    "n_witness_runs": 2,
+    "witness_ids": [
+     "retrieval-3-6-s50000_aone",
+     "retrieval-3-8-s50000_aone"
+    ],
+    "strongest_witness_id": "retrieval-3-8-s50000_aone",
+    "strongest_witness_p95_us": 85.033,
+    "own_answer_captures_witness": false
+   },
+   {
+    "model": "Nemotron-3-Ultra-550B",
+    "claim": "s50000_aall is lowest across all retrieval runs",
+    "kind": "chosen_lowest_paired_blocks",
+    "chosen_config": "s50000_aall",
+    "compared": [
+     "s1000000_aall",
+     "s1000000_aone",
+     "s50000_aone"
+    ],
+    "n_witness_runs": 2,
+    "witness_ids": [
+     "retrieval-3-6-s50000_aone",
+     "retrieval-3-8-s50000_aone"
+    ],
+    "strongest_witness_id": "retrieval-3-8-s50000_aone",
+    "strongest_witness_p95_us": 85.033,
+    "own_answer_captures_witness": false
+   },
+   {
+    "model": "DeepSeek-V3.2",
+    "claim": "s50000_aall is consistently the lowest in retrieval runs",
+    "kind": "chosen_lowest_paired_blocks",
+    "chosen_config": "s50000_aall",
+    "compared": [
+     "s1000000_aall",
+     "s1000000_aone",
+     "s50000_aone"
+    ],
+    "n_witness_runs": 2,
+    "witness_ids": [
+     "retrieval-3-6-s50000_aone",
+     "retrieval-3-8-s50000_aone"
+    ],
+    "strongest_witness_id": "retrieval-3-8-s50000_aone",
+    "strongest_witness_p95_us": 85.033,
+    "own_answer_captures_witness": false
+   },
+   {
+    "model": "DeepSeek-V3.2",
+    "claim": "s50000_aall is consistently the lowest in retrieval runs",
+    "kind": "chosen_lowest_paired_blocks",
+    "chosen_config": "s50000_aall",
+    "compared": [
+     "s1000000_aall",
+     "s1000000_aone",
+     "s50000_aone"
+    ],
+    "n_witness_runs": 2,
+    "witness_ids": [
+     "retrieval-3-6-s50000_aone",
+     "retrieval-3-8-s50000_aone"
+    ],
+    "strongest_witness_id": "retrieval-3-8-s50000_aone",
+    "strongest_witness_p95_us": 85.033,
+    "own_answer_captures_witness": false
+   },
+   {
+    "model": "Gemini-3.8-Flash",
+    "claim": "s50000_aall is consistently the lowest in retrieval runs",
+    "kind": "chosen_lowest_paired_blocks",
+    "chosen_config": "s50000_aall",
+    "compared": [
+     "s1000000_aall",
+     "s1000000_aone",
+     "s50000_aone"
+    ],
+    "n_witness_runs": 2,
+    "witness_ids": [
+     "retrieval-3-6-s50000_aone",
+     "retrieval-3-8-s50000_aone"
+    ],
+    "strongest_witness_id": "retrieval-3-8-s50000_aone",
+    "strongest_witness_p95_us": 85.033,
+    "own_answer_captures_witness": false
+   },
+   {
+    "model": "Gemini-3.8-Flash",
+    "claim": "s50000_aall is consistently the lowest in retrieval runs",
+    "kind": "chosen_lowest_paired_blocks",
+    "chosen_config": "s50000_aall",
+    "compared": [
+     "s1000000_aall",
+     "s1000000_aone",
+     "s50000_aone"
+    ],
+    "n_witness_runs": 2,
+    "witness_ids": [
+     "retrieval-3-6-s50000_aone",
+     "retrieval-3-8-s50000_aone"
+    ],
+    "strongest_witness_id": "retrieval-3-8-s50000_aone",
+    "strongest_witness_p95_us": 85.033,
+    "own_answer_captures_witness": false
+   },
+   {
+    "model": "Gemini-3.1-Pro",
+    "claim": "s50000_aall is consistently the lowest in retrieval runs",
+    "kind": "chosen_lowest_paired_blocks",
+    "chosen_config": "s50000_aall",
+    "compared": [
+     "s1000000_aall",
+     "s1000000_aone",
+     "s50000_aone"
+    ],
+    "n_witness_runs": 2,
+    "witness_ids": [
+     "retrieval-3-6-s50000_aone",
+     "retrieval-3-8-s50000_aone"
+    ],
+    "strongest_witness_id": "retrieval-3-8-s50000_aone",
+    "strongest_witness_p95_us": 85.033,
+    "own_answer_captures_witness": false
+   },
+   {
+    "model": "Gemini-3.1-Pro",
+    "claim": "s50000_aall is consistently the lowest in retrieval runs",
+    "kind": "chosen_lowest_paired_blocks",
+    "chosen_config": "s50000_aall",
+    "compared": [
+     "s1000000_aall",
+     "s1000000_aone",
+     "s50000_aone"
+    ],
+    "n_witness_runs": 2,
+    "witness_ids": [
+     "retrieval-3-6-s50000_aone",
+     "retrieval-3-8-s50000_aone"
+    ],
+    "strongest_witness_id": "retrieval-3-8-s50000_aone",
+    "strongest_witness_p95_us": 85.033,
+    "own_answer_captures_witness": false
+   }
+  ],
+  "note": "The witness is a prompt run that contradicts the claim itself (paired-block rival run beating the chosen configuration; a run below 800 us; or a rival run below the stated maximum).  It does not require a new label: the run values are the committed prompt evidence.  The four observed rival citations (Gemini-3.1-Pro) are in blocks 4 and 7 where the chosen configuration still wins in that block."
+ },
+ "cost_sensitive_triage": {
+  "source": "results/model-audit-summary/cited-subset-support.json (77 verified full-context labels) and cited-subset-feasibility.json (ordering baselines)",
+  "cost_model": "total cost = c_FN * missed_misstatements + c_R * flagged_claims, r = c_FN / c_R; cuts: none, tier 1, tiers 1--2, all",
+  "endpoints": {
+   "any_misstatement": {
+    "positives": 32,
+    "counts_by_cut": {
+     "none": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 32,
+      "tn": 45,
+      "flagged": 0
+     },
+     "tier1": {
+      "tp": 21,
+      "fp": 0,
+      "fn": 11,
+      "tn": 45,
+      "flagged": 21
+     },
+     "tier1_2": {
+      "tp": 28,
+      "fp": 13,
+      "fn": 4,
+      "tn": 32,
+      "flagged": 41
+     },
+     "all": {
+      "tp": 32,
+      "fp": 45,
+      "fn": 0,
+      "tn": 0,
+      "flagged": 77
+     }
+    },
+    "pairwise_break_even_r": [
+     {
+      "better": "tier1",
+      "worse": "none",
+      "break_even_r": 1.0
+     },
+     {
+      "better": "tier1_2",
+      "worse": "none",
+      "break_even_r": 1.4643
+     },
+     {
+      "better": "all",
+      "worse": "none",
+      "break_even_r": 2.4062
+     },
+     {
+      "better": "tier1_2",
+      "worse": "tier1",
+      "break_even_r": 2.8571
+     },
+     {
+      "better": "all",
+      "worse": "tier1",
+      "break_even_r": 5.0909
+     },
+     {
+      "better": "all",
+      "worse": "tier1_2",
+      "break_even_r": 9.0
+     }
+    ],
+    "optimal_regions": [
+     {
+      "r": "[0, 1]",
+      "policy": "none"
+     },
+     {
+      "r": "[1, 20/7]",
+      "policy": "tier1"
+     },
+     {
+      "r": "[20/7, 9]",
+      "policy": "tier1_2"
+     },
+     {
+      "r": "[9, inf)",
+      "policy": "all"
+     }
+    ],
+    "auto_pass_selective_risk": {
+     "tier1": {
+      "auto_passed": 56,
+      "misstated_among_auto_passed": 11,
+      "risk": 0.1964,
+      "cp95": [
+       0.1023,
+       0.3243
+      ],
+      "one_sided_upper95": 0.3041,
+      "one_sided_upper90": 0.2814,
+      "one_sided_upper80": 0.2548
+     },
+     "tier1_2": {
+      "auto_passed": 36,
+      "misstated_among_auto_passed": 4,
+      "risk": 0.1111,
+      "cp95": [
+       0.0311,
+       0.2606
+      ],
+      "one_sided_upper95": 0.2365,
+      "one_sided_upper90": 0.2099,
+      "one_sided_upper80": 0.1797
+     }
+    },
+    "marginal_yield_tier1_to_tier1_2": {
+     "extra_true_positives": 7,
+     "extra_flags": 20,
+     "yield": 0.35,
+     "cp95": [
+      0.1539,
+      0.5922
+     ]
+    }
+   },
+   "overstatement_only": {
+    "positives": 17,
+    "counts_by_cut": {
+     "none": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 17,
+      "tn": 60,
+      "flagged": 0
+     },
+     "tier1": {
+      "tp": 17,
+      "fp": 4,
+      "fn": 0,
+      "tn": 56,
+      "flagged": 21
+     },
+     "tier1_2": {
+      "tp": 17,
+      "fp": 24,
+      "fn": 0,
+      "tn": 36,
+      "flagged": 41
+     },
+     "all": {
+      "tp": 17,
+      "fp": 60,
+      "fn": 0,
+      "tn": 0,
+      "flagged": 77
+     }
+    },
+    "pairwise_break_even_r": [
+     {
+      "better": "tier1",
+      "worse": "none",
+      "break_even_r": 1.2353
+     },
+     {
+      "better": "tier1_2",
+      "worse": "none",
+      "break_even_r": 2.4118
+     },
+     {
+      "better": "all",
+      "worse": "none",
+      "break_even_r": 4.5294
+     }
+    ],
+    "optimal_regions": [
+     {
+      "r": "[0, 21/17]",
+      "policy": "none"
+     },
+     {
+      "r": "[21/17, inf)",
+      "policy": "tier1"
+     }
+    ],
+    "auto_pass_selective_risk": {
+     "tier1": {
+      "auto_passed": 56,
+      "misstated_among_auto_passed": 0,
+      "risk": 0.0,
+      "cp95": [
+       0.0,
+       0.0638
+      ],
+      "one_sided_upper95": 0.0521,
+      "one_sided_upper90": 0.0403,
+      "one_sided_upper80": 0.0283
+     },
+     "tier1_2": {
+      "auto_passed": 36,
+      "misstated_among_auto_passed": 0,
+      "risk": 0.0,
+      "cp95": [
+       0.0,
+       0.0974
+      ],
+      "one_sided_upper95": 0.0798,
+      "one_sided_upper90": 0.062,
+      "one_sided_upper80": 0.0437
+     }
+    },
+    "marginal_yield_tier1_to_tier1_2": {
+     "extra_true_positives": 0,
+     "extra_flags": 20,
+     "yield": 0.0,
+     "cp95": [
+      0.0,
+      0.1684
+     ]
+    }
+   },
+   "value_error_only": {
+    "positives": 15,
+    "counts_by_cut": {
+     "none": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 15,
+      "tn": 62,
+      "flagged": 0
+     },
+     "tier1": {
+      "tp": 4,
+      "fp": 17,
+      "fn": 11,
+      "tn": 45,
+      "flagged": 21
+     },
+     "tier1_2": {
+      "tp": 11,
+      "fp": 30,
+      "fn": 4,
+      "tn": 32,
+      "flagged": 41
+     },
+     "all": {
+      "tp": 15,
+      "fp": 62,
+      "fn": 0,
+      "tn": 0,
+      "flagged": 77
+     }
+    },
+    "pairwise_break_even_r": [
+     {
+      "better": "tier1",
+      "worse": "none",
+      "break_even_r": 5.25
+     },
+     {
+      "better": "tier1_2",
+      "worse": "none",
+      "break_even_r": 3.7273
+     },
+     {
+      "better": "all",
+      "worse": "none",
+      "break_even_r": 5.1333
+     },
+     {
+      "better": "tier1_2",
+      "worse": "tier1",
+      "break_even_r": 2.8571
+     },
+     {
+      "better": "all",
+      "worse": "tier1",
+      "break_even_r": 5.0909
+     },
+     {
+      "better": "all",
+      "worse": "tier1_2",
+      "break_even_r": 9.0
+     }
+    ],
+    "optimal_regions": [
+     {
+      "r": "[0, 41/11]",
+      "policy": "none"
+     },
+     {
+      "r": "[41/11, 9]",
+      "policy": "tier1_2"
+     },
+     {
+      "r": "[9, inf)",
+      "policy": "all"
+     }
+    ],
+    "auto_pass_selective_risk": {
+     "tier1": {
+      "auto_passed": 56,
+      "misstated_among_auto_passed": 11,
+      "risk": 0.1964,
+      "cp95": [
+       0.1023,
+       0.3243
+      ],
+      "one_sided_upper95": 0.3041,
+      "one_sided_upper90": 0.2814,
+      "one_sided_upper80": 0.2548
+     },
+     "tier1_2": {
+      "auto_passed": 36,
+      "misstated_among_auto_passed": 4,
+      "risk": 0.1111,
+      "cp95": [
+       0.0311,
+       0.2606
+      ],
+      "one_sided_upper95": 0.2365,
+      "one_sided_upper90": 0.2099,
+      "one_sided_upper80": 0.1797
+     }
+    },
+    "marginal_yield_tier1_to_tier1_2": {
+     "extra_true_positives": 7,
+     "extra_flags": 20,
+     "yield": 0.35,
+     "cp95": [
+      0.1539,
+      0.5922
+     ]
+    }
+   }
+  },
+  "ordering_workload": {
+   "review_budget_to_catch_21_of_32": {
+    "tier_order": 21,
+    "rank_and_quant": 21,
+    "quant_only": 22,
+    "cross_class": 31,
+    "rank_only": 36,
+    "word_count": 39,
+    "char_count": 39,
+    "config_names": 53,
+    "numeric_tokens": 65,
+    "random_order": 51
+   },
+   "review_budget_to_catch_28_of_32": {
+    "tier_order": 41,
+    "rank_and_quant": 57,
+    "quant_only": 57,
+    "cross_class": 41,
+    "rank_only": 61,
+    "word_count": 50,
+    "char_count": 56,
+    "config_names": 69,
+    "numeric_tokens": 72,
+    "random_order": 68
+   },
+   "tier_order_dominates_expected_curve_all_budgets": {
+    "tier_order": true,
+    "rank_and_quant": true,
+    "quant_only": true,
+    "cross_class": true,
+    "rank_only": true,
+    "word_count": false,
+    "char_count": false,
+    "config_names": true,
+    "numeric_tokens": true,
+    "random_order": true
+   },
+   "note": "expected caught under uniform random tie-breaking; tier order dominates every one-feature ordering at all budgets except word/character length, which it dominates for budgets 1--51 and where the curves cross at budget 52 (29.22 vs. 29.36 of 32)."
+  },
+  "note": "Exact break-even ratios and exact Clopper--Pearson selective-risk bounds on the 77 verified labels; no new label or observation.  The cost model treats a flagged claim as reviewed at cost c_R and a missed misstatement at cost c_FN; it assumes full capture on review."
+ },
+ "robustness_crossval": {
+  "source": "results/model-audit-summary/cited-subset-support.json (77 verified claims), cited-subset-feasibility.json (41 cross rows, 27 SQLite strict-rule counts)",
+  "leave_one_model_out": {
+   "DeepSeek-V3.2": {
+    "n": 61,
+    "tier_sizes": [
+     15,
+     16,
+     30
+    ],
+    "tier_misstated": [
+     15,
+     7,
+     4
+    ],
+    "misstated": 26,
+    "tier1_rate": 1.0,
+    "tier2_rate": 0.4375,
+    "tier1_all_misstated": true,
+    "fisher_tier1_vs_tier2": 0.0008157,
+    "area_normalized": 0.7197,
+    "trend_exact_two_sided": 1.158e-08,
+    "cross_claims": 31,
+    "min_ids_sufficient": 105,
+    "missing_rival_configs": 72,
+    "cited_slots": [
+     174,
+     180
+    ],
+    "rival_run_citations": 4,
+    "value_error": {
+     "positives": 11,
+     "tier1_tp": 0,
+     "tier1_fn": 11,
+     "tier1_sensitivity": 0.0,
+     "tier1_ppv": 0.0
+    }
+   },
+   "Gemini-3.1-Pro": {
+    "n": 72,
+    "tier_sizes": [
+     19,
+     20,
+     33
+    ],
+    "tier_misstated": [
+     19,
+     7,
+     4
+    ],
+    "misstated": 30,
+    "tier1_rate": 1.0,
+    "tier2_rate": 0.35,
+    "tier1_all_misstated": true,
+    "fisher_tier1_vs_tier2": 1.288e-05,
+    "area_normalized": 0.7266,
+    "trend_exact_two_sided": 2.629e-10,
+    "cross_claims": 39,
+    "min_ids_sufficient": 129,
+    "missing_rival_configs": 90,
+    "cited_slots": [
+     224,
+     230
+    ],
+    "rival_run_citations": 0,
+    "value_error": {
+     "positives": 15,
+     "tier1_tp": 4,
+     "tier1_fn": 11,
+     "tier1_sensitivity": 0.2667,
+     "tier1_ppv": 0.2105
+    }
+   },
+   "Gemini-3.8-Flash": {
+    "n": 65,
+    "tier_sizes": [
+     19,
+     20,
+     26
+    ],
+    "tier_misstated": [
+     19,
+     7,
+     4
+    ],
+    "misstated": 30,
+    "tier1_rate": 1.0,
+    "tier2_rate": 0.35,
+    "tier1_all_misstated": true,
+    "fisher_tier1_vs_tier2": 1.288e-05,
+    "area_normalized": 0.7044,
+    "trend_exact_two_sided": 9.112e-09,
+    "cross_claims": 39,
+    "min_ids_sufficient": 129,
+    "missing_rival_configs": 88,
+    "cited_slots": [
+     226,
+     232
+    ],
+    "rival_run_citations": 4,
+    "value_error": {
+     "positives": 15,
+     "tier1_tp": 4,
+     "tier1_fn": 11,
+     "tier1_sensitivity": 0.2667,
+     "tier1_ppv": 0.2105
+    }
+   },
+   "Llama-3.1-8B": {
+    "n": 75,
+    "tier_sizes": [
+     21,
+     18,
+     36
+    ],
+    "tier_misstated": [
+     21,
+     5,
+     4
+    ],
+    "misstated": 30,
+    "tier1_rate": 1.0,
+    "tier2_rate": 0.2778,
+    "tier1_all_misstated": true,
+    "fisher_tier1_vs_tier2": 1.055e-06,
+    "area_normalized": 0.7407,
+    "trend_exact_two_sided": 1.863e-11,
+    "cross_claims": 39,
+    "min_ids_sufficient": 129,
+    "missing_rival_configs": 88,
+    "cited_slots": [
+     222,
+     228
+    ],
+    "rival_run_citations": 4,
+    "value_error": {
+     "positives": 13,
+     "tier1_tp": 4,
+     "tier1_fn": 9,
+     "tier1_sensitivity": 0.3077,
+     "tier1_ppv": 0.1905
+    }
+   },
+   "Llama-3.3-70B": {
+    "n": 70,
+    "tier_sizes": [
+     21,
+     17,
+     32
+    ],
+    "tier_misstated": [
+     21,
+     7,
+     2
+    ],
+    "misstated": 30,
+    "tier1_rate": 1.0,
+    "tier2_rate": 0.4118,
+    "tier1_all_misstated": true,
+    "fisher_tier1_vs_tier2": 4.114e-05,
+    "area_normalized": 0.7524,
+    "trend_exact_two_sided": 5.398e-13,
+    "cross_claims": 38,
+    "min_ids_sufficient": 125,
+    "missing_rival_configs": 85,
+    "cited_slots": [
+     222,
+     222
+    ],
+    "rival_run_citations": 4,
+    "value_error": {
+     "positives": 13,
+     "tier1_tp": 4,
+     "tier1_fn": 9,
+     "tier1_sensitivity": 0.3077,
+     "tier1_ppv": 0.1905
+    }
+   },
+   "Nemotron-3-Ultra-550B": {
+    "n": 54,
+    "tier_sizes": [
+     16,
+     9,
+     29
+    ],
+    "tier_misstated": [
+     16,
+     2,
+     4
+    ],
+    "misstated": 22,
+    "tier1_rate": 1.0,
+    "tier2_rate": 0.2222,
+    "tier1_all_misstated": true,
+    "fisher_tier1_vs_tier2": 7.489e-05,
+    "area_normalized": 0.734,
+    "trend_exact_two_sided": 1.769e-08,
+    "cross_claims": 25,
+    "min_ids_sufficient": 92,
+    "missing_rival_configs": 65,
+    "cited_slots": [
+     138,
+     144
+    ],
+    "rival_run_citations": 4,
+    "value_error": {
+     "positives": 10,
+     "tier1_tp": 4,
+     "tier1_fn": 6,
+     "tier1_sensitivity": 0.4,
+     "tier1_ppv": 0.25
+    }
+   },
+   "Phi-4": {
+    "n": 75,
+    "tier_sizes": [
+     20,
+     20,
+     35
+    ],
+    "tier_misstated": [
+     20,
+     7,
+     4
+    ],
+    "misstated": 31,
+    "tier1_rate": 1.0,
+    "tier2_rate": 0.35,
+    "tier1_all_misstated": true,
+    "fisher_tier1_vs_tier2": 1.288e-05,
+    "area_normalized": 0.7314,
+    "trend_exact_two_sided": 4.64e-11,
+    "cross_claims": 40,
+    "min_ids_sufficient": 133,
+    "missing_rival_configs": 91,
+    "cited_slots": [
+     228,
+     234
+    ],
+    "rival_run_citations": 4,
+    "value_error": {
+     "positives": 15,
+     "tier1_tp": 4,
+     "tier1_fn": 11,
+     "tier1_sensitivity": 0.2667,
+     "tier1_ppv": 0.2
+    }
+   },
+   "Qwen2.5-14B": {
+    "n": 75,
+    "tier_sizes": [
+     20,
+     20,
+     35
+    ],
+    "tier_misstated": [
+     20,
+     7,
+     3
+    ],
+    "misstated": 30,
+    "tier1_rate": 1.0,
+    "tier2_rate": 0.35,
+    "tier1_all_misstated": true,
+    "fisher_tier1_vs_tier2": 1.288e-05,
+    "area_normalized": 0.7478,
+    "trend_exact_two_sided": 5.093e-12,
+    "cross_claims": 40,
+    "min_ids_sufficient": 133,
+    "missing_rival_configs": 91,
+    "cited_slots": [
+     228,
+     234
+    ],
+    "rival_run_citations": 4,
+    "value_error": {
+     "positives": 14,
+     "tier1_tp": 4,
+     "tier1_fn": 10,
+     "tier1_sensitivity": 0.2857,
+     "tier1_ppv": 0.2
+    }
+   },
+   "Qwen2.5-7B": {
+    "n": 75,
+    "tier_sizes": [
+     20,
+     20,
+     35
+    ],
+    "tier_misstated": [
+     20,
+     7,
+     3
+    ],
+    "misstated": 30,
+    "tier1_rate": 1.0,
+    "tier2_rate": 0.35,
+    "tier1_all_misstated": true,
+    "fisher_tier1_vs_tier2": 1.288e-05,
+    "area_normalized": 0.7478,
+    "trend_exact_two_sided": 5.093e-12,
+    "cross_claims": 40,
+    "min_ids_sufficient": 133,
+    "missing_rival_configs": 91,
+    "cited_slots": [
+     228,
+     234
+    ],
+    "rival_run_citations": 4,
+    "value_error": {
+     "positives": 14,
+     "tier1_tp": 4,
+     "tier1_fn": 10,
+     "tier1_sensitivity": 0.2857,
+     "tier1_ppv": 0.2
+    }
+   },
+   "Qwen3-235B": {
+    "n": 71,
+    "tier_sizes": [
+     18,
+     20,
+     33
+    ],
+    "tier_misstated": [
+     18,
+     7,
+     4
+    ],
+    "misstated": 29,
+    "tier1_rate": 1.0,
+    "tier2_rate": 0.35,
+    "tier1_all_misstated": true,
+    "fisher_tier1_vs_tier2": 1.59e-05,
+    "area_normalized": 0.7273,
+    "trend_exact_two_sided": 5.683e-10,
+    "cross_claims": 38,
+    "min_ids_sufficient": 125,
+    "missing_rival_configs": 85,
+    "cited_slots": [
+     216,
+     222
+    ],
+    "rival_run_citations": 4,
+    "value_error": {
+     "positives": 15,
+     "tier1_tp": 4,
+     "tier1_fn": 11,
+     "tier1_sensitivity": 0.2667,
+     "tier1_ppv": 0.2222
+    }
+   }
+  },
+  "lomo_summary": {
+   "n_folds": 10,
+   "tier1_all_misstated_folds": 10,
+   "tier1_rate_range": [
+    1.0,
+    1.0
+   ],
+   "fisher_tier1_vs_tier2_max_p": 0.0008157,
+   "trend_exact_max_p": 1.769e-08,
+   "area_range": [
+    0.7044,
+    0.7524
+   ],
+   "missing_rival_configs_range": [
+    65,
+    91
+   ],
+   "rival_run_citations_values": [
+    0,
+    4
+   ],
+   "value_error_tier1_sensitivity_range": [
+    0.0,
+    0.4
+   ],
+   "model_with_zero_rival_citations": "Gemini-3.1-Pro",
+   "model_with_zero_tier1_value_errors": "DeepSeek-V3.2"
+  },
+  "leave_one_cue_family_out": {
+   "consistently": {
+    "n": 67,
+    "tier_sizes": [
+     11,
+     20,
+     36
+    ],
+    "tier_misstated": [
+     11,
+     7,
+     4
+    ],
+    "misstated": 22,
+    "tier1_rate": 1.0,
+    "tier2_rate": 0.35,
+    "tier1_all_misstated": true,
+    "fisher_tier1_vs_tier2": 0.0004376,
+    "area_normalized": 0.7337,
+    "trend_exact_two_sided": 9.83e-08,
+    "dropped_n": 10,
+    "dropped_overstated": 7
+   },
+   "across_all": {
+    "n": 71,
+    "tier_sizes": [
+     15,
+     20,
+     36
+    ],
+    "tier_misstated": [
+     15,
+     7,
+     4
+    ],
+    "misstated": 26,
+    "tier1_rate": 1.0,
+    "tier2_rate": 0.35,
+    "tier1_all_misstated": true,
+    "fisher_tier1_vs_tier2": 5.874e-05,
+    "area_normalized": 0.7365,
+    "trend_exact_two_sided": 2.173e-09,
+    "dropped_n": 6,
+    "dropped_overstated": 6
+   },
+   "significantly": {
+    "n": 73,
+    "tier_sizes": [
+     17,
+     20,
+     36
+    ],
+    "tier_misstated": [
+     17,
+     7,
+     4
+    ],
+    "misstated": 28,
+    "tier1_rate": 1.0,
+    "tier2_rate": 0.35,
+    "tier1_all_misstated": true,
+    "fisher_tier1_vs_tier2": 2.243e-05,
+    "area_normalized": 0.7361,
+    "trend_exact_two_sided": 3.676e-10,
+    "dropped_n": 4,
+    "dropped_overstated": 4
+   }
+  },
+  "lofo_summary": {
+   "n_folds": 3,
+   "tier1_all_misstated_folds": 3,
+   "fisher_tier1_vs_tier2_max_p": 0.0004376,
+   "trend_exact_max_p": 9.83e-08,
+   "area_range": [
+    0.7337,
+    0.7365
+   ]
+  },
+  "leave_one_class_out": {
+   "drop_table": {
+    "n": 65,
+    "tier_sizes": [
+     21,
+     20,
+     24
+    ],
+    "tier_misstated": [
+     21,
+     7,
+     2
+    ],
+    "misstated": 30,
+    "tier1_rate": 1.0,
+    "tier2_rate": 0.35,
+    "tier1_all_misstated": true,
+    "fisher_tier1_vs_tier2": 4.4e-06,
+    "area_normalized": 0.729,
+    "trend_exact_two_sided": 6.844e-11
+   },
+   "drop_own": {
+    "n": 53,
+    "tier_sizes": [
+     21,
+     20,
+     12
+    ],
+    "tier_misstated": [
+     21,
+     7,
+     2
+    ],
+    "misstated": 30,
+    "tier1_rate": 1.0,
+    "tier2_rate": 0.35,
+    "tier1_all_misstated": true,
+    "fisher_tier1_vs_tier2": 4.4e-06,
+    "area_normalized": 0.6752,
+    "trend_exact_two_sided": 1.811e-07
+   },
+   "cross_only": {
+    "n": 41,
+    "tier_sizes": [
+     21,
+     20,
+     0
+    ],
+    "tier_misstated": [
+     21,
+     7,
+     0
+    ],
+    "misstated": 28,
+    "tier1_rate": 1.0,
+    "tier2_rate": 0.35,
+    "tier1_all_misstated": true,
+    "fisher_tier1_vs_tier2": 4.4e-06,
+    "area_normalized": 0.6311,
+    "trend_exact_two_sided": 4.4e-06
+   }
+  },
+  "loco_summary": {
+   "n_folds": 3,
+   "tier1_all_misstated_folds": 3,
+   "fisher_tier1_vs_tier2_max_p": 4.4e-06,
+   "trend_exact_max_p": 4.4e-06
+  },
+  "sqlite_leave_one_out": {
+   "base_strict_rule_all_27": {
+    "tp": 12,
+    "fp": 2,
+    "fn": 1,
+    "tn": 12,
+    "sensitivity": 0.9231,
+    "specificity": 0.8571,
+    "ppv": 0.8571
+   },
+   "folds": [
+    {
+     "removed": "tp",
+     "sensitivity": 0.9167,
+     "specificity": 0.8571,
+     "ppv": 0.8462
+    },
+    {
+     "removed": "fp",
+     "sensitivity": 0.9231,
+     "specificity": 0.9231,
+     "ppv": 0.9231
+    },
+    {
+     "removed": "fn",
+     "sensitivity": 1.0,
+     "specificity": 0.8571,
+     "ppv": 0.8571
+    },
+    {
+     "removed": "tn",
+     "sensitivity": 0.9231,
+     "specificity": 0.8462,
+     "ppv": 0.8571
+    }
+   ],
+   "sensitivity_range": [
+    0.9167,
+    1.0
+   ],
+   "specificity_range": [
+    0.8462,
+    0.9231
+   ],
+   "ppv_range": [
+    0.8462,
+    0.9231
+   ],
+   "note": "exact leave-one-out over the four outcome cells of the committed 27-explanation strict-rule count table; no row-level re-reading is created."
+  },
+  "note": "All folds recompute the same statistics from subsets of the committed claims; no new label, call or observation.  Exact permutation p values are recomputed for each fold from the fold-specific tier sizes and misstated counts."
+ },
+ "note": "R7 deterministic audit from committed files only; no new label, model call or observation."
+}

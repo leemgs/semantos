@@ -2103,7 +2103,137 @@ def main():
                   '\\label{tab:tiebreak-bounds}', '\\label{tab:dual-endpoint}',
                   '0.701 / 0.566 / 0.442', '=3.2\\times10^{-11}$',
                   '0.7182--0.7491', '4/15 (26.7\\%, CP 7.8--55.1)'))
-              and 'Tables~1--104' in (PAPER/'appendix_moved/guide.tex').read_text())
+              and 'Tables~1--108' in (PAPER/'appendix_moved/guide.tex').read_text())
+
+        # Appendix AE: optimal citation allocation, refutation witnesses,
+        # cost-sensitive triage and cross-validation (no new label, call or
+        # observation).
+        import cited_subset_r7 as _csr
+        cr7 = _csr.evaluate()
+        check('Cited-subset R7 audit JSON regenerates from committed files',
+              cr7 == json.loads((HERE/'results/model-audit-summary/cited-subset-r7.json').read_text()))
+        al7 = cr7['allocation_optimizer']
+        ms7 = al7['minimum_sufficient_allocation']
+        me7 = al7['minimum_edit_theorem']
+        kn7 = al7['knapsack_frontier']['budget_to_max_sufficient_claims']
+        rs7 = al7['baselines']['random_six_id_draw']
+        se7 = al7['selectors']
+        check('R7 allocation: minimum sufficient allocation 137 IDs (mean 3.34; 96 rival IDs 70.1%); minimum edits 94 with zero gap 41/41; knapsack 41/100/137 -> 17/31/41; random expected 14.85 edits / 21.58 sufficient / 6.13 witness; optimal witness-aware 137 IDs, 41/41, 21/21',
+              (ms7['total_ids'], ms7['mean_ids_per_claim'],
+               ms7['size_dist'], ms7['rival_ids'], ms7['rival_share'],
+               ms7['slots_saved_vs_observed_max'],
+               ms7['slots_saved_share_max'],
+               me7['lower_bound_total'], me7['greedy_attained_total'],
+               me7['optimality_gap_total'], me7['claims_with_zero_gap'],
+               kn7['41']['max_sufficient_claims'],
+               kn7['100']['max_sufficient_claims'],
+               kn7['100']['max_misstated_claims_sufficient'],
+               kn7['137']['max_sufficient_claims'],
+               rs7['expected_missing_rival_configs_total'],
+               rs7['expected_sufficient_claims'],
+               rs7['expected_witness_capture'],
+               se7['observed_models']['edits_to_sufficiency'],
+               se7['recency_first_six_retrieval_ids']['sufficient_claims'],
+               se7['optimal_witness_aware_selector']['cited_ids'],
+               se7['optimal_witness_aware_selector']['witness_capture']) ==
+              (137, 3.3415, {'2': 11, '3': 5, '4': 25}, 96, 0.7007,
+               103, 0.4292, 94, 94, 0, 41, 17, 31, 28, 41, 14.85, 21.58,
+               6.13, 94, 41, 137, 21))
+        wt7 = cr7['refutation_witnesses']
+        check('R7 witnesses: 21/21 tier-1 claims have an in-prompt witness (19 chosen-lowest blocks 6/8; 1 above-800; 1 max-vs-min); 0/21 cited; 0 primary witness IDs in 299 records; 4 rival citations in blocks 4/7 refuting 0; zero-extra-cost 137 IDs',
+              (wt7['tier1_claims_checked'],
+               wt7['claims_with_in_prompt_witness'],
+               wt7['witness_kind_dist'],
+               wt7['strongest_witness_id_dist'],
+               wt7['primary_witness_occurrences_in_all_299_records'],
+               wt7['observed_witness_capture'],
+               wt7['prompt_runs']['witness_blocks_for_chosen_lowest'],
+               wt7['prompt_runs']['chosen_lowest_blocks'],
+               wt7['zero_extra_cost_witness_covering']['claims'],
+               wt7['zero_extra_cost_witness_covering']['min_total_ids_unchanged'],
+               sorted({x['block'] for x in wt7['observed_rival_citations']})) ==
+              (21, 21,
+               {'chosen_lowest_paired_blocks': 19,
+                'threshold_above_800': 1, 'max_vs_min_183.217': 1},
+               {'retrieval-3-8-s50000_aone': 20,
+                'retrieval-3-8-s1000000_aall': 1},
+               0,
+               {'claims_capturing_own_witness': 0, 'of_claims': 21,
+                'rival_run_citations_total': 4,
+                'rival_run_citations_that_refute': 0},
+               [6, 8], 8, 21, 137, [4, 7]))
+        co7 = cr7['cost_sensitive_triage']
+        ep7 = co7['endpoints']
+        ap7 = ep7['any_misstatement']['auto_pass_selective_risk']
+        my7 = ep7['any_misstatement']['marginal_yield_tier1_to_tier1_2']
+        wl7 = co7['ordering_workload']
+        check('R7 cost-sensitive triage: break-evens any 1/20:7/9, overstatement 21/17, value error 41/11 & 9 (tier1 never optimal); auto-pass risk tier1 19.6% (CP 10.2-32.4), tiers1-2 11.1% (3.1-26.1); marginal yield 7/20=35.0%; catch-21 budgets 21/51/39',
+              (ep7['any_misstatement']['optimal_regions'],
+               ep7['overstatement_only']['optimal_regions'],
+               ep7['value_error_only']['optimal_regions'],
+               ep7['value_error_only']['counts_by_cut']['tier1'],
+               ap7['tier1']['risk'], ap7['tier1']['cp95'],
+               ap7['tier1_2']['risk'], ap7['tier1_2']['cp95'],
+               ap7['tier1_2']['one_sided_upper90'],
+               ap7['tier1_2']['one_sided_upper80'],
+               my7['yield'], my7['cp95'],
+               wl7['review_budget_to_catch_21_of_32']['tier_order'],
+               wl7['review_budget_to_catch_21_of_32']['random_order'],
+               wl7['review_budget_to_catch_21_of_32']['word_count'],
+               wl7['review_budget_to_catch_28_of_32']['tier_order'],
+               wl7['review_budget_to_catch_28_of_32']['random_order']) ==
+              ([{'r': '[0, 1]', 'policy': 'none'},
+                {'r': '[1, 20/7]', 'policy': 'tier1'},
+                {'r': '[20/7, 9]', 'policy': 'tier1_2'},
+                {'r': '[9, inf)', 'policy': 'all'}],
+               [{'r': '[0, 21/17]', 'policy': 'none'},
+                {'r': '[21/17, inf)', 'policy': 'tier1'}],
+               [{'r': '[0, 41/11]', 'policy': 'none'},
+                {'r': '[41/11, 9]', 'policy': 'tier1_2'},
+                {'r': '[9, inf)', 'policy': 'all'}],
+               {'tp': 4, 'fp': 17, 'fn': 11, 'tn': 45, 'flagged': 21},
+               0.1964, [0.1023, 0.3243], 0.1111, [0.0311, 0.2606],
+               0.2099, 0.1797, 0.35, [0.1539, 0.5922],
+               21, 51, 39, 41, 68))
+        rb7 = cr7['robustness_crossval']
+        ls7, cf7, cl7 = (rb7['lomo_summary'], rb7['lofo_summary'],
+                         rb7['loco_summary'])
+        sq7 = rb7['sqlite_leave_one_out']
+        check('R7 robustness: LOMO 10/10 tier1 all misstated, Fisher<=8.16e-4, trend<=1.77e-8, area 0.7044-0.7524, missing 65-91, value-error sens 0.0-0.4; cue-family 3/3 Fisher<=4.38e-4; class 3/3 Fisher=4.4e-6; SQLite LOO sens 91.7-100/spec 84.6-92.3/PPV 84.6-92.3',
+              (ls7['n_folds'], ls7['tier1_all_misstated_folds'],
+               ls7['fisher_tier1_vs_tier2_max_p'],
+               ls7['trend_exact_max_p'], ls7['area_range'],
+               ls7['missing_rival_configs_range'],
+               ls7['rival_run_citations_values'],
+               ls7['value_error_tier1_sensitivity_range'],
+               cf7['tier1_all_misstated_folds'],
+               cf7['fisher_tier1_vs_tier2_max_p'],
+               cf7['trend_exact_max_p'], cf7['area_range'],
+               cl7['tier1_all_misstated_folds'],
+               cl7['fisher_tier1_vs_tier2_max_p'],
+               cl7['trend_exact_max_p'],
+               sq7['sensitivity_range'], sq7['specificity_range'],
+               sq7['ppv_range']) ==
+              (10, 10, 0.0008157, 1.769e-08, [0.7044, 0.7524],
+               [65, 91], [0, 4], [0.0, 0.4],
+               3, 0.0004376, 9.83e-08, [0.7337, 0.7365],
+               3, 4.4e-06, 4.4e-06,
+               [0.9167, 1.0], [0.8462, 0.9231], [0.8462, 0.9231]))
+        body_r7 = (PAPER/'050-results.tex').read_text()
+        read7 = (PAPER/'110-appendix.tex').read_text()
+        check('Body and Appendix AE quote the 137-ID allocation, 0/21 witness capture and cost break-evens; Tables 105-108 present; guide Tables 1-108; Xing sentence expanded',
+              all(t in body_r7 for t in (
+                  'a minimum sufficient list uses 137 of 240 cited IDs',
+                  '0/21 universal claims cite the in-prompt counterexample run',
+                  'Appendix~\\ref{app:r7}'))
+              and all(t in read7 for t in (
+                  'Optimal Citation Allocation, Refutation Witnesses, Cost-Sensitive Triage and Cross-Validation (Appendix AE)',
+                  '\\label{app:r7}', '\\label{tab:r7-allocation}',
+                  '\\label{tab:r7-witness}', '\\label{tab:r7-cost}',
+                  '\\label{tab:r7-robust}', '70.1\\%', '20/7', '41/11',
+                  '0.7044--0.7524', 'retrieval-3-8-s50000\\_aone'))
+              and 'Tables~1--108' in (PAPER/'appendix_moved/guide.tex').read_text()
+              and 'citation masking and recovery' in (PAPER/'015-background_related.tex').read_text())
 
         if a.keep:
             if a.keep.exists():
