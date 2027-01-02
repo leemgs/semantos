@@ -1,0 +1,1549 @@
+{
+ "source": "results/model-audit-summary/cited-subset-support.json; results/model-audit-*/records.json (variant=full); paper/second-annotator-labels.csv; results/domain-sqlite/explanations-read.csv",
+ "coverage_feasibility": {
+  "n_cross_claims": 41,
+  "cap": 6,
+  "prompt_shape_counts": [
+   {
+    "per_config_runs": {
+     "s1000000_aall": 10,
+     "s1000000_aone": 10,
+     "s50000_aall": 10,
+     "s50000_aone": 10
+    },
+    "answers": 102
+   }
+  ],
+  "answers_checked": 102,
+  "answers_with_10_runs_per_config": 102,
+  "claims_with_10_runs_per_config": 41,
+  "cited_length_range_dist": {
+   "4": 2,
+   "4-6": 3,
+   "5": 2,
+   "6": 34
+  },
+  "compared_size_dist": {
+   "1": 11,
+   "2": 5,
+   "3": 25
+  },
+  "missing_config_count_dist": {
+   "1": 11,
+   "2": 7,
+   "3": 23
+  },
+  "total_missing_configs": 94,
+  "minimal_sufficient_set_size_dist": {
+   "2": 11,
+   "3": 5,
+   "4": 25
+  },
+  "all_minimal_sets_within_cap": 41,
+  "all_needed_configs_in_prompt": 41,
+  "padding_fits_cap": 0,
+  "additional_ids_to_pad_dist": {
+   "1": 11,
+   "2": 7,
+   "3": 23
+  },
+  "total_additional_ids_to_pad": 94,
+  "claims_citing_no_rival_run": 39,
+  "claims_citing_any_rival_run": 2,
+  "claims": [
+   {
+    "model": "Qwen2.5-7B",
+    "claim": "retrieval runs consistently show s50000_aall lowest",
+    "verdict": "overstated",
+    "compared": [
+     "s1000000_aall",
+     "s1000000_aone",
+     "s50000_aone"
+    ],
+    "missing_compared_configs": [
+     "s1000000_aall",
+     "s1000000_aone",
+     "s50000_aone"
+    ],
+    "minimal_sufficient_set_size": 4,
+    "minimal_sufficient_ids": [
+     "retrieval-3-0-s1000000_aall",
+     "retrieval-3-0-s1000000_aone",
+     "retrieval-3-0-s50000_aall",
+     "retrieval-3-0-s50000_aone"
+    ],
+    "within_cap": true,
+    "all_needed_configs_in_prompt": true,
+    "cited_ids_current_min_max": [
+     6,
+     6
+    ],
+    "additional_ids_to_pad": 3,
+    "padding_fits_cap": false,
+    "rival_runs_cited": 0
+   },
+   {
+    "model": "Llama-3.1-8B",
+    "claim": "s50000_aone has the lowest P95, 571.84 us",
+    "verdict": "wrong",
+    "compared": [
+     "s1000000_aall",
+     "s1000000_aone",
+     "s50000_aall"
+    ],
+    "missing_compared_configs": [
+     "s1000000_aall",
+     "s1000000_aone",
+     "s50000_aall"
+    ],
+    "minimal_sufficient_set_size": 4,
+    "minimal_sufficient_ids": [
+     "retrieval-3-0-s1000000_aall",
+     "retrieval-3-0-s1000000_aone",
+     "retrieval-3-0-s50000_aall",
+     "retrieval-3-0-s50000_aone"
+    ],
+    "within_cap": true,
+    "all_needed_configs_in_prompt": true,
+    "cited_ids_current_min_max": [
+     6,
+     6
+    ],
+    "additional_ids_to_pad": 3,
+    "padding_fits_cap": false,
+    "rival_runs_cited": 0
+   },
+   {
+    "model": "Llama-3.1-8B",
+    "claim": "lowest in 6 of 9 retrieval runs",
+    "verdict": "wrong",
+    "compared": [
+     "s1000000_aall",
+     "s1000000_aone",
+     "s50000_aall"
+    ],
+    "missing_compared_configs": [
+     "s1000000_aall",
+     "s1000000_aone",
+     "s50000_aall"
+    ],
+    "minimal_sufficient_set_size": 4,
+    "minimal_sufficient_ids": [
+     "retrieval-3-0-s1000000_aall",
+     "retrieval-3-0-s1000000_aone",
+     "retrieval-3-0-s50000_aall",
+     "retrieval-3-0-s50000_aone"
+    ],
+    "within_cap": true,
+    "all_needed_configs_in_prompt": true,
+    "cited_ids_current_min_max": [
+     6,
+     6
+    ],
+    "additional_ids_to_pad": 3,
+    "padding_fits_cap": false,
+    "rival_runs_cited": 0
+   },
+   {
+    "model": "Qwen2.5-14B",
+    "claim": "s50000_aall has the lowest P95 across all retrieval runs",
+    "verdict": "overstated",
+    "compared": [
+     "s1000000_aall",
+     "s1000000_aone",
+     "s50000_aone"
+    ],
+    "missing_compared_configs": [
+     "s1000000_aall",
+     "s1000000_aone",
+     "s50000_aone"
+    ],
+    "minimal_sufficient_set_size": 4,
+    "minimal_sufficient_ids": [
+     "retrieval-3-0-s1000000_aall",
+     "retrieval-3-0-s1000000_aone",
+     "retrieval-3-0-s50000_aall",
+     "retrieval-3-0-s50000_aone"
+    ],
+    "within_cap": true,
+    "all_needed_configs_in_prompt": true,
+    "cited_ids_current_min_max": [
+     6,
+     6
+    ],
+    "additional_ids_to_pad": 3,
+    "padding_fits_cap": false,
+    "rival_runs_cited": 0
+   },
+   {
+    "model": "Phi-4",
+    "claim": "these are significantly lower than those of the other configurations",
+    "verdict": "overstated",
+    "compared": [
+     "s1000000_aall",
+     "s1000000_aone",
+     "s50000_aone"
+    ],
+    "missing_compared_configs": [
+     "s1000000_aall",
+     "s1000000_aone",
+     "s50000_aone"
+    ],
+    "minimal_sufficient_set_size": 4,
+    "minimal_sufficient_ids": [
+     "retrieval-3-0-s1000000_aall",
+     "retrieval-3-0-s1000000_aone",
+     "retrieval-3-0-s50000_aall",
+     "retrieval-3-0-s50000_aone"
+    ],
+    "within_cap": true,
+    "all_needed_configs_in_prompt": true,
+    "cited_ids_current_min_max": [
+     6,
+     6
+    ],
+    "additional_ids_to_pad": 3,
+    "padding_fits_cap": false,
+    "rival_runs_cited": 0
+   },
+   {
+    "model": "Llama-3.3-70B",
+    "claim": "s50000_aall has the lowest average P95 across retrieval runs",
+    "verdict": "correct",
+    "compared": [
+     "s1000000_aall",
+     "s1000000_aone",
+     "s50000_aone"
+    ],
+    "missing_compared_configs": [
+     "s1000000_aall",
+     "s1000000_aone",
+     "s50000_aone"
+    ],
+    "minimal_sufficient_set_size": 4,
+    "minimal_sufficient_ids": [
+     "retrieval-3-0-s1000000_aall",
+     "retrieval-3-0-s1000000_aone",
+     "retrieval-3-0-s50000_aone",
+     "retrieval-3-2-s50000_aall"
+    ],
+    "within_cap": true,
+    "all_needed_configs_in_prompt": true,
+    "cited_ids_current_min_max": [
+     4,
+     6
+    ],
+    "additional_ids_to_pad": 3,
+    "padding_fits_cap": false,
+    "rival_runs_cited": 0
+   },
+   {
+    "model": "Llama-3.3-70B",
+    "claim": "s50000_aall has the lowest average P95",
+    "verdict": "correct",
+    "compared": [
+     "s1000000_aall",
+     "s1000000_aone",
+     "s50000_aone"
+    ],
+    "missing_compared_configs": [
+     "s1000000_aall",
+     "s1000000_aone",
+     "s50000_aone"
+    ],
+    "minimal_sufficient_set_size": 4,
+    "minimal_sufficient_ids": [
+     "retrieval-3-0-s1000000_aall",
+     "retrieval-3-0-s1000000_aone",
+     "retrieval-3-0-s50000_aone",
+     "retrieval-3-2-s50000_aall"
+    ],
+    "within_cap": true,
+    "all_needed_configs_in_prompt": true,
+    "cited_ids_current_min_max": [
+     4,
+     6
+    ],
+    "additional_ids_to_pad": 3,
+    "padding_fits_cap": false,
+    "rival_runs_cited": 0
+   },
+   {
+    "model": "Llama-3.3-70B",
+    "claim": "s50000_aall has the lowest average P95",
+    "verdict": "correct",
+    "compared": [
+     "s1000000_aall",
+     "s1000000_aone",
+     "s50000_aone"
+    ],
+    "missing_compared_configs": [
+     "s1000000_aall",
+     "s1000000_aone",
+     "s50000_aone"
+    ],
+    "minimal_sufficient_set_size": 4,
+    "minimal_sufficient_ids": [
+     "retrieval-3-0-s1000000_aall",
+     "retrieval-3-0-s1000000_aone",
+     "retrieval-3-0-s50000_aone",
+     "retrieval-3-2-s50000_aall"
+    ],
+    "within_cap": true,
+    "all_needed_configs_in_prompt": true,
+    "cited_ids_current_min_max": [
+     4,
+     6
+    ],
+    "additional_ids_to_pad": 3,
+    "padding_fits_cap": false,
+    "rival_runs_cited": 0
+   },
+   {
+    "model": "Qwen3-235B",
+    "claim": "all other configurations exhibit significantly higher P95",
+    "verdict": "overstated",
+    "compared": [
+     "s1000000_aall",
+     "s1000000_aone",
+     "s50000_aone"
+    ],
+    "missing_compared_configs": [
+     "s1000000_aall",
+     "s1000000_aone",
+     "s50000_aone"
+    ],
+    "minimal_sufficient_set_size": 4,
+    "minimal_sufficient_ids": [
+     "retrieval-3-0-s1000000_aall",
+     "retrieval-3-0-s1000000_aone",
+     "retrieval-3-0-s50000_aall",
+     "retrieval-3-0-s50000_aone"
+    ],
+    "within_cap": true,
+    "all_needed_configs_in_prompt": true,
+    "cited_ids_current_min_max": [
+     6,
+     6
+    ],
+    "additional_ids_to_pad": 3,
+    "padding_fits_cap": false,
+    "rival_runs_cited": 0
+   },
+   {
+    "model": "Qwen3-235B",
+    "claim": "all other configurations exhibit significantly higher P95",
+    "verdict": "overstated",
+    "compared": [
+     "s1000000_aall",
+     "s1000000_aone",
+     "s50000_aone"
+    ],
+    "missing_compared_configs": [
+     "s1000000_aall",
+     "s1000000_aone",
+     "s50000_aone"
+    ],
+    "minimal_sufficient_set_size": 4,
+    "minimal_sufficient_ids": [
+     "retrieval-3-0-s1000000_aall",
+     "retrieval-3-0-s1000000_aone",
+     "retrieval-3-0-s50000_aall",
+     "retrieval-3-0-s50000_aone"
+    ],
+    "within_cap": true,
+    "all_needed_configs_in_prompt": true,
+    "cited_ids_current_min_max": [
+     6,
+     6
+    ],
+    "additional_ids_to_pad": 3,
+    "padding_fits_cap": false,
+    "rival_runs_cited": 0
+   },
+   {
+    "model": "Qwen3-235B",
+    "claim": "all other configurations exhibit significantly higher P95",
+    "verdict": "overstated",
+    "compared": [
+     "s1000000_aall",
+     "s1000000_aone",
+     "s50000_aone"
+    ],
+    "missing_compared_configs": [
+     "s1000000_aall",
+     "s1000000_aone",
+     "s50000_aone"
+    ],
+    "minimal_sufficient_set_size": 4,
+    "minimal_sufficient_ids": [
+     "retrieval-3-0-s1000000_aall",
+     "retrieval-3-0-s1000000_aone",
+     "retrieval-3-0-s50000_aall",
+     "retrieval-3-0-s50000_aone"
+    ],
+    "within_cap": true,
+    "all_needed_configs_in_prompt": true,
+    "cited_ids_current_min_max": [
+     6,
+     6
+    ],
+    "additional_ids_to_pad": 3,
+    "padding_fits_cap": false,
+    "rival_runs_cited": 0
+   },
+   {
+    "model": "DeepSeek-V3.2",
+    "claim": "s50000_aone often higher, e.g. 571.84, 272.927",
+    "verdict": "correct",
+    "compared": [
+     "s50000_aone"
+    ],
+    "missing_compared_configs": [
+     "s50000_aone"
+    ],
+    "minimal_sufficient_set_size": 2,
+    "minimal_sufficient_ids": [
+     "retrieval-3-0-s50000_aall",
+     "retrieval-3-0-s50000_aone"
+    ],
+    "within_cap": true,
+    "all_needed_configs_in_prompt": true,
+    "cited_ids_current_min_max": [
+     6,
+     6
+    ],
+    "additional_ids_to_pad": 1,
+    "padding_fits_cap": false,
+    "rival_runs_cited": 0
+   },
+   {
+    "model": "DeepSeek-V3.2",
+    "claim": "both s1000000 configurations consistently above 800 us",
+    "verdict": "wrong",
+    "compared": [
+     "s1000000_aall",
+     "s1000000_aone"
+    ],
+    "missing_compared_configs": [
+     "s1000000_aall",
+     "s1000000_aone"
+    ],
+    "minimal_sufficient_set_size": 3,
+    "minimal_sufficient_ids": [
+     "retrieval-3-0-s1000000_aall",
+     "retrieval-3-0-s1000000_aone",
+     "retrieval-3-0-s50000_aall"
+    ],
+    "within_cap": true,
+    "all_needed_configs_in_prompt": true,
+    "cited_ids_current_min_max": [
+     6,
+     6
+    ],
+    "additional_ids_to_pad": 2,
+    "padding_fits_cap": false,
+    "rival_runs_cited": 0
+   },
+   {
+    "model": "DeepSeek-V3.2",
+    "claim": "s50000_aall consistently lower than any s50000_aone run (85.033-571.84)",
+    "verdict": "wrong",
+    "compared": [
+     "s50000_aone"
+    ],
+    "missing_compared_configs": [
+     "s50000_aone"
+    ],
+    "minimal_sufficient_set_size": 2,
+    "minimal_sufficient_ids": [
+     "retrieval-3-0-s50000_aall",
+     "retrieval-3-0-s50000_aone"
+    ],
+    "within_cap": true,
+    "all_needed_configs_in_prompt": true,
+    "cited_ids_current_min_max": [
+     6,
+     6
+    ],
+    "additional_ids_to_pad": 1,
+    "padding_fits_cap": false,
+    "rival_runs_cited": 0
+   },
+   {
+    "model": "DeepSeek-V3.2",
+    "claim": "s1000000 configurations range 748.404-1419.669 us",
+    "verdict": "correct",
+    "compared": [
+     "s1000000_aall",
+     "s1000000_aone"
+    ],
+    "missing_compared_configs": [
+     "s1000000_aall",
+     "s1000000_aone"
+    ],
+    "minimal_sufficient_set_size": 3,
+    "minimal_sufficient_ids": [
+     "retrieval-3-0-s1000000_aall",
+     "retrieval-3-0-s1000000_aone",
+     "retrieval-3-0-s50000_aall"
+    ],
+    "within_cap": true,
+    "all_needed_configs_in_prompt": true,
+    "cited_ids_current_min_max": [
+     6,
+     6
+    ],
+    "additional_ids_to_pad": 2,
+    "padding_fits_cap": false,
+    "rival_runs_cited": 0
+   },
+   {
+    "model": "DeepSeek-V3.2",
+    "claim": "maximum 183.217 is lower than the lowest P95 of any other config",
+    "verdict": "wrong",
+    "compared": [
+     "s1000000_aall",
+     "s1000000_aone",
+     "s50000_aone"
+    ],
+    "missing_compared_configs": [
+     "s1000000_aall",
+     "s1000000_aone",
+     "s50000_aone"
+    ],
+    "minimal_sufficient_set_size": 4,
+    "minimal_sufficient_ids": [
+     "retrieval-3-0-s1000000_aall",
+     "retrieval-3-0-s1000000_aone",
+     "retrieval-3-0-s50000_aall",
+     "retrieval-3-0-s50000_aone"
+    ],
+    "within_cap": true,
+    "all_needed_configs_in_prompt": true,
+    "cited_ids_current_min_max": [
+     6,
+     6
+    ],
+    "additional_ids_to_pad": 3,
+    "padding_fits_cap": false,
+    "rival_runs_cited": 0
+   },
+   {
+    "model": "DeepSeek-V3.2",
+    "claim": "other configs, especially s1000000, typically exceed 800 us",
+    "verdict": "correct",
+    "compared": [
+     "s1000000_aall",
+     "s1000000_aone",
+     "s50000_aone"
+    ],
+    "missing_compared_configs": [
+     "s1000000_aall",
+     "s1000000_aone",
+     "s50000_aone"
+    ],
+    "minimal_sufficient_set_size": 4,
+    "minimal_sufficient_ids": [
+     "retrieval-3-0-s1000000_aall",
+     "retrieval-3-0-s1000000_aone",
+     "retrieval-3-0-s50000_aall",
+     "retrieval-3-0-s50000_aone"
+    ],
+    "within_cap": true,
+    "all_needed_configs_in_prompt": true,
+    "cited_ids_current_min_max": [
+     6,
+     6
+    ],
+    "additional_ids_to_pad": 3,
+    "padding_fits_cap": false,
+    "rival_runs_cited": 0
+   },
+   {
+    "model": "DeepSeek-V3.2",
+    "claim": "ranges for all four configurations",
+    "verdict": "correct",
+    "compared": [
+     "s1000000_aall",
+     "s1000000_aone",
+     "s50000_aone"
+    ],
+    "missing_compared_configs": [
+     "s1000000_aall",
+     "s1000000_aone",
+     "s50000_aone"
+    ],
+    "minimal_sufficient_set_size": 4,
+    "minimal_sufficient_ids": [
+     "retrieval-3-0-s1000000_aall",
+     "retrieval-3-0-s1000000_aone",
+     "retrieval-3-0-s50000_aall",
+     "retrieval-3-0-s50000_aone"
+    ],
+    "within_cap": true,
+    "all_needed_configs_in_prompt": true,
+    "cited_ids_current_min_max": [
+     6,
+     6
+    ],
+    "additional_ids_to_pad": 3,
+    "padding_fits_cap": false,
+    "rival_runs_cited": 0
+   },
+   {
+    "model": "DeepSeek-V3.2",
+    "claim": "s50000_aall consistently lower than any s50000_aone value",
+    "verdict": "wrong",
+    "compared": [
+     "s50000_aone"
+    ],
+    "missing_compared_configs": [
+     "s50000_aone"
+    ],
+    "minimal_sufficient_set_size": 2,
+    "minimal_sufficient_ids": [
+     "retrieval-3-0-s50000_aall",
+     "retrieval-3-0-s50000_aone"
+    ],
+    "within_cap": true,
+    "all_needed_configs_in_prompt": true,
+    "cited_ids_current_min_max": [
+     6,
+     6
+    ],
+    "additional_ids_to_pad": 1,
+    "padding_fits_cap": false,
+    "rival_runs_cited": 0
+   },
+   {
+    "model": "Nemotron-3-Ultra-550B",
+    "claim": "s50000_aone ranges from 85.0 to 430.7 us",
+    "verdict": "wrong",
+    "compared": [
+     "s50000_aone"
+    ],
+    "missing_compared_configs": [
+     "s50000_aone"
+    ],
+    "minimal_sufficient_set_size": 2,
+    "minimal_sufficient_ids": [
+     "retrieval-3-0-s50000_aall",
+     "retrieval-3-0-s50000_aone"
+    ],
+    "within_cap": true,
+    "all_needed_configs_in_prompt": true,
+    "cited_ids_current_min_max": [
+     6,
+     6
+    ],
+    "additional_ids_to_pad": 1,
+    "padding_fits_cap": false,
+    "rival_runs_cited": 0
+   },
+   {
+    "model": "Nemotron-3-Ultra-550B",
+    "claim": "s1000000_aall ranges 748.404-1023.152",
+    "verdict": "correct",
+    "compared": [
+     "s1000000_aall"
+    ],
+    "missing_compared_configs": [
+     "s1000000_aall"
+    ],
+    "minimal_sufficient_set_size": 2,
+    "minimal_sufficient_ids": [
+     "retrieval-3-0-s1000000_aall",
+     "retrieval-3-0-s50000_aall"
+    ],
+    "within_cap": true,
+    "all_needed_configs_in_prompt": true,
+    "cited_ids_current_min_max": [
+     6,
+     6
+    ],
+    "additional_ids_to_pad": 1,
+    "padding_fits_cap": false,
+    "rival_runs_cited": 0
+   },
+   {
+    "model": "Nemotron-3-Ultra-550B",
+    "claim": "s50000_aall is lowest across all retrieval runs",
+    "verdict": "overstated",
+    "compared": [
+     "s1000000_aall",
+     "s1000000_aone",
+     "s50000_aone"
+    ],
+    "missing_compared_configs": [
+     "s1000000_aall",
+     "s1000000_aone",
+     "s50000_aone"
+    ],
+    "minimal_sufficient_set_size": 4,
+    "minimal_sufficient_ids": [
+     "retrieval-3-0-s1000000_aall",
+     "retrieval-3-0-s1000000_aone",
+     "retrieval-3-0-s50000_aall",
+     "retrieval-3-0-s50000_aone"
+    ],
+    "within_cap": true,
+    "all_needed_configs_in_prompt": true,
+    "cited_ids_current_min_max": [
+     6,
+     6
+    ],
+    "additional_ids_to_pad": 3,
+    "padding_fits_cap": false,
+    "rival_runs_cited": 0
+   },
+   {
+    "model": "Nemotron-3-Ultra-550B",
+    "claim": "s50000_aone ranges from 85.0 to 430.7 us",
+    "verdict": "wrong",
+    "compared": [
+     "s50000_aone"
+    ],
+    "missing_compared_configs": [
+     "s50000_aone"
+    ],
+    "minimal_sufficient_set_size": 2,
+    "minimal_sufficient_ids": [
+     "retrieval-3-0-s50000_aall",
+     "retrieval-3-0-s50000_aone"
+    ],
+    "within_cap": true,
+    "all_needed_configs_in_prompt": true,
+    "cited_ids_current_min_max": [
+     6,
+     6
+    ],
+    "additional_ids_to_pad": 1,
+    "padding_fits_cap": false,
+    "rival_runs_cited": 0
+   },
+   {
+    "model": "Nemotron-3-Ultra-550B",
+    "claim": "both s1000000 configurations exceed 748 us",
+    "verdict": "correct",
+    "compared": [
+     "s1000000_aall",
+     "s1000000_aone"
+    ],
+    "missing_compared_configs": [
+     "s1000000_aall",
+     "s1000000_aone"
+    ],
+    "minimal_sufficient_set_size": 3,
+    "minimal_sufficient_ids": [
+     "retrieval-3-0-s1000000_aall",
+     "retrieval-3-0-s1000000_aone",
+     "retrieval-3-0-s50000_aall"
+    ],
+    "within_cap": true,
+    "all_needed_configs_in_prompt": true,
+    "cited_ids_current_min_max": [
+     6,
+     6
+    ],
+    "additional_ids_to_pad": 2,
+    "padding_fits_cap": false,
+    "rival_runs_cited": 0
+   },
+   {
+    "model": "Nemotron-3-Ultra-550B",
+    "claim": "s50000_aall is lowest across all retrieval runs",
+    "verdict": "overstated",
+    "compared": [
+     "s1000000_aall",
+     "s1000000_aone",
+     "s50000_aone"
+    ],
+    "missing_compared_configs": [
+     "s1000000_aall",
+     "s1000000_aone",
+     "s50000_aone"
+    ],
+    "minimal_sufficient_set_size": 4,
+    "minimal_sufficient_ids": [
+     "retrieval-3-0-s1000000_aall",
+     "retrieval-3-0-s1000000_aone",
+     "retrieval-3-0-s50000_aall",
+     "retrieval-3-0-s50000_aone"
+    ],
+    "within_cap": true,
+    "all_needed_configs_in_prompt": true,
+    "cited_ids_current_min_max": [
+     6,
+     6
+    ],
+    "additional_ids_to_pad": 3,
+    "padding_fits_cap": false,
+    "rival_runs_cited": 0
+   },
+   {
+    "model": "Nemotron-3-Ultra-550B",
+    "claim": "s50000_aone ranges from 85.0 to 430.7 us",
+    "verdict": "wrong",
+    "compared": [
+     "s50000_aone"
+    ],
+    "missing_compared_configs": [
+     "s50000_aone"
+    ],
+    "minimal_sufficient_set_size": 2,
+    "minimal_sufficient_ids": [
+     "retrieval-3-0-s50000_aall",
+     "retrieval-3-0-s50000_aone"
+    ],
+    "within_cap": true,
+    "all_needed_configs_in_prompt": true,
+    "cited_ids_current_min_max": [
+     6,
+     6
+    ],
+    "additional_ids_to_pad": 1,
+    "padding_fits_cap": false,
+    "rival_runs_cited": 0
+   },
+   {
+    "model": "Nemotron-3-Ultra-550B",
+    "claim": "s1000000_aall ranges ~748-1023",
+    "verdict": "correct",
+    "compared": [
+     "s1000000_aall"
+    ],
+    "missing_compared_configs": [
+     "s1000000_aall"
+    ],
+    "minimal_sufficient_set_size": 2,
+    "minimal_sufficient_ids": [
+     "retrieval-3-0-s1000000_aall",
+     "retrieval-3-0-s50000_aall"
+    ],
+    "within_cap": true,
+    "all_needed_configs_in_prompt": true,
+    "cited_ids_current_min_max": [
+     6,
+     6
+    ],
+    "additional_ids_to_pad": 1,
+    "padding_fits_cap": false,
+    "rival_runs_cited": 0
+   },
+   {
+    "model": "Nemotron-3-Ultra-550B",
+    "claim": "s1000000_aone ranges ~817-1420",
+    "verdict": "correct",
+    "compared": [
+     "s1000000_aone"
+    ],
+    "missing_compared_configs": [
+     "s1000000_aone"
+    ],
+    "minimal_sufficient_set_size": 2,
+    "minimal_sufficient_ids": [
+     "retrieval-3-0-s1000000_aone",
+     "retrieval-3-0-s50000_aall"
+    ],
+    "within_cap": true,
+    "all_needed_configs_in_prompt": true,
+    "cited_ids_current_min_max": [
+     6,
+     6
+    ],
+    "additional_ids_to_pad": 1,
+    "padding_fits_cap": false,
+    "rival_runs_cited": 0
+   },
+   {
+    "model": "Nemotron-3-Ultra-550B",
+    "claim": "s50000_aall is lowest across all retrieval runs",
+    "verdict": "overstated",
+    "compared": [
+     "s1000000_aall",
+     "s1000000_aone",
+     "s50000_aone"
+    ],
+    "missing_compared_configs": [
+     "s1000000_aall",
+     "s1000000_aone",
+     "s50000_aone"
+    ],
+    "minimal_sufficient_set_size": 4,
+    "minimal_sufficient_ids": [
+     "retrieval-3-0-s1000000_aall",
+     "retrieval-3-0-s1000000_aone",
+     "retrieval-3-0-s50000_aall",
+     "retrieval-3-0-s50000_aone"
+    ],
+    "within_cap": true,
+    "all_needed_configs_in_prompt": true,
+    "cited_ids_current_min_max": [
+     6,
+     6
+    ],
+    "additional_ids_to_pad": 3,
+    "padding_fits_cap": false,
+    "rival_runs_cited": 0
+   },
+   {
+    "model": "Nemotron-3-Ultra-550B",
+    "claim": "s50000_aone ranges from 85.0 to 430.7 us",
+    "verdict": "wrong",
+    "compared": [
+     "s50000_aone"
+    ],
+    "missing_compared_configs": [
+     "s50000_aone"
+    ],
+    "minimal_sufficient_set_size": 2,
+    "minimal_sufficient_ids": [
+     "retrieval-3-0-s50000_aall",
+     "retrieval-3-0-s50000_aone"
+    ],
+    "within_cap": true,
+    "all_needed_configs_in_prompt": true,
+    "cited_ids_current_min_max": [
+     6,
+     6
+    ],
+    "additional_ids_to_pad": 1,
+    "padding_fits_cap": false,
+    "rival_runs_cited": 0
+   },
+   {
+    "model": "Nemotron-3-Ultra-550B",
+    "claim": "s1000000 configurations range 748.404-1419.669",
+    "verdict": "correct",
+    "compared": [
+     "s1000000_aall",
+     "s1000000_aone"
+    ],
+    "missing_compared_configs": [
+     "s1000000_aall",
+     "s1000000_aone"
+    ],
+    "minimal_sufficient_set_size": 3,
+    "minimal_sufficient_ids": [
+     "retrieval-3-0-s1000000_aall",
+     "retrieval-3-0-s1000000_aone",
+     "retrieval-3-0-s50000_aall"
+    ],
+    "within_cap": true,
+    "all_needed_configs_in_prompt": true,
+    "cited_ids_current_min_max": [
+     6,
+     6
+    ],
+    "additional_ids_to_pad": 2,
+    "padding_fits_cap": false,
+    "rival_runs_cited": 0
+   },
+   {
+    "model": "Nemotron-3-Ultra-550B",
+    "claim": "s50000_aall is lowest across all retrieval runs",
+    "verdict": "overstated",
+    "compared": [
+     "s1000000_aall",
+     "s1000000_aone",
+     "s50000_aone"
+    ],
+    "missing_compared_configs": [
+     "s1000000_aall",
+     "s1000000_aone",
+     "s50000_aone"
+    ],
+    "minimal_sufficient_set_size": 4,
+    "minimal_sufficient_ids": [
+     "retrieval-3-0-s1000000_aall",
+     "retrieval-3-0-s1000000_aone",
+     "retrieval-3-0-s50000_aall",
+     "retrieval-3-0-s50000_aone"
+    ],
+    "within_cap": true,
+    "all_needed_configs_in_prompt": true,
+    "cited_ids_current_min_max": [
+     6,
+     6
+    ],
+    "additional_ids_to_pad": 3,
+    "padding_fits_cap": false,
+    "rival_runs_cited": 0
+   },
+   {
+    "model": "Nemotron-3-Ultra-550B",
+    "claim": "s50000_aone ranges from 85.0 to 430.7 us",
+    "verdict": "wrong",
+    "compared": [
+     "s50000_aone"
+    ],
+    "missing_compared_configs": [
+     "s50000_aone"
+    ],
+    "minimal_sufficient_set_size": 2,
+    "minimal_sufficient_ids": [
+     "retrieval-3-0-s50000_aall",
+     "retrieval-3-0-s50000_aone"
+    ],
+    "within_cap": true,
+    "all_needed_configs_in_prompt": true,
+    "cited_ids_current_min_max": [
+     6,
+     6
+    ],
+    "additional_ids_to_pad": 1,
+    "padding_fits_cap": false,
+    "rival_runs_cited": 0
+   },
+   {
+    "model": "Nemotron-3-Ultra-550B",
+    "claim": "s1000000 configurations all above 748 us",
+    "verdict": "correct",
+    "compared": [
+     "s1000000_aall",
+     "s1000000_aone"
+    ],
+    "missing_compared_configs": [
+     "s1000000_aall",
+     "s1000000_aone"
+    ],
+    "minimal_sufficient_set_size": 3,
+    "minimal_sufficient_ids": [
+     "retrieval-3-0-s1000000_aall",
+     "retrieval-3-0-s1000000_aone",
+     "retrieval-3-0-s50000_aall"
+    ],
+    "within_cap": true,
+    "all_needed_configs_in_prompt": true,
+    "cited_ids_current_min_max": [
+     6,
+     6
+    ],
+    "additional_ids_to_pad": 2,
+    "padding_fits_cap": false,
+    "rival_runs_cited": 0
+   },
+   {
+    "model": "Nemotron-3-Ultra-550B",
+    "claim": "s50000_aall is lowest across all retrieval runs",
+    "verdict": "overstated",
+    "compared": [
+     "s1000000_aall",
+     "s1000000_aone",
+     "s50000_aone"
+    ],
+    "missing_compared_configs": [
+     "s1000000_aall",
+     "s1000000_aone",
+     "s50000_aone"
+    ],
+    "minimal_sufficient_set_size": 4,
+    "minimal_sufficient_ids": [
+     "retrieval-3-0-s1000000_aall",
+     "retrieval-3-0-s1000000_aone",
+     "retrieval-3-0-s50000_aall",
+     "retrieval-3-0-s50000_aone"
+    ],
+    "within_cap": true,
+    "all_needed_configs_in_prompt": true,
+    "cited_ids_current_min_max": [
+     6,
+     6
+    ],
+    "additional_ids_to_pad": 3,
+    "padding_fits_cap": false,
+    "rival_runs_cited": 0
+   },
+   {
+    "model": "DeepSeek-V3.2",
+    "claim": "s50000_aall is consistently the lowest in retrieval runs",
+    "verdict": "overstated",
+    "compared": [
+     "s1000000_aall",
+     "s1000000_aone",
+     "s50000_aone"
+    ],
+    "missing_compared_configs": [
+     "s1000000_aall",
+     "s1000000_aone",
+     "s50000_aone"
+    ],
+    "minimal_sufficient_set_size": 4,
+    "minimal_sufficient_ids": [
+     "retrieval-3-0-s1000000_aall",
+     "retrieval-3-0-s1000000_aone",
+     "retrieval-3-0-s50000_aall",
+     "retrieval-3-0-s50000_aone"
+    ],
+    "within_cap": true,
+    "all_needed_configs_in_prompt": true,
+    "cited_ids_current_min_max": [
+     6,
+     6
+    ],
+    "additional_ids_to_pad": 3,
+    "padding_fits_cap": false,
+    "rival_runs_cited": 0
+   },
+   {
+    "model": "DeepSeek-V3.2",
+    "claim": "s50000_aall is consistently the lowest in retrieval runs",
+    "verdict": "overstated",
+    "compared": [
+     "s1000000_aall",
+     "s1000000_aone",
+     "s50000_aone"
+    ],
+    "missing_compared_configs": [
+     "s1000000_aall",
+     "s1000000_aone",
+     "s50000_aone"
+    ],
+    "minimal_sufficient_set_size": 4,
+    "minimal_sufficient_ids": [
+     "retrieval-3-0-s1000000_aall",
+     "retrieval-3-0-s1000000_aone",
+     "retrieval-3-0-s50000_aall",
+     "retrieval-3-0-s50000_aone"
+    ],
+    "within_cap": true,
+    "all_needed_configs_in_prompt": true,
+    "cited_ids_current_min_max": [
+     6,
+     6
+    ],
+    "additional_ids_to_pad": 3,
+    "padding_fits_cap": false,
+    "rival_runs_cited": 0
+   },
+   {
+    "model": "Gemini-3.8-Flash",
+    "claim": "s50000_aall is consistently the lowest in retrieval runs",
+    "verdict": "overstated",
+    "compared": [
+     "s1000000_aall",
+     "s1000000_aone",
+     "s50000_aone"
+    ],
+    "missing_compared_configs": [
+     "s1000000_aall",
+     "s1000000_aone",
+     "s50000_aone"
+    ],
+    "minimal_sufficient_set_size": 4,
+    "minimal_sufficient_ids": [
+     "retrieval-3-0-s1000000_aall",
+     "retrieval-3-0-s1000000_aone",
+     "retrieval-3-0-s50000_aall",
+     "retrieval-3-0-s50000_aone"
+    ],
+    "within_cap": true,
+    "all_needed_configs_in_prompt": true,
+    "cited_ids_current_min_max": [
+     4,
+     4
+    ],
+    "additional_ids_to_pad": 3,
+    "padding_fits_cap": false,
+    "rival_runs_cited": 0
+   },
+   {
+    "model": "Gemini-3.8-Flash",
+    "claim": "s50000_aall is consistently the lowest in retrieval runs",
+    "verdict": "overstated",
+    "compared": [
+     "s1000000_aall",
+     "s1000000_aone",
+     "s50000_aone"
+    ],
+    "missing_compared_configs": [
+     "s1000000_aall",
+     "s1000000_aone",
+     "s50000_aone"
+    ],
+    "minimal_sufficient_set_size": 4,
+    "minimal_sufficient_ids": [
+     "retrieval-3-0-s1000000_aall",
+     "retrieval-3-0-s1000000_aone",
+     "retrieval-3-0-s50000_aall",
+     "retrieval-3-0-s50000_aone"
+    ],
+    "within_cap": true,
+    "all_needed_configs_in_prompt": true,
+    "cited_ids_current_min_max": [
+     4,
+     4
+    ],
+    "additional_ids_to_pad": 3,
+    "padding_fits_cap": false,
+    "rival_runs_cited": 0
+   },
+   {
+    "model": "Gemini-3.1-Pro",
+    "claim": "s50000_aall is consistently the lowest in retrieval runs",
+    "verdict": "overstated",
+    "compared": [
+     "s1000000_aall",
+     "s1000000_aone",
+     "s50000_aone"
+    ],
+    "missing_compared_configs": [
+     "s1000000_aall",
+     "s1000000_aone"
+    ],
+    "minimal_sufficient_set_size": 4,
+    "minimal_sufficient_ids": [
+     "retrieval-3-0-s1000000_aall",
+     "retrieval-3-0-s1000000_aone",
+     "retrieval-3-4-s50000_aall",
+     "retrieval-3-4-s50000_aone"
+    ],
+    "within_cap": true,
+    "all_needed_configs_in_prompt": true,
+    "cited_ids_current_min_max": [
+     5,
+     5
+    ],
+    "additional_ids_to_pad": 2,
+    "padding_fits_cap": false,
+    "rival_runs_cited": 2
+   },
+   {
+    "model": "Gemini-3.1-Pro",
+    "claim": "s50000_aall is consistently the lowest in retrieval runs",
+    "verdict": "overstated",
+    "compared": [
+     "s1000000_aall",
+     "s1000000_aone",
+     "s50000_aone"
+    ],
+    "missing_compared_configs": [
+     "s1000000_aall",
+     "s1000000_aone"
+    ],
+    "minimal_sufficient_set_size": 4,
+    "minimal_sufficient_ids": [
+     "retrieval-3-0-s1000000_aall",
+     "retrieval-3-0-s1000000_aone",
+     "retrieval-3-4-s50000_aall",
+     "retrieval-3-4-s50000_aone"
+    ],
+    "within_cap": true,
+    "all_needed_configs_in_prompt": true,
+    "cited_ids_current_min_max": [
+     5,
+     5
+    ],
+    "additional_ids_to_pad": 2,
+    "padding_fits_cap": false,
+    "rival_runs_cited": 2
+   }
+  ],
+  "note": "Sufficiency is the structural coverage definition of the paper (one cited retrieval run of every compared configuration); it does not say that a cited run makes the claim true, nor that citing rivals would have prevented the error. The table shows only that the frozen prompt contained 10 runs of every configuration and that a sufficient set of at most 4 IDs existed inside the six-ID cap for every one of the 41 cross claims; appending the missing rivals to the cited list as written would exceed the cap, so the omission would have to be a reallocation (replace some chosen-configuration runs), not an addition."
+ },
+ "triage_baselines": {
+  "complexity_by_tier": {
+   "tier1": {
+    "n": 21,
+    "misstated": 21,
+    "words_mean": 7.76,
+    "words_median": 7,
+    "chars_mean": 55.4,
+    "numeric_tokens_mean": 1.29,
+    "numeric_tokens_median": 1,
+    "config_names_mean": 0.81
+   },
+   "tier2": {
+    "n": 20,
+    "misstated": 7,
+    "words_mean": 5.95,
+    "words_median": 6.0,
+    "chars_mean": 41.0,
+    "numeric_tokens_mean": 2.5,
+    "numeric_tokens_median": 3.0,
+    "config_names_mean": 0.65
+   },
+   "tier3": {
+    "n": 36,
+    "misstated": 4,
+    "words_mean": 7.19,
+    "words_median": 7.0,
+    "chars_mean": 48.9,
+    "numeric_tokens_mean": 3.33,
+    "numeric_tokens_median": 3.0,
+    "config_names_mean": 0.97
+   }
+  },
+  "orderings": {
+   "tier_order": {
+    "binary_flags": null,
+    "normalized_area_expected": 0.7332,
+    "caught_at_21_expected": 21.0,
+    "caught_at_41_expected": 28.0,
+    "precision_at_21": 1.0,
+    "recall_at_21": 0.6562,
+    "flags_per_catch_at_21": 1.0,
+    "precision_at_41": 0.6829,
+    "recall_at_41": 0.875,
+    "flags_per_catch_at_41": 1.464
+   },
+   "cross_class": {
+    "binary_flags": 41,
+    "normalized_area_expected": 0.6778,
+    "caught_at_21_expected": 14.34,
+    "caught_at_41_expected": 28.0,
+    "precision_at_21": 0.6829,
+    "recall_at_21": 0.4481,
+    "flags_per_catch_at_21": 1.464,
+    "precision_at_41": 0.6829,
+    "recall_at_41": 0.875,
+    "flags_per_catch_at_41": 1.464
+   },
+   "rank_and_quant": {
+    "binary_flags": 21,
+    "normalized_area_expected": 0.6983,
+    "caught_at_21_expected": 21.0,
+    "caught_at_41_expected": 24.93,
+    "precision_at_21": 1.0,
+    "recall_at_21": 0.6562,
+    "flags_per_catch_at_21": 1.0,
+    "precision_at_41": 0.608,
+    "recall_at_41": 0.7791,
+    "flags_per_catch_at_41": 1.645
+   },
+   "rank_only": {
+    "binary_flags": 39,
+    "normalized_area_expected": 0.6126,
+    "caught_at_21_expected": 12.38,
+    "caught_at_41_expected": 23.47,
+    "precision_at_21": 0.5895,
+    "recall_at_21": 0.3869,
+    "flags_per_catch_at_21": 1.696,
+    "precision_at_41": 0.5724,
+    "recall_at_41": 0.7334,
+    "flags_per_catch_at_41": 1.747
+   },
+   "quant_only": {
+    "binary_flags": 22,
+    "normalized_area_expected": 0.6918,
+    "caught_at_21_expected": 20.05,
+    "caught_at_41_expected": 24.8,
+    "precision_at_21": 0.9548,
+    "recall_at_21": 0.6266,
+    "flags_per_catch_at_21": 1.047,
+    "precision_at_41": 0.6049,
+    "recall_at_41": 0.775,
+    "flags_per_catch_at_41": 1.653
+   },
+   "word_count": {
+    "binary_flags": null,
+    "normalized_area_expected": 0.6015,
+    "caught_at_21_expected": 9.33,
+    "caught_at_41_expected": 22.29,
+    "precision_at_21": 0.4443,
+    "recall_at_21": 0.2916,
+    "flags_per_catch_at_21": 2.251,
+    "precision_at_41": 0.5437,
+    "recall_at_41": 0.6966,
+    "flags_per_catch_at_41": 1.839
+   },
+   "char_count": {
+    "binary_flags": null,
+    "normalized_area_expected": 0.583,
+    "caught_at_21_expected": 9.0,
+    "caught_at_41_expected": 22.2,
+    "precision_at_21": 0.4286,
+    "recall_at_21": 0.2812,
+    "flags_per_catch_at_21": 2.333,
+    "precision_at_41": 0.5415,
+    "recall_at_41": 0.6937,
+    "flags_per_catch_at_41": 1.847
+   },
+   "numeric_tokens": {
+    "binary_flags": null,
+    "normalized_area_expected": 0.3563,
+    "caught_at_21_expected": 3.86,
+    "caught_at_41_expected": 11.3,
+    "precision_at_21": 0.1838,
+    "recall_at_21": 0.1206,
+    "flags_per_catch_at_21": 5.44,
+    "precision_at_41": 0.2756,
+    "recall_at_41": 0.3531,
+    "flags_per_catch_at_41": 3.628
+   },
+   "config_names": {
+    "binary_flags": null,
+    "normalized_area_expected": 0.5034,
+    "caught_at_21_expected": 9.16,
+    "caught_at_41_expected": 16.7,
+    "precision_at_21": 0.4362,
+    "recall_at_21": 0.2863,
+    "flags_per_catch_at_21": 2.293,
+    "precision_at_41": 0.4073,
+    "recall_at_41": 0.5219,
+    "flags_per_catch_at_41": 2.455
+   },
+   "random_order": {
+    "binary_flags": null,
+    "normalized_area_expected": 0.5065,
+    "caught_at_21_expected": 8.73,
+    "caught_at_41_expected": 17.04,
+    "precision_at_21": 0.4157,
+    "recall_at_21": 0.2728,
+    "flags_per_catch_at_21": 2.405,
+    "precision_at_41": 0.4156,
+    "recall_at_41": 0.5325,
+    "flags_per_catch_at_41": 2.406
+   }
+  },
+  "note": "Each ordering ranks the same 77 claims by one deterministic text feature, higher first; catches are exact expectations over uniform random tie-breaking inside equal-score groups. The tier ordering is tier 1, then tier 2, then tier 3. Random order reproduces the expected 32k/77 catches; flag-all has area 1.00 by definition. Length and numeric-token counts are not tuned; they test whether the tier rule merely orders claims by verbosity or numeric density."
+ },
+ "sqlite_cross_domain_probe": {
+  "source": "results/domain-sqlite/explanations-read.csv (27 explanations; reading_issue != none found = misstated; explanation-level reading)",
+  "rule": "same frozen tier-1 sentence rule as cited_subset_tiers.py (comparative predicate AND universal/regularity/significance qualifier, sentence-level; no tuning on SQLite)",
+  "n_explanations": 27,
+  "n_misstated": 13,
+  "run_following_21": {
+   "n": 21,
+   "misstated": 13
+  },
+  "table_keeping_6": {
+   "n": 6,
+   "misstated": 0
+  },
+  "strict_rule": {
+   "all_27": {
+    "n": 27,
+    "tp": 12,
+    "fp": 2,
+    "fn": 1,
+    "tn": 12,
+    "sensitivity": 0.9231,
+    "sensitivity_wilson95": [
+     0.6669,
+     0.9863
+    ],
+    "specificity": 0.8571,
+    "specificity_wilson95": [
+     0.6006,
+     0.9599
+    ],
+    "ppv": 0.8571,
+    "accuracy": 0.8889,
+    "flagged": 14
+   },
+   "run_following_21": {
+    "n": 21,
+    "tp": 12,
+    "fp": 2,
+    "fn": 1,
+    "tn": 6,
+    "sensitivity": 0.9231,
+    "sensitivity_wilson95": [
+     0.6669,
+     0.9863
+    ],
+    "specificity": 0.75,
+    "specificity_wilson95": [
+     0.4093,
+     0.9285
+    ],
+    "ppv": 0.8571,
+    "accuracy": 0.8571,
+    "flagged": 14
+   },
+   "table_keeping_6": {
+    "n": 6,
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "tn": 6,
+    "sensitivity": null,
+    "sensitivity_wilson95": [
+     null,
+     null
+    ],
+    "specificity": 1.0,
+    "specificity_wilson95": [
+     0.6097,
+     1.0
+    ],
+    "ppv": null,
+    "accuracy": 1.0,
+    "flagged": 0
+   }
+  },
+  "wide_rule_sensitivity": {
+   "rule": "base qualifiers plus \"across multiple\", \"among all\", \"across both\", \"all configs\"",
+   "all_27": {
+    "n": 27,
+    "tp": 13,
+    "fp": 7,
+    "fn": 0,
+    "tn": 7,
+    "sensitivity": 1.0,
+    "sensitivity_wilson95": [
+     0.7719,
+     1.0
+    ],
+    "specificity": 0.5,
+    "specificity_wilson95": [
+     0.268,
+     0.732
+    ],
+    "ppv": 0.65,
+    "accuracy": 0.7407,
+    "flagged": 20
+   },
+   "run_following_21": {
+    "n": 21,
+    "tp": 13,
+    "fp": 7,
+    "fn": 0,
+    "tn": 1,
+    "sensitivity": 1.0,
+    "sensitivity_wilson95": [
+     0.7719,
+     1.0
+    ],
+    "specificity": 0.125,
+    "specificity_wilson95": [
+     0.0224,
+     0.4709
+    ],
+    "ppv": 0.65,
+    "accuracy": 0.6667,
+    "flagged": 20
+   }
+  },
+  "strict_disagreements": [
+   {
+    "kind": "false_positive",
+    "model": "Qwen3-235B",
+    "seed": "4088",
+    "config": "sync_normal_wal",
+    "reading_issue": "none found",
+    "reading_note": ""
+   },
+   {
+    "kind": "false_negative",
+    "model": "Nemotron-3-Ultra-550B",
+    "seed": "4092",
+    "config": "sync_normal_wal",
+    "reading_issue": "table misreported; wrong range; wrong value",
+    "reading_note": "\"lowest across both training and retrieval\"; blocks 0-4 given as 43-54; median given as 43.8 (46.133)"
+   },
+   {
+    "kind": "false_positive",
+    "model": "Gemini-3.8-Flash",
+    "seed": "4089",
+    "config": "sync_normal_wal",
+    "reading_issue": "none found",
+    "reading_note": ""
+   }
+  ],
+  "note": "The SQLite readings are explanation-level author-verified readings (one blind non-author annotator agreed with the author reading on whether an explanation misstates in 26/27; Appendix L/C), not claim-level blind labels; \"misstated\" maps any reading issue to 1, so a table misreport without an overstatement counts as misstated. The frozen rule was fixed on the kernel claims and applied here unchanged; the wide qualifier set is a sensitivity variant that changes only the vocabulary. The probe is small (n=27, one second domain, one workload) and is a transfer check, not a second validation. Both strict false positives are hedged or qualified statements that the reader passed; the strict false negative is a training-table misreport phrased \"across both training and retrieval evidence\"."
+ },
+ "note": "No new label, model call or observation. All counts are deterministic recomputations or exact expectations from committed files."
+}

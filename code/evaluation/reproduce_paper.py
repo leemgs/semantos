@@ -1972,6 +1972,60 @@ def main():
               and 'the local-vs-hosted gap keeps direction only' in b14
               and '4/8 vs.\\ 11/52 under the strictest rung, Fisher $p=0.098$, not significant' in a14)
 
+        # Appendix AC: coverage feasibility, triage ordering baselines and the
+        # SQLite transfer check (committed records and labels only; no new label).
+        import cited_subset_feasibility as _csf
+        cf = _csf.evaluate()
+        check('Cited-subset feasibility JSON regenerates from committed records and labels',
+              cf == json.loads((HERE/'results/model-audit-summary/cited-subset-feasibility.json').read_text()))
+        ff = cf['coverage_feasibility']
+        check('Coverage feasibility: 41/41 cross claims have a minimal sufficient set of 2-4 IDs within the 6-ID cap (11/5/25); 102/102 answer records carry 10 runs of each configuration; padding fits 0/41 (94 extra IDs); 39/41 cite no rival run',
+              (ff['n_cross_claims'], ff['answers_checked'], ff['answers_with_10_runs_per_config'],
+               ff['claims_with_10_runs_per_config'], ff['minimal_sufficient_set_size_dist'],
+               ff['all_minimal_sets_within_cap'], ff['all_needed_configs_in_prompt'],
+               ff['padding_fits_cap'], ff['total_additional_ids_to_pad'],
+               ff['claims_citing_no_rival_run'], ff['claims_citing_any_rival_run'],
+               ff['compared_size_dist'], ff['missing_config_count_dist']) ==
+              (41, 102, 102, 41, {'2': 11, '3': 5, '4': 25}, 41, 41, 0, 94, 39, 2,
+               {'1': 11, '2': 5, '3': 25}, {'1': 11, '2': 7, '3': 23}))
+        ob = cf['triage_baselines']['orderings']
+        cb = cf['triage_baselines']['complexity_by_tier']
+        check('Triage baselines: tier order area 0.7332 (21/32 at 21 flags) vs cross 0.6778/14.34, qualifier-only 0.6918/20.05, word count 0.6015/9.33, numeric 0.3563/3.86, random 8.73; tier-1 numeric tokens 1.29 vs 2.50/3.33',
+              (ob['tier_order']['normalized_area_expected'], ob['tier_order']['caught_at_21_expected'],
+               ob['cross_class']['normalized_area_expected'], ob['cross_class']['caught_at_21_expected'],
+               ob['quant_only']['normalized_area_expected'], ob['quant_only']['caught_at_21_expected'],
+               ob['word_count']['normalized_area_expected'], ob['word_count']['caught_at_21_expected'],
+               ob['numeric_tokens']['normalized_area_expected'], ob['numeric_tokens']['caught_at_21_expected'],
+               ob['random_order']['caught_at_21_expected'],
+               cb['tier1']['numeric_tokens_mean'], cb['tier2']['numeric_tokens_mean'],
+               cb['tier3']['numeric_tokens_mean'], cb['tier1']['words_mean']) ==
+              (0.7332, 21.0, 0.6778, 14.34, 0.6918, 20.05, 0.6015, 9.33, 0.3563, 3.86,
+               8.73, 1.29, 2.5, 3.33, 7.76))
+        sq = cf['sqlite_cross_domain_probe']
+        sa = sq['strict_rule']['all_27']
+        sw = sq['wide_rule_sensitivity']['all_27']
+        check('SQLite transfer: frozen tier-1 rule flags 14/27, catches 12/13 misstated (sens 92.3%, spec 85.7%, PPV 85.7%, acc 88.9%); run-following spec 75.0%; 6/6 table-keeping clean; wide qualifiers 13/13 at 50.0% spec',
+              (sq['n_misstated'], sa['tp'], sa['fp'], sa['fn'], sa['tn'], sa['flagged'],
+               sa['sensitivity'], sa['specificity'], sa['ppv'], sa['accuracy'],
+               sq['strict_rule']['run_following_21']['specificity'],
+               sq['strict_rule']['table_keeping_6']['flagged'],
+               sq['strict_rule']['table_keeping_6']['tn'],
+               sw['tp'], sw['fp'], sw['fn'], sw['tn'], sw['sensitivity'], sw['specificity']) ==
+              (13, 12, 2, 1, 12, 14, 0.9231, 0.8571, 0.8571, 0.8889, 0.75, 0, 6,
+               13, 7, 0, 7, 1.0, 0.5))
+        body_r5 = ''.join((PAPER/f).read_text() for f in ('005-abstract.tex', '015-background_related.tex', '050-results.tex'))
+        read5 = (PAPER/'110-appendix.tex').read_text()
+        check('Body and Appendix AC quote coverage feasibility, triage baselines and the SQLite transfer; Tables 99-101 present; Xing 2025 cited',
+              all(t in (PAPER/'050-results.tex').read_text() for t in (
+                  'Coverage was feasible for all 41', 'ten runs of each configuration',
+                  '12/13 misstated readings at 85.7\\% specificity',
+                  'Table~\\ref{tab:citedsubset-feasibility}', 'Appendix~\\ref{app:feasibility}'))
+              and all(t in read5 for t in (
+                  'Coverage Feasibility and a Database-Domain Probe of the Triage Rule (Appendix AC)',
+                  '\\label{tab:citedsubset-feasibility}', '\\label{tab:triage-baselines}',
+                  '\\label{tab:sqlite-transfer}', '\\label{app:feasibility}'))
+              and 'Xing2025EvidenceAttribution' in (PAPER/'015-background_related.tex').read_text())
+
         if a.keep:
             if a.keep.exists():
                 shutil.rmtree(a.keep)

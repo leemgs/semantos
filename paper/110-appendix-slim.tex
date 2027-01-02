@@ -1,5 +1,5 @@
 \appendix
-\noindent\emph{Appendix letters and table numbers.} Appendix letters and table numbers follow the full-length appendix (Tables~1--98 and V.1--V.2), so every ``App.~$X$'' and ``Table~$k$'' citation in the paper keeps its number. The appendices kept in this PDF are listed in Table~G1; the appendices not printed here, with all of their tables, are stored verbatim in the folder \texttt{appendix\_moved/} of the anonymous supplementary ZIP and compiled there as \texttt{appendix\_moved/appendix\_moved.pdf} under the same letters and table numbers (Table~G2).
+\noindent\emph{Appendix letters and table numbers.} Appendix letters and table numbers follow the full-length appendix (Tables~1--101 and V.1--V.2), so every ``App.~$X$'' and ``Table~$k$'' citation in the paper keeps its number. The appendices kept in this PDF are listed in Table~G1; the appendices not printed here, with all of their tables, are stored verbatim in the folder \texttt{appendix\_moved/} of the anonymous supplementary ZIP and compiled there as \texttt{appendix\_moved/appendix\_moved.pdf} under the same letters and table numbers (Table~G2).
 
 \section*{Appendix Guide: this PDF and the supplementary archive}
 
@@ -30,6 +30,8 @@ V & Independent Non-Author Human-Evaluation Protocol (Pre-Registered; Two Return
 W & Multiplicity of the Quoted Tests & Multiplicity of the quoted tests (Holm--Bonferroni and Benjamini--Hochberg over the 15 primary and all 39 quoted tests). \\
 -- & Headline Numbers and Source Tables & Headline numbers and the table that derives each one (summary map). \\
 AA & Cross-Domain Generalization Probe of the Deterministic Gate & Cross-domain probe of the frozen literal gate and structural layer on three non-kernel rule domains (SQL transaction policy, firewall/ACL policy, service timeout/retry policy) and on 40 claims from four official documentation sets (natural-doc boundary probe); constructed labels; abstention channels. \\
+AB & Within-Cross Tiering of the Triage Screen & Within-cross tiering (quantified rankings vs.\ other cross claims vs.\ non-cross); rule and class sensitivity; workload--catch curve. \\
+AC & Coverage Feasibility and a Database-Domain Probe of the Triage Rule & Coverage feasibility of the 41 mismatches (prompt runs, six-ID cap, padding vs.\ reallocation); triage ordering baselines; SQLite transfer check. \\
 \bottomrule
 \end{tabularx}
 \end{table*}
@@ -978,3 +980,82 @@ Non-cross reference & 36 & -- & 11.1 (3.1--26.1) & -- \\
 \caption{Workload--catch curve of the graded triage screen (77 full-context claims, verified labels). Solid: claims checked in tier order (tier~1 quantified rankings, tier~2 other cross claims, tier~3 own/table claims; random order within a tier), through (21,21), (41,28) and (77,32). Dashed: random claim order, with $32k/77$ misstatements expected at $k$ checks. Normalized catch--workload area 0.73 against 0.50 for random order and 1.00 for checking all (\texttt{cited\_subset\_tiers.py}).}
 \label{fig:triage-tiers}
 \end{figure}
+
+\section*{Coverage Feasibility and a Database-Domain Probe of the Triage Rule (Appendix AC)}
+\makeatletter\phantomsection\def\@currentlabel{AC}\label{app:feasibility}\makeatother
+
+\paragraph{Question.}
+The quantifier--citation mismatch screen (Appendix~\ref{app:citedsubset}) and its within-cross tiering (Appendix~\ref{app:tiers}) leave two questions: was a citation-sufficient answer possible for the 41 cross-configuration claims, and does the tier-1 rule transfer beyond the kernel claims? \texttt{cited\_subset\_feasibility.py} answers both from committed files only (no new label, call or observation).
+
+\paragraph{Coverage was feasible within the cap.}
+Each audited claim was joined to its answer records through the released source sentence. The records behind the 41 claims (102 records counting byte-identical seed repeats; every record has the same prompt shape) all carried 40 retrieval items, exactly ten runs of each configuration. For every claim the compared set (the chosen configuration plus each rival the claim names) needs only one run per configuration: the smallest sufficient set is 2, 3 or 4 IDs for 11, 5 and 25 claims (Table~\ref{tab:citedsubset-feasibility}), inside the six-ID cap in all 41. Claims compare 1, 2 or 3 rivals (11/5/25) and the answer misses 1, 2 or 3 of them (11/7/23; 94 missing configurations in total). The answers cite 4--6 IDs (34 claims cite six, 2 cite five, 2 cite four, 3 have seed variants of 4--6 within the same model); 39/41 claim answers cite no rival run, and the two Gemini-3.1-Pro claims whose answer cites a rival run cite only \texttt{s50000\_aone}, still missing the other two compared configurations. Padding the citation list as written with one run per missing rival (1--3 extra IDs) would exceed the cap in every claim (0/41); a sufficient list requires replacing some chosen-configuration runs with rival runs. The prompt and schema therefore did not force the mismatch: it is an editorial allocation of the six-ID citation budget, not missing evidence. Sufficiency here is the structural coverage definition of \S\ref{subsec:citations} (a cited run of each compared configuration); it does not show that citing rivals would have made the claim true or prevented the error, and the answer to that counterfactual is untested.
+
+\paragraph{The tier ordering is not verbosity or numeric density.}
+A plausible confound for the tier-1 concentration is that quantified rankings are simply longer or more numeric claims. They are not: tier-1 claims average 7.76 words and 1.29 numeric tokens (medians 7 and 1), against 5.95 words and 2.50 tokens in tier~2 and 7.19 words and 3.33 tokens in tier~3. Ordering all 77 claims by one cheap deterministic feature and checking the top 21 (or 41) reproduces neither the 21/32 catches (65.6\%) nor the 0.7332 catch--workload area of the tier ordering (Table~\ref{tab:triage-baselines}): the cross class itself catches 14.34/32 at 21 flags (area 0.6778), the comparative predicate alone 12.38 (0.6126), the qualifier alone 20.05 (0.6918), claim length 9.33 (0.6015), numeric-token count 3.86 (0.3563) and configuration mentions 9.16 (0.5034), against 8.73 for random order (area 0.5065). The predicate-and-qualifier pairing is what separates the two cross tiers (rank-and-quant alone reaches 21.00 at 21 flags; area 0.6983 because it does not order the remaining 56 claims), so the gain over \"flag all comparative claims\" at the 21-flag budget comes from the qualifier, not from length or numeric density. The ordering remains post-hoc and partly definitional, and it does not separate harder claim type from unsupportedness (Appendix~\ref{app:tiers}).
+
+\paragraph{Transfer to the database domain.}
+\texttt{cited\_subset\_feasibility.py} applies the frozen tier-1 sentence rule (comparative predicate and qualifier in one sentence, no tuning on SQLite) to the 27 SQLite explanations whose readings are committed in Appendix~\ref{app:sqlite}. Mapping ``misstated'' to any recorded reading issue (13/27 explanations; 13/21 run-following, 0/6 table-keeping), the strict rule flags 14 of 27: it catches 12 of the 13 misstated readings (sensitivity 92.3\%, Wilson 95\% CI 66.7--98.6) and passes 12 of the 14 clean readings (specificity 85.7\%, 60.1--96.0; PPV 85.7\%; accuracy 24/27, 88.9\%). Restricted to the 21 run-following answers specificity is 6/8 (75.0\%, 40.9--92.9) and all six table-keeping answers pass unflagged (Table~\ref{tab:sqlite-transfer}). The two strict false positives are hedged or qualified statements the reader passed (``consistently achieves low P95 latencies''; ``consistently outperforming other configurations in 8 of 10 blocks''), and the one strict false negative is a training-table misreport phrased ``across both training and retrieval evidence''. Adding only the SQLite qualifier wording (\emph{across multiple}, \emph{among all}, \emph{across both}, \emph{all configs}) catches 13/13 but flags 7/14 clean readings (specificity 50.0\%, 26.8--73.2; PPV 65.0\%), so we report the frozen rule and this sensitivity side by side. The readings are explanation-level author-verified readings (one blind non-author agreed on misstatement in 26/27), not claim-level blind labels; the probe is one small database task (27 explanations, one workload) and is a transfer check, not a second validation.
+
+\begin{table}[!htbp]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Coverage feasibility of the 41 cross-configuration claims (committed classes, verdicts, records and prompt evidence only; \texttt{cited\_subset\_feasibility.py}). A sufficient set has one cited retrieval run of the chosen configuration and of every compared rival; the six-ID cap is the output schema's citation limit. ``Padding'' appends one missing rival run per missing configuration to the answer's existing citation list.}
+\label{tab:citedsubset-feasibility}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.60\columnwidth}r@{}}
+\toprule
+Item & Value \\
+\midrule
+Cross-configuration claims (0 sufficient cited sets) & 41 \\
+Answer records checked (all with 40 retrieval runs; 10 per config) & 102 / 102 \\
+Claims whose prompt holds 10 runs of every configuration & 41 / 41 \\
+Compared rivals per claim (1 / 2 / 3) & 11 / 5 / 25 \\
+Missing compared configurations per claim (1 / 2 / 3; total 94) & 11 / 7 / 23 \\
+Smallest sufficient set, IDs (2 / 3 / 4) & 11 / 5 / 25 \\
+Smallest sufficient set within the six-ID cap & 41 / 41 \\
+Claims citing no rival run / any rival run & 39 / 2 \\
+Padding existing citation list fits the cap (needs 1--3 more IDs) & 0 / 41 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\footnotesize\setlength{\tabcolsep}{2.5pt}
+\caption{Triage ordering baselines on the 77 full-context claims (verified labels; deterministic one-feature orderings, higher feature first; \texttt{cited\_subset\_feasibility.py}). Caught values are exact expectations over uniform tie-breaking inside equal-score groups; precision and flags/catch are at the 21-flag budget (tier-1 size). Normalized catch--workload area: 0.5065 expected for random order, 1.00 for checking all 77; the tier ordering reproduces the 0.7332 of Figure~\ref{fig:triage-tiers}. Rule variants of Table~\ref{tab:citedsubset-variants} restrict the predicate-only rule to the 41 cross claims (30 flags); here each ordering ranks all 77.}
+\label{tab:triage-baselines}
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Ordering (all 77 claims) & Caught@21 (/32) & Prec.@21 & Caught@41 (/32) & Area \\
+\midrule
+Tier order (tier 1 $\to$ 2 $\to$ 3) & 21.00 & 100.0\% & 28.00 & 0.7332 \\
+Predicate and qualifier (21 flags) & 21.00 & 100.0\% & 24.93 & 0.6983 \\
+Qualifier only (22 flags) & 20.05 & 95.5\% & 24.80 & 0.6918 \\
+Cross class (41 flags) & 14.34 & 68.3\% & 28.00 & 0.6778 \\
+Predicate only (39 flags) & 12.38 & 59.0\% & 23.47 & 0.6126 \\
+Claim words (longer first) & 9.33 & 44.4\% & 22.29 & 0.6015 \\
+Claim characters (longer first) & 9.00 & 42.9\% & 22.20 & 0.5830 \\
+Configuration mentions & 9.16 & 43.6\% & 16.70 & 0.5034 \\
+Numeric tokens & 3.86 & 18.4\% & 11.30 & 0.3563 \\
+Random order & 8.73 & 41.6\% & 17.04 & 0.5065 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\footnotesize\setlength{\tabcolsep}{2.5pt}
+\caption{Cross-domain transfer check of the frozen tier-1 sentence rule on the 27 SQLite database explanations (explanation-level author-verified readings; one blind non-author agreed on misstatement in 26/27; no tuning on SQLite; \texttt{cited\_subset\_feasibility.py}). ``Misstated'' maps any reading issue to 1. The strict rule is the frozen kernel rule; the wide row adds only SQLite qualifier wording (\emph{across multiple}, \emph{among all}, \emph{across both}, \emph{all configs}). Intervals: Wilson 95\% (sensitivity, specificity).}
+\label{tab:sqlite-transfer}
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Rule / set & $n$ & TP & FP & FN & TN & Sens. / Spec. / PPV \\
+\midrule
+Strict, all explanations & 27 & 12 & 2 & 1 & 12 & 92.3\% (66.7--98.6) / 85.7\% (60.1--96.0) / 85.7\% \\
+Strict, run-following & 21 & 12 & 2 & 1 & 6 & 92.3\% / 75.0\% (40.9--92.9) / 85.7\% \\
+Strict, table-keeping & 6 & 0 & 0 & 0 & 6 & -- / 100.0\% / -- \\
+Wide, all explanations & 27 & 13 & 7 & 0 & 7 & 100\% (77.2--100) / 50.0\% (26.8--73.2) / 65.0\% \\
+Wide, run-following & 21 & 13 & 7 & 0 & 1 & 100\% / 12.5\% / 65.0\% \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}

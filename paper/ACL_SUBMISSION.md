@@ -1,16 +1,17 @@
-# ACL 2027 / ARR submission notes — single-PDF build (rebuilt 2027-01-01 after the Round-4 within-cross tiering pass; see `docs/review_fix_2027-01-01_r4.md` and `docs/novelty_strengthening_2027-01-01.md`)
+# ACL 2027 / ARR submission notes — single-PDF build (rebuilt 2027-01-02 after the R5 coverage-feasibility / SQLite-transfer pass; see `docs/review_fix_2027-01-02_r5.md`)
 
 ## Current submission artifact
 
 - `paper/main.pdf` is the **single submission PDF** required by ARR: it contains
   the main text (pp. 1–8; Conclusion ends on p. 8), Limitations (starts p. 9),
   Ethical considerations (p. 12; Use of AI assistants on pp. 12–13) before
-  References (start p. 13), then **all appendices A–AA** (Appendix A starts p. 19
+  References (start p. 13), then **all appendices A–AC** (Appendix A starts p. 19
   in the same PDF; Appendix AA, the cross-domain probe, is on p. 92; Appendix AB,
-  the within-cross tiering, is on p. 95).
-  Total: **98 pages** (97 before the Round-4 pass; 95 at `d4921dd`; 103 before the float re-flow).
+  the within-cross tiering, is on p. 95; Appendix AC, coverage feasibility and
+  the SQLite transfer check, starts p. 98 with Tables 99–101 on pp. 99–100).
+  Total: **100 pages** (98 at `9430aed`; 97 before the Round-4 pass; 95 at `d4921dd`; 103 before the float re-flow).
 - `paper/main.tex` already inputs the full `paper/110-appendix.tex` (all
-  appendices A–AA); it does **not** use `110-appendix-slim.tex`. The earlier
+  appendices A–AC); it does **not** use `110-appendix-slim.tex`. The earlier
   split (`paper/appendix_moved/appendix_moved.pdf`, 52 pp.) is legacy
   review-convenience output and must **not** be submitted separately — its
   content is already in `main.pdf`.
@@ -25,23 +26,24 @@
   ```
 
   `TECTONIC=/workspace/.tools/tectonic make tectonic` runs the same build.
-- Rebuilt `paper/main.pdf`: **98 pages, 767,946 bytes, SHA-256
-  `0ba95f9689cf9353b4811c66b7472fde546c145d8db8650abb645a0ec498056b`**
-  (creationDate `D:20270101134320-00'00'`, UTC; built from `b7ef5f3` + the
-  2027-01-01 Round-4 within-cross tiering pass (Appendix AB: tier decomposition 21/21 vs 7/20 vs 4/36, rule/class variants, workload--catch Figure 4, Tables 97--98; abstract and §5.2 updated; `docs/review_fix_2027-01-01_r4.md`) over the earlier
-  2027-01-01 Round-3 readability pass (Appendix O.3 triage baselines/burden and 21-statement consistency check surfaced in §5.2, Appendix W sensitivity scope in §5.6, 1.46-vs-2.41 flags-per-catch in the abstract; `docs/review_fix_2027-01-01_r3.md`) over the earlier 2027-01-01 final audit pass (cited-subset triage baselines/expanded-set
-  consistency check, Appendix W scope sentence, §5.2 verified-gap wording;
-  `docs/review_fix_2027-01-01_final.md`) over the earlier 2027-01-01 fixes: body compressed to 8 pages, Tectonic rebuild,
-  Table 49 overfull removed, reference page numbers and TRUE wording fixed,
-  data manifest/tests restored to green).
-- **Page-count note:** the Round-3 mock reviewer built the pre-edit sources with
-  pdfLaTeX (TeX Live 2023) and got 101 pages (Conclusion ended p. 8) versus 102
-  pages with Tectonic (Conclusion p. 8, Limitations p. 9). This sandbox has only
-  Tectonic. The 2026-12-31 review-fix pass re-flowed the appendix floats (one
-  oversized `table*[t]` had blocked the float queue) and removed the table
-  counter hacks: the Tectonic build is now 98 pages, Conclusion ends p. 8
-  (line 653), Limitations starts p. 9 (line 655), and Tables are continuous
-  1–98 plus V.1–V.2 (Table 20 restored).
+- Rebuilt `paper/main.pdf`: **100 pages, 780,981 bytes, SHA-256
+  `03609cf254c46015873082c98580484ce2c38cdd361e3c4e853fea795db68a41`**
+  (creationDate `D:20270102025507-00'00'`, UTC; built from `9430aed` + the
+  2027-01-02 R5 pass (Appendix AC: coverage feasibility of the 41 mismatches
+  (10 runs of every configuration in every prompt; minimal sufficient sets of
+  2–4 IDs within the six-ID cap for 41/41; padding fits 0/41), triage ordering
+  baselines (tier order area 0.7332 vs. 9.33/32 for length and 3.86/32 for
+  numeric tokens at 21 flags), and the frozen tier-1 rule on 27 SQLite
+  explanations (12/13 misstated caught, 12/14 clean passed; Tables 99–101);
+  §5.2 updated; Xing 2025 now cited (108/108 bibliography entries cited);
+  `docs/review_fix_2027-01-02_r5.md`) over the
+  2027-01-02 live reference audit (`4906716`; 108/108 entries re-verified live,
+  one misattribution fixed) and the 2027-01-01 Round-4 within-cross tiering pass
+  (Appendix AB, Tables 97–98, Figure 4) over the earlier 2027-01-01 Round-3
+  readability pass, final audit pass and first round-1 review repair.
+- **Page-count note:** the Tectonic build is now 100 pages, Conclusion ends p. 8
+  (line 660), Limitations starts p. 9 (line 662), and Tables are continuous
+  1–101 plus V.1–V.2 (Table 20 restored).
 
 ## What this rebuild contains
 
@@ -124,20 +126,20 @@
 
 | Check | Result |
 |---|---|
-| Total pages | 98 |
+| Total pages | 100 |
 | Body page limit | Conclusion ends p. 8; Limitations starts p. 9 |
 | References | start p. 13; Appendix A starts p. 19 in the same PDF |
-| Appendices | A–Z numbered, AA (cross-domain probe) and AB (within-cross tiering) present (Appendix A p. 19, AA p. 92, AB p. 95); all inputs of `110-appendix.tex` |
+| Appendices | A–Z numbered, AA (cross-domain probe), AB (within-cross tiering) and AC (coverage feasibility / SQLite transfer) present (Appendix A p. 19, AA p. 92, AB p. 95, AC p. 98); all inputs of `110-appendix.tex` |
 | Broken references | 0 (`??` count 0; 0 "undefined" in `main.log`) |
 | Overfull boxes | 0 in `main.log` |
-| Table numbering | continuous 1–98 + V.1–V.2 in page order; Table 20 restored (`tab:reasoning-audit`, p. 31); Table 64 = full-context 77-claim label-boundary table (p. 70); Table 97 = within-cross tiering and operating points, Table 98 = rule/class variants (p. 97–98); Figure 4 = workload–catch curve (p. 98) |
+| Table numbering | continuous 1–101 + V.1–V.2 in page order; Table 20 restored (`tab:reasoning-audit`, p. 31); Table 64 = full-context 77-claim label-boundary table (p. 70); Table 97 = within-cross tiering and operating points (p. 97), Table 98 = rule/class variants (p. 98), Table 99 = coverage feasibility (p. 99), Table 100 = triage ordering baselines and Table 101 = SQLite transfer check (p. 100); Figure 4 = workload–catch curve (p. 98) |
 | Sparse float pages | 10 → 1 (only p. 93, a single full-width table page) |
 | Table 93 provenance (formerly Table 92) | verified (Rater: A author; N non-author, author-confirmed / self-identified; L LLM (Claude) check, not human) |
 | Bibliography | 108 entries; "Faithful Serum" present; "Faithfulness Serum" absent |
 | Abstract | 200 whitespace-separated words (≤ 200) |
-| Anonymity | `scripts/check_pdf_anonymity.py`: clean — 98 pages, 108 links, creator "LaTeX with hyperref", producer "xdvipdfmx (0.1)", creationDate UTC `D:20270101134320-00'00'`; header "Anonymous ACL submission"; empty title/author/subject/keywords |
-| Tests | `cd code && python3 -m pytest tests -q` → 322 passed; `audit_semantos_data.py --check` OK (283 files); `reproduce_paper.py` 315 of 315 checks passed |
-| SHA-256 | `0ba95f9689cf9353b4811c66b7472fde546c145d8db8650abb645a0ec498056b` |
+| Anonymity | `scripts/check_pdf_anonymity.py`: clean — 100 pages, 109 links, creator "LaTeX with hyperref", producer "xdvipdfmx (0.1)", creationDate UTC `D:20270102025507-00'00'`; header "Anonymous ACL submission"; empty title/author/subject/keywords |
+| Tests | `cd code && python3 -m pytest tests -q` → 331 passed; `audit_semantos_data.py --check` OK (284 files); `reproduce_paper.py` 320 of 320 checks passed |
+| SHA-256 | `03609cf254c46015873082c98580484ce2c38cdd361e3c4e853fea795db68a41` |
 
 ## Round-2 review → Round-3 pass (2026-12-30, R2→R3 provenance alignment)
 

@@ -109,7 +109,7 @@ class R20Reliance3BLocalTests(unittest.TestCase):
         self.assertEqual('\n'.join(lines[s:e]).rstrip('\n') + '\n', moved)
         guide = (PAPER / 'appendix_moved/guide.tex').read_text()
         self.assertIn(r'\def\@currentlabel{90}\label{tab:reliance-3b-local}', guide)
-        self.assertIn('Tables~1--98 and V.1', guide)
+        self.assertIn('Tables~1--101 and V.1', guide)
         lim = (PAPER / '090-limitations.tex').read_text()
         self.assertIn(r'Table~\ref{tab:reliance-3b-local}', lim)
         self.assertIn('pre-registered hosted deletion run on the reliance evidence family remains unexecuted', lim)

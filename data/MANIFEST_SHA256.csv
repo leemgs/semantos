@@ -167,6 +167,7 @@ code/evaluation/results/model-audit-qwen2.5-7b/status.json,llm-audit,json-object
 code/evaluation/results/model-audit-summary/blind-round3.json,llm-audit,json-object,,8832,bb3415862cf24abfc5ed36358e09bd9479c6f508b962b6de708eb5fa70f8d774
 code/evaluation/results/model-audit-summary/boundary.json,llm-audit,json-object,,9176,52bb1e56bf885cbb4e7de5995c854e548455db837f459fdcc78c9670892ec615
 code/evaluation/results/model-audit-summary/citations.json,llm-audit,json-object,,3561,a4e65cc91fa6b35a3c49c889dda0346e41926e8ca9505adb89636b4b18609024
+code/evaluation/results/model-audit-summary/cited-subset-feasibility.json,llm-audit,json-object,,39340,d41451623cb952e053875acdb281e91a7588f07b79cfcd7104b42c030df1aa8c
 code/evaluation/results/model-audit-summary/cited-subset-misstatement.json,llm-audit,json-object,,3737,5f5b3afadfb5f2bbf6b53c5008fb0c946bbe1b85b72223e66da22e7f00f80ac0
 code/evaluation/results/model-audit-summary/cited-subset-support.json,llm-audit,json-object,,20011,35c7b9b8a60e25a3272bc205715172e54d0da1ec481cd069aea3617798c67459
 code/evaluation/results/model-audit-summary/cited-subset-tiers.json,llm-audit,json-object,,12000,0ec4c29c03043fdfc7f85cd6dd800d0e02ccac81020e8b4a77df66b2e4bcce79

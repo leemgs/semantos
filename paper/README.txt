@@ -2,20 +2,31 @@ SemantOS paper sources
 ======================
 NOTE (ACL 2027 / ARR submission): see ACL_SUBMISSION.md -- ARR requires all
 appendices inside the single paper PDF (no separate appendix PDF).
-paper/main.pdf (98 pages, 767,946 bytes) was rebuilt on 2027-01-01 with
+paper/main.pdf (100 pages, 780,981 bytes) was rebuilt on 2027-01-02 with
 Tectonic 0.15.0 from main.tex, which inputs the full 110-appendix.tex (all
-appendices A-AB); the body/Conclusion ends on page 8 (line 653) and
-Limitations starts on page 9 (line 655) (Ethical considerations p.12,
+appendices A-AC); the body/Conclusion ends on page 8 (line 660) and
+Limitations starts on page 9 (line 662) (Ethical considerations p.12,
 References from p.13, Appendix A from p.19, Appendix AA p.92, Appendix AB
-p.95; Tables 1-98 + V.1-V.2, Figure 4 p.98; SHA-256
-0ba95f9689cf9353b4811c66b7472fde546c145d8db8650abb645a0ec498056b). The
-2027-01-01 Round-4 within-cross tiering pass (docs/review_fix_2027-01-01_r4.md)
-adds Appendix AB (cited_subset_tiers.py): tier 1 quantified rankings 21/21
-misstated vs 7/20 other comparisons and 4/36 non-cross, 21 flags catch 21/32
-(1.00 flag per catch, no false flags), rule/class variants all 0-sufficient,
-workload-catch curve (area 0.73 vs 0.50 random), Tables 97-98 and Figure 4;
-abstract and section 5.2 carry the graded numbers; pytest 322 passed,
-reproduce_paper.py 315/315, data manifest 283 files. The
+p.95, Appendix AC p.98; Tables 1-101 + V.1-V.2, Tables 99-101 on pp.99-100,
+Figure 4 p.98; SHA-256
+03609cf254c46015873082c98580484ce2c38cdd361e3c4e853fea795db68a41). The
+2027-01-02 R5 pass (docs/review_fix_2027-01-02_r5.md) adds Appendix AC
+(cited_subset_feasibility.py): coverage feasibility of the 41 mismatches (every
+prompt holds 10 runs of each configuration; a minimal sufficient set of 2-4 IDs
+fits the six-ID cap for 41/41; padding the existing list fits 0/41), triage
+ordering baselines (tier-order area 0.7332 vs 0.6015 for claim length and
+0.3563 for numeric tokens; 21/32 vs 9.33/32 and 3.86/32 at 21 flags) and the
+frozen tier-1 rule on the 27 SQLite explanations (12/13 misstated caught,
+12/14 clean passed; 6/6 table-keeping clean), Tables 99-101; cites Xing 2025
+(108/108 bibliography entries cited); Section 5.2 carries the feasibility and
+SQLite sentences; pytest 331 passed, reproduce_paper.py 320/320, data manifest
+284 files. The 2027-01-01 Round-4 within-cross tiering pass
+(docs/review_fix_2027-01-01_r4.md) adds Appendix AB (cited_subset_tiers.py):
+tier 1 quantified rankings 21/21 misstated vs 7/20 other comparisons and 4/36
+non-cross, 21 flags catch 21/32 (1.00 flag per catch, no false flags),
+rule/class variants all 0-sufficient, workload-catch curve (area 0.73 vs 0.50
+random), Tables 97-98 and Figure 4; abstract and section 5.2 carry the graded
+numbers. The
 2027-01-01 review-fix pass (after the novelty-strengthening rewrite at
 735ba67) compressed the body to 8 pages, fixed the Table 49 overfull box,
 completed the Feng 2024/Bansal 2021 page numbers and TRUE wording, updated
