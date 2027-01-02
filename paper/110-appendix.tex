@@ -1,7 +1,7 @@
 \appendix
 \section{\sysname Testbed Details}
 \label{app:testbed}
-\begin{figure}[h]
+\begin{figure}[ht]
 \centering
 \begin{adjustbox}{max width=\columnwidth}
 \begin{tikzpicture}[font=\scriptsize, >={Stealth[length=1.6mm]}, x=1mm, y=1mm,
@@ -2352,6 +2352,139 @@ One-model-out (10) & 10/10 & $8.16\times10^{-4}$ & $1.77\times10^{-8}$ & 0.7044-
 One-cue-family-out (3) & 3/3 & $4.38\times10^{-4}$ & $9.83\times10^{-8}$ & 0.7337--0.7365 & dropped 4--10 \\
 One-class-out (3) & 3/3 & $4.4\times10^{-6}$ & $4.4\times10^{-6}$ & 0.6311--0.7290 & 2--3 tiers \\
 SQLite leave-one-out (27) & -- & -- & -- & sens 91.7--100 & spec/PPV 84.6--92.3 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\section*{External Out-of-Distribution Validation on RAGTruth and SciFact (Appendix AF)}
+\makeatletter\phantomsection\def\@currentlabel{AF}\label{app:r8}\makeatother
+
+\paragraph{Question.}
+The paper's instruments---the cue triage screen, the deterministic numeric check and the evidence-attribution coverage measure---were developed on one single-host kernel task. This appendix transports them, without refitting, to two public, human-annotated external corpora: RAGTruth~\cite{Niu2024RAGTruth} (17,790 LLM responses with word-level human hallucination spans; MIT) and SciFact~\cite{Wadden2020SciFact} (1,109 expert-labelled scientific claims over 5,183 abstracts; CC BY-NC 2.0). No new label, model call or observation is created: both corpora are downloaded from pinned URLs, hashed (SHA-256) and reduced to three compact per-item derived feature tables (no raw text is redistributed) committed with the paper. \texttt{external\_ragtruth\_scifact\_r8.py} re-derives the tables from the raw downloads and recomputes every number here; \texttt{--fetch} repeats the pinned download (Table~\ref{tab:r8-corpora}). The cue lexicon is the frozen tier rule of Appendix~\ref{app:tiers}; the extended comparative and universal families, the numeric gate (a response or claim is flagged when it contains a numeral token absent from its prompt context) and the coverage score (the fraction of content tokens present in the context) are declared once in the script and were not fitted to any label.
+
+\paragraph{RAGTruth: the numeric check transports, the cue screen does not.}
+Of 17,790 responses (2,965 sources; 6 models; QA 5,934, Data2txt 6,198, Summary 5,658) 7,664 (43.1\%, CP 42.4--43.8) carry at least one human-labelled hallucination span, 3,858 (21.7\%) a conflict span and 5,583 (31.4\%) a baseless span; the 2,700-response test split has a 34.9\% rate (Table~\ref{tab:r8-ragtruth}). The deterministic numeric gate flags 5,444 responses (30.6\%) at 59.0\% precision (CP 57.6--60.3) against the 43.1\% base rate (OR 2.54, Fisher $p=2.1\times10^{-176}$), recall 41.9\% (CP 40.8--43.0), specificity 77.9\%, F1 0.490; on the test split precision is 52.1\% and recall 39.7\% against a 34.9\% base rate (OR 2.70, $p=1.7\times10^{-28}$). On conflict spans it reaches 31.9\% precision and 45.0\% recall. Two simple baselines remain strong: length above the median flags 49.6\% at 54.4\% precision and 62.7\% recall (F1 0.583), and the mere presence of a numeral flags 77.6\% at 46.4\% precision and 83.7\% recall (F1 0.597). The frozen cue screen fails to transport: the strict tier-1 rule flags 136 responses (0.76\%) at 44.9\% precision and 0.80\% recall ($p=0.73$; conflict precision 22.1\% against a 21.7\% base rate); strict RANK flags 1,314 (7.4\%) at 40.1\% precision, below the base rate (OR 0.88, $p=0.024$); strict QUANT 1,491 (8.4\%) at 45.1\% (OR 1.10, $p=0.096$); the extended comparative family 3,825 (21.5\%) at 42.6\% (OR 0.98, $p=0.54$); the extended universal family 5,483 (30.8\%) at 41.6\%, below base (OR 0.92, $p=0.0072$); and their conjunction 1,345 (7.6\%) at 41.6\% ($p=0.25$). As continuous scores the cue counts sit at chance (AUROC 0.491--0.499), whereas the coverage score reaches AUROC 0.788 (bootstrap 95\% CI 0.783--0.795; AP 0.726 against a 0.431 base rate; 0.809 on the test split) and the unmatched-numeral count 0.598, against 0.650 for word count and 0.539 for numeral count (Table~\ref{tab:r8-ragtruth-scores}). The gate lifts precision over the base rate within every one of the six models (base rate 13.5--65.9\%, flagged precision 27.2--84.7\%) and every task (QA 53.3\%, Data2txt 65.0\%, Summary 49.4\%; base rates 29.1\%, 68.6\%, 29.8\%).
+
+\paragraph{RAGTruth spans: the contradicting context was in the prompt.}
+At span level (14,289 labelled spans: 5,324 Evident Conflict, 201 Subtle Conflict, 6,237 Evident Baseless Info, 2,527 Subtle Baseless Info; Table~\ref{tab:r8-ragtruth-scores}) the deterministic numeric witness (a numeral absent from the prompt) catches 745/5,324 Evident Conflict spans (14.0\%, CP 13.1--15.0), 789/6,237 Evident Baseless (12.7\%), 264/2,527 Subtle Baseless (10.5\%) and 7/201 Subtle Conflict (3.5\%); only 1,269 (23.8\%) Evident Conflict spans contain a numeral at all, so a numeric check cannot cover most conflicts. Lexical coverage is the informative axis: conflict spans are lexically anchored in the prompt (mean coverage 0.501 for Evident Conflict and 0.532 for Subtle Conflict) while baseless spans introduce new content (0.301 and 0.251), separating conflict from baseless at AUROC 0.678 (0.670--0.688; Evident only 0.665). This is the external counterpart of the Appendix~\ref{app:r7} witness: in 5,066/5,324 Evident Conflict spans (95.2\%, CP 94.5--95.7) the human annotator's rationale quotes the contradicting source text verbatim (\texttt{Original:}), and 164/201 Subtle Conflict spans do so (81.6\%), so the refuting context was in the prompt, and 3,713 responses contain at least one Evident Conflict span.
+
+\paragraph{SciFact: the strict rule hits a floor and the comparative family transfers for CONTRADICT.}
+SciFact has 1,109 labelled claims (456 SUPPORT, 237 CONTRADICT, 416 NEI; the 300 unlabelled test claims are excluded) over 5,183 abstracts; 1,258 cited claim--abstract pairs contain 773 expert-evidence pairs (61.5\%), so 485 pairs (38.6\%) are cited without expert evidence, and 416/1,109 claims (37.5\%) cite at least one abstract none of which carries evidence---the SciFact analogue of cited but not correct (every one of the 773 evidence abstracts is among the claim's cited abstracts). The frozen strict tier-1 rule fires on 1/1,109 claims (0.09\%, CP 0.002--0.50\%; that claim is CONTRADICT): the kernel-calibrated lexicon does not transport to expert biomedical text. The extended comparative family (307 claims, 27.7\%) does: CONTRADICT 94/307 (30.6\%, CP 25.5--36.1) against 143/802 (17.8\%; OR 2.03, Fisher $p=6.1\times10^{-6}$, recall 39.7\%), and 94/202 (46.5\%) among evidenced claims (OR 2.12, $p=1.5\times10^{-5}$); strict RANK alone flags 46 claims at 34.8\% CONTRADICT (OR 2.03, $p=0.028$). The universal family is no better than base (27 claims, 11.1\% CONTRADICT, OR 0.45), and the conjunction fires on 2 claims. Numeric claims (456, 41.1\%) are less often contradicted (17.1\% vs.\ 24.3\%; OR 0.64, $p=0.0037$) and more often unverifiable (NEI 41.9\% vs.\ 34.5\%; OR 1.37, $p=0.014$), and multi-abstract claims (100) are less often NEI (21.0\%; OR 0.41, $p=3.1\times10^{-4}$). Evidence-attribution coverage transports strongly for the NEI endpoint: mean coverage is 0.317 for NEI (CP 0.299--0.337), 0.629 for SUPPORT and 0.603 for CONTRADICT, and the low-coverage score reaches AUROC 0.849 (0.823--0.872; AP 0.773 against a 0.375 base rate; NOT\_SUPPORT 0.739) while separating CONTRADICT from SUPPORT at only 0.537 (0.491--0.574) (Table~\ref{tab:r8-scifact}).
+
+\paragraph{Multiplicity, direction and limits.}
+Holm--Bonferroni over the eight pre-specified primary tests (four RAGTruth, four SciFact; two-sided Fisher exact and tie-corrected Mann--Whitney $p$) rejects all eight at $\alpha=0.05$ (largest adjusted $p=0.042$), but two rejections are \emph{anti}-screening (strict RANK on RAGTruth, OR 0.88; numeric claims on SciFact, OR 0.64 for CONTRADICT); a significant association is not a useful screen. Three limits are explicit. (i) Coverage on SciFact is partly definitional: NEI claims are those for which the cited abstract contains no evidence, and their lower lexical overlap with that abstract may partly reflect how such claims were written, not only how they were cited; RAGTruth coverage is confounded with task (Data2txt base rate 68.6\% against 29.1\% for QA and 29.8\% for Summary) and prompt format. (ii) The numeric gate's recall is bounded by numerals: it catches 14.0\% of Evident Conflict spans because only 23.8\% contain a number, and its response-level F1 (0.490) is below that of the length baseline (0.583). (iii) Both corpora are English, from two domains, and only deterministic instruments are compared; the detectors published with RAGTruth are trained models, and no LLM detector is evaluated here. What the external check supports is narrow and honest: the evidence-attribution coverage measure and the deterministic numeric check transport to real human-annotated data, while the kernel-calibrated cue triage screen does not, and its tier-1 precision is best read as a property of the kernel task rather than a domain-general rule. Raw corpus text is not redistributed (SciFact is CC BY-NC 2.0); the derived tables hold integer features only.
+
+\begin{table}[!htbp]
+\centering\scriptsize\setlength{\tabcolsep}{2.2pt}
+\caption{External out-of-distribution corpora (public, human-annotated; no new label, call or observation; \texttt{external\_ragtruth\_scifact\_r8.py}). RAGTruth (MIT) at GitHub commit \texttt{c103204}; SciFact (CC BY-NC 2.0) official release tarball. Hashes are first 8 hex digits of the SHA-256; full SHA-256 of the raw files and of the three committed derived feature tables are in \texttt{external-r8.json}.}
+\label{tab:r8-corpora}
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{@{}llr@{}}
+\toprule
+Corpus & Item & Value \\
+\midrule
+RAGTruth & responses / sources & 17,790 / 2,965 \\
+(ACL 2024) & train / test responses & 15,090 / 2,700 \\
+ & models / tasks & 6 / 3 (QA 5,934; Data2txt 6,198; Summary 5,658) \\
+ & labelled spans (EC/SC/EBI/SBI) & 14,289 (5,324 / 201 / 6,237 / 2,527) \\
+ & responses with any span / clean & 7,664 (43.1\%) / 10,126 \\
+ & \texttt{response.jsonl} SHA-256 & \texttt{e4c2e4ac} \\
+\midrule
+SciFact & labelled claims (train/dev) & 1,109 (809 / 300); 300 test unlabelled excluded \\
+(EMNLP 2020) & labels SUPPORT / CONTRADICT / NEI & 456 / 237 / 416 \\
+ & corpus abstracts & 5,183 \\
+ & cited pairs / expert-evidence pairs & 1,258 / 773 (61.5\%); 485 pairs (38.6\%) cite without evidence \\
+ & evidence abstracts inside cited & 773/773 (693/693 evidenced claims) \\
+ & \texttt{data.tar.gz} SHA-256 & \texttt{11c62128} \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\scriptsize\setlength{\tabcolsep}{2.0pt}
+\caption{RAGTruth response-level screening (17,790 responses; any hallucination base rate 43.1\%; \texttt{external\_ragtruth\_scifact\_r8.py}). Deterministic detectors declared once, not fitted to RAGTruth labels. Precision and recall carry exact Clopper--Pearson 95\% intervals in the JSON; $p$ is the two-sided Fisher exact test of the flag against the endpoint and OR its odds ratio. Last column: the 2,700-response test split.}
+\label{tab:r8-ragtruth}
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{@{}lrrrlrr@{}}
+\toprule
+Detector (flag) & Flagged \% & Prec.\% & Rec.\% & F1 & Fisher $p$ & Test prec./rec.\% \\
+\midrule
+Numeric mismatch gate & 30.6 & 59.0 & 41.9 & 0.490 & $2.1\times10^{-176}$ & 52.1 / 39.7 \\
+Length $>$ median & 49.6 & 54.4 & 62.7 & 0.583 & $3.9\times10^{-204}$ & 47.5 / 62.3 \\
+Numeral present & 77.6 & 46.4 & 83.7 & 0.597 & $2.2\times10^{-64}$ & 38.5 / 81.8 \\
+Strict tier-1 (RANK$\wedge$QUANT) & 0.76 & 44.9 & 0.8 & 0.016 & 0.73 & 23.5 / 0.4 \\
+Strict RANK & 7.4 & 40.1 & 6.9 & 0.117 & 0.024 & 29.9 / 6.6 \\
+Strict QUANT & 8.4 & 45.1 & 8.8 & 0.147 & 0.096 & 34.5 / 8.4 \\
+Extended comparative & 21.5 & 42.6 & 21.3 & 0.284 & 0.54 & 32.8 / 20.9 \\
+Extended universal & 30.8 & 41.6 & 29.8 & 0.347 & 0.0072 & 32.0 / 28.0 \\
+Extended conjunction & 7.6 & 41.6 & 7.3 & 0.124 & 0.25 & 33.5 / 6.6 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\scriptsize\setlength{\tabcolsep}{2.0pt}
+\caption{RAGTruth continuous scores and span-level structure (\texttt{external\_ragtruth\_scifact\_r8.py}). (A) AUROC (bootstrap 95\% CI) for any hallucination (full and test split) and any conflict; AP against the endpoint base rate. (B) Spans by human label type: mean lexical coverage in the prompt, deterministic numeric witness (a numeral absent from the prompt), and annotator rationale quoting the source text (\texttt{Original:}; for baseless types the same marker often records that the detail is absent from the source).}
+\label{tab:r8-ragtruth-scores}
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\multicolumn{5}{@{}l}{\textit{(A) Response-level continuous scores (n=17,790; test 2,700)}} \\
+\midrule
+Score (higher = risk) & AUROC any & CI 95\% & AUROC conflict & AP any / base \\
+\midrule
+$1-$ lexical coverage & 0.788 & 0.783--0.795 & 0.741 & 0.726 / 0.431 \\
+Word count & 0.650 & 0.643--0.657 & 0.643 & 0.540 / 0.431 \\
+Unmatched numeral count & 0.598 & 0.590--0.605 & 0.588 & 0.498 / 0.431 \\
+Numeral count & 0.539 & 0.533--0.547 & 0.538 & 0.455 / 0.431 \\
+Extended comparative count & 0.497 & 0.491--0.503 & 0.479 & 0.429 / 0.431 \\
+Strict cue count & 0.499 & 0.493--0.504 & 0.493 & 0.430 / 0.431 \\
+Extended universal count & 0.491 & 0.483--0.498 & 0.471 & 0.428 / 0.431 \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{(B) Span level (14,289 human-labelled spans)}} \\
+\midrule
+Label type & Spans & Coverage mean/med. & Numeric catch & Meta quotes source \\
+\midrule
+Evident Conflict & 5,324 & 0.501 / 0.500 & 745 (14.0\%) & 5,066 (95.2\%) \\
+Subtle Conflict & 201 & 0.532 / 0.500 & 7 (3.5\%) & 164 (81.6\%) \\
+Evident Baseless Info & 6,237 & 0.301 / 0.250 & 789 (12.7\%) & 3,502 (56.1\%) \\
+Subtle Baseless Info & 2,527 & 0.251 / 0.231 & 264 (10.5\%) & 375 (14.8\%) \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\scriptsize\setlength{\tabcolsep}{2.0pt}
+\caption{SciFact claim-level screening (1,109 expert-labelled claims; CONTRADICT 237, NEI 416, NOT\_SUPPORT 653; \texttt{external\_ragtruth\_scifact\_r8.py}). (A) Deterministic detectors: flagged count, precision and recall against the endpoint, Fisher $p$ and odds ratio; recall for CONTRADICT and precision for CONTRADICT where a flag fires. (B) Coverage score (mean over cited abstracts) by gold label and AUROC.}
+\label{tab:r8-scifact}
+\begin{adjustbox}{max width=\columnwidth}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\multicolumn{6}{@{}l}{\textit{(A) Detectors vs CONTRADICT (base 21.4\%)}} \\
+\midrule
+Detector (flag) & Flagged & Prec.\% & Rec.\% & Fisher $p$ & OR \\
+\midrule
+Strict tier-1 (RANK$\wedge$QUANT) & 1 & 100 & 0.4 & 0.21 & $\infty$ \\
+Strict RANK & 46 & 34.8 & 6.8 & 0.028 & 2.03 \\
+Strict QUANT & 12 & 33.3 & 1.7 & 0.30 & 1.85 \\
+Extended comparative & 307 & 30.6 & 39.7 & $6.1\times10^{-6}$ & 2.03 \\
+Extended universal & 27 & 11.1 & 1.3 & 0.24 & 0.45 \\
+Extended conjunction & 4 & 25.0 & 0.4 & 1.0 & 1.23 \\
+Numeric claim & 456 & 17.1 & 32.9 & 0.0037 & 0.64 \\
+Multi-abstract claim & 100 & 27.0 & 11.4 & 0.16 & 1.41 \\
+Length $>$ median & 472 & 21.0 & 41.8 & 0.82 & 0.96 \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{(B) Evidence-attribution coverage (score higher = less risk; NEI = low coverage)}} \\
+\midrule
+Label & Claims & Mean cov.\ (CI 95\%) & Median & AUROC NEI & AP / base \\
+\midrule
+SUPPORT & 456 & 0.629 (0.611--0.647) & 0.667 & -- & -- \\
+CONTRADICT & 237 & 0.603 (0.581--0.625) & 0.615 & -- & -- \\
+NEI & 416 & 0.317 (0.299--0.337) & 0.286 & 0.849 (0.823--0.872) & 0.773 / 0.375 \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}

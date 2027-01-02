@@ -442,6 +442,40 @@ python3 scripts/make_anonymous_release.py --out <new-dir> --zip
 * It does not claim the AI-drafted, single-author-verified claim labels, the
   rule verdicts of Round 3, or the author's blind readings are independent human
   labels.
-* It does not add any new experiment or number to the paper: every figure above
-  comes from the committed files and is reproducible offline from the commands
-  in §1 and §9.
+* It does not add any new experiment or number to the paper beyond the
+  committed files: every figure above comes from the committed files and is
+  reproducible offline from the commands in §1 and §9. The R8 external
+  validation (§11) adds derived integer features of two public, previously
+  published human-annotated corpora; the authors contributed no new human
+  labels, model calls or observations there either.
+
+## 11. External out-of-distribution derived tables (R8)
+
+Three compact per-item feature tables and one result JSON under
+`code/evaluation/results/external-r8/` (manifest group
+`external-validation`) were derived from two public corpora by
+`code/evaluation/external_ragtruth_scifact_r8.py`:
+
+* **RAGTruth** (Niu et al., ACL 2024; MIT License), GitHub
+  `ParticleMedia/RAGTruth` commit `c103204b9ce28d6bbad859304bf30de72b8ed8fe`:
+  `dataset/response.jsonl` (17,790 rows, SHA-256
+  `e4c2e4ac24fff676d8984cc61c35d791612fadc58015335d97dd632375e18073`) and
+  `dataset/source_info.jsonl` (2,965 rows, SHA-256
+  `0dffc26ea9f3c1c3d7c7e8336b56ef1646e3cec876edffcca3c9c624d12d578b`).
+  Derived tables: `ragtruth-response-derived.csv` (17,790 rows) and
+  `ragtruth-span-derived.csv` (14,289 rows; one row per human-labelled span).
+* **SciFact** (Wadden et al., EMNLP 2020; CC BY-NC 2.0), official release
+  tarball `https://scifact.s3-us-west-2.amazonaws.com/release/latest/data.tar.gz`
+  (SHA-256 `11c621288d41ac144d29b13b0f8503b3820b7d6e8b1f6ff24dff335c196d76be`,
+  checksum published in `allenai/scifact` `dataset_infos.json`); files
+  `claims_train.jsonl` (809), `claims_dev.jsonl` (300), `corpus.jsonl` (5,183).
+  Derived table: `scifact-claim-derived.csv` (1,109 labelled claims; the 300
+  unlabelled test claims are excluded).
+
+Only derived integer features (counts of cue matches, numeric tokens,
+content-token coverage, span label types and a boolean for an annotator
+`Original:` quote) are committed; **no raw corpus text is redistributed**.
+The raw files are fetched by `external_ragtruth_scifact_r8.py --fetch DIR`
+(pinned URLs, SHA-256 verified) and `--from-raw DIR` re-derives the three
+tables byte-identically. The result JSON (`external-r8.json`) records the
+provenance, hashes and every number quoted in Appendix AF.

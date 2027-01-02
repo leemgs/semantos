@@ -61,6 +61,10 @@ code/evaluation/results/evidence-instances/explanations-for-review.csv,llm-rerun
 code/evaluation/results/evidence-instances/plan.json,llm-reruns,json-object,,3834,00eeabdb3fe65768347c8d1f3b75c29d71c3af9d68488bcdf4b60bfc5b84a3a3
 code/evaluation/results/evidence-instances/records.jsonl,llm-reruns,jsonl,90,643922,35cf362ce8b2e96db5c7acc6680b7079f653e3b1924d4b93b5168ba0c4f55c9f
 code/evaluation/results/evidence-instances/summary.json,llm-reruns,json-object,,36424,499cc891708ef48fd17266295a7797581477ca50394a4de14b83cd10a54b84e0
+code/evaluation/results/external-r8/external-r8.json,external-validation,json-object,,93914,f0ff28323cf83a468919528877f66a13c312733fb74d885ac1a5df264e77a743
+code/evaluation/results/external-r8/ragtruth-response-derived.csv,external-validation,csv,17790,1286478,9910e3d008620a59372fb1e46832c2343cdef14e367c4c9861931fd508cf0bcb
+code/evaluation/results/external-r8/ragtruth-span-derived.csv,external-validation,csv,14289,273137,2b6fa1a4ee71ab5bd586eda222c539217c3503e7ec516bee23f0b58c495c5ce2
+code/evaluation/results/external-r8/scifact-claim-derived.csv,external-validation,csv,1109,46623,8df5fcdb981746dbc9142b8af22f48efea276481d72e1f01184c080f5de5c0b6
 code/evaluation/results/gate-baselines/summary.json,gate-analysis,json-object,,4468,da23e6acfb6533419e3403d9c067964f6e05235b6fda2b3bcae83f6b5df9183a
 code/evaluation/results/gate-domain-generalization/evidence.json,gate-analysis,json-object,,26752,fa98e14668d62b8f9874cf4780270645296646d46083ca3395f6437ffd46380c
 code/evaluation/results/gate-domain-generalization/summary.json,gate-analysis,json-object,,171117,a292b73bfcb5e9513fbe01c1199371f744e433744b87a532bbbcc29f4fe5d163

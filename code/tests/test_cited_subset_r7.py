@@ -192,9 +192,9 @@ class CitedSubsetR7Tests(unittest.TestCase):
                   'retrieval-3-8-s1000000\\_aall',
                   '20/7', '41/11', '0.7044--0.7524'):
             self.assertIn(t, app)
-        self.assertIn('Tables~1--108 and V.1--V.2', guide)
+        self.assertIn('Tables~1--112 and V.1--V.2', guide)
         self.assertIn('AE & Optimal Citation Allocation', guide)
-        self.assertIn('Tables~1--108 and V.1--V.2', moved)
+        self.assertIn('Tables~1--112 and V.1--V.2', moved)
         self.assertIn('Xing et al.\\ evaluate explanation attribution via '
                       'citation masking and recovery', (
                           PAPER / '015-background_related.tex').read_text())

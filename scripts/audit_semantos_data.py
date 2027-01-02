@@ -157,6 +157,7 @@ GROUP_BY_DIR = {
     "reliance-family-kexaone-pilot": "reliance-family",
     "reliance-run-local": "reliance-family",
     "citation-cluster-ci": "human-analysis",
+    "external-r8": "external-validation",
 }
 
 

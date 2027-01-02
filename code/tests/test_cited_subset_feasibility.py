@@ -160,7 +160,7 @@ class CitedSubsetFeasibilityTests(unittest.TestCase):
         import re
         bib = (PAPER / 'reference-data.bib').read_text()
         keys = re.findall(r'@\w+\{([^,]+),', bib)
-        self.assertEqual(len(keys), 108)
+        self.assertEqual(len(keys), 109)
         tex = ''.join(
             (PAPER / f).read_text() for f in
             ('010-introduction.tex', '015-background_related.tex',

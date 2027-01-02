@@ -2,33 +2,56 @@ SemantOS paper sources
 ======================
 NOTE (ACL 2027 / ARR submission): see ACL_SUBMISSION.md -- ARR requires all
 appendices inside the single paper PDF (no separate appendix PDF).
-paper/main.pdf (103 pages, 807,197 bytes) was rebuilt on 2027-01-02 with
+paper/main.pdf (106 pages, 825,521 bytes) was rebuilt on 2027-01-02 with
 Tectonic 0.15.0 from main.tex, which inputs the full 110-appendix.tex (all
-appendices A-AE); the body/Conclusion ends on page 8 (line 663) and
-Limitations starts on page 9 (line 664) (Ethical considerations p.12,
-References from p.13, Appendix A from p.19, Appendix AA p.92, Appendix AB
-p.95, Appendix AC p.98, Appendix AD p.100, Appendix AE p.101; Tables 1-108
-+ V.1-V.2, Tables 99-101 on pp.99-100, Tables 102-104 on p.101 and Tables
-105-108 on pp.102-103, Figure 4 p.98; SHA-256
-34b99fa12254a331c8f2e25227571c8deeb0c0a9162df8c1c30ce031d3078113). The
-2027-01-02 R7 pass (docs/review_fix_2027-01-02_r7.md) adds Appendix AE
-(cited_subset_r7.py): optimal citation allocation (minimum sufficient
-allocation 137 IDs, mean 3.34; 96 rival IDs = 70.1%; minimum-edit theorem
-94 edits with zero optimality gap on 41/41; exact knapsack frontier
-41/100/137 IDs -> 17/31/41 claims; random six-ID draw expected 21.58
-sufficient, 14.85 missing rival configurations, 6.13 witness captures);
-in-prompt refutation witnesses (21/21 tier-1 universal claims have a
-contradicting prompt run; 0/21 cited; 0 primary witness IDs in all 299
-records; four observed rival citations in blocks 4 and 7 refuting 0;
-zero-extra-cost witness covering stays 137 IDs); cost-sensitive triage
-(break-evens any 1, 20/7, 9; overstatement 21/17; value error 41/11 and 9
-with tier 1 never optimal; auto-pass risk 11/56 and 4/36 with CP bounds;
-marginal yield 7/20 = 35.0%; catch-21 review budgets 21 vs 51 random / 39
-word length); cross-validation (LOMO 10/10 tier-1 all misstated, Fisher <=
-8.16e-4, trend <= 1.77e-8, area 0.7044-0.7524; cue-family 3/3; class 3/3;
-SQLite leave-one-out); Tables 105-108; Section 5.2 clause on 137 IDs and
-0/21 witness capture; Xing 2025 sentence expanded; pytest 344 passed,
-reproduce_paper.py 332/332, data manifest 286 files. The 2027-01-02 R6
+appendices A-AF); the body/Conclusion ends on page 8 (line 660) and
+Limitations starts on page 9 (line 661) (Ethical considerations p.12,
+References from p.13, Appendix A from p.19, Appendix AA p.90, Appendix AB
+p.95, Appendix AC p.97, Appendix AD p.99, Appendix AE p.101, Appendix AF
+p.103; Tables 1-112 + V.1-V.2, Tables 105-108 on pp.102-103 and Tables
+109-112 on pp.105-106, Figure 4 p.98; SHA-256
+b202951be4950efdf04cc997d581d2bd26ad86ebf3b0264dd25044a5558a862a). The
+2027-01-02 R8 pass (docs/review_fix_2027-01-02_r8.md) adds Appendix AF
+(external_ragtruth_scifact_r8.py): the frozen deterministic instruments
+transported out of distribution to two public human-annotated corpora -
+RAGTruth (ParticleMedia, MIT, GitHub commit c103204, 17,790 responses,
+14,289 human-labelled spans; response.jsonl SHA-256 e4c2e4ac..., 
+source_info.jsonl SHA-256 0dffc26e...) and SciFact (allenai official release,
+CC BY-NC 2.0, tarball SHA-256 11c62128..., 1,109 labelled claims over 5,183
+abstracts). RAGTruth: numeric mismatch gate flags 5,444 (30.6%) at 59.0%
+precision vs 43.1% base (OR 2.54), recall 41.9%; lexical coverage risk score
+AUROC 0.788 (0.783-0.795; test 0.809); frozen tier-1 cue rule fires on 136
+responses (0.76%) at 44.9% precision (p=0.73), cue counts at chance (AUROC
+0.491-0.499); 5,066/5,324 Evident Conflict spans (95.2%) carry the
+annotator's verbatim quote of the contradicting prompt text (witness bridge
+to Appendix AE). SciFact: frozen tier-1 fires on 1/1,109 claims; extended
+comparative family flags 307 claims at 30.6% CONTRADICT vs 21.4% base (OR
+2.03, p=6.1e-6); numeric claims 17.1% CONTRADICT (OR 0.64) and 41.9% NEI
+(OR 1.37); low lexical coverage predicts NEI at AUROC 0.849 (0.823-0.872);
+416/1,109 claims cite abstracts without evidence; Holm over 8 pre-specified
+tests rejects all 8 (max adjusted p=0.042) with two anti-screening
+rejections reported. Three compact derived feature tables (no raw text) and
+external-r8.json are committed under results/external-r8; Tables 109-112;
+Section 5.2 one sentence pointing to Appendix AF; pytest 351 passed,
+reproduce_paper.py 337/337, data manifest 290 files. The 2027-01-02 R7 pass
+(docs/review_fix_2027-01-02_r7.md) added Appendix AE (cited_subset_r7.py):
+optimal citation allocation (minimum sufficient allocation 137 IDs, mean
+3.34; 96 rival IDs = 70.1%; minimum-edit theorem 94 edits with zero
+optimality gap on 41/41; exact knapsack frontier 41/100/137 IDs -> 17/31/41
+claims; random six-ID draw expected 21.58 sufficient, 14.85 missing rival
+configurations, 6.13 witness captures); in-prompt refutation witnesses
+(21/21 tier-1 universal claims have a contradicting prompt run; 0/21 cited;
+0 primary witness IDs in all 299 records; four observed rival citations in
+blocks 4 and 7 refuting 0; zero-extra-cost witness covering stays 137 IDs);
+cost-sensitive triage (break-evens any 1, 20/7, 9; overstatement 21/17;
+value error 41/11 and 9 with tier 1 never optimal; auto-pass risk 11/56 and
+4/36 with CP bounds; marginal yield 7/20 = 35.0%; catch-21 review budgets 21
+vs 51 random / 39 word length); cross-validation (LOMO 10/10 tier-1 all
+misstated, Fisher <= 8.16e-4, trend <= 1.77e-8, area 0.7044-0.7524;
+cue-family 3/3; class 3/3; SQLite leave-one-out); Tables 105-108; Section
+5.2 clause on 137 IDs and 0/21 witness capture; Xing 2025 sentence
+expanded; pytest 344 passed, reproduce_paper.py 332/332, data manifest 286
+files. The 2027-01-02 R6
 pass (docs/review_fix_2027-01-02_r6.md) added Appendix AD
 (cited_subset_audit.py): citation-budget frontier (a four-ID cap already
 suffices for 41/41 claims; 94 swaps = 39.2% of 240 cited-ID slots against 4

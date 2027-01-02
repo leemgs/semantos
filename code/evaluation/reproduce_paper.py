@@ -2103,7 +2103,7 @@ def main():
                   '\\label{tab:tiebreak-bounds}', '\\label{tab:dual-endpoint}',
                   '0.701 / 0.566 / 0.442', '=3.2\\times10^{-11}$',
                   '0.7182--0.7491', '4/15 (26.7\\%, CP 7.8--55.1)'))
-              and 'Tables~1--108' in (PAPER/'appendix_moved/guide.tex').read_text())
+              and 'Tables~1--112' in (PAPER/'appendix_moved/guide.tex').read_text())
 
         # Appendix AE: optimal citation allocation, refutation witnesses,
         # cost-sensitive triage and cross-validation (no new label, call or
@@ -2232,8 +2232,65 @@ def main():
                   '\\label{tab:r7-witness}', '\\label{tab:r7-cost}',
                   '\\label{tab:r7-robust}', '70.1\\%', '20/7', '41/11',
                   '0.7044--0.7524', 'retrieval-3-8-s50000\\_aone'))
-              and 'Tables~1--108' in (PAPER/'appendix_moved/guide.tex').read_text()
+              and 'Tables~1--112' in (PAPER/'appendix_moved/guide.tex').read_text()
               and 'citation masking and recovery' in (PAPER/'015-background_related.tex').read_text())
+
+        import external_ragtruth_scifact_r8 as _er8
+        er8 = _er8.evaluate()
+        check('R8 external validation JSON regenerates from committed derived tables',
+              er8 == json.loads((HERE/'results/external-r8/external-r8.json').read_text()))
+        rg8 = er8['ragtruth']
+        sg8 = er8['scifact']
+        rdet = rg8['response_level']['detectors']
+        rcont = rg8['response_level']['continuous_scores']
+        rsp = rg8['span_level']['by_type']
+        check('R8 RAGTruth: 17,790 responses / 14,289 spans; numeric gate 59.0% precision (43.1% base) at 30.6% flags; frozen tier-1 44.9% at 0.76% flags (p=0.73); coverage AUROC 0.788; 95.2% of Evident Conflict spans quote the source',
+              (rg8['corpus']['responses'], rg8['corpus']['spans_total'],
+               rg8['response_level']['base_rates']['any_hallucination']['rate'],
+               rdet['numeric_mismatch_gate']['any_hallucination']['flagged'],
+               rdet['numeric_mismatch_gate']['any_hallucination']['precision'],
+               rdet['numeric_mismatch_gate']['any_hallucination']['recall'],
+               rdet['strict_tier1']['any_hallucination']['flagged'],
+               rdet['strict_tier1']['any_hallucination']['precision'],
+               rdet['strict_tier1']['any_hallucination']['fisher_p'],
+               rcont['one_minus_lexical_coverage']['any_hallucination']['auroc'],
+               rsp['Evident Conflict']['meta_quotes_original'],
+               rsp['Evident Conflict']['meta_quotes_original_share'],
+               rsp['Evident Conflict']['numeric_witness_catch']) ==
+              (17790, 14289, 0.4308, 5444, 0.5895, 0.4187, 136, 0.4485,
+               0.7282, 0.7884, 5066, 0.9515, 745))
+        sdet = sg8['detectors']
+        scont = sg8['continuous_scores']
+        check('R8 SciFact: 1,109 claims (456/237/416); strict tier-1 fires on 1 claim; extended comparative 30.6% vs 21.4% CONTRADICT (OR 2.03); numeric claims 17.1% CONTRADICT / 41.9% NEI; coverage AUROC 0.849 for NEI; 416 claims cite without evidence',
+              (sg8['corpus']['labels']['SUPPORT'], sg8['corpus']['labels']['CONTRADICT'],
+               sg8['corpus']['labels']['NEI'],
+               sdet['strict_tier1']['contradict']['flagged'],
+               sdet['ext_comparative']['contradict']['precision'],
+               sdet['ext_comparative']['contradict']['odds_ratio'],
+               sdet['numeric_claim']['contradict']['precision'],
+               sdet['numeric_claim']['nei']['precision'],
+               scont['one_minus_lexical_coverage']['nei']['auroc'],
+               sg8['citation_structure']['nei_claims_citing_at_least_one_abstract'],
+               sg8['citation_structure']['cited_without_expert_evidence_pairs']) ==
+              (456, 237, 416, 1, 0.3062, 2.034, 0.1711, 0.4189, 0.8487, 416, 485))
+        pt8 = er8['primary_tests']
+        check('R8 primary tests: 8 pre-specified Fisher/Mann-Whitney tests, Holm rejects all 8 (max adjusted p=0.042)',
+              (len(pt8['raw_p']), all(pt8['holm_rejected_at_0.05'].values()),
+               max(pt8['holm_adjusted_p'].values())) == (8, True, 0.04176))
+        body_r8 = (PAPER/'050-results.tex').read_text()
+        read8 = (PAPER/'110-appendix.tex').read_text()
+        check('Body and Appendix AF quote the external validation; Tables 109-112 present; guide Tables 1-112; SciFact citation in bib',
+              all(t in body_r8 for t in (
+                  'On two external corpora the numeric and coverage checks transport',
+                  'Appendix~\\ref{app:r8}'))
+              and all(t in read8 for t in (
+                  'External Out-of-Distribution Validation on RAGTruth and SciFact (Appendix AF)',
+                  '\\label{app:r8}', '\\label{tab:r8-corpora}',
+                  '\\label{tab:r8-ragtruth}', '\\label{tab:r8-ragtruth-scores}',
+                  '\\label{tab:r8-scifact}', '\\cite{Niu2024RAGTruth}',
+                  '\\cite{Wadden2020SciFact}'))
+              and 'Tables~1--112' in (PAPER/'appendix_moved/guide.tex').read_text()
+              and '@inproceedings{Wadden2020SciFact,' in (PAPER/'reference-data.bib').read_text())
 
         if a.keep:
             if a.keep.exists():

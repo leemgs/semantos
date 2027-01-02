@@ -22,9 +22,9 @@
     "note": "Sums and checks over the released data files only. The earlier prototype under code/legacy/, archive/, ppt/ and internal review worksheets are excluded from the anonymous release and from this audit."
   },
   "summary": {
-    "files": 286,
-    "total_rows": 35925,
-    "total_bytes": 29968091,
+    "files": 290,
+    "total_rows": 69113,
+    "total_bytes": 31668243,
     "groups": {
       "blind-sheets": {
         "files": 23,
@@ -35,6 +35,11 @@
         "files": 23,
         "rows": 250,
         "bytes": 504184
+      },
+      "external-validation": {
+        "files": 4,
+        "rows": 33188,
+        "bytes": 1700152
       },
       "gate-analysis": {
         "files": 14,
@@ -89,7 +94,7 @@
     }
   },
   "hygiene": {
-    "files_scanned": 286,
+    "files_scanned": 290,
     "jsonl_parse_errors": 0,
     "json_parse_errors": 0,
     "nan_or_infinity_tokens": 0,
@@ -97,7 +102,7 @@
     "ragged_csv_rows": 0,
     "csv_decode_errors": 0,
     "jsonl_rows": 14066,
-    "csv_rows": 4686,
+    "csv_rows": 37874,
     "json_array_rows": 17173
   },
   "corpora": {
